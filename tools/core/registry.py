@@ -147,6 +147,21 @@ SESSIONS: dict[str, SessionConfig] = {
         tint="#FEF7E0",
         plan_ref="P5-P7 (Evolusi 5 Arsitektur)",
     ),
+    "P03B": SessionConfig(
+        id="P03B",
+        num=3,
+        url_slug="/p3b",
+        file_slug="data_preparation_pipeline",
+        title="Data Preparation Pipeline",
+        short_title="Data Preparation Pipeline — Collection, Splitting, Annotation, Processing & Augmentation",
+        phase="Fondasi",
+        color="#4285F4",
+        tint="#E8F0FE",
+        plan_ref="Kandidat P03B: Data Preparation Pipeline (Collection -> Splitting -> Annotation -> Processing -> Augmentation)",
+        folder_name="P03_data_pipeline",
+        code_folder_name="P03B",
+        file_stem="P03B_data_preparation_pipeline",
+    ),
     "P04": SessionConfig(
         id="P04",
         num=4,
@@ -217,6 +232,8 @@ def get_session(session_id: str) -> SessionConfig:
         key = f"P{int(key):02d}"
     elif key.startswith("P") and key[1:].isdigit():
         key = f"P{int(key[1:]):02d}"
+    elif key == "P3B":
+        key = "P03B"
     if key not in SESSIONS:
         valid = ", ".join(sorted(SESSIONS.keys()))
         raise KeyError(f"Sesi tidak dikenal: '{session_id}'. Pilihan valid: {valid}")

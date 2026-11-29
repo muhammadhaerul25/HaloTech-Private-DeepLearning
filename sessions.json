@@ -61,6 +61,25 @@
       }
     },
     {
+      "id": "P03B",
+      "slug": "/p3b",
+      "phase": "Fondasi",
+      "color": "#4285F4",
+      "tint": "#E8F0FE",
+      "title": "Data Preparation Pipeline (Kandidat 2)",
+      "description": "Kandidat P03 alternatif: alur 5 tahap Data Preparation (Collection → Splitting anti-leakage → Annotation → Processing Letterbox/Train-only → Augmentation).",
+      "topics": ["Data Collection", "Group Split", "Annotation", "Processing & Aug"],
+      "duration": "120 menit",
+      "status": "available",
+      "links": {
+        "slidesHtml": "materials/P03_data_pipeline/P03B_data_preparation_pipeline.html",
+        "slidesPdf": "materials/P03_data_pipeline/P03B_data_preparation_pipeline.pdf",
+        "slidesPptx": "materials/P03_data_pipeline/P03B_data_preparation_pipeline.pptx",
+        "notebook": "materials/P03_data_pipeline/P03B_data_preparation_pipeline.ipynb",
+        "solution": "materials/P03_data_pipeline/solutions/P03B_data_preparation_pipeline.ipynb"
+      }
+    },
+    {
       "id": "P04",
       "slug": "/p4",
       "phase": "Fondasi",

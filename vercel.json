@@ -10,6 +10,8 @@
     { "source": "/p02", "destination": "/materials/P02/p02_teori_neural_network.html" },
     { "source": "/p3", "destination": "/materials/P03/P03_arsitektur_neural_network.html" },
     { "source": "/p03", "destination": "/materials/P03/P03_arsitektur_neural_network.html" },
+    { "source": "/p3b", "destination": "/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html" },
+    { "source": "/p03b", "destination": "/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html" },
     { "source": "/p4", "destination": "/index.html" },
     { "source": "/p04", "destination": "/index.html" },
     { "source": "/p5", "destination": "/index.html" },

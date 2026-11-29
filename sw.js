@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dl-course-pwa-v16';
+const CACHE_NAME = 'dl-course-pwa-v17';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ const PRECACHE_ASSETS = [
   './materials/P01/assets/P01/icon-192.png',
   './materials/P01/assets/P01/icon-512.png',
   './materials/P02/p02_teori_neural_network.html',
-  './materials/P03/P03_arsitektur_neural_network.html'
+  './materials/P03/P03_arsitektur_neural_network.html',
+  './materials/P03_data_pipeline/P03B_data_preparation_pipeline.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,7 +35,7 @@ self.addEventListener('fetch', (event) => {
   const isDynamic = url.pathname.endsWith('.html') ||
                     url.pathname.endsWith('.json') ||
                     url.pathname === '/' ||
-                    /^\/p0?[1-8]$/i.test(url.pathname);
+                    /^\/p0?[1-8]b?$/i.test(url.pathname);
 
   if (isDynamic) {
     // Network-first for portal, session manifest, and slide HTML so new P02-P08 updates show immediately

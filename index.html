@@ -906,9 +906,10 @@
     const ICON_PPTX = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`;
 
     function detectRequestedSession() {
-      const match = window.location.pathname.match(/^\/p0?([1-8])$/i);
+      const match = window.location.pathname.match(/^\/p0?([1-8]b?)$/i);
       if (match) {
-        highlightedId = "P0" + match[1];
+        const token = match[1].toUpperCase();
+        highlightedId = token.length === 1 ? "P0" + token : "P0" + token;
         const toast = document.getElementById("route-toast");
         const toastText = document.getElementById("toast-text");
         toastText.innerHTML = `Sesi <strong>${highlightedId}</strong> belum tersedia (Segera Hadir). Kamu dialihkan ke daftar semua materi.`;

@@ -265,3 +265,20 @@
   - **Notebooks:** Peserta (`45` sel, `8` `# TODO` === `8` Hint), Solusi (`37` sel), lolos eksekusi `SMOKE_TEST=1` (`solution_smoke_executed = true`, `student_prefix_executed = true`), dan penuh `15/15` sel ber-output (`15/15` code cells).
   - **Portal & PWA:** `sessions.json` (`P03` berstatus `available`), `vercel.json` (`/p3` & `/p03`), serta `sw.js` (`dl-course-pwa-v16`).
 
+---
+
+## P03B (Kandidat 2 untuk P03) — Data Preparation Pipeline
+
+### 1. Catatan Kurikulum & Penempatan Track
+- **Permintaan Pengguna vs `docs/PLAN.md`:** Selain `P03` (*Arsitektur Neural Network*), pengguna mengusulkan opsi kandidat ke-2 pertemuan 3 berjudul **Data Preparation Pipeline** dengan urutan 5 tahap: **1. Data Collection → 2. Data Splitting → 3. Data Annotation → 4. Data Processing → 5. Data Augmentation**.
+- **Keputusan Implementasi (Sesuai Persetujuan Pengguna & Aturan `AGENTS.md`):** `docs/PLAN.md` tidak diubah; materi kandidat ke-2 disimpan bersih di folder terpisah `materials/P03_data_pipeline/` & `tools/sessions/P03B/` dengan ID `P03B` (slug cepat `/p3b`), dan ditampilkan berdampingan sebagai opsi ke-2 di portal web (`sessions.json`, `vercel.json`, `sw.js`). Tumpang-tindih topik dengan `PLAN.md` bagian `P8–P9` (alias `P05–P06` di `sessions.json`) dicatat agar mudah diputuskan sebelum masuk ke `P04`/`P05`.
+- **Kebijakan Metodologi:**
+  - Mengikuti urutan pengguna secara presisi sambil menekankan mengapa **Splitting (#2)** berada sebelum **Processing (#4)** & **Augmentation (#5)** demi mencegah *Data Leakage*.
+  - **Data Annotation (#3)** difokuskan pada proyek utama **Disney Frozen Classification** (`folder-per-class` + `metadata.csv` 5 kelas kanonik) sembari memperkenalkan konsep **Bounding Box (`[x,y,w,h]`)** dan **Segmentation Mask** sebagai wawasan CV.
+
+### 2. Hasil Eksekusi & Validasi (`P03B`)
+- **Dataset Dinamis (`data/frozen_v1/`, `SEED = 42`):** `143` foto (`102 polos`, `41 ramai`), `0` rusak, `0` duplikat SHA-256; Group Split menghasilkan `103 Train / 20 Val / 20 Test` dengan **`0` irisan `sesi_foto`** (vs `7/7` sesi bocor pada *Naive Random Split*); `train_mean_rgb = [0.5818, 0.5366, 0.4856]` vs `all_mean_rgb = [0.5697, 0.5232, 0.4837]`.
+- **Komponen P03B (`materials/P03_data_pipeline/`):** `49` slide HTML (`120.0` menit + `5` simulator interaktif ter-ekspansi di PDF/PPTX), `65` halaman PDF/PPTX HD (`65/65` Speaker Notes), `49` halaman Presenter Script PDF, serta Notebook Peserta (`46` sel, `8` `# TODO` === `8` Hint) & Kunci Jawaban (`38` sel).
+- **Portal & PWA:** `sessions.json` (`P03B` berstatus `available`), `vercel.json` (`/p3b` & `/p03b`), serta `sw.js` (`dl-course-pwa-v17`).
+
+
