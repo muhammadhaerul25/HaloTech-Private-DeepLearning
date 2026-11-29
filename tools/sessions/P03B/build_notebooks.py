@@ -1,7 +1,7 @@
 """Generator notebook peserta & kunci jawaban untuk Hands-On P03B:
 Data Preparation Pipeline (Visual-First, 6 Langkah -> 8 # TODO).
 
-Selaras penuh dengan Slide 06–49 P03B:
+Selaras penuh dengan Slide 07–59 P03B:
 - Urutan 5 Tahap Pipeline: Collection -> Splitting -> Annotation -> Processing -> Augmentation -> tf.data Ready.
 - Setup 3 tahap + Alat Visualisasi & Audit Siap Pakai (sel latihan ringkas 4-12 baris).
 - 8 latihan `# TODO` + `assert` diagnostik + 8 `<details>` Hint & Jawaban.
@@ -41,7 +41,7 @@ def _buka_foto_aman(path_foto):
         return ImageOps.exif_transpose(im).convert("RGB")
 
 def _cek_file_rusak(path_foto):
-    """Kembalikan True jika foto aman dibuka, False jika file corrupt."""
+    """Kembalikan True jika foto aman dibuka, False jika file rusak."""
     try:
         with Image.open(path_foto) as im:
             im.verify()
@@ -142,13 +142,13 @@ Jalankan sel ini **sekali saja** (`Shift+Enter`). Seluruh helper teknis pembuka 
     cells.append(code(VIZ_HELPER_CODE))
 
     # =========================================================================
-    # LANGKAH 1: DATA COLLECTION AUDIT (Slide 32)
+    # LANGKAH 1: DATA COLLECTION (Slide 42)
     # =========================================================================
     cells.append(
         md(
             """
 ---
-## Langkah 1/6: Audit Koleksi Foto (`Data Collection` — Sesuai Slide 06–08 & 32)
+## Langkah 1/6: Pemeriksaan Koleksi Foto (`Data Collection` — Sesuai Slide 07–10 & 42)
 Sebelum membagi atau melatih data, kita membaca `metadata.csv` secara dinamis dan memeriksa dua ancaman awal: **file gambar rusak** dan **foto duplikat identik (SHA-256)**.
 """
         )
@@ -240,13 +240,13 @@ plt.show()
     )
 
     # =========================================================================
-    # LANGKAH 2: DATA SPLITTING ANTI-LEAKAGE (Slide 33)
+    # LANGKAH 2: DATA SPLITTING ANTI-LEAKAGE (Slide 43)
     # =========================================================================
     cells.append(
         md(
             """
 ---
-## Langkah 2/6: Stratified Group Split Anti-Leakage (`Data Splitting` — Sesuai Slide 11–13 & 33)
+## Langkah 2/6: Stratified Group Split Anti-Leakage (`Data Splitting` — Sesuai Slide 13–17 & 43)
 Kita membagi data menjadi `train`, `val`, dan `test` **sebelum** menyentuh normalisasi atau augmentasi, dengan mengunci setiap `sesi_foto` agar tidak pecah antar-split!
 """
         )
@@ -339,14 +339,14 @@ plt.show()
     )
 
     # =========================================================================
-    # LANGKAH 3: DATA ANNOTATION AUDIT (Slide 34)
+    # LANGKAH 3: DATA ANNOTATION (Slide 44)
     # =========================================================================
     cells.append(
         md(
             """
 ---
-## Langkah 3/6: Audit Label & Konsistensi Anotasi (`Data Annotation` — Sesuai Slide 16–18 & 34)
-Kita pastikan seluruh teks kelas di `metadata.csv` bersih (tanpa huruf besar liar atau spasi berlebih) dan tepat berjumlah 5 kelas sesuai `CLASS_NAMES`.
+## Langkah 3/6: Pemeriksaan Label & Konsistensi Data Annotation (`Data Annotation` — Sesuai Slide 20–22 & 44)
+Kita pastikan seluruh teks kelas di `metadata.csv` bersih (tanpa huruf besar liar atau spasi berlebih) dan tepat berjumlah 5 kelas sesuai daftar baku `CLASS_NAMES`.
 """
         )
     )
@@ -354,10 +354,10 @@ Kita pastikan seluruh teks kelas di `metadata.csv` bersih (tanpa huruf besar lia
     todo_block(
         cells,
         is_solution=is_solution,
-        title="Latihan #TODO 3: Normalisasi Teks Label & Validasi 5 Kelas Kanonik",
+        title="Latihan #TODO 3: Seragamkan Teks Label & Cek 5 Kelas Baku",
         instruction_md="Bersihkan kolom `kelas` memakai `.str.strip().str.lower()`, lalu pastikan seluruh nilai uniknya cocok dengan `CLASS_NAMES`.",
         student_code="""
-# TODO 3: Bersihkan teks label dan pastikan tepat 5 kelas kanonik
+# TODO 3: Bersihkan teks label dan pastikan tepat 5 kelas baku
 df_split["kelas_bersih"] = df_split["kelas"].astype(str)  # TODO: tambahkan .str.strip().str.lower()
 kelas_unik = set(df_split["kelas_bersih"].unique())
 
@@ -365,7 +365,7 @@ print("Kelas terdeteksi:", sorted(kelas_unik))
 assert kelas_unik == set(CLASS_NAMES), f"Ditemukan kelas tidak baku: {kelas_unik}"
 """,
         solution_code="""
-# Bersihkan teks label dan pastikan tepat 5 kelas kanonik
+# Bersihkan teks label dan pastikan tepat 5 kelas baku
 df_split["kelas_bersih"] = df_split["kelas"].astype(str).str.strip().str.lower()
 kelas_unik = set(df_split["kelas_bersih"].unique())
 
@@ -375,7 +375,7 @@ assert kelas_unik == set(CLASS_NAMES), f"Ditemukan kelas tidak baku: {kelas_unik
         hint_code="""
 df_split["kelas_bersih"] = df_split["kelas"].astype(str).str.strip().str.lower()
 """,
-        hint_label="Latihan #TODO 3 (Label Kanonik)",
+        hint_label="Latihan #TODO 3 (Label Baku)",
     )
 
     cells.append(
@@ -389,13 +389,13 @@ print(tabel_anotasi)
     )
 
     # =========================================================================
-    # LANGKAH 4: DATA PROCESSING (Slide 35)
+    # LANGKAH 4: DATA PROCESSING (Slide 45)
     # =========================================================================
     cells.append(
         md(
             """
 ---
-## Langkah 4/6: Letterbox `224×224` & Statistik Train-Only (`Data Processing` — Sesuai Slide 21–23 & 35)
+## Langkah 4/6: Letterbox `224×224` & Statistik Train-Only (`Data Processing` — Sesuai Slide 25–29 & 45)
 Foto berasio portrait `3:4` akan kita resize menjadi `224×224` tanpa gepeng memakai `ImageOps.pad` (*Letterbox*), lalu kita buktikan perbedaan rata-rata warna jika dihitung hanya dari `Train` vs seluruh dataset.
 """
         )
@@ -470,13 +470,13 @@ df_train_only = df_split[df_split["split"] == "train"]
     )
 
     # =========================================================================
-    # LANGKAH 5: DATA AUGMENTATION AMAN (Slide 36)
+    # LANGKAH 5: DATA AUGMENTATION AMAN (Slide 46)
     # =========================================================================
     cells.append(
         md(
             """
 ---
-## Langkah 5/6: Data Augmentation Aman (`Train Only` — Sesuai Slide 26–28 & 36)
+## Langkah 5/6: Data Augmentation Aman (`Train Only` — Sesuai Slide 33–38 & 46)
 Kita susun blok augmentasi `tf.keras.Sequential` yang **hanya mengubah gambar saat `training=True`** dan tetap membiarkan `Val/Test` identik 100% saat `training=False`.
 """
         )
@@ -485,10 +485,10 @@ Kita susun blok augmentasi `tf.keras.Sequential` yang **hanya mengubah gambar sa
     todo_block(
         cells,
         is_solution=is_solution,
-        title="Latihan #TODO 5: Uji Blok Augmentasi `training=True` vs `training=False`",
-        instruction_md="Lengkapi blok augmentasi aman dan pastikan `out_val` saat `training=False` sama persis dengan `batch_demo` asli (`np.allclose`).",
+        title="Latihan #TODO 5: Uji Blok Data Augmentation `training=True` vs `training=False`",
+        instruction_md="Lengkapi blok Data Augmentation aman dan pastikan `out_val` saat `training=False` sama persis dengan foto asli (`np.allclose`).",
         student_code="""
-# TODO 5: Bangun layer augmentasi aman dan uji saat training=True vs training=False
+# TODO 5: Bangun layer Data Augmentation aman dan uji saat training=True vs training=False
 augment_aman = tf.keras.Sequential([
     tf.keras.layers.RandomFlip("horizontal", seed=SEED),
     tf.keras.layers.RandomRotation(0.05, seed=SEED),
@@ -500,10 +500,10 @@ out_train = augment_aman(contoh_01, training=True)
 out_val   = ...  # TODO: panggil augment_aman(contoh_01, training=False)
 
 assert np.allclose(contoh_01, out_val.numpy(), atol=1e-5), "Val set tidak boleh berubah!"
-print("Verifikasi OK -> Train berubah, Val tetap 100% identik!")
+print("Verifikasi OK -> Train berubah, Val tetap 100% asli (tidak berubah)!")
 """,
         solution_code="""
-# Bangun layer augmentasi aman dan uji saat training=True vs training=False
+# Bangun layer Data Augmentation aman dan uji saat training=True vs training=False
 augment_aman = tf.keras.Sequential([
     tf.keras.layers.RandomFlip("horizontal", seed=SEED),
     tf.keras.layers.RandomRotation(0.05, seed=SEED),
@@ -515,12 +515,12 @@ out_train = augment_aman(contoh_01, training=True)
 out_val   = augment_aman(contoh_01, training=False)
 
 assert np.allclose(contoh_01, out_val.numpy(), atol=1e-5), "Val set tidak boleh berubah!"
-print("Verifikasi OK -> Train berubah, Val tetap 100% identik!")
+print("Verifikasi OK -> Train berubah, Val tetap 100% asli (tidak berubah)!")
 """,
         hint_code="""
 out_val   = augment_aman(contoh_01, training=False)
 """,
-        hint_label="Latihan #TODO 5 (Train Only Augmentation)",
+        hint_label="Latihan #TODO 5 (Data Augmentation Train Saja)",
     )
 
     cells.append(
@@ -537,13 +537,13 @@ plt.show()
     )
 
     # =========================================================================
-    # LANGKAH 6: INTEGRASI tf.data READY (Slide 37)
+    # LANGKAH 6: INTEGRASI tf.data READY (Slide 47)
     # =========================================================================
     cells.append(
         md(
             """
 ---
-## Langkah 6/6: Rakit Pipeline `tf.data` Siap `.fit()` (Sesuai Slide 23 & 37)
+## Langkah 6/6: Rakit Pipeline `tf.data` Siap `.fit()` (Sesuai Slide 30 & 47)
 Kita gabungkan seluruh foto bersih ke `tf.data.Dataset` dengan `.cache().prefetch(AUTOTUNE)` dan simpan ringkasan ke `results/p03b_pipeline_summary.csv`.
 """
         )

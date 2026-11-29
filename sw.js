@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dl-course-pwa-v17';
+const CACHE_NAME = 'dl-course-pwa-v18';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

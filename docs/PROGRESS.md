@@ -276,9 +276,20 @@
   - Mengikuti urutan pengguna secara presisi sambil menekankan mengapa **Splitting (#2)** berada sebelum **Processing (#4)** & **Augmentation (#5)** demi mencegah *Data Leakage*.
   - **Data Annotation (#3)** difokuskan pada proyek utama **Disney Frozen Classification** (`folder-per-class` + `metadata.csv` 5 kelas kanonik) sembari memperkenalkan konsep **Bounding Box (`[x,y,w,h]`)** dan **Segmentation Mask** sebagai wawasan CV.
 
-### 2. Hasil Eksekusi & Validasi (`P03B`)
-- **Dataset Dinamis (`data/frozen_v1/`, `SEED = 42`):** `143` foto (`102 polos`, `41 ramai`), `0` rusak, `0` duplikat SHA-256; Group Split menghasilkan `103 Train / 20 Val / 20 Test` dengan **`0` irisan `sesi_foto`** (vs `7/7` sesi bocor pada *Naive Random Split*); `train_mean_rgb = [0.5818, 0.5366, 0.4856]` vs `all_mean_rgb = [0.5697, 0.5232, 0.4837]`.
-- **Komponen P03B (`materials/P03_data_pipeline/`):** `49` slide HTML (`120.0` menit + `5` simulator interaktif ter-ekspansi di PDF/PPTX), `65` halaman PDF/PPTX HD (`65/65` Speaker Notes), `49` halaman Presenter Script PDF, serta Notebook Peserta (`46` sel, `8` `# TODO` === `8` Hint) & Kunci Jawaban (`38` sel).
-- **Portal & PWA:** `sessions.json` (`P03B` berstatus `available`), `vercel.json` (`/p3b` & `/p03b`), serta `sw.js` (`dl-course-pwa-v17`).
+### 2. Hasil Eksekusi & Validasi (`P03B` — Upgrade Standar Emas P02)
+- **Dataset Dinamis (`data/frozen_v1/`, `SEED = 42`):** `143` foto (`102 polos`, `41 ramai`), `0` rusak, `0` duplikat SHA-256; Group Split menghasilkan `103 Train / 20 Val / 20 Test` dengan **`0` irisan `sesi_foto`** (vs `7/7` sesi bocor pada *Naive Random Split*); `train_mean_rgb = [0.582, 0.537, 0.486]` vs `all_mean_rgb = [0.57, 0.523, 0.484]`.
+- **Peningkatan Kualitas Standar P02 (`build_assets.py`, `build_html.py`, `presenter_notes.py`, `build_notebooks.py`):**
+  - **Visual & Bug Fix:** Memperbaiki tumpang-tindih legend di `02_splitting_group_vs_naive.png`, akurasi BBox & GrabCut Segmentation Mask di `03_annotation_types_frozen.png` (bebas kebocoran jari & kepala utuh), kebocoran teks `(*burst*)` dan overflow SVG di Q&A #2, pembesaran SVG & `.mini-box.grow` bebas *vertical void*, serta merapikan blok kode `<pre>` di Sim #3 dan Mini-Challenge.
+  - **Outline & Ilustrasi Kontinu:** Menambah slide *Running Example Hook* 1 foto Elsa mentah (`S03`), diagram alir SVG animatif (`@keyframes` ramah cetak `@media print`) di seluruh Tahap 1–5 (`SHA-256`, `Group Lock`, `Validator Kanonik`, `Geometri Letterbox + Prefetch`, `Sakelar training=True/False`), serta thumbnail Frozen di seluruh soal Kuis (`S41–S45`).
+  - **Fitur Interaktif P02 Parity:** Seluruh simulator memakai kontrol `▶ Play / ⏭ +1 / ↺ Reset`, kartu sinkron `.sync-card`, pemilih 5 karakter Frozen **`.ds-chip`** (`Anna/Elsa/Kristoff/Olaf/Sven`), plus `<canvas>` 60fps *Audit Scanner* (`Sim #1`), `<canvas>` 60fps *Packet Flow Group Split vs Naive* (`Sim #2`), dan `<canvas>` *Leakage Flow Gauge* (`Sim #4`).
+- **Peningkatan Komprehensif & Optimasi Ruang (`59` Slide · One-by-One Visual):**
+  - **Audit Per-Halaman & Gaya Bahasa:** Menghapus seluruh analogi ujian/sekolah dan jargon yang tidak perlu, memperbaiki teks `<li>` Hands-On agar tidak meregang horizontal, serta mengisi seluruh panel Q&A/Kuis (`11` slide), grafik split (`split_log.csv` + sebaran polos/ramai), dan kartu One-by-One dengan ilustrasi foto nyata `data/frozen_v1/` (zero ruang kosong berlebih).
+  - **Cakupan Materi Diperdalam:** Menambahkan slide alur & **4 sumber memperoleh data** + contoh sesi vs file rusak (`01b_collection_sessions_examples.png`); perbandingan **skema 2-way vs 3-way split** (`80:20`, `70:20:10`, `70:15:15`, `80:10:10`, `98:1:1`) beserta kondisi pemilihan + **5 metode splitting & tujuannya**; **cara menganotasi & kriteria tiap tugas** (*Klasifikasi, Tight BBox + IoU, Mask* + batas polos/ramai di `03b_annotation_criteria.png`); serta **slide terpisah satu-per-satu** untuk **4 jenis Data Processing** (`04a`–`04d`) dan **4 kelompok Data Augmentation** (`05a`–`05d`) lengkap dengan foto Before/After Frozen dan tujuan masing-masing.
+- **Validasi 6 Gerbang DoD Terkini (`python tools/build_session.py P03B --validate`):**
+  - **HTML:** `59` slide (`120.0` menit exact `data-notes`, `91` aset lokal valid, `timeless_ok = true`).
+  - **PDF & PPTX:** `75/75` halaman/slide `16:9` (`18.42 MB` PDF, `26.42 MB` PPTX HD, `75/75` Speaker Notes).
+  - **Presenter Script:** `59/59` halaman A4 Portrait (`16.03 MB`).
+  - **Notebooks:** Peserta (`46` sel, `8` `# TODO` === `8` Hint), Solusi (`38` sel), `17/17` code cells ter-eksekusi & lolos `SMOKE_TEST=1` + prefix check (rujukan nomor slide sinkron dengan HTML `59` slide).
+  - **Portal & PWA:** `sessions.json` (`P03B` berstatus `available`), `vercel.json`, & `sw.js` tersinkronisasi (`status: PASSED`).
 
 
