@@ -86,11 +86,17 @@
       "color": "#34A853",
       "tint": "#E6F4EA",
       "title": "Arsitektur CNN & Transfer Learning",
-      "description": "Evolusi arsitektur CNN, konsep transfer learning, feature extraction vs fine-tuning, dan pengenalan MobileNetV2.",
-      "topics": ["Transfer Learning", "MobileNetV2", "Feature Extraction"],
+      "description": "Evolusi arsitektur CNN, konsep Transfer Learning 2 tahap (Feature Extraction vs Fine-Tuning), jebakan preprocess_input [-1,+1] & training=False, serta pemilihan MobileNetV2.",
+      "topics": ["Transfer Learning", "MobileNetV2", "Feature Extraction", "Fine-Tuning"],
       "duration": "120 menit",
-      "status": "coming_soon",
-      "links": {}
+      "status": "available",
+      "links": {
+        "slidesHtml": "materials/P04/P04_cnn_architectures_transfer_learning.html",
+        "slidesPdf": "materials/P04/P04_cnn_architectures_transfer_learning.pdf",
+        "slidesPptx": "materials/P04/P04_cnn_architectures_transfer_learning.pptx",
+        "notebook": "materials/P04/P04_cnn_architectures_transfer_learning.ipynb",
+        "solution": "materials/P04/solutions/P04_cnn_architectures_transfer_learning.ipynb"
+      }
     },
     {
       "id": "P05",

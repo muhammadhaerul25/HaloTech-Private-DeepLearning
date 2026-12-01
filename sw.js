@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dl-course-pwa-v18';
+const CACHE_NAME = 'dl-course-pwa-v19';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -9,7 +9,8 @@ const PRECACHE_ASSETS = [
   './materials/P01/assets/P01/icon-512.png',
   './materials/P02/p02_teori_neural_network.html',
   './materials/P03/P03_arsitektur_neural_network.html',
-  './materials/P03_data_pipeline/P03B_data_preparation_pipeline.html'
+  './materials/P03_data_pipeline/P03B_data_preparation_pipeline.html',
+  './materials/P04/P04_cnn_architectures_transfer_learning.html'
 ];
 
 self.addEventListener('install', (event) => {
