@@ -85,9 +85,9 @@
       "phase": "Fondasi",
       "color": "#34A853",
       "tint": "#E6F4EA",
-      "title": "Arsitektur CNN & Transfer Learning",
-      "description": "Evolusi arsitektur CNN, konsep Transfer Learning 2 tahap (Feature Extraction vs Fine-Tuning), jebakan preprocess_input [-1,+1] & training=False, serta pemilihan MobileNetV2.",
-      "topics": ["Transfer Learning", "MobileNetV2", "Feature Extraction", "Fine-Tuning"],
+      "title": "CNN & Transfer Learning",
+      "description": "Bedah tuntas cara kerja CNN pada foto Frozen, mengintip bobot Pretrained CNN ImageNet (Feature Map 4 kedalaman, Zero-Shot & PCA 2D), Transfer Learning 2 tahap (Base Beku + Head Baru), serta jebakan preprocess_input [-1,+1] & training=False.",
+      "topics": ["CNN Fundamentals", "Pretrained CNN", "Transfer Learning", "BatchNorm & Scale"],
       "duration": "120 menit",
       "status": "available",
       "links": {

@@ -293,3 +293,45 @@
   - **Portal & PWA:** `sessions.json` (`P03B` berstatus `available`), `vercel.json`, & `sw.js` tersinkronisasi (`status: PASSED`).
 
 
+
+
+---
+
+## P04 — CNN & Transfer Learning (Rebuild Standar Emas P02 · v2)
+
+### 1. Keputusan Kurikulum & Catatan Penyimpangan dari `docs/PLAN.md` (Tanpa Mengubah `PLAN.md`)
+- **Keputusan Pengguna:** P04 difokuskan 100% pada **CNN & Transfer Learning** — perbandingan multi-arsitektur (*timeline* LeNet/AlexNet/VGG/Inception/ResNet/EfficientNet, benchmark 3 model, dan tabel kriteria pemilihan model antar-arsitektur) **dibuang**. Model *pretrained* tetap memakai **MobileNetV2**, namun diperlakukan secara sederhana sebagai **"Pretrained CNN yang sudah belajar dari ImageNet"**.
+- **Pengarsipan P04 Lama:** Kode sumber P04 v1 (`44` slide, commit `9c8e6ad`) diarsipkan utuh ke `tools/sessions/_archive_P04_v1/`.
+- **Penyimpangan `docs/PLAN.md` yang Dicatat:**
+  - Fondasi CNN (`PLAN.md` bagian P6: kernel, stride, padding, Feature Map, ReLU, pooling, parameter sharing) dibahas ulang secara utuh sebagai **Bab 1 (±15 menit)** dengan sudut pandang *"cara CNN melihat foto Frozen"* dan bukti batas CNN *from scratch*.
+  - Output *Alasan Pemilihan MobileNetV2* disesuaikan menjadi **Alasan Memakai Transfer Learning (Pretrained CNN)** lengkap dengan tabel perbandingan nyata **CNN dari Nol vs Transfer Learning** (`results/p04_scratch_vs_transfer.csv`).
+  - Mengikuti struktur standar P02: tanpa slide Istirahat terpisah; urutan blok menjadi Pembuka → Bab 1–4 → Evaluasi (Kuis 5 Soal, Kamus 16 Istilah, 2 Slide Referensi) → Hands-On 6 Langkah → 3 Poin Utama → Closing; Mini-Challenge dilebur ke Hands-On Langkah 6.
+  - Strategi *fine-tuning* penuh beserta *callbacks* tetap dijaga agar tidak mendahului **P07**.
+- **Kepatuhan Metodologi (Perbaikan Kritis dari v1):**
+  - Seluruh eksperimen P04 hanya memakai **split sementara Train/Val** (`103` Train / `20` Val per `sesi_foto`, `SEED = 42`, split resmi dibangun di P05). **`20` foto Test dikunci rapat dan tidak pernah dievaluasi di P04** (hanya sekali di P08).
+  - Model pembanding *from scratch* diselaraskan persis dengan **CNN Klasik P03 (Baseline #1, `101.829` parameter)**.
+
+### 2. Hasil Eksperimen Nyata pada `data/frozen_v1/` (`SEED = 42`, Dinamis `143` Foto)
+- **E1 (Konvolusi Elsa):** Sobel Vertikal mentah menghasilkan `47.9%` nilai negatif (dibersihkan ReLU); grid piksel nyata `16×16` Elsa menggerakkan **Sim #1**.
+- **E2 (Parameter Sharing & CNN Klasik P03):** 1 layer `Conv2D(32, 3×3)` = `896` param vs `Dense(32)` = `4.816.928` param (**hemat `5.376×`**); CNN Klasik P03 = `101.829` param (`~95×` lebih hemat dari MLP P03 `9.636.101` param).
+- **E3 & E4 (Pretrained CNN ImageNet):** MobileNetV2 base = `154` layer, `2.257.984` param (`8.61 MB`, `52` BatchNorm). Ekstraksi nyata **Feature Map 4 kedalaman × 5 karakter** (`Conv1_relu`, `block_6_expand_relu`, `block_13_expand_relu`, `out_relu`) serta Zero-Shot Top-3 (mis. Elsa → `Band_Aid 11.7%`, Kristoff → `hammer 50.7%`).
+- **E5 (Ruang Fitur PCA 2D — `0` Epoch Training):** Skor 1-NN leave-one-out melompat dari **`58.7%` (piksel mentah `3.072-d`) → `82.5%` (fitur ImageNet `1.280-d`)** pada seluruh `143` foto tanpa training sama sekali!
+- **E7 (Balapan Training Train/Val Sementara):**
+  - **CNN Klasik P03 (Dari Nol, `101.829` param):** Val Acc **`20.0%`** (`52.8 dtk`).
+  - **Pretrained CNN Tahap 1 (Base Beku + Head `6.405` param):** Val Acc **`75.0%`** (`53.6 dtk`).
+  - **Pretrained CNN Tahap 2 (Fine-Tuning 30 layer atas, `LR = 2e-5`, BN beku):** Val Acc **`80.0%`** (`+50.1 dtk`).
+- **E8 (Bukti Dua Jebakan Kritis):**
+  - **Jebakan `preprocess_input`:** `[-1, +1]` Benar **`75.0%`** → `[0, +1]` Salah **`65.0%`** → `[0, 255]` Fatal **`20.0%`**.
+  - **Jebakan BatchNorm (`training=False` saat base dibuka):** `training=False` **`75.0%`** → `training=True` (`bs=4`) jatuh ke **`25.0%`** (distorsi fitur `out_relu` **`132.8%`**, drift probabilitas `24.0 pp`).
+
+### 3. Struktur Artefak & Validasi 6 Gerbang DoD (Standar P02)
+- **Kode Modular (`tools/sessions/P04/`):** `build_assets.py`, `build_html.py` (`_slides_teori.py`, `_slides_eval_ho.py`, `_sim_js.py`), `presenter_notes.py`, `build_notebooks.py`.
+- **HTML5 SSOT:** `materials/P04/P04_cnn_architectures_transfer_learning.html` — **`54` slide**, tepat **`120.0` menit**, `46` aset lokal terverifikasi, `timeless_ok = true`, `9` simulator interaktif + **Ultimate End-to-End Simulator (S36)** + `7` expander PDF/PPTX, `0` console error & `0` slide overflow di audit Chrome Headless.
+- **Ekspor Sinkron:**
+  - `materials/P04/P04_cnn_architectures_transfer_learning.pdf` — **`70` halaman** (`16:9`),
+  - `materials/P04/P04_cnn_architectures_transfer_learning.pptx` — **`70` slide** (`16:9` Retina HD `2240×1260`), Speaker Notes **`70/70`**,
+  - `materials/P04/P04_presenter_script.pdf` — **`54` halaman** A4 Portrait (`SLIDE_EXPLANATIONS` **`54/54`** struktur 3-bagian P02).
+- **Notebooks Hands-On (*Visual-First*):**
+  - Peserta (`materials/P04/P04_cnn_architectures_transfer_learning.ipynb`): `49` sel, **`8` `# TODO` === `8` `<details>` Hint**, lolos eksekusi prefix sebelum `# TODO` pertama.
+  - Solusi (`materials/P04/solutions/P04_cnn_architectures_transfer_learning.ipynb`): `41` sel, `0` `# TODO`, seluruh sel dieksekusi penuh (`SMOKE_TEST=0`) dengan output tersimpan & lolos validasi `SMOKE_TEST=1`.
+- **Portal & PWA:** `sessions.json` (deskripsi & topik P04 diselaraskan), `vercel.json` (`/p4`, `/p04`), dan `sw.js` (`dl-course-pwa-v20`).
