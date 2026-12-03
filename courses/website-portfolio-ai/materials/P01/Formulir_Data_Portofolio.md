@@ -1,4 +1,4 @@
-# Formulir Data Portofolio — Phase 2 (Single Source of Truth)
+# Formulir Data Portofolio — Phase 2 (Sumber Data Asli)
 
 Salin dan isi formulir ini dengan **data aslimu** (boleh kosongkan field bertanda opsional; **JANGAN** masukkan password, API key, atau data rahasia perusahaan).
 

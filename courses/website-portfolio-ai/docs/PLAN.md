@@ -10,7 +10,7 @@
 
 ## 1. Tujuan Pembelajaran
 1. Memahami alur **end-to-end 7 Phase Interactive Design Wizard** dan 3 lapisan pure static web (**HTML5, CSS3, Vanilla JS**) tanpa framework rumit.
-2. Mengarahkan AI Coding Agent secara bertahap: memilih **10 dimensi desain (A–J)**, mengisi **Formulir Data Portofolio (A–C)** sebagai *single source of truth*, mengunci CSS tokens lewat **Approval Gate (`APPROVE/REVISE/RESET`)**, dan menjalankan **10-Point QA & Mobile 375px**.
+2. Mengarahkan AI Coding Agent secara bertahap: memilih **10 dimensi desain (A–J)**, mengisi **Formulir Data Portofolio (A–C)** sebagai sumber data asli, mengunci CSS tokens lewat **Approval Gate (`APPROVE/REVISE/RESET`)**, dan menjalankan **10-Point QA & Mobile 375px**.
 3. Mempublikasikan website portfolio aman ke **GitHub** (0 credentials) dan men-deploy gratis **HTTPS** di **Vercel** (`Preset: Other`, Build Command kosong) lengkap dengan **10-Point Launch Checklist & Final Report**.
 
 ## 2. Alokasi Waktu 120 Menit (1 Pertemuan · 52 Slide · 45m Materi + 75m Hands-On)

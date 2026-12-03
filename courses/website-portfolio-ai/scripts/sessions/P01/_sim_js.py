@@ -180,8 +180,8 @@ function renderWebMode(highlight) {
 const SEC_DATA = [
   {
     title: '1. Hero Section (Above the Fold)',
-    pill: 'Section 1 / 6 · Strong Hook',
-    why: '<strong>Why it matters:</strong> Yang pertama dilihat HR/client dalam 6 detik awal. Jika vague, mereka langsung close tab.',
+    pill: 'Section 1 / 6 · First 6 Seconds',
+    why: '<strong>Why it matters:</strong> Yang pertama dilihat HR/client dalam 6 detik awal. Jika kurang jelas, mereka langsung close tab.',
     doTxt: '<strong>Must have:</strong> Nama lengkap, peran spesifik, tagline nilai jual, foto/initial avatar, &amp; primary CTA (<em>View Projects</em>).',
     avoid: '<strong>Avoid:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my website"</em>.',
     ex: '<strong>Benchmark (<code>muhammadhaerul.tech</code>):</strong> <em>"AI Full-Stack Specialist — I build, research and teach AI solutions"</em> + <code>View my work</code> + real metrics!',
@@ -501,7 +501,7 @@ const DEP_DATA = [
     pill: 'Step 1/4 · Verify index.html',
     pillCls: 'pill blue',
     col: 'sync-blue',
-    html: `<div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#1A73E8;">1. Pintu Masuk Utama Wajib Bernama <code>index.html</code></div>
+    html: `<div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#1A73E8;">1. Halaman Utama Wajib Bernama <code>index.html</code></div>
            <div style="font-size:12px; color:#3C4043;">Vercel &amp; GitHub Pages otomatis mencari <code>index.html</code> di root folder. Jika bernama <code>home.html</code> atau <code>Portfolio.HTML</code>, pengunjung akan melihat error <strong>404 Not Found</strong>!</div>
            <div style="font-family:var(--font-code); font-size:11px; background:#E8F0FE; border-radius:7px; padding:7px 10px; color:#174EA6;">&#10003; portfolio/index.html &nbsp;|&nbsp; &#10005; portfolio/my_web.html</div>`,
   },
@@ -589,7 +589,7 @@ const STUDIO_DATA = [
     pill: 'Phase 2/7 · Personal Data Form (A–C)',
     badge: 'PHASE 2 · DATA COLLECTION',
     badgeCls: 'pill red',
-    ttl: 'Isi Formulir Data Portofolio (Single Source of Truth)',
+    ttl: 'Isi Formulir Data Portofolio (Data Asli)',
     desc: 'Mengumpulkan data asli: <strong>A. Personal</strong> (nama, profesi, bio, edu, exp, skills, kontak), <strong>B. Proyek</strong> (min. 2–3 proyek P-A-R; data dummy untuk NDA), &amp; <strong>C. Target Audiens</strong>.',
     out: '<strong>Output Phase 2:</strong> 100% fakta asli tanpa Lorem Ipsum &amp; tanpa credentials/API key.',
     outCls: 'callout red',
@@ -606,7 +606,7 @@ const STUDIO_DATA = [
     badgeCls: 'pill yellow',
     ttl: 'Review CSS Tokens & Ketik APPROVE / REVISE / RESET',
     desc: 'AI menampilkan ringkasan Design Specification eksplisit (7 CSS color tokens, font scale, section list, interactive features) dan <strong>menunggu persetujuan</strong> sebelum coding.',
-    out: '<strong>Output Phase 3:</strong> User mengetik <code>APPROVE</code> &rarr; pintu menuju Phase 4 resmi terbuka!',
+    out: '<strong>Output Phase 3:</strong> User mengetik <code>APPROVE</code> &rarr; Phase 4 langsung dimulai!',
     outCls: 'callout yellow',
     vis: `<div style="display:grid; grid-template-columns:1.3fr 0.7fr; gap:8px; align-items:center;">
             <div style="font-family:var(--font-code); font-size:10px; background:#F8F9FA; border:1px solid #DADCE0; border-radius:8px; padding:8px; line-height:1.45;">

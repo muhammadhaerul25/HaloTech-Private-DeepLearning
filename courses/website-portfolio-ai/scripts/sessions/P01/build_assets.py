@@ -75,7 +75,7 @@ def make_ho2_form() -> None:
     fig, ax = plt.subplots(figsize=(8.6, 2.55))
     ax.set_xlim(0, 10); ax.set_ylim(0, 3); ax.axis("off")
     _rbox(ax, 0.1, 0.12, 9.8, 2.76, C["surf"], C["bd"], 1.3, 0.12)
-    ax.text(0.32, 2.56, "PHASE 2 — FORMULIR DATA PORTOFOLIO (SINGLE SOURCE OF TRUTH)", fontsize=9.0, fontweight="bold", color=C["red_d"])
+    ax.text(0.32, 2.56, "PHASE 2 — FORMULIR DATA PORTOFOLIO (SUMBER DATA ASLI)", fontsize=9.0, fontweight="bold", color=C["red_d"])
     cols = [
         (0.30, 3.05, C["t_blue"], C["blue"], "A. Data Personal", ["Nama, Profesi & Tagline", "Bio, Edukasi & Experience", "Skills, Email & LinkedIn"]),
         (3.48, 3.05, C["t_green"], C["green"], "B. Data Proyek (Min 2-3)", ["Masalah -> Solusi -> Tools", "Hasil Nyata (0 angka palsu!)", "Data Dummy utk NDA Kantor"]),
@@ -111,7 +111,7 @@ def make_ho3_approve() -> None:
 
     # Right: Approval Gate
     _rbox(ax, 6.55, 0.12, 3.35, 2.76, C["t_green"], C["green"], 1.5, 0.12)
-    ax.text(6.80, 2.52, "HARD APPROVAL GATE", fontsize=8.6, fontweight="bold", color=C["green_d"])
+    ax.text(6.80, 2.52, "CONFIRMATION GATE", fontsize=8.6, fontweight="bold", color=C["green_d"])
     _rbox(ax, 6.80, 1.78, 2.85, 0.54, C["green"], C["green_d"], 1.0, 0.08)
     ax.text(8.22, 2.05, "APPROVE -> Lanjut Coding!", fontsize=8.2, fontweight="bold", color="white", ha="center", va="center")
     _rbox(ax, 6.80, 1.08, 2.85, 0.50, C["t_yellow"], C["yellow"], 1.1, 0.08)

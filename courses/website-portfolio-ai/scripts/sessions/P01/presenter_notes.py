@@ -10,7 +10,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     2: [
         "Tujuan Slide (1.0 menit): Menjelaskan ritme 1 session (120 menit) — 45 menit pertama konsep end-to-end 7-Phase, 2 Architecture Blueprints, 8 simulator & kuis cepat 4 opsi; 75 menit kedua full live hands-on eksekusi Phase 1 sampai Phase 7.",
-        "Naskah Pengajar: Soroti 3 kartu tujuan di sisi kanan: paham alur end-to-end 7 Phase, bisa mengarahkan AI lewat Design Wizard, dan berhasil ship live ke GitHub + Vercel.",
+        "Naskah Pengajar: Soroti 3 kartu tujuan di sisi kanan: paham alur end-to-end 7 Phase, bisa mengarahkan AI lewat Design Wizard, dan berhasil publish live ke GitHub + Vercel.",
         "Transisi: Sebelum masuk detail teknis, mari lihat gambaran besar 7 Phase End-to-End sekaligus mengubah mindset kita.",
     ],
     3: [
@@ -29,13 +29,13 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "Transisi: Mari mulai dari 3 lapisan inti website statis.",
     ],
     6: [
-        "Tujuan Slide (1.0 menit): Memperkenalkan HTML5, CSS3, dan Vanilla JS lewat analogi rumah serta alasan kuat memakai pure static web tanpa React/Next.js/npm/database.",
+        "Tujuan Slide (1.0 menit): Memperkenalkan fungsi langsung HTML5, CSS3, dan Vanilla JS secara lugas tanpa analogi berlebihan, serta alasan memakai static web murni tanpa React/Next.js/npm/database.",
         "Naskah Pengajar: Jelaskan peran index.html, style.css, script.js dan sorot callout hijau: static web langsung bisa klik-ganda di browser lokal dan 100% gratis deploy ke Vercel.",
         "Transisi: Bagaimana keempat bagian folder kita saling berkomunikasi di browser hingga tampil via HTTPS di Vercel? Ini dia diagram arsitekturnya!",
     ],
     7: [
         "Tujuan Slide (1.5 menit): Membedah Technical Architecture Blueprint dari Pure Static Web Portfolio (Source Layer -> Browser Runtime -> Cloud Delivery).",
-        "Naskah Pengajar: Telusuri diagram SVG dari kiri ke kanan: (1) Source Layer portfolio/ memisahkan HTML semantic, CSS tokens, Vanilla JS, dan assets/; (2) Browser Runtime langsung menggabungkan DOM + CSSOM + Client JS tanpa backend/database dan beradaptasi ke 1280px/768px/375px; (3) GitHub push memicu auto-deploy ke Vercel Global Edge CDN dengan SSL HTTPS gratis!",
+        "Naskah Pengajar: Telusuri diagram SVG dari kiri ke kanan: (1) Source Layer portfolio/ memisahkan HTML semantic, CSS tokens, Vanilla JS, dan assets/; (2) Browser Runtime langsung menggabungkan struktur HTML, aturan CSS, dan interaksi JS tanpa backend/database untuk layar 1280px/768px/375px; (3) GitHub push memicu auto-deploy ke Vercel CDN dengan SSL HTTPS gratis!",
         "Transisi: Supaya arsitektur ini terasa nyata, mari coba langsung efek tiap lapisannya di Simulator #1.",
     ],
     8: [
@@ -45,7 +45,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     9: [
         "Tujuan Slide (1.5 menit): Menjelaskan The 6-Second Rule (Above the Fold) memakai studi kasus nyata Hero muhammadhaerul.tech.",
-        "Naskah Pengajar: Bedah 4 elemen kunci di layar pertama: Specific Role, 1-sentence Value Proposition, CTA utama + ikon sosial, dan Honest Proof tanpa angka palsu.",
+        "Naskah Pengajar: Bedah 4 elemen kunci di layar pertama: peran spesifik, 1 kalimat kejelasan nilai yang ditawarkan, tombol CTA utama + ikon sosial, dan bukti nyata tanpa angka palsu.",
         "Transisi: Di bawah Hero, 6 seksi apa saja yang ideal ada? Mari bedah di Simulator #2.",
     ],
     10: [
@@ -54,7 +54,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "Transisi: Bagaimana cara menulis kartu proyek — termasuk jika proyek kantor kita ber-NDA?",
     ],
     11: [
-        "Tujuan Slide (1.5 menit): Mengajarkan rumus copywriting proyek Problem -> Action -> Result (P-A-R) serta etika data dummy untuk proyek kantor yang bersifat confidential.",
+        "Tujuan Slide (1.5 menit): Mengajarkan cara menulis deskripsi proyek dengan rumus Problem -> Action -> Result (P-A-R) serta etika data dummy untuk proyek kantor yang bersifat confidential.",
         "Naskah Pengajar: Bandingkan contoh lemah vs contoh kuat BI & Revenue Dashboard. Tegaskan callout kuning: proyek kantor tetap bisa dipajang dengan data dummy/agregat tanpa membocorkan rahasia perusahaan!",
         "Transisi: Mari kunci Part 1 lewat Q&A #2 (4 opsi).",
     ],
@@ -70,12 +70,12 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     14: [
         "Tujuan Slide (1.0 menit): Membandingkan One-Shot Prompt 1 kalimat (cara lama) vs 7-Phase Interactive Design Wizard.",
-        "Naskah Pengajar: Soroti 3 keunggulan Wizard: AI bertanya bertahap, memakai Formulir Data sebagai single source of truth, dan terkunci oleh Hard Gate APPROVE sebelum menulis kode.",
+        "Naskah Pengajar: Soroti 3 keunggulan Wizard: AI bertanya bertahap, memakai Formulir Data sebagai satu-satunya acuan fakta, dan menunggu persetujuan APPROVE sebelum menulis kode.",
         "Transisi: Mengapa struktur Wizard Prompt ini sangat efektif? Mari bedah arsitektur Design Thinking x Prompt Engineering di balik layarnya!",
     ],
     15: [
         "Tujuan Slide (1.5 menit): Membedah Architecture Blueprint Design Thinking x 5-Layer Prompt Engineering Stack.",
-        "Naskah Pengajar: Tunjuk Layer A (atas): 5 tahap Design Thinking (Empathize -> Define -> Ideate -> Prototype -> Test & Ship + Iteration Loop) ternyata terpetakan 1-ke-1 ke Phase 1–7 Wizard kita! Lalu tunjuk Layer B (bawah): 5 lapis arsitektur Prompt (Role, State Machine & Guardrails, Design Contract, Context SSOT, QA & Ship Spec) yang membuat output AI Coding Agent deterministik dan production-ready.",
+        "Naskah Pengajar: Tunjuk Layer A (atas): 5 tahap Design Thinking (Empathize -> Define -> Ideate -> Prototype -> Test & Deploy + Iteration Loop) terpetakan 1-ke-1 ke Phase 1–7 Wizard kita! Lalu tunjuk Layer B (bawah): 5 lapis struktur Prompt (Role, Workflow Rules, Design Contract, Real User Data, QA & Deploy Spec) yang membuat output AI konsisten dan rapi.",
         "Transisi: Sekarang mari lihat detail 10 dimensi desain (A–J) yang akan kamu pilih di Phase 1.",
     ],
     16: [
@@ -130,7 +130,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     26: [
         "Tujuan Slide (1.5 menit): Memaparkan 5 Technical QA Checks + 5 Visual Polish Checks sesuai Phase 5 Wizard.",
-        "Naskah Pengajar: Sorot poin penting yang sering terlewat: 0 Console JS errors di F12, graceful fallback saat font/gambar gagal muat, prefers-reduced-motion, WCAG contrast, & Open Graph tags.",
+        "Naskah Pengajar: Sorot poin penting yang sering terlewat: 0 Console JS errors di F12, tampilan cadangan (fallback) saat font/gambar gagal muat, prefers-reduced-motion, WCAG contrast, & Open Graph tags.",
         "Transisi: Sebelum lanjut ke GitHub & Vercel, mari kunci 3 aturan privasi, NDA, dan hak cipta aset.",
     ],
     27: [
@@ -260,7 +260,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     52: [
         "Tujuan Slide (1.0 menit): Closing — Apresiasi & key quote penutup workshop 1 session (2 jam).",
-        "Naskah Pengajar: Bacakan pesan penutup dengan hangat: AI writes the code in seconds, tapi real story, design taste, dan keberanian nge-ship karya yang bikin portfoliomu stand out. Tutup sesi dengan foto bersama & saling kunjung link live!",
+        "Naskah Pengajar: Bacakan pesan penutup dengan hangat: AI writes the code in seconds, tapi cerita asli, rasa desain, dan konsistensimu merilis karya yang bikin portfoliomu berkesan. Tutup sesi dengan foto bersama & saling kunjung link live!",
         "Transisi: Selesai — seluruh peserta pulang bawa live HTTPS portfolio link dan 7-Phase Design Wizard Playbook.",
     ],
 }

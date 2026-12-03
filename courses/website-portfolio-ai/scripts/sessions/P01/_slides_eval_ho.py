@@ -153,7 +153,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "col": "left", "grow": True,
                     "items": [
                         ("HTML5 / CSS3 / JS", "3 lapisan pure static web: struktur (HTML), visual (CSS), &amp; aksi klik (JS).", 6, "html css javascript static"),
-                        ("Static Architecture", "Alur Source Layer (4 file) &rarr; Browser DOM/CSSOM &rarr; GitHub &rarr; Vercel CDN.", 7, "architecture dom cssom cdn"),
+                        ("Static Architecture", "Alur Source Files (4 file) &rarr; Browser Rendering &rarr; GitHub &rarr; Vercel CDN.", 7, "architecture browser cdn"),
                         ("Above the Fold", "Area layar pertama (6 detik awal) yang langsung terlihat sebelum scroll.", 9, "above the fold hero 6 second"),
                         ("Rumus P-A-R", "Project storytelling: Problem (masalah) &rarr; Action (solusi) &rarr; Result (dampak).", 11, "par problem action result"),
                     ],
@@ -165,7 +165,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                         ("Design Thinking", "5 tahap (Empathize&rarr;Define&rarr;Ideate&rarr;Prototype&rarr;Test) dipetakan ke 7 Phase Wizard.", 15, "design thinking prompt architecture"),
                         ("CSS Tokens", "Variabel warna eksplisit (--color-primary, --color-surface) agar desain konsisten.", 19, "css tokens variables hex"),
                         ("Approval Gate", "Aturan wajib ketik APPROVE / REVISE / RESET di Phase 3 sebelum AI menulis file.", 19, "approve revise reset gate"),
-                        ("Single Source", "Data Formulir Phase 2 = satu-satunya sumber fakta (0 proyek/angka palsu).", 20, "single source truth dummy"),
+                        ("Data Asli (Phase 2)", "Data Formulir Phase 2 menjadi satu-satunya sumber fakta (0 proyek/angka palsu).", 20, "data asli formulir dummy"),
                     ],
                 },
                 {
@@ -288,7 +288,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "num": "10", "title": "Google AI Studio / Gemini",
                     "url": "https://aistudio.google.com/",
                     "tag": "AI Assistant", "tag_cls": "doc",
-                    "desc": "Membantu memoles copywriting Formulir Data Portofolio &amp; studi kasus P-A-R.",
+                    "desc": "Membantu merapikan penulisan biodata &amp; studi kasus proyek P-A-R.",
                     "ctx": "Phase 2 (S43)", "accent": "acc-yellow",
                 },
                 {
@@ -309,7 +309,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             route_title="&#128640; Phase 6–7 Deployment Route",
             route_steps=[
                 ("#137333", "1. Run Wizard (#9):", "Paste Interactive Design Wizard Prompt di AI Coding Agent dalam folder portfolio/."),
-                ("#1A73E8", "2. Ship Live (#7/#8):", "Push ke GitHub (Phase 6) &rarr; Import ke Vercel Preset Other (Phase 7) &rarr; Live HTTPS!"),
+                ("#1A73E8", "2. Deploy Live (#7/#8):", "Push ke GitHub (Phase 6) &rarr; Import ke Vercel Preset Other (Phase 7) &rarr; Live HTTPS!"),
                 ("#B06000", "3. Bonus Audit (#12):", "Uji URL publikmu di PageSpeed Insights untuk memastikan web ngebut di HP!"),
             ],
             footer_label=footer,
@@ -324,7 +324,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-blue",
-            kicker="LIVE HANDS-ON SESSION &middot; 75 MINS TO SHIP YOUR PORTFOLIO (+ CLOSING)",
+            kicker="LIVE HANDS-ON SESSION &middot; 75 MINS TO BUILD &amp; PUBLISH (+ CLOSING)",
             title="Hands-On Time: 7-Phase End-to-End Build!",
             description="Kita eksekusi 7 Phase Interactive Design Wizard secara berurutan (72m build + 3m closing) — dari kosong sampai live HTTPS URL di Vercel!",
             chips=[
@@ -375,7 +375,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         {
             "num": 2, "stage": "Step 2 (Phase 2)", "mins": 10.0, "color": "red",
             "title": "Isi Formulir Data Portofolio (A–C)",
-            "goal": "Mengirim <strong>Single Source of Truth</strong> biodata &amp; proyek asli agar AI tidak mengarang <em>Lorem Ipsum</em>.",
+            "goal": "Mengirim <strong>data asli dari Formulir</strong> (biodata &amp; proyek) agar AI tidak mengarang <em>Lorem Ipsum</em>.",
             "bullets": (
                 '<li><span class="ho-sub-tag red">Foto</span><span>Masukkan foto profil ke <code>portfolio/assets/foto.jpg</code> (huruf kecil! Jika belum ada, pilih <em>initial avatar</em>).</span></li>'
                 '<li><span class="ho-sub-tag red">Isi Form</span><span>Buka <code>Formulir_Data_Portofolio.md</code>, isi <strong>A. Personal</strong>, <strong>B. Min 2–3 Proyek (P-A-R)</strong>, &amp; <strong>C. Target</strong>.</span></li>'
@@ -398,7 +398,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         {
             "num": 3, "stage": "Step 3 (Phase 3)", "mins": 8.0, "color": "yellow",
             "title": "Review Design Spec &amp; Ketik APPROVE",
-            "goal": "Memeriksa <strong>Design Specification + CSS Color Tokens</strong> dari AI dan menyetujuinya lewat Hard Gate.",
+            "goal": "Memeriksa <strong>Design Specification + CSS Color Tokens</strong> dari AI dan menyetujuinya sebelum coding.",
             "bullets": (
                 '<li><span class="ho-sub-tag yellow">Cek Token</span><span>Periksa 7 token warna eksplisit (<code>--color-background</code> s.d. <code>--color-border</code>) &amp; pasangan font-nya.</span></li>'
                 '<li><span class="ho-sub-tag yellow">Cek Seksi</span><span>Pastikan struktur section, alasan kecocokan dengan profesimu, dan fitur interaktif sudah pas.</span></li>'
@@ -549,7 +549,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     ],
                     "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (A–J) &rarr; Phase 2 (Form) &rarr; Phase 3 (APPROVE)</span>',
                     "foot_cls": "blue",
-                    "foot_html": "<strong>Key:</strong> Kamu adalah <em>Creative Director</em>; data aslimu = <em>Single Source of Truth</em>.",
+                    "foot_html": "<strong>Key:</strong> Kamu menentukan arah desain; data aslimu menjadi satu-satunya acuan konten.",
                 },
                 {
                     "bar": "red", "pill_cls": "red", "badge": "PHASE 4–5 · STATIC &amp; QA",
@@ -564,7 +564,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "foot_html": "<strong>Key:</strong> Selalu verifikasi langsung di browser — jangan percaya klaim tanpa tes!",
                 },
                 {
-                    "bar": "green", "pill_cls": "green", "badge": "PHASE 6–7 · SHIP LIVE",
+                    "bar": "green", "pill_cls": "green", "badge": "PHASE 6–7 · DEPLOY LIVE",
                     "title": "GitHub &rarr; Vercel HTTPS Live",
                     "bullets": [
                         "Push aman ke <strong>GitHub</strong> (<code>.gitignore</code> bersih, commit deskriptif, 0 force-push).",
@@ -590,7 +590,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         make_closing_slide(
             session_id="HALOTECH",
             status_badge="&#10003; 7 Phases Complete &middot; Officially Live!",
-            headline_html='AI writes the code in seconds &mdash; tapi <span class="hl-green">cerita asli, taste desain, dan keberanianmu nge-ship karya</span> yang bikin portfoliomu stand out.',
+            headline_html='AI writes the code in seconds &mdash; tapi <span class="hl-green">cerita asli, rasa desain, dan konsistensimu merilis karya</span> yang bikin portfoliomu berkesan.',
             subtext_html='Thank you sudah join workshop <strong style="color:#202124;">Building Website Portfolio with AI</strong>! Keep updating proyek barumu di GitHub &rarr; Vercel setiap kali kamu menyelesaikan karya baru.',
             footer_label=footer,
             notes="Alokasi waktu: 1.0 menit. Berikan apresiasi kepada peserta yang berhasil menuntaskan 7 Phase hingga URL HTTPS live, lalu tutup dengan foto bersama & saling kunjung link portfolio!",

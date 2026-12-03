@@ -64,14 +64,14 @@ Setelah seluruh pilihan desain dikumpulkan, minta pengguna mengisi Formulir Data
 - Contact: Email, LinkedIn, GitHub, Media sosial opsional.
 Aturan Phase 2: Jika data kosong, JANGAN mengarangnya. Beri opsi melewati field opsional. DILARANG meminta password, API key, token, atau credential.
 
-PHASE 3 — DESIGN SUMMARY AND CONFIRMATION (HARD GATE)
+PHASE 3 — DESIGN SUMMARY AND CONFIRMATION
 Sebelum coding, tampilkan ringkasan DESIGN SPECIFICATION lengkap beserta 7 CSS color tokens eksplisit (--color-background, --color-surface, --color-primary, --color-accent, --color-text, --color-muted, --color-border), typography scale/weight, struktur section, alasan kecocokan dengan profesi pengguna, daftar fitur interaktif, & catatan aset yang belum tersedia.
 Minta pengguna memilih: APPROVE (lanjut build) | REVISE (ubah poin tertentu) | RESET (ulang Phase 1).
 DILARANG membuat atau mengubah file sebelum pengguna mengetik APPROVE!
 
 PHASE 4 — WEBSITE DEVELOPMENT (PURE STATIC ONLY)
 Setelah APPROVE, bangun static website di folder portfolio/ (index.html, style.css, script.js, assets/) menggunakan HTML5, CSS3 native (CSS variables dari Phase 3), dan Vanilla JavaScript.
-DILARANG menggunakan: React, Next.js, Vue, Tailwind CSS, Bootstrap, npm/Node build system, bundler, database, atau backend/API eksternal. Gunakan data Phase 2 sebagai single source of truth.
+DILARANG menggunakan: React, Next.js, Vue, Tailwind CSS, Bootstrap, npm/Node build system, bundler, database, atau backend/API eksternal. Gunakan data Phase 2 sebagai satu-satunya sumber fakta.
 
 PHASE 5 — QUALITY ASSURANCE
 Periksa & perbaiki: struktur HTML semantik, path CSS/JS/assets relatif, responsive layout (375px / 768px / 1280px), navigasi & link, konten hilang/salah, error JS, kontras WCAG & aksesibilitas, prefers-reduced-motion, fallback gambar/font, serta kesesuaian Design Spec. Jangan klaim tes berhasil jika belum dilakukan.

@@ -78,7 +78,7 @@ def build_teori_slides(footer: str) -> list[str]:
             footer_label=footer,
             notes="Alokasi waktu: 1.0 menit. Paparkan peta 120 menit (1 session tunggal): 45 menit pertama konsep end-to-end 7-Phase Wizard + 2 Architecture Blueprints + 8 simulator + kuis cepat 4 opsi; 75 menit kedua full live hands-on dari Phase 1 sampai Phase 7 live HTTPS!",
             steps=[
-                ("0", "blue", "Intro & 7-Phase End-to-End Map", "4.0m", "Shift mindset Creative Director & gambaran utuh Phase 1 sampai Phase 7."),
+                ("0", "blue", "Intro & 7-Phase End-to-End Map", "4.0m", "Peran kamu sebagai pengarah AI & gambaran utuh Phase 1 sampai Phase 7."),
                 ("1", "blue", "Part 1: Web Architecture & 6 Sections", "9.5m", "Arsitektur HTML/CSS/JS -> Vercel, bedah muhammadhaerul.tech, & rumus P-A-R."),
                 ("2", "red", "Part 2: Design Thinking & Wizard", "11.5m", "Arsitektur Design Thinking x Prompt + Phase 1–4 (10 Dimensi, Form, APPROVE)."),
                 ("3", "green", "Part 3: Phase 5 QA, Mobile & Debug", "8.0m", "Fix bug HP 375px tanpa coding, 10-point QA audit, & privacy/NDA."),
@@ -88,7 +88,7 @@ def build_teori_slides(footer: str) -> list[str]:
             goals=[
                 ("Paham Alur End-to-End (7 Phase)", "Terbayang jelas proses dari pilih desain, isi formulir, approve spec, QA, sampai live HTTPS."),
                 ("Direct AI via Design Wizard", "Mengarahkan AI Coding Agent menghasilkan static web HTML/CSS/JS bersih tanpa framework rumit."),
-                ("Ship Live ke GitHub + Vercel", "Push aman ke GitHub (0 credentials) & deploy gratis HTTPS di Vercel + 10-Point Audit."),
+                ("Publish Live ke GitHub + Vercel", "Push aman ke GitHub (0 credentials) & deploy gratis HTTPS di Vercel + 10-Point Audit."),
             ],
             rhythm_callout="<strong>Workshop Flow (1 Session &middot; 120m):</strong> <strong>45 mins</strong> core concepts + 8 simulators + 4-option quiz &rarr; <strong>75 mins</strong> live hands-on 7-Phase sampai pulang bawa <strong>live portfolio link</strong>!",
         )
@@ -99,9 +99,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="Intro — Creative Director Mindset &amp; 7-Phase End-to-End Map" data-notes="Alokasi waktu: 1.5 menit. Luruskan mindset Creative Director lalu tunjukkan peta berurutan 7 Phase End-to-End sehingga audiens langsung kebayang seluruh proses dari awal sampai link live di internet.">
-      <div class="kicker">INTRO &middot; AI-FIRST MINDSET &amp; END-TO-END PROCESS</div>
-      <h2>Stop Jadi Code Typist &mdash; Pahami <span class="hl-green">7-Phase End-to-End Flow</span></h2>
-      <p class="subtitle">AI yang tulis kodenya; kamu sebagai <strong>Creative Director</strong> memimpin 7 tahapan berurutan ini supaya hasil akhir selalu rapi, asli, &amp; siap online!</p>
+      <div class="kicker">INTRO &middot; AI-FIRST WORKFLOW &amp; END-TO-END PROCESS</div>
+      <h2>Fokus ke Arah &amp; Kualitas &mdash; Pahami <span class="hl-green">7-Phase End-to-End Flow</span></h2>
+      <p class="subtitle">AI membantu menulis kodenya; kamu memimpin <strong>desain, isi asli, dan standar kualitas</strong> lewat 7 tahapan berurutan ini:</p>
       <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:7px;">
         <div class="card tint-blue" style="padding:10px 8px; gap:4px; text-align:center;">
           <div class="card-top-bar bar-blue"></div>
@@ -179,7 +179,7 @@ def build_teori_slides(footer: str) -> list[str]:
             correct_choice="B",
             answer_html="<strong>Jawaban: B!</strong> Prinsip <em>Design + Content First + Approval Gate</em> menjamin AI membangun sesuai seleramu &amp; 100% memakai data aslimu — bebas template generik dan teks palsu.",
             vis_q_html="""
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124; margin-bottom:8px;">Hard Gate Sebelum Phase 4</div>
+              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124; margin-bottom:8px;">Aturan Sebelum Phase 4</div>
               <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.5px;">Phase 1 &rarr; Phase 2 &rarr; Phase 3 &rarr; [ ? ] &rarr; Phase 4 Coding</div>
             """,
             vis_a_html="""
@@ -216,10 +216,10 @@ def build_teori_slides(footer: str) -> list[str]:
     # S06 · 3 CORE LAYERS OF A WEBSITE (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.1 3 Core Layers of a Website (HTML5, CSS3, Vanilla JS)" data-notes="Alokasi waktu: 1.0 menit. Jelaskan analogi rumah untuk HTML5, CSS3, dan Vanilla JS, serta kenapa pemula wajib pakai static web murni tanpa React/npm.">
+    <section class="slide" data-title="1.1 3 Core Layers of a Website (HTML5, CSS3, Vanilla JS)" data-notes="Alokasi waktu: 1.0 menit. Jelaskan peran langsung HTML5, CSS3, dan Vanilla JS secara lugas tanpa analogi berlebihan, serta kenapa static web murni paling ideal untuk pemula.">
       <div class="kicker">PART 1 &middot; 1.1 &middot; WEB BASICS FOR NON-IT</div>
       <h2>3 Core Layers of a Website: <span class="hl-blue">HTML5</span>, <span class="hl-red">CSS3</span>, &amp; <span class="hl-yellow">Vanilla JS</span></h2>
-      <p class="subtitle">Kamu nggak harus nulis kodenya &mdash; cukup tahu tugas masing-masing supaya tahu bagian mana yang harus diminta AI fix!</p>
+      <p class="subtitle">Kamu nggak harus hafal sintaks kodenya &mdash; cukup tahu fungsi masing-masing file agar tahu bagian mana yang harus diminta AI perbaiki.</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card tint-blue">
           <div class="card-top-bar bar-blue"></div>
@@ -227,8 +227,8 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card-title">Structure &amp; Real Content</div>
           <div class="card-body" style="font-size:12.5px;">
             <ul>
-              <li><strong>Analogi:</strong> Tembok, pintu, &amp; perabotan rumah.</li>
-              <li>Mengatur <em>apa yang ada</em>: nama, bio, proyek, foto, link, &amp; semantic tags.</li>
+              <li><strong>Fungsi Utama:</strong> Menyusun kerangka struktur dan seluruh konten halaman.</li>
+              <li>Mengatur <em>apa yang tampil</em>: judul nama, bio, daftar proyek, foto, &amp; link.</li>
               <li><strong>Sebut ke AI:</strong> Saat mau tambah/edit teks, section, atau tautan.</li>
             </ul>
           </div>
@@ -239,8 +239,8 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card-title">Visual, Tokens &amp; Responsive</div>
           <div class="card-body" style="font-size:12.5px;">
             <ul>
-              <li><strong>Analogi:</strong> Cat dinding, pencahayaan, &amp; interior ruangan.</li>
-              <li>Mengatur <em>tampilan</em>: CSS variables warna, font, spacing, &amp; grid HP <code>375px</code>.</li>
+              <li><strong>Fungsi Utama:</strong> Mengatur seluruh tampilan visual dan tata letak responsif.</li>
+              <li>Mengatur warna (CSS variables), font, jarak antar-kartu, &amp; layout HP <code>375px</code>.</li>
               <li><strong>Sebut ke AI:</strong> Saat warna kurang kontras, rapat, atau mobile berantakan.</li>
             </ul>
           </div>
@@ -251,9 +251,9 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card-title">Interaction &amp; Click Actions</div>
           <div class="card-body" style="font-size:12.5px;">
             <ul>
-              <li><strong>Analogi:</strong> Sakelar lampu &amp; bel yang merespons klik.</li>
-              <li>Mengatur <em>interaksi</em>: toggle Dark Mode, Salin Email, filter proyek, mobile menu.</li>
-              <li><strong>Sebut ke AI:</strong> Saat ingin button merespons atau menampilkan notif.</li>
+              <li><strong>Fungsi Utama:</strong> Menjalankan logika interaksi saat tombol atau menu diklik.</li>
+              <li>Mengatur toggle Dark Mode, tombol Salin Email, filter proyek, &amp; mobile menu.</li>
+              <li><strong>Sebut ke AI:</strong> Saat ingin tombol bereaksi atau menampilkan notifikasi.</li>
             </ul>
           </div>
         </div>
@@ -269,7 +269,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S07 · SYSTEM ARCHITECTURE OF A PURE STATIC WEB PORTFOLIO (1.5m) ★ NEW!
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.2 System Architecture — Pure Static Web Portfolio (HTML/CSS/JS to Vercel)" data-notes="Alokasi waktu: 1.5 menit. Bedah arsitektur lengkap static web portfolio dari kiri ke kanan: Source Layer (index.html, style.css, script.js, assets/) -> Browser Rendering Engine (DOM + CSSOM + JS Events) -> Cloud Delivery Pipeline (GitHub -> Vercel Edge CDN -> Visitor HTTPS).">
+    <section class="slide" data-title="1.2 System Architecture — Pure Static Web Portfolio (HTML/CSS/JS to Vercel)" data-notes="Alokasi waktu: 1.5 menit. Bedah arsitektur lengkap static web portfolio dari kiri ke kanan: Source Files (index.html, style.css, script.js, assets/) -> Browser Rendering (HTML Structure + CSS Rules + JS Interactivity) -> Cloud Delivery (GitHub -> Vercel CDN -> Visitor HTTPS).">
       <div class="kicker">PART 1 &middot; 1.2 &middot; TECHNICAL ARCHITECTURE BLUEPRINT</div>
       <h2>System Architecture: <span class="hl-blue">HTML / CSS / JS</span> &rarr; <span class="hl-green">Live Cloud Delivery</span></h2>
       <p class="subtitle">Bagaimana 4 file sederhana di laptopmu bekerja di dalam browser dan terkirim cepat via HTTPS ke seluruh dunia &mdash; <strong>tanpa server rumit &amp; tanpa database!</strong></p>
@@ -299,8 +299,8 @@ def build_teori_slides(footer: str) -> list[str]:
           <rect x="22" y="50" width="6" height="58" rx="3" fill="#4285F4"/>
           <text x="38" y="70" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#1A73E8">index.html</text>
           <text x="272" y="70" text-anchor="end" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#174EA6">ENTRY POINT</text>
-          <text x="38" y="86" font-family="Roboto, sans-serif" font-size="10" fill="#3C4043">Semantic DOM: &lt;header&gt;, &lt;main&gt;, &lt;section&gt;</text>
-          <text x="38" y="100" font-family="Roboto, sans-serif" font-size="9.6" fill="#5F6368">SEO &lt;title&gt;, Open Graph meta, real data SSOT</text>
+          <text x="38" y="86" font-family="Roboto, sans-serif" font-size="10" fill="#3C4043">Semantic HTML: &lt;header&gt;, &lt;main&gt;, &lt;section&gt;</text>
+          <text x="38" y="100" font-family="Roboto, sans-serif" font-size="9.6" fill="#5F6368">SEO &lt;title&gt;, Open Graph meta, real user data</text>
 
           <!-- style.css -->
           <rect x="22" y="117" width="262" height="58" rx="10" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.8"/>
@@ -340,18 +340,18 @@ def build_teori_slides(footer: str) -> list[str]:
 
           <!-- Parse & Combine Box -->
           <rect x="360" y="52" width="300" height="96" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.5"/>
-          <text x="374" y="72" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#202124">Render Tree (DOM + CSSOM)</text>
+          <text x="374" y="72" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#202124">Page Rendering (Structure + Styling)</text>
           <rect x="374" y="81" width="128" height="26" rx="6" fill="#E8F0FE" stroke="#C6DAFC"/>
-          <text x="438" y="98" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#174EA6">HTML DOM Tree</text>
+          <text x="438" y="98" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#174EA6">HTML Structure</text>
           <text x="510" y="98" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#5F6368">+</text>
           <rect x="520" y="81" width="128" height="26" rx="6" fill="#FCE8E6" stroke="#F6AEA9"/>
           <text x="584" y="98" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#C5221F">CSS Style Rules</text>
           <text x="510" y="132" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.8" fill="#3C4043">Langsung di-render browser tanpa build / npm!</text>
 
-          <!-- JS Event Loop -->
+          <!-- JS Interactivity -->
           <rect x="360" y="159" width="300" height="58" rx="10" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.5"/>
-          <text x="374" y="179" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#B06000">Client-Side Event Engine (script.js)</text>
-          <text x="374" y="196" font-family="Roboto, sans-serif" font-size="9.8" fill="#3C4043">Click Events &rarr; Update DOM / Toggle Theme / Copy Email</text>
+          <text x="374" y="179" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#B06000">Browser Interactivity (script.js)</text>
+          <text x="374" y="196" font-family="Roboto, sans-serif" font-size="9.8" fill="#3C4043">Click Actions &rarr; Toggle Dark Mode / Copy Email / Filter</text>
           <text x="374" y="209" font-family="Roboto Mono, monospace" font-size="9.2" fill="#5F6368">Zero DB &middot; Zero API Key Exposure &middot; Instant Response</text>
 
           <!-- Adaptive Viewports -->
@@ -369,7 +369,7 @@ def build_teori_slides(footer: str) -> list[str]:
 
           <!-- ARROW ZONE 2 -> ZONE 3 -->
           <line x1="676" y1="162" x2="722" y2="162" stroke="#137333" stroke-width="2.4" marker-end="url(#arr-g)"/>
-          <text x="699" y="152" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#137333">SHIP</text>
+          <text x="699" y="152" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#137333">DEPLOY</text>
 
           <!-- ZONE 3: CLOUD CI/CD DELIVERY -->
           <rect x="726" y="8" width="326" height="309" rx="14" fill="#F4FBF6" stroke="#A8DAB5" stroke-width="1.6"/>
@@ -385,7 +385,7 @@ def build_teori_slides(footer: str) -> list[str]:
 
           <!-- Down arrow -->
           <line x1="889" y1="118" x2="889" y2="142" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arr-b)"/>
-          <text x="900" y="134" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#1A73E8">Auto-Deploy Hook</text>
+          <text x="900" y="134" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#1A73E8">Auto-Deploy</text>
 
           <!-- Vercel Edge -->
           <rect x="744" y="146" width="290" height="72" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.8"/>
@@ -405,7 +405,7 @@ def build_teori_slides(footer: str) -> list[str]:
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:9px;">
-        <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.3px; padding:7px 10px;"><strong>Separation of Concerns:</strong> HTML (isi), CSS (tampilan), JS (aksi) terpisah &rarr; gampang direvisi AI!</div>
+        <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.3px; padding:7px 10px;"><strong>Modular Structure:</strong> HTML (isi), CSS (tampilan), JS (aksi) terpisah &rarr; mudah direvisi AI!</div>
         <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.3px; padding:7px 10px;"><strong>Zero-Server Safety:</strong> Tidak ada backend/DB yang bisa jebol atau bayar server bulanan.</div>
         <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.3px; padding:7px 10px;"><strong>Auto-Update Loop:</strong> Edit lokal &rarr; <code>git push</code> &rarr; Vercel otomatis perbarui URL live dalam detik!</div>
       </div>
@@ -474,7 +474,7 @@ def build_teori_slides(footer: str) -> list[str]:
             <img src="assets/P01/ref_haerul_hero.png" alt="Contoh Hero Section muhammadhaerul.tech" style="width:100%; height:228px; object-fit:cover; object-position:top center; display:block;" />
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:11.2px;">
-            <div class="mini-box" style="padding:6px 9px; background:#E8F0FE; border-color:#C6DAFC;"><strong>1. Role &amp; Value Prop:</strong> <em>AI Full-Stack Specialist</em> + 1 kalimat aksi konkret.</div>
+            <div class="mini-box" style="padding:6px 9px; background:#E8F0FE; border-color:#C6DAFC;"><strong>1. Role &amp; Positioning:</strong> <em>AI Full-Stack Specialist</em> + 1 kalimat aksi konkret.</div>
             <div class="mini-box" style="padding:6px 9px; background:#E6F4EA; border-color:#A8DAB5;"><strong>2. CTA + Real Proof:</strong> <code>View my work</code>, ikon sosial, &amp; metrik nyata.</div>
           </div>
         </div>
@@ -504,7 +504,7 @@ def build_teori_slides(footer: str) -> list[str]:
         <div class="card surface" style="padding:11px 13px; gap:6px; justify-content:space-between;">
           <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#5F6368;">CLICK SECTION IN WIREFRAME TO INSPECT:</div>
           <div style="display:flex; flex-direction:column; gap:6px; flex:1;" id="sec-wireframe">
-            <button type="button" class="wf-btn active" id="wf-0" onclick="setSecIdx(0)"><span>1. Hero Section</span><span class="wf-tag">6-sec hook</span></button>
+            <button type="button" class="wf-btn active" id="wf-0" onclick="setSecIdx(0)"><span>1. Hero Section</span><span class="wf-tag">6-sec scan</span></button>
             <button type="button" class="wf-btn" id="wf-1" onclick="setSecIdx(1)"><span>2. About / Profile</span><span class="wf-tag">Max 3 sentences</span></button>
             <button type="button" class="wf-btn" id="wf-2" onclick="setSecIdx(2)"><span>3. Core Skills</span><span class="wf-tag">Category badges</span></button>
             <button type="button" class="wf-btn" id="wf-3" onclick="setSecIdx(3)"><span>4. Featured Projects</span><span class="wf-tag">Core proof ★</span></button>
@@ -537,7 +537,7 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(f"""
     <section class="slide" data-title="1.5 Project Storytelling (P-A-R) &amp; Handling Private Work" data-notes="Alokasi waktu: 1.5 menit. Ajarkan rumus Problem -> Action -> Result serta aturan penting untuk pekerja/intern: proyek kantor yang bersifat confidential tetap bisa dipajang memakai data dummy / agregat tanpa membocorkan rahasia perusahaan.">
       <div class="kicker">PART 1 &middot; 1.5 &middot; PROJECT STORYTELLING</div>
-      <h2>Project Copywriting Formula: <span class="hl-green">P &rarr; A &rarr; R</span></h2>
+      <h2>Cara Menulis Proyek: Rumus <span class="hl-green">P &rarr; A &rarr; R</span></h2>
       <p class="subtitle">Jangan cuma taruh judul proyek! Pakai 3 kalimat ringkas: <strong>Problem</strong> (masalah), <strong>Action</strong> (solusi &amp; tools), &amp; <strong>Result</strong> (dampak nyata).</p>
       <div class="grid-2" style="align-items:stretch;">
         <div class="card tint-red" style="padding:14px 17px; justify-content:space-between;">
@@ -651,7 +651,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card-body" style="font-size:12.4px;">
             <ul>
               <li>AI bertanya <strong>bertahap</strong> (tidak numpuk 1 pesan panjang).</li>
-              <li>Memakai <strong>Formulir Data Portofolio</strong> sebagai <em>single source of truth</em> (0 data karangan!).</li>
+              <li>Memakai <strong>Formulir Data Portofolio</strong> sebagai <strong>sumber data utama</strong> (0 data karangan!).</li>
               <li>Wajib menampilkan <strong>Design Spec + CSS Tokens</strong> dan menunggu <code>APPROVE</code> sebelum menulis 1 baris kode pun!</li>
             </ul>
           </div>
@@ -665,7 +665,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S15 · DESIGN THINKING × PROMPT ARCHITECTURE (1.5m) ★ NEW!
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="2.2 Architecture — Design Thinking &times; Prompt Engineering Engine" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan arsitektur dua lapis: (Atas) 5 tahap Design Thinking (Empathize, Define, Ideate, Prototype, Test) yang dipetakan 1-ke-1 ke 7 Phase Wizard, dan (Bawah) 5 lapis arsitektur Prompt Engineering (Role -> Guardrails/State Machine -> Design Tokens -> Context SSOT -> QA & Deploy Spec) yang bikin output AI konsisten.">
+    <section class="slide" data-title="2.2 Architecture — Design Thinking &times; Prompt Engineering Stack" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan arsitektur dua lapis: (Atas) 5 tahap Design Thinking (Empathize, Define, Ideate, Prototype, Test) yang dipetakan 1-ke-1 ke 7 Phase Wizard, dan (Bawah) 5 lapis arsitektur Prompt (Role -> Workflow Rules -> Design Contract -> Real User Data -> QA & Deploy Spec) yang bikin output AI konsisten.">
       <div class="kicker">PART 2 &middot; 2.2 &middot; DESIGN THINKING &times; PROMPT ARCHITECTURE</div>
       <h2>Architecture: <span class="hl-red">Design Thinking</span> &times; <span class="hl-blue">Prompt Engineering Stack</span></h2>
       <p class="subtitle">Kenapa 7-Phase Wizard kita sangat rapi? Karena ia menggabungkan <strong>alur Design Thinking manusia</strong> di atas dengan <strong>arsitektur Prompt 5 lapis</strong> di bawah!</p>
@@ -732,7 +732,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <!-- 5. Test & Ship -->
           <rect x="856" y="36" width="180" height="82" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="2"/>
           <rect x="856" y="36" width="180" height="22" rx="10" fill="#34A853"/>
-          <text x="946" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">5. TEST &amp; SHIP</text>
+          <text x="946" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">5. TEST &amp; DEPLOY</text>
           <text x="946" y="72" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.6" font-weight="700" fill="#137333">QA 375px &rarr; Live HTTPS</text>
           <text x="946" y="87" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.2" fill="#202124">WCAG, Console, Deploy</text>
           <text x="946" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#137333">&rarr; Phase 5, 6 &amp; 7 Live!</text>
@@ -755,9 +755,9 @@ def build_teori_slides(footer: str) -> list[str]:
           <text x="95" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#1A73E8">Sets Expert Tone</text>
 
           <rect x="176" y="194" width="154" height="114" rx="10" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.6"/>
-          <text x="253" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#C5221F">2. STATE MACHINE</text>
+          <text x="253" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#C5221F">2. WORKFLOW RULES</text>
           <text x="253" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Strict Order P1&rarr;P7,</text>
-          <text x="253" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Hard Gate APPROVE,</text>
+          <text x="253" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Confirm Gate APPROVE,</text>
           <text x="253" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">No React/npm/DB,</text>
           <text x="253" y="274" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">0 Fake Statistics</text>
           <text x="253" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#C5221F">Prevents Chaos</text>
@@ -771,7 +771,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <text x="417" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#B06000">Locks Visual UI</text>
 
           <rect x="504" y="194" width="154" height="114" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
-          <text x="581" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#137333">4. CONTEXT (SSOT)</text>
+          <text x="581" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#137333">4. REAL USER DATA</text>
           <text x="581" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Formulir Data A–C:</text>
           <text x="581" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Real Bio, P-A-R</text>
           <text x="581" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Projects, NDA Dummy,</text>
@@ -779,7 +779,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <text x="581" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#137333">100% Authentic</text>
 
           <rect x="668" y="194" width="154" height="114" rx="10" fill="#FFFFFF" stroke="#202124" stroke-width="1.6"/>
-          <text x="745" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#202124">5. QA &amp; SHIP SPEC</text>
+          <text x="745" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#202124">5. QA &amp; DEPLOY SPEC</text>
           <text x="745" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">10-Point QA Audit,</text>
           <text x="745" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">GitHub Safe Push,</text>
           <text x="745" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Vercel Preset Other,</text>
@@ -791,7 +791,7 @@ def build_teori_slides(footer: str) -> list[str]:
 
           <rect x="854" y="194" width="182" height="114" rx="12" fill="#202124" stroke="#34A853" stroke-width="2"/>
           <text x="945" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#81C995">AI CODING AGENT</text>
-          <text x="945" y="238" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.5" fill="#E8EAED">Deterministic &amp; Clean</text>
+          <text x="945" y="238" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.5" fill="#E8EAED">Consistent &amp; Clean</text>
           <text x="945" y="254" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.3" fill="#FDD663">index.html + style.css</text>
           <text x="945" y="269" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.3" fill="#8AB4F8">+ script.js + assets/</text>
           <rect x="874" y="280" width="142" height="20" rx="10" fill="#137333"/>
@@ -987,7 +987,7 @@ def build_teori_slides(footer: str) -> list[str]:
         </div>
         <div class="card tint-green" style="padding:14px 17px; justify-content:space-between;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green">PHASE 3 &middot; DESIGN SUMMARY &amp; HARD GATE</span>
+          <span class="pill green">PHASE 3 &middot; DESIGN SUMMARY &amp; CONFIRMATION</span>
           <div style="font-size:12.2px; color:#202124;">Sebelum menulis 1 baris kode pun, AI wajib menampilkan <strong>Design Specification</strong> lengkap berisi:</div>
           <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; font-family:var(--font-code); font-size:10.6px; line-height:1.48;">
             --color-background, --color-surface, --color-primary,<br/>
@@ -1020,7 +1020,7 @@ def build_teori_slides(footer: str) -> list[str]:
             <div class="card-body" style="font-size:12.2px;">
               <ul>
                 <li><strong>HTML5 Semantic + CSS3 Native + Vanilla JS</strong> memakai CSS Variables dari Phase 3.</li>
-                <li>Data dari Phase 2 = <strong>Single Source of Truth</strong> (0 section ngawur, 0 angka karangan).</li>
+                <li>Data dari Phase 2 = <strong>sumber fakta utama</strong> (0 section tambahan ngawur, 0 angka karangan).</li>
                 <li>Pisahkan struktur, styling, &amp; interaksi ke 3 file bersih + fallback font/image.</li>
               </ul>
             </div>
@@ -1262,7 +1262,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S24 · PHASE 5 QUALITY ASSURANCE (10-POINT TECHNICAL & VISUAL QA) (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="3.4 Phase 5 — Quality Assurance &amp; Micro-Polish" data-notes="Alokasi waktu: 1.5 menit. Rangkum checklist Quality Assurance Phase 5 dari Interactive Design Wizard: HTML/CSS/JS path, contrast, fallback font/image, prefers-reduced-motion, dan kesesuaian Design Spec.">
+    <section class="slide" data-title="3.4 Phase 5 — Quality Assurance &amp; Visual Check" data-notes="Alokasi waktu: 1.5 menit. Rangkum checklist Quality Assurance Phase 5 dari Interactive Design Wizard: HTML/CSS/JS path, contrast, fallback font/image, prefers-reduced-motion, dan kesesuaian Design Spec.">
       <div class="kicker">PART 3 &middot; 3.4 &middot; PHASE 5 — QUALITY ASSURANCE AUDIT</div>
       <h2>Phase 5 QA: <span class="hl-green">5 Technical + 5 Visual Polish Checks</span></h2>
       <p class="subtitle">Sebelum pindah ke GitHub, suruh AI Agent melakukan audit Phase 5 &mdash; dan <strong>verifikasi sendiri di browser</strong> (jangan percaya klaim tanpa bukti!).</p>
@@ -1275,7 +1275,7 @@ def build_teori_slides(footer: str) -> list[str]:
               <li><strong>Semantic HTML &amp; Paths:</strong> <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terhubung benar.</li>
               <li><strong>0 Console JS Errors:</strong> Buka <code>F12 &rarr; Console</code>, pastikan tombol &amp; navigasi bekerja mulus.</li>
               <li><strong>Responsive All Viewports:</strong> Desktop <code>1280px</code>, Tablet <code>768px</code>, &amp; HP <code>375px</code> (0 scroll samping).</li>
-              <li><strong>Graceful Fallback:</strong> Tetap rapi jika Google Fonts atau foto gagal termuat (<code>system sans-serif</code> / initial avatar).</li>
+              <li><strong>Safe Fallback:</strong> Tetap rapi jika Google Fonts atau foto gagal termuat (<code>system sans-serif</code> / initial avatar).</li>
               <li><strong><code>prefers-reduced-motion</code>:</strong> Hormati preferensi aksesibilitas &amp; 0 library animasi berat.</li>
             </ul>
           </div>
@@ -1403,7 +1403,7 @@ def build_teori_slides(footer: str) -> list[str]:
     <section class="slide" data-title="4.1 Phase 6 GitHub &amp; Phase 7 Vercel Static Settings" data-notes="Alokasi waktu: 1.5 menit. Jelaskan alur konkret Phase 6 (GitHub: status, .gitignore, commit deskriptif, push tanpa force-push) dan Phase 7 (Vercel: Preset Other, Build Command kosong, Output Directory root).">
       <div class="kicker">PART 4 &middot; 4.1 &middot; HOW WEBSITES GO ONLINE (100% FREE)</div>
       <h2>Phase 6 <span class="hl-blue">GitHub Push</span> &rarr; Phase 7 <span class="hl-green">Vercel Settings</span></h2>
-      <p class="subtitle">Dua langkah terakhir yang bikin file <code>index.html</code> di laptopmu resmi online 24 jam dengan gembok <strong>HTTPS gratis</strong>!</p>
+      <p class="subtitle">Dua langkah terakhir yang bikin file <code>index.html</code> di laptopmu resmi online 24 jam dengan sertifikat <strong>HTTPS gratis</strong>!</p>
       <div class="grid-2" style="align-items:stretch;">
         <div class="card tint-blue" style="padding:14px 17px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
@@ -1446,7 +1446,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card surface sync-card" id="sc-dp-0" onclick="setDepStep(0)" style="padding:8.5px 12px; gap:2px; cursor:pointer;">
             <div class="card-top-bar bar-blue"></div>
             <div style="font-family:var(--font-title); font-size:11.8px; font-weight:700; color:#1A73E8;">1. Verify Root <code>index.html</code></div>
-            <div style="font-size:10.8px; color:#3C4043;">Server otomatis membuka <code>index.html</code> sebagai pintu masuk utama!</div>
+            <div style="font-size:10.8px; color:#3C4043;">Server otomatis membuka <code>index.html</code> sebagai halaman utama!</div>
           </div>
           <div class="card surface sync-card" id="sc-dp-1" onclick="setDepStep(1)" style="padding:8.5px 12px; gap:2px; cursor:pointer;">
             <div class="card-top-bar bar-yellow"></div>
