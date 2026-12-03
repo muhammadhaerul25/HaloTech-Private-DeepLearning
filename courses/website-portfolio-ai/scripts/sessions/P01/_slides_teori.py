@@ -34,8 +34,8 @@ def build_teori_slides(footer: str) -> list[str]:
             <span style="background:linear-gradient(90deg,#1A73E8 0%,#34A853 55%,#B06000 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Building Website Portfolio</span><br/>with AI (Zero Coding to Live!)
           </h1>
           <div style="height:4px; width:190px; border-radius:999px; background:linear-gradient(90deg,#4285F4 0%,#EA4335 35%,#FBBC04 70%,#34A853 100%);"></div>
-          <p style="font-size:14px; color:#3C4043; line-height:1.52; margin:0; max-width:545px;">
-            End-to-end practical workshop memakai <strong>7-Phase Interactive Design Wizard</strong> (Design Selection &rarr; Data Form &rarr; Approval Gate &rarr; Pure Static HTML/CSS/JS &rarr; QA &rarr; GitHub &rarr; <strong>Free Deploy HTTPS di Vercel</strong>)!
+          <p style="font-size:14.4px; color:#3C4043; line-height:1.55; margin:0; max-width:535px;">
+            Practical workshop 2 jam untuk membangun <strong>website portfolio profesional</strong> pakai AI &mdash; mulai dari menentukan desain &amp; isi, merapikan tampilan di HP, sampai <strong>live gratis di internet</strong>!
           </p>
           <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
             <div style="display:inline-flex; align-items:center; gap:9px; background:#F8F9FA; border:1.4px solid #DADCE0; border-radius:999px; padding:5px 14px 5px 6px;">
@@ -43,7 +43,7 @@ def build_teori_slides(footer: str) -> list[str]:
               <span style="font-size:12px; font-weight:600; color:#202124;">Presented by <strong>Muhammad Haerul</strong></span>
             </div>
             <span class="pill blue" style="font-size:10.5px;">8 Interactive Simulators</span>
-            <span class="pill green" style="font-size:10.5px;">+ Wizard Prompt &amp; Form</span>
+            <span class="pill green" style="font-size:10.5px;">+ Prompt Playbook &amp; Form</span>
           </div>
         </div>
 
@@ -62,7 +62,7 @@ def build_teori_slides(footer: str) -> list[str]:
             <img src="assets/P01/ref_haerul_hero.png" alt="Referensi Portfolio Live muhammadhaerul.tech" style="width:100%; height:205px; object-fit:cover; object-position:top center; display:block;" />
           </div>
           <div style="font-family:var(--font-code); font-size:9.4px; color:#202124; background:#FFF; border:1px solid #E0E3E7; border-radius:8px; padding:6px 9px; text-align:center;">
-            Phase 1 Design &rarr; Phase 2 Form &rarr; Phase 3 <code>APPROVE</code> &rarr; <strong style="color:#137333;">Live HTTPS!</strong>
+            Pilih Desain &rarr; Isi Data Asli &rarr; Build &amp; Cek HP &rarr; <strong style="color:#137333;">Live HTTPS!</strong>
           </div>
         </div>
       </div>
