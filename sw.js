@@ -1,4 +1,4 @@
-const CACHE_NAME = 'halotech-pwa-v21';
+const CACHE_NAME = 'halotech-pwa-v22';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,9 @@ const PRECACHE_ASSETS = [
   './courses/deep-learning/materials/P02/p02_teori_neural_network.html',
   './courses/deep-learning/materials/P03/P03_arsitektur_neural_network.html',
   './courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html',
-  './courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html'
+  './courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html',
+  './courses/website-portfolio-ai/sessions.json',
+  './courses/website-portfolio-ai/materials/P01/P01_building_website_portfolio_with_ai.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -37,6 +39,7 @@ self.addEventListener('fetch', (event) => {
   const isDynamic = url.pathname.endsWith('.html') ||
                     url.pathname.endsWith('.json') ||
                     url.pathname === '/' ||
+                    url.pathname === '/portfolio-ai' ||
                     /^\/(?:[a-z0-9-]+\/)?p0?[1-9]\d?b?$/i.test(url.pathname);
 
   if (isDynamic) {

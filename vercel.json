@@ -26,7 +26,9 @@
     { "source": "/p7", "destination": "/index.html" },
     { "source": "/p07", "destination": "/index.html" },
     { "source": "/p8", "destination": "/index.html" },
-    { "source": "/p08", "destination": "/index.html" }
+    { "source": "/p08", "destination": "/index.html" },
+    { "source": "/portfolio-ai", "destination": "/courses/website-portfolio-ai/materials/P01/P01_building_website_portfolio_with_ai.html" },
+    { "source": "/website-portfolio-ai/p1", "destination": "/courses/website-portfolio-ai/materials/P01/P01_building_website_portfolio_with_ai.html" }
   ],
   "headers": [
     {

@@ -2,6 +2,9 @@
 
 Disusun oleh **Muhammad Haerul** (HaloTech Learning Hub) · Panduan siap salin untuk membangun, memoles, menguji responsif, dan mempublikasikan website portfolio profesional memakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
 
+> **Standar & Referensi Portfolio Live:** https://www.muhammadhaerul.tech/  
+> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, Hero 6 detik + metrik kredibilitas, kartu Skills bertopi warna + filter kategori (tanpa `%` bar), Dark Mode, serta SEO Open Graph lengkap.
+
 ---
 
 ## 1. Template Brief Diri (Isi 6 Baris Sebelum Prompting!)
@@ -43,9 +46,9 @@ Susun 1 halaman modern dengan 6 seksi berurutan:
 6. Seksi Kontak profesional + Footer ringkas
 
 [DESIGN]
-- Gaya visual: Clean Minimalist modern, whitespace lega, sudut kartu membulat (14px), bayangan lembut.
-- Palet warna: Latar putih bersih `#FFFFFF`, permukaan `#F8F9FA`, teks gelap `#202124`, warna aksen biru `#1A73E8`.
-- Font: Google Fonts `Poppins` (judul) dan `Inter` / `Roboto` (isi).
+- Gaya visual: Clean Pro modern (terinspirasi standar `muhammadhaerul.tech`) — whitespace lega, sudut kartu membulat (14px), bayangan lembut, kartu bertopi garis warna aksen.
+- Palet warna: Latar `#F8F9FA`, permukaan kartu `#FFFFFF`, teks gelap `#202124`, aksen utama `#1A73E8` (plus variasi `#34A853`, `#EA4335`, `#FBBC04` secara terkendali), tombol CTA pill gelap `#202124`.
+- Font: Google Fonts `Sora` atau `Poppins` (judul) dan `Inter` (isi).
 
 [CONSTRAINTS]
 - Gunakan HTML, CSS, dan JavaScript murni saja (`index.html`, `style.css`, `script.js`) tanpa framework berat agar bisa langsung dibuka di browser dan di-deploy gratis ke Vercel / GitHub Pages.

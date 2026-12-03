@@ -1247,8 +1247,12 @@ def make_handson_step_slide(
     output_caption: str = "",
     checklist_html: str = "",
     session_badge: str = "NOTEBOOK",
+    output_badge: str = "● OUTPUT VISUAL NYATA (DATA FROZEN v1)",
+    output_sub: str = "Hasil langsung di bawah sel",
+    code_hint: str = "Shift+Enter",
+    highlight_code: bool = True,
 ) -> str:
-    """P02 Visual-First Hands-On template: stepper + micro-tasks + highlighted snippet + real dataset visual."""
+    """P02 Visual-First Hands-On template: stepper + micro-tasks + highlighted snippet + visual output."""
     stepper_html = "".join(
         f'<span class="ho-step-dot {"done" if i < step_num else ("cur" if i == step_num else "")}">'
         f'{"✓ " if i < step_num else ""}{lbl}</span>'
@@ -1263,13 +1267,14 @@ def make_handson_step_slide(
     )
     vis_html = (
         f'<div class="ho-vis-card"><div class="ho-vis-bar">'
-        f'<span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● OUTPUT VISUAL NYATA (DATA FROZEN v1)</span>'
-        f'<span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Hasil langsung di bawah sel</span></div>'
+        f'<span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">{html_lib.escape(output_badge)}</span>'
+        f'<span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">{html_lib.escape(output_sub)}</span></div>'
         f'<div class="ho-vis-body"><img src="{output_img}" alt="Visual Output {html_lib.escape(title)}" /></div>'
         f'<div class="ho-vis-cap">{output_caption}</div></div>'
         if output_img
         else ""
     )
+    rendered_code = highlight_python(code_snippet) if highlight_code else html_lib.escape(code_snippet)
     return f"""
     <section class="slide" data-title="Hands-On {stage_badge}: {title}" data-notes="{html_lib.escape(notes)}">
       <div class="ho-head-row">
@@ -1299,11 +1304,11 @@ def make_handson_step_slide(
                 <span class="pill dark" style="font-size:10px; padding:1.5px 8px;">{notebook_name}</span>
               </div>
               <div style="display:flex; align-items:center; gap:7px;">
-                <span style="font-family:var(--font-code); font-size:10px; color:#9AA0A6;">Shift+Enter</span>
+                <span style="font-family:var(--font-code); font-size:10px; color:#9AA0A6;">{html_lib.escape(code_hint)}</span>
                 <button type="button" class="ho-copy-btn" onclick="copyHandsOnCode(this, 'ho-code-{step_num}')">Salin</button>
               </div>
             </div>
-            <pre class="code ho-pre"><code id="ho-code-{step_num}">{highlight_python(code_snippet)}</code></pre>
+            <pre class="code ho-pre"><code id="ho-code-{step_num}">{rendered_code}</code></pre>
           </div>
           {vis_html}
         </div>

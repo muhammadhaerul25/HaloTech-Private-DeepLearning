@@ -50,7 +50,7 @@ def make_ho1_brief() -> None:
     ax.text(0.35, 2.56, "TEMPLATE BRIEF DIRI (6 BARIS — ISI DULU SEBELUM PROMPTING!)", fontsize=9.2, fontweight="bold", color=C["blue_d"])
     cards = [
         (0.35, 1.42, 3.0, 0.95, C["t_blue"], C["blue"], "1. Nama & Peran", "Nadia Putri · UI/UX & Data"),
-        (3.52, 1.42, 3.0, 0.95, C["t_green"], C["green"], "2. Nilai Jual (1 Kalimat)", "Ubah data mentah jadi dashboard jelas"),
+        (3.52, 1.42, 3.0, 0.95, C["t_green"], C["green"], "2. Nilai Jual (1 Kalimat)", "Data mentah -> dashboard jelas"),
         (6.69, 1.42, 3.0, 0.95, C["t_yellow"], C["yellow"], "3. Foto & Aset", "assets/foto.jpg + 3 gambar proyek"),
         (0.35, 0.30, 3.0, 0.95, C["t_red"], C["red"], "4. 3 Proyek (P-A-R)", "Masalah -> Aksi -> Hasil angka"),
         (3.52, 0.30, 3.0, 0.95, "#FFFFFF", C["bd"], "5. 4-6 Skill Inti", "Figma, Excel, Python, Canva"),

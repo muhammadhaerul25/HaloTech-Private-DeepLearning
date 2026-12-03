@@ -19,6 +19,9 @@ PLAYBOOK_MD = """# Prompt Playbook — Building Website Portfolio with AI
 
 Disusun oleh **Muhammad Haerul** (HaloTech Learning Hub) · Panduan siap salin untuk membangun, memoles, menguji responsif, dan mempublikasikan website portfolio profesional memakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
 
+> **Standar & Referensi Portfolio Live:** https://www.muhammadhaerul.tech/  
+> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, Hero 6 detik + metrik kredibilitas, kartu Skills bertopi warna + filter kategori (tanpa `%` bar), Dark Mode, serta SEO Open Graph lengkap.
+
 ---
 
 ## 1. Template Brief Diri (Isi 6 Baris Sebelum Prompting!)
@@ -60,9 +63,9 @@ Susun 1 halaman modern dengan 6 seksi berurutan:
 6. Seksi Kontak profesional + Footer ringkas
 
 [DESIGN]
-- Gaya visual: Clean Minimalist modern, whitespace lega, sudut kartu membulat (14px), bayangan lembut.
-- Palet warna: Latar putih bersih `#FFFFFF`, permukaan `#F8F9FA`, teks gelap `#202124`, warna aksen biru `#1A73E8`.
-- Font: Google Fonts `Poppins` (judul) dan `Inter` / `Roboto` (isi).
+- Gaya visual: Clean Pro modern (terinspirasi standar `muhammadhaerul.tech`) — whitespace lega, sudut kartu membulat (14px), bayangan lembut, kartu bertopi garis warna aksen.
+- Palet warna: Latar `#F8F9FA`, permukaan kartu `#FFFFFF`, teks gelap `#202124`, aksen utama `#1A73E8` (plus variasi `#34A853`, `#EA4335`, `#FBBC04` secara terkendali), tombol CTA pill gelap `#202124`.
+- Font: Google Fonts `Sora` atau `Poppins` (judul) dan `Inter` (isi).
 
 [CONSTRAINTS]
 - Gunakan HTML, CSS, dan JavaScript murni saja (`index.html`, `style.css`, `script.js`) tanpa framework berat agar bisa langsung dibuka di browser dan di-deploy gratis ke Vercel / GitHub Pages.
@@ -141,7 +144,7 @@ PLAYBOOK_HTML = """<!DOCTYPE html>
 <body>
   <div class="banner">
     <h1>Prompt Playbook &amp; Checklist Portfolio AI</h1>
-    <p>HaloTech Learning Hub · Building Website Portfolio with AI (Workshop 120 Menit) · Instruktur: Muhammad Haerul</p>
+    <p>HaloTech Learning Hub · Building Website Portfolio with AI (120 Menit) · Standar Referensi: muhammadhaerul.tech</p>
   </div>
   <div class="spectrum"></div>
 
@@ -168,8 +171,8 @@ Buatkan website portfolio pribadi untuk saya:
 (6) Kontak profesional + Footer.
 
 [DESIGN]
-Clean Minimalist modern, whitespace lega, sudut kartu 14px, latar #FFFFFF, permukaan #F8F9FA, teks #202124,
-aksen #1A73E8, Google Fonts Poppins (judul) &amp; Inter (isi).
+Clean Pro modern (referensi muhammadhaerul.tech): latar #F8F9FA, kartu putih #FFFFFF bertopi garis warna aksen,
+teks #202124, tombol CTA pill gelap, Google Fonts Sora / Poppins (judul) &amp; Inter (isi), whitespace lega.
 
 [CONSTRAINTS]
 - HTML, CSS, &amp; JavaScript murni (`index.html`, `style.css`, `script.js`) agar siap deploy gratis ke Vercel/GitHub Pages.

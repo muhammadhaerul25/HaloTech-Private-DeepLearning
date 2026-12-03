@@ -3,7 +3,8 @@
 **Track:** `courses/website-portfolio-ai/`  
 **Format:** 1 Sesi Workshop Praktik (`120.0` menit) · **Instruktur:** Muhammad Haerul  
 **Audiens:** Pemula / Non-IT / Mahasiswa umum (nol pengalaman coding, fokus struktur konten, prompting & cara mengarahkan AI).  
-**Stack:** AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**) → **HTML/CSS/JS bersih** → **Deploy gratis ke Vercel / GitHub Pages**.
+**Stack:** AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**) → **HTML/CSS/JS bersih** → **Deploy gratis ke Vercel / GitHub Pages**.  
+**Standar & Referensi Portfolio Utama:** https://www.muhammadhaerul.tech/ (*Clean Light `#F8F9FA`, tipografi `Sora + Inter`, Hero 6 detik + metrik nyata, filter kategori Skills tanpa progress bar `%`, Dark Mode & bilingual `EN/ID`, SEO Open Graph lengkap, responsif HP*).
 
 ---
 
@@ -27,6 +28,7 @@
 - Paket pendamping: `Prompt_Playbook_Portfolio_AI.pdf` (`.md`) & `Checklist_Portfolio_10_Poin.md`.
 
 ## 4. Sumber & Tools Referensi (Terverifikasi / Resmi)
+- Muhammad Haerul — Standar Referensi Portfolio Live: https://www.muhammadhaerul.tech/
 - MDN Web Docs — Getting Started with the Web: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website
 - Google Fonts (Tipografi Gratis): https://fonts.google.com/
 - Lucide Icons (Ikon SVG Ringan Gratis): https://lucide.dev/
