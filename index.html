@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#17181C" />
-  <meta name="description" content="Portal Materi Deep Learning Untuk Pemula (P01–P08): Slide Interaktif, Slide PDF, Hands-On Notebook, dan PPTX." />
+  <meta name="description" content="HaloTech Learning Hub — Portal Materi Interaktif, Slide HTML5/PDF/PPTX, dan Hands-On Notebook oleh Muhammad Haerul." />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="materials/P01/assets/P01/icon-192.png" />
-  <link rel="icon" type="image/png" href="materials/P01/assets/P01/icon-192.png" />
-  <title>Deep Learning Course (P01–P08) — Muhammad Haerul</title>
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <title>HaloTech Learning Hub — Muhammad Haerul</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto+Mono:wght@500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -733,6 +733,37 @@
       text-align: center;
     }
 
+    .course-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .course-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .course-tab:hover { border-color: var(--blue); color: var(--blue-text); }
+    .course-tab.active {
+      background: var(--bg-dark);
+      border-color: var(--bg-dark);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(23, 24, 28, 0.14);
+    }
+    .course-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 20px 28px;
@@ -797,26 +828,26 @@
         <div class="hero-main">
           <div class="badge">
             <span class="badge-dot"></span>
-            <span>Deep Learning Track &middot; P01&ndash;P08 &middot; 120 Menit/Sesi</span>
+            <span id="hero-badge-text">HaloTech &middot; Deep Learning Track &middot; P01&ndash;P08</span>
           </div>
-          <h1>Deep Learning Untuk Pemula</h1>
-          <p class="hero-sub">
+          <h1 id="hero-title">Deep Learning Untuk Pemula</h1>
+          <p class="hero-sub" id="hero-sub">
             Portal materi interaktif, slide presentasi, PDF, dan notebook Google Colab untuk project
             <strong>Klasifikasi Karakter Disney dengan CNN &amp; Transfer Learning (MobileNetV2)</strong>.
           </p>
           <div class="hero-meta">
-            <div class="meta-pill">Instruktur: <strong>Muhammad Haerul</strong></div>
+            <div class="meta-pill">Instruktur: <strong id="hero-instructor">Muhammad Haerul</strong></div>
             <div class="meta-pill">
-              <span>Progres: <strong id="progress-count">1 / 8 Sesi</strong></span>
+              <span>Progres: <strong id="progress-count">0 / 0 Sesi</strong></span>
               <span class="progress-track"><span id="progress-fill" class="progress-fill"></span></span>
             </div>
-            <div class="meta-pill">URL Cepat: <strong>/p1 &ndash; /p8</strong></div>
+            <div class="meta-pill">URL Cepat: <strong id="hero-url-hint">/p1 &ndash; /p8</strong></div>
           </div>
         </div>
 
         <div class="hero-cta-wrap">
-          <a id="hero-latest-cta" class="hero-cta" href="materials/P01/P01_understanding_images_processing_eda.html">
-            <span>Buka Materi Terbaru (P01)</span>
+          <a id="hero-latest-cta" class="hero-cta" href="courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html">
+            <span>Buka Materi Terbaru</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
@@ -831,22 +862,10 @@
         <button type="button" aria-label="Tutup" onclick="this.parentElement.classList.remove('show')">&times;</button>
       </div>
 
+      <div id="course-switcher" class="course-switcher" role="tablist" aria-label="Pilih Program HaloTech"></div>
+
       <div class="toolbar">
-        <div class="filter-group" role="tablist" aria-label="Filter fase">
-          <button class="filter-btn active" data-phase="ALL">Semua (P01–P08)</button>
-          <button class="filter-btn" data-phase="Fondasi">
-            <span class="phase-dot" style="background: var(--blue);"></span>
-            <span>Fondasi</span>
-          </button>
-          <button class="filter-btn" data-phase="Eksperimen">
-            <span class="phase-dot" style="background: var(--red);"></span>
-            <span>Eksperimen</span>
-          </button>
-          <button class="filter-btn" data-phase="Analisis & Pelaporan">
-            <span class="phase-dot" style="background: var(--green);"></span>
-            <span>Analisis &amp; Pelaporan</span>
-          </button>
-        </div>
+        <div id="phase-filters" class="filter-group" role="tablist" aria-label="Filter fase"></div>
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -865,36 +884,30 @@
 
   <footer>
     <div class="container">
-      Disusun oleh <strong>Muhammad Haerul</strong> &middot; Mendukung akses offline (PWA) &middot;
-      Akses cepat tiap sesi lewat <code>/p1</code>, <code>/p2</code>, &hellip;, <code>/p8</code>
+      <strong>HaloTech Learning Hub</strong> &middot; Disusun oleh <strong>Muhammad Haerul</strong> &middot; Mendukung akses offline (PWA)
     </div>
   </footer>
 
   <script>
-    const FALLBACK_DATA = {
-      sessions: [
+    const FALLBACK_CATALOG = {
+      defaultCourse: "deep-learning",
+      courses: [
         {
-          id: "P01",
-          slug: "/p1",
-          phase: "Fondasi",
+          slug: "deep-learning",
+          title: "Deep Learning Untuk Pemula",
+          subtitle: "Project: Klasifikasi Karakter Disney dengan CNN & Transfer Learning (MobileNetV2)",
+          instructor: "Muhammad Haerul",
           color: "#4285F4",
-          tint: "#E8F0FE",
-          title: "Understanding Images, Image Processing & EDA",
-          description: "Memahami gambar sebagai array angka (H×W×C), RGB vs Grayscale, normalisasi, koreksi EXIF, serta EDA dataset polos vs ramai.",
-          topics: ["Pixel & RGB", "Normalization", "EXIF & Hash", "EDA"],
-          duration: "120 menit",
-          status: "available",
-          links: {
-            slidesHtml: "materials/P01/P01_understanding_images_processing_eda.html",
-            slidesPdf: "materials/P01/P01_understanding_images_processing_eda.pdf",
-            slidesPptx: "materials/P01/P01_understanding_images_processing_eda.pptx",
-            notebook: "materials/P01/P01_understanding_images_processing_eda.ipynb",
-            solution: "materials/P01/solutions/P01_understanding_images_processing_eda.ipynb"
-          }
+          badge: "Deep Learning Track · P01–P08 · 120 Menit/Sesi",
+          urlHint: "/p1 – /p8",
+          sessionsFile: "courses/deep-learning/sessions.json"
         }
       ]
     };
 
+    const PHASE_COLORS = ["#4285F4", "#EA4335", "#34A853", "#FBBC04"];
+    let catalog = FALLBACK_CATALOG;
+    let activeCourse = null;
     let allSessions = [];
     let activePhase = "ALL";
     let searchQuery = "";
@@ -906,10 +919,10 @@
     const ICON_PPTX = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>`;
 
     function detectRequestedSession() {
-      const match = window.location.pathname.match(/^\/p0?([1-8]b?)$/i);
+      const match = window.location.pathname.match(/^\/(?:[a-z0-9-]+\/)?p0?([1-9]\d?b?)$/i);
       if (match) {
         const token = match[1].toUpperCase();
-        highlightedId = token.length === 1 ? "P0" + token : "P0" + token;
+        highlightedId = token.length === 1 ? "P0" + token : "P" + token;
         const toast = document.getElementById("route-toast");
         const toastText = document.getElementById("toast-text");
         toastText.innerHTML = `Sesi <strong>${highlightedId}</strong> belum tersedia (Segera Hadir). Kamu dialihkan ke daftar semua materi.`;
@@ -928,6 +941,51 @@
       }
     }
 
+    function renderCourseSwitcher() {
+      const host = document.getElementById("course-switcher");
+      const list = catalog.courses || [];
+      if (list.length <= 1) {
+        host.innerHTML = list.map((c) => `
+          <span class="course-tab active"><span class="course-dot" style="background:${c.color || '#4285F4'};"></span><span>HaloTech &middot; ${c.title}</span></span>
+        `).join("");
+        return;
+      }
+      host.innerHTML = list.map((c) => `
+        <button type="button" class="course-tab ${activeCourse && activeCourse.slug === c.slug ? 'active' : ''}" onclick="selectCourse('${c.slug}')">
+          <span class="course-dot" style="background:${c.color || '#4285F4'};"></span>
+          <span>${c.title}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderPhaseFilters() {
+      const host = document.getElementById("phase-filters");
+      const phases = [];
+      allSessions.forEach((s) => {
+        if (s.phase && !phases.includes(s.phase)) phases.push(s.phase);
+      });
+      const btns = [
+        `<button class="filter-btn ${activePhase === 'ALL' ? 'active' : ''}" data-phase="ALL">Semua (${allSessions.length})</button>`
+      ];
+      phases.forEach((ph, idx) => {
+        const col = PHASE_COLORS[idx % PHASE_COLORS.length];
+        btns.push(`
+          <button class="filter-btn ${activePhase === ph ? 'active' : ''}" data-phase="${ph}">
+            <span class="phase-dot" style="background:${col};"></span>
+            <span>${ph}</span>
+          </button>
+        `);
+      });
+      host.innerHTML = btns.join("");
+      host.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activePhase = btn.dataset.phase;
+          renderPhaseFilters();
+          renderSessions();
+        });
+      });
+    }
+
     function renderSessions() {
       const grid = document.getElementById("sessions-grid");
       const filtered = allSessions.filter((s) => {
@@ -938,7 +996,7 @@
           s.id.toLowerCase().includes(q) ||
           s.title.toLowerCase().includes(q) ||
           s.description.toLowerCase().includes(q) ||
-          s.phase.toLowerCase().includes(q) ||
+          (s.phase || "").toLowerCase().includes(q) ||
           topicsText.includes(q);
         return matchPhase && matchQuery;
       });
@@ -949,13 +1007,16 @@
       document.getElementById("progress-count").textContent = `${availableCount} / ${allSessions.length} Sesi`;
       document.getElementById("progress-fill").style.width = `${pct}%`;
 
-      if (availableSessions.length > 0) {
+      const cta = document.getElementById("hero-latest-cta");
+      if (availableSessions.length > 0 && cta) {
         const latest = availableSessions[availableSessions.length - 1];
-        const cta = document.getElementById("hero-latest-cta");
-        if (cta && latest.links && latest.links.slidesHtml) {
+        if (latest.links && latest.links.slidesHtml) {
           cta.href = latest.links.slidesHtml;
+          cta.style.display = "inline-flex";
           cta.querySelector("span").textContent = `Buka Materi Terbaru (${latest.id})`;
         }
+      } else if (cta) {
+        cta.style.display = "none";
       }
 
       if (filtered.length === 0) {
@@ -979,6 +1040,7 @@
               <div class="secondary-links">
                 ${links.slidesPdf ? `<a class="btn-chip" href="${links.slidesPdf}" target="_blank" rel="noopener">${ICON_PDF}<span>Slide PDF</span></a>` : ""}
                 ${links.notebook ? `<a class="btn-chip" href="${links.notebook}" download>${ICON_NB}<span>Hands-On Notebook</span></a>` : ""}
+                ${links.playbookPdf ? `<a class="btn-chip" href="${links.playbookPdf}" target="_blank" rel="noopener">${ICON_NB}<span>Prompt Playbook</span></a>` : ""}
                 ${links.slidesPptx ? `<a class="btn-chip" href="${links.slidesPptx}" download>${ICON_PPTX}<span>PPTX</span></a>` : ""}
               </div>
             </div>
@@ -1016,26 +1078,42 @@
       }).join("");
     }
 
-    async function init() {
-      detectRequestedSession();
+    async function selectCourse(slug) {
+      const found = (catalog.courses || []).find((c) => c.slug === slug) || (catalog.courses || [])[0];
+      if (!found) return;
+      activeCourse = found;
+      activePhase = "ALL";
+      document.getElementById("hero-badge-text").textContent = found.badge || `HaloTech · ${found.title}`;
+      document.getElementById("hero-title").textContent = found.title;
+      document.getElementById("hero-sub").textContent = found.subtitle || "";
+      document.getElementById("hero-instructor").textContent = found.instructor || "Muhammad Haerul";
+      document.getElementById("hero-url-hint").textContent = found.urlHint || `/${found.slug}`;
+      renderCourseSwitcher();
+
       try {
-        const resp = await fetch("./sessions.json", { cache: "no-cache" });
-        if (!resp.ok) throw new Error("Failed to load sessions.json");
+        const resp = await fetch("./" + found.sessionsFile, { cache: "no-cache" });
+        if (!resp.ok) throw new Error("Failed to load " + found.sessionsFile);
         const data = await resp.json();
         allSessions = data.sessions || [];
       } catch (err) {
-        allSessions = FALLBACK_DATA.sessions;
+        allSessions = [];
       }
+      renderPhaseFilters();
       renderSessions();
+    }
 
-      document.querySelectorAll(".filter-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activePhase = btn.dataset.phase;
-          renderSessions();
-        });
-      });
+    async function init() {
+      detectRequestedSession();
+      try {
+        const resp = await fetch("./courses.json", { cache: "no-cache" });
+        if (resp.ok) catalog = await resp.json();
+      } catch (err) {
+        catalog = FALLBACK_CATALOG;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const requestedCourse = params.get("course") || catalog.defaultCourse || "deep-learning";
+      await selectCourse(requestedCourse);
 
       const searchInput = document.getElementById("search-input");
       searchInput.addEventListener("input", (e) => {

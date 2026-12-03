@@ -8,10 +8,11 @@ PWA registration, and print CSS from P01 into a single reusable module.
 from __future__ import annotations
 
 import html as html_lib
+import os
 import re
 from pathlib import Path
 
-from .registry import SessionConfig
+from .registry import ROOT_DIR, SessionConfig
 
 STANDARD_CSS = """
     :root {
@@ -842,7 +843,7 @@ def _build_core_js(session_key: str) -> str:
 """
 
 
-def _build_init_js(session_key: str) -> str:
+def _build_init_js(session_key: str, root_rel: str = "../../") -> str:
     slide_idx_key = f"{session_key}_slide_idx"
     return f"""
     (function initSlide() {{
@@ -855,7 +856,7 @@ def _build_init_js(session_key: str) -> str:
         renderSessionTimer();
       }}
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {{
-        navigator.serviceWorker.register('../../sw.js', {{ scope: '../../' }}).catch(() => {{}});
+        navigator.serviceWorker.register('{root_rel}sw.js', {{ scope: '{root_rel}' }}).catch(() => {{}});
       }}
       const m = window.location.hash.match(/^#slide-(\\d+)$/);
       if (m) {{ showSlide(parseInt(m[1], 10) - 1); return; }}
@@ -894,14 +895,16 @@ def render_deck_html(
     extra_css: str = "",
     extra_modals_html: str = "",
     extra_js: str = "",
-    icon_rel_path: str = "../P01/assets/P01/icon-192.png",
+    icon_rel_path: str | None = None,
 ) -> tuple[str, int]:
     """Wrap session slide sections in the standardized HTML5 presentation shell."""
     numbered_slides, total_slides = auto_number_slides(slides_html)
-    session_key = session.id.lower()
+    session_key = f"{session.course_slug}_{session.id}".lower()
     page_title = f"{session.id} - {html_lib.escape(session.title)} ({total_slides} Slides)"
+    root_rel = os.path.relpath(ROOT_DIR, session.material_dir).replace("\\", "/").rstrip("/") + "/"
+    resolved_icon = icon_rel_path or f"{root_rel}assets/icon-192.png"
     core_js = _build_core_js(session_key)
-    init_js = _build_init_js(session_key)
+    init_js = _build_init_js(session_key, root_rel=root_rel)
 
     full_html = f"""<!DOCTYPE html>
 <html lang="id">
@@ -909,8 +912,8 @@ def render_deck_html(
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#202124" />
-  <link rel="manifest" href="../../manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="{icon_rel_path}" />
+  <link rel="manifest" href="{root_rel}manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="{resolved_icon}" />
   <title>{page_title}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

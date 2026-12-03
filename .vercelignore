@@ -1,11 +1,16 @@
+# Exclude source scripts, heavy datasets, and reference PDFs from static web deploys
 docs/
-data/
 tools/
-results/
 .github/
+.venv/
+courses/*/docs/
+courses/*/data/
+courses/*/results/
+courses/*/scripts/
 __pycache__/
 *.pyc
 requirements.txt
 .ipynb_checkpoints/
+_tmp_*
 .DS_Store
 Thumbs.db

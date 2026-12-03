@@ -1,0 +1,31 @@
+{
+  "brand": "HaloTech",
+  "hubTitle": "HaloTech Learning Hub",
+  "hubSubtitle": "Portal materi interaktif, slide HTML5/PDF/PPTX, dan notebook hands-on oleh Muhammad Haerul.",
+  "instructor": "Muhammad Haerul",
+  "defaultCourse": "deep-learning",
+  "courses": [
+    {
+      "slug": "deep-learning",
+      "title": "Deep Learning Untuk Pemula",
+      "subtitle": "Project: Klasifikasi Karakter Disney dengan CNN & Transfer Learning (MobileNetV2)",
+      "instructor": "Muhammad Haerul",
+      "color": "#4285F4",
+      "badge": "Deep Learning Track · P01–P08 · 120 Menit/Sesi",
+      "urlHint": "/p1 – /p8",
+      "sessionsFile": "courses/deep-learning/sessions.json",
+      "status": "active"
+    },
+    {
+      "slug": "website-portfolio-ai",
+      "title": "Building Website Portfolio with AI",
+      "subtitle": "Workshop Praktik 120 Menit: Bangun & Publish Website Portfolio Profesional Tanpa Coding Pakai AI Coding Agent",
+      "instructor": "Muhammad Haerul",
+      "color": "#34A853",
+      "badge": "Web & AI Workshop · 1 Sesi Praktik · 120 Menit",
+      "urlHint": "/portfolio-ai",
+      "sessionsFile": "courses/website-portfolio-ai/sessions.json",
+      "status": "active"
+    }
+  ]
+}

@@ -1,16 +1,24 @@
+# Datasets mentah & model berat (berlaku untuk semua kursus di courses/*/)
+courses/*/data/raw/
+courses/*/data/*.zip
+courses/*/data/dataset _frozen_v1/
+courses/*/results/*.keras
 data/raw/
 data/*.zip
-data/dataset _frozen_v1/
 results/*.keras
+
+# Python & Jupyter
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 notebooks/solutions/results/
+
+# Build temporaries & deploy
 *.tmp
 _tmp_*
 _site/
-.DS_Store
-Thumbs.db
 .vercel/
 .venv/
 venv/
+.DS_Store
+Thumbs.db

@@ -1,9 +1,8 @@
-"""Unified CLI Orchestrator for HaloTech Private Deep Learning (P01–P08).
+"""Unified Multi-Course CLI Orchestrator for HaloTech Learning Hub.
 
 Usage:
-    python tools/build_session.py P01 --validate
-    python tools/build_session.py P02 --validate
-    python tools/build_session.py P01 --validate-only
+    python tools/build_session.py P04 --validate
+    python tools/build_session.py P01 --course deep-learning --validate-only
 """
 
 from __future__ import annotations
@@ -20,7 +19,7 @@ if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
 from core.exporter import export_pdf, export_pptx, export_presenter_script  # noqa: E402
-from core.registry import SessionConfig, get_session  # noqa: E402
+from core.registry import DEFAULT_COURSE, SessionConfig, get_session  # noqa: E402
 from core.validator import load_presenter_explanations, validate_session  # noqa: E402
 
 
@@ -33,7 +32,7 @@ def _run_py(script_path: Path, label: str) -> None:
 
 def build_legacy_p01(session: SessionConfig, skip_data: bool = False) -> None:
     """Run preserved P01 build pipeline without changing P01 visual design."""
-    p01_dir = TOOLS_DIR / "legacy_p01"
+    p01_dir = session.course_dir / "scripts" / "legacy_p01"
     if not skip_data:
         _run_py(p01_dir / "make_sample_data.py", "1/6 Generate sample dataset & MNIST")
     _run_py(p01_dir / "build_slides_P01.py", "2/6 Generate P01 visual assets & sample_stats.json")
@@ -74,12 +73,18 @@ def build_modular_session(session: SessionConfig) -> None:
     print(f"\n=== 5/6 Export A4 Presenter Script PDF ({session.id}) ===")
     export_presenter_script(session, explanations=explanations)
 
-    _run_py(nb_script, f"6/6 Build hands-on notebooks — Student & Solution ({session.id})")
+    if nb_script.exists() and session.has_notebooks:
+        _run_py(nb_script, f"6/6 Build hands-on notebooks — Student & Solution ({session.id})")
+    elif (code_dir / "build_playbook.py").exists():
+        _run_py(code_dir / "build_playbook.py", f"6/6 Build Prompt Playbook & Checklist ({session.id})")
+    else:
+        print(f"\n=== 6/6 Skip notebooks (non-notebook track: {session.course_slug}/{session.id}) ===")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build & validate HaloTech Deep Learning session (P01–P08).")
+    parser = argparse.ArgumentParser(description="Build & validate HaloTech Learning Hub session.")
     parser.add_argument("session", help="ID sesi, mis. P01, P02, ..., P08")
+    parser.add_argument("--course", default=DEFAULT_COURSE, help=f"Slug kursus di courses/ (default: {DEFAULT_COURSE})")
     parser.add_argument("--validate", action="store_true", help="Jalankan 6 gerbang validasi DoD setelah build")
     parser.add_argument("--validate-only", action="store_true", help="Hanya jalankan validasi tanpa rebuild")
     parser.add_argument("--skip-data", action="store_true", help="(P01) Lewati regenerasi data/sample & data/mnist")
@@ -87,7 +92,7 @@ def main() -> None:
     parser.add_argument("--skip-portal", action="store_true", help="Lewati pemeriksaan sinkronisasi sessions.json/vercel.json/sw.js")
     args = parser.parse_args()
 
-    session = get_session(args.session)
+    session = get_session(args.session, course=args.course)
 
     if not args.validate_only:
         if session.is_legacy_p01:

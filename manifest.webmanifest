@@ -1,7 +1,7 @@
 {
-  "name": "Deep Learning Course (P01–P08) — Muhammad Haerul",
-  "short_name": "DL Course",
-  "description": "Portal materi & slide interaktif Deep Learning Untuk Pemula (P01–P08) — Klasifikasi Karakter Disney oleh Muhammad Haerul.",
+  "name": "HaloTech Learning Hub — Muhammad Haerul",
+  "short_name": "HaloTech",
+  "description": "Portal materi pembelajaran interaktif HaloTech (Slide HTML5, PDF, PPTX & Hands-On Notebook) oleh Muhammad Haerul.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,13 +10,13 @@
   "theme_color": "#202124",
   "icons": [
     {
-      "src": "./materials/P01/assets/P01/icon-192.png",
+      "src": "./assets/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "./materials/P01/assets/P01/icon-512.png",
+      "src": "./assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

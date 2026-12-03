@@ -4,16 +4,21 @@
   "outputDirectory": ".",
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/p1", "destination": "/materials/P01/P01_understanding_images_processing_eda.html" },
-    { "source": "/p01", "destination": "/materials/P01/P01_understanding_images_processing_eda.html" },
-    { "source": "/p2", "destination": "/materials/P02/p02_teori_neural_network.html" },
-    { "source": "/p02", "destination": "/materials/P02/p02_teori_neural_network.html" },
-    { "source": "/p3", "destination": "/materials/P03/P03_arsitektur_neural_network.html" },
-    { "source": "/p03", "destination": "/materials/P03/P03_arsitektur_neural_network.html" },
-    { "source": "/p3b", "destination": "/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html" },
-    { "source": "/p03b", "destination": "/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html" },
-    { "source": "/p4", "destination": "/materials/P04/P04_cnn_architectures_transfer_learning.html" },
-    { "source": "/p04", "destination": "/materials/P04/P04_cnn_architectures_transfer_learning.html" },
+    { "source": "/p1", "destination": "/courses/deep-learning/materials/P01/P01_understanding_images_processing_eda.html" },
+    { "source": "/p01", "destination": "/courses/deep-learning/materials/P01/P01_understanding_images_processing_eda.html" },
+    { "source": "/deep-learning/p1", "destination": "/courses/deep-learning/materials/P01/P01_understanding_images_processing_eda.html" },
+    { "source": "/p2", "destination": "/courses/deep-learning/materials/P02/p02_teori_neural_network.html" },
+    { "source": "/p02", "destination": "/courses/deep-learning/materials/P02/p02_teori_neural_network.html" },
+    { "source": "/deep-learning/p2", "destination": "/courses/deep-learning/materials/P02/p02_teori_neural_network.html" },
+    { "source": "/p3", "destination": "/courses/deep-learning/materials/P03/P03_arsitektur_neural_network.html" },
+    { "source": "/p03", "destination": "/courses/deep-learning/materials/P03/P03_arsitektur_neural_network.html" },
+    { "source": "/deep-learning/p3", "destination": "/courses/deep-learning/materials/P03/P03_arsitektur_neural_network.html" },
+    { "source": "/p3b", "destination": "/courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html" },
+    { "source": "/p03b", "destination": "/courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html" },
+    { "source": "/deep-learning/p3b", "destination": "/courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html" },
+    { "source": "/p4", "destination": "/courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html" },
+    { "source": "/p04", "destination": "/courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html" },
+    { "source": "/deep-learning/p4", "destination": "/courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html" },
     { "source": "/p5", "destination": "/index.html" },
     { "source": "/p05", "destination": "/index.html" },
     { "source": "/p6", "destination": "/index.html" },
@@ -31,13 +36,19 @@
       ]
     },
     {
-      "source": "/sessions.json",
+      "source": "/courses.json",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache" }
       ]
     },
     {
-      "source": "/materials/(.*)/assets/(.*)",
+      "source": "/courses/(.*)/sessions.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
+    {
+      "source": "/courses/(.*)/materials/(.*)/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]

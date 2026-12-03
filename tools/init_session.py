@@ -15,7 +15,7 @@ TOOLS_DIR = ROOT_DIR / "tools"
 if str(TOOLS_DIR) not in sys.path:
     sys.path.insert(0, str(TOOLS_DIR))
 
-from core.registry import SessionConfig, get_session  # noqa: E402
+from core.registry import DEFAULT_COURSE, SessionConfig, get_session  # noqa: E402
 
 
 def _assets_template(s: SessionConfig) -> str:
@@ -32,13 +32,13 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from core.registry import get_session  # noqa: E402
 
 SEED = 42
-SESSION = get_session("{s.id}")
+SESSION = get_session("{s.id}", course="{s.course_slug}")
 
 
 def main() -> None:
@@ -72,7 +72,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from core.html_shell import (  # noqa: E402
@@ -89,7 +89,7 @@ from core.html_shell import (  # noqa: E402
 )
 from core.registry import get_session  # noqa: E402
 
-SESSION = get_session("{s.id}")
+SESSION = get_session("{s.id}", course="{s.course_slug}")
 FOOTER = SESSION.short_title
 
 
@@ -354,13 +354,13 @@ import os
 import sys
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent.parent.parent
+ROOT_DIR = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from core.notebook_builder import build_notebook_pair, code, md, setup_cells_standard, todo_block  # noqa: E402
 from core.registry import get_session  # noqa: E402
 
-SESSION = get_session("{s.id}")
+SESSION = get_session("{s.id}", course="{s.course_slug}")
 
 VIZ_HELPER_CODE = """# Alat bantu visualisasi & pemuat foto siap pakai (cukup jalankan sekali)
 import matplotlib.pyplot as plt
@@ -545,14 +545,15 @@ def scaffold_session(session: SessionConfig, force: bool = False) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Inisialisasi scaffold folder & template sesi baru (P02–P08).")
-    parser.add_argument("session", help="ID sesi, mis. P02")
+    parser = argparse.ArgumentParser(description="Inisialisasi scaffold folder & template sesi baru di HaloTech.")
+    parser.add_argument("session", help="ID sesi, mis. P05")
+    parser.add_argument("--course", default=DEFAULT_COURSE, help=f"Slug kursus di courses/ (default: {DEFAULT_COURSE})")
     parser.add_argument("--force", action="store_true", help="Timpa file template yang sudah ada")
     args = parser.parse_args()
 
-    session = get_session(args.session)
+    session = get_session(args.session, course=args.course)
     if session.is_legacy_p01:
-        raise SystemExit("P01 sudah final dengan skrip eksisting; gunakan init_session.py untuk P02–P08.")
+        raise SystemExit("P01 sudah final dengan skrip eksisting; gunakan init_session.py untuk sesi modular.")
     scaffold_session(session, force=args.force)
 
 

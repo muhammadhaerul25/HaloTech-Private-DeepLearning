@@ -1,4 +1,0 @@
-Model,Layer,Parameter,Ukuran_MB
-MobileNetV2,154,2257984,8.61
-ResNet50,175,23587712,89.98
-EfficientNetB0,237,4049571,15.45

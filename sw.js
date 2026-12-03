@@ -1,16 +1,17 @@
-const CACHE_NAME = 'dl-course-pwa-v20';
+const CACHE_NAME = 'halotech-pwa-v21';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './sessions.json',
+  './courses.json',
   './manifest.webmanifest',
-  './materials/P01/P01_understanding_images_processing_eda.html',
-  './materials/P01/assets/P01/icon-192.png',
-  './materials/P01/assets/P01/icon-512.png',
-  './materials/P02/p02_teori_neural_network.html',
-  './materials/P03/P03_arsitektur_neural_network.html',
-  './materials/P03_data_pipeline/P03B_data_preparation_pipeline.html',
-  './materials/P04/P04_cnn_architectures_transfer_learning.html'
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './courses/deep-learning/sessions.json',
+  './courses/deep-learning/materials/P01/P01_understanding_images_processing_eda.html',
+  './courses/deep-learning/materials/P02/p02_teori_neural_network.html',
+  './courses/deep-learning/materials/P03/P03_arsitektur_neural_network.html',
+  './courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html',
+  './courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html'
 ];
 
 self.addEventListener('install', (event) => {
@@ -36,10 +37,9 @@ self.addEventListener('fetch', (event) => {
   const isDynamic = url.pathname.endsWith('.html') ||
                     url.pathname.endsWith('.json') ||
                     url.pathname === '/' ||
-                    /^\/p0?[1-8]b?$/i.test(url.pathname);
+                    /^\/(?:[a-z0-9-]+\/)?p0?[1-9]\d?b?$/i.test(url.pathname);
 
   if (isDynamic) {
-    // Network-first for portal, session manifest, and slide HTML so new P02-P08 updates show immediately
     event.respondWith(
       fetch(event.request)
         .then((resp) => {
@@ -54,7 +54,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for static assets (images, icons, etc.)
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetched = fetch(event.request)

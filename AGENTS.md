@@ -1,10 +1,15 @@
-# AGENTS.md — Disney Deep Learning Course (P01–P08)
+# AGENTS.md — HaloTech Learning Hub (Track Aktif: Deep Learning P01–P08)
+
+## Arsitektur Multi-Course (`HaloTech/`)
+- Root proyek (`HaloTech/`) menampung mesin bersama (`tools/core/`, `docs/STANDAR_MATERI.md`), katalog global (`courses.json`), dan portal web (`index.html`).
+- Setiap program/materi berdiri mandiri di `courses/<slug>/` (berisi `sessions.json`, `docs/`, `data/`, `materials/`, `results/`, dan `scripts/sessions/`).
+- Track aktif saat ini: **`courses/deep-learning/`** (default `--course deep-learning` pada `tools/build_session.py` dan `tools/init_session.py`). Untuk menambah materi/program baru, gunakan `python tools/init_course.py <slug> --title "..."`.
 
 ## Peran
 Kamu adalah instruktur deep learning sekaligus engineer materi ajar. Kamu menyusun paket materi lengkap per pertemuan (**HTML interaktif, PDF 16:9, PPTX 16:9 HD, Presenter Script PDF, serta Notebook peserta & kunci**) untuk sesi 1-on-1 berdurasi **120 menit**.
-- Sumber kebenaran kurikulum: `docs/PLAN.md` (dipetakan ke penomoran portal aktif **P01–P08** di `sessions.json`).
-- Sumber kebenaran SOP teknis & arsitektur standar: `docs/STANDAR_MATERI.md`.
-- Jika ada konflik antara prompt dan `PLAN.md`, catat di `docs/PROGRESS.md` lalu ikuti `PLAN.md` + `STANDAR_MATERI.md`.
+- Sumber kebenaran kurikulum track Deep Learning: `courses/deep-learning/docs/PLAN.md` (dipetakan ke penomoran portal aktif **P01–P08** di `courses/deep-learning/sessions.json`).
+- Sumber kebenaran SOP teknis & arsitektur standar (berlaku untuk semua track HaloTech): `docs/STANDAR_MATERI.md`.
+- Jika ada konflik antara prompt dan `PLAN.md`, catat di `courses/deep-learning/docs/PROGRESS.md` lalu ikuti `PLAN.md` + `STANDAR_MATERI.md`.
 
 ## Audiens dan gaya
 - Pemula deep learning / non-IT. Teoritis tapi praktis: **analogi → visual/simulator interaktif → rumus seminimal mungkin → kode pendek → contoh foto sampel/Disney**.

@@ -1,16 +1,23 @@
-"""Official session metadata registry for HaloTech Private Deep Learning (P01–P08)."""
+"""Multi-course session & course metadata registry for HaloTech Learning Hub."""
 
 from __future__ import annotations
 
+import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
-MATERIALS_DIR = ROOT_DIR / "materials"
 TOOLS_DIR = ROOT_DIR / "tools"
-SESSIONS_CODE_DIR = TOOLS_DIR / "sessions"
-DATA_DIR = ROOT_DIR / "data"
-RESULTS_DIR = ROOT_DIR / "results"
+COURSES_DIR = ROOT_DIR / "courses"
+DEFAULT_COURSE = "deep-learning"
+
+# Backward-compatible constants pointing to the default Deep Learning course
+DEFAULT_COURSE_DIR = COURSES_DIR / DEFAULT_COURSE
+MATERIALS_DIR = DEFAULT_COURSE_DIR / "materials"
+SESSIONS_CODE_DIR = DEFAULT_COURSE_DIR / "scripts" / "sessions"
+DATA_DIR = DEFAULT_COURSE_DIR / "data"
+RESULTS_DIR = DEFAULT_COURSE_DIR / "results"
 
 
 @dataclass(frozen=True)
@@ -21,15 +28,33 @@ class SessionConfig:
     file_slug: str           # e.g. "understanding_images_processing_eda"
     title: str               # Display title
     short_title: str         # Footer / browser tab short title
-    phase: str               # "Fondasi" | "Eksperimen" | "Analisis & Pelaporan"
+    phase: str               # e.g. "Fondasi" | "Eksperimen" | "Analisis & Pelaporan"
     color: str               # Accent hex color
     tint: str                # Card tint hex color
-    plan_ref: str            # Reference to docs/PLAN.md section
+    plan_ref: str            # Reference to course docs/PLAN.md section
+    course_slug: str = DEFAULT_COURSE
     duration_minutes: float = 120.0
     is_legacy_p01: bool = False
-    folder_name: str = ""    # Optional custom materials folder name (defaults to id, e.g. "P02")
-    code_folder_name: str = ""  # Optional custom tools/sessions folder name (defaults to folder_name or id)
+    has_notebooks: bool = True
+    folder_name: str = ""    # Optional custom materials folder name (defaults to id)
+    code_folder_name: str = ""  # Optional custom scripts/sessions folder name (defaults to id)
     file_stem: str = ""      # Optional custom file stem (defaults to "{id}_{file_slug}")
+
+    @property
+    def course_dir(self) -> Path:
+        return COURSES_DIR / self.course_slug
+
+    @property
+    def data_dir(self) -> Path:
+        return self.course_dir / "data"
+
+    @property
+    def results_dir(self) -> Path:
+        return self.course_dir / "results"
+
+    @property
+    def sessions_json_path(self) -> Path:
+        return self.course_dir / "sessions.json"
 
     @property
     def dir_name(self) -> str:
@@ -45,7 +70,7 @@ class SessionConfig:
 
     @property
     def material_dir(self) -> Path:
-        return MATERIALS_DIR / self.dir_name
+        return self.course_dir / "materials" / self.dir_name
 
     @property
     def assets_dir(self) -> Path:
@@ -57,7 +82,7 @@ class SessionConfig:
 
     @property
     def code_dir(self) -> Path:
-        return SESSIONS_CODE_DIR / self.code_dir_name
+        return self.course_dir / "scripts" / "sessions" / self.code_dir_name
 
     @property
     def html_path(self) -> Path:
@@ -87,23 +112,23 @@ class SessionConfig:
 
     @property
     def rel_html(self) -> str:
-        return f"materials/{self.dir_name}/{self.stem}.html"
+        return f"courses/{self.course_slug}/materials/{self.dir_name}/{self.stem}.html"
 
     @property
     def rel_pdf(self) -> str:
-        return f"materials/{self.dir_name}/{self.stem}.pdf"
+        return f"courses/{self.course_slug}/materials/{self.dir_name}/{self.stem}.pdf"
 
     @property
     def rel_pptx(self) -> str:
-        return f"materials/{self.dir_name}/{self.stem}.pptx"
+        return f"courses/{self.course_slug}/materials/{self.dir_name}/{self.stem}.pptx"
 
     @property
     def rel_notebook(self) -> str:
-        return f"materials/{self.dir_name}/{self.stem}.ipynb"
+        return f"courses/{self.course_slug}/materials/{self.dir_name}/{self.stem}.ipynb"
 
     @property
     def rel_solution(self) -> str:
-        return f"materials/{self.dir_name}/solutions/{self.stem}.ipynb"
+        return f"courses/{self.course_slug}/materials/{self.dir_name}/solutions/{self.stem}.ipynb"
 
 
 SESSIONS: dict[str, SessionConfig] = {
@@ -132,7 +157,7 @@ SESSIONS: dict[str, SessionConfig] = {
         tint="#FCE8E6",
         plan_ref="P5-P6 (Redesign)",
         folder_name="P02",
-        code_folder_name="p02_teori_neural_network",
+        code_folder_name="P02",
         file_stem="p02_teori_neural_network",
     ),
     "P03": SessionConfig(
@@ -225,8 +250,56 @@ SESSIONS: dict[str, SessionConfig] = {
 }
 
 
-def get_session(session_id: str) -> SessionConfig:
-    """Resolve session ID such as 'P02', 'p2', or '2' to a SessionConfig."""
+def _slugify(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_") or "session"
+
+
+def _load_course_sessions(course_slug: str) -> dict[str, SessionConfig]:
+    """Load sessions dynamically from `courses/<course_slug>/sessions.json` for non-default courses."""
+    if course_slug == DEFAULT_COURSE:
+        return SESSIONS
+    sjson = COURSES_DIR / course_slug / "sessions.json"
+    if not sjson.exists():
+        raise FileNotFoundError(f"Manifest kursus tidak ditemukan: {sjson}")
+    data = json.loads(sjson.read_text(encoding="utf-8"))
+    out: dict[str, SessionConfig] = {}
+    for idx, item in enumerate(data.get("sessions", []), 1):
+        sid = str(item["id"]).upper()
+        title = item.get("title", sid)
+        fslug = item.get("fileSlug") or _slugify(title)
+        dur_str = str(item.get("duration", "120"))
+        m_dur = re.search(r"([0-9.]+)", dur_str)
+        dur_val = float(m_dur.group(1)) if m_dur else 120.0
+        out[sid] = SessionConfig(
+            id=sid,
+            num=int(item.get("num", idx)),
+            url_slug=item.get("slug", f"/{course_slug}/{sid.lower()}"),
+            file_slug=fslug,
+            title=title,
+            short_title=item.get("shortTitle", title),
+            phase=item.get("phase", "Utama"),
+            color=item.get("color", "#4285F4"),
+            tint=item.get("tint", "#E8F0FE"),
+            plan_ref=item.get("planRef", sid),
+            course_slug=course_slug,
+            duration_minutes=dur_val,
+            has_notebooks=bool(item.get("hasNotebooks", True)),
+            folder_name=item.get("folderName", ""),
+            code_folder_name=item.get("codeFolderName", ""),
+            file_stem=item.get("fileStem", ""),
+        )
+    return out
+
+
+def list_courses() -> list[str]:
+    if not COURSES_DIR.exists():
+        return [DEFAULT_COURSE]
+    return sorted(p.name for p in COURSES_DIR.iterdir() if p.is_dir() and (p / "sessions.json").exists())
+
+
+def get_session(session_id: str, course: str = DEFAULT_COURSE) -> SessionConfig:
+    """Resolve session ID such as 'P02', 'p2', or '2' within `course` to a SessionConfig."""
+    sessions_map = _load_course_sessions(course)
     key = session_id.strip().upper()
     if key.isdigit():
         key = f"P{int(key):02d}"
@@ -234,7 +307,7 @@ def get_session(session_id: str) -> SessionConfig:
         key = f"P{int(key[1:]):02d}"
     elif key == "P3B":
         key = "P03B"
-    if key not in SESSIONS:
-        valid = ", ".join(sorted(SESSIONS.keys()))
-        raise KeyError(f"Sesi tidak dikenal: '{session_id}'. Pilihan valid: {valid}")
-    return SESSIONS[key]
+    if key not in sessions_map:
+        valid = ", ".join(sorted(sessions_map.keys()))
+        raise KeyError(f"Sesi tidak dikenal di kursus '{course}': '{session_id}'. Pilihan valid: {valid}")
+    return sessions_map[key]

@@ -26,9 +26,10 @@ LEGACY_HIGH_CODE_PATTERN = re.compile(r"\bP(?:0?9|1[0-3])\b")
 
 
 def load_presenter_explanations(session: SessionConfig) -> dict[int, list[str]]:
-    """Load `SLIDE_EXPLANATIONS` dict for either legacy P01 or modular P02+ sessions."""
+    """Load `SLIDE_EXPLANATIONS` dict for either legacy P01 or modular sessions."""
     candidates = [
         session.code_dir / "presenter_notes.py",
+        session.course_dir / "scripts" / "legacy_p01" / f"build_presenter_script_{session.id}.py",
         ROOT_DIR / "tools" / "legacy_p01" / f"build_presenter_script_{session.id}.py",
         ROOT_DIR / "tools" / f"build_presenter_script_{session.id}.py",
     ]
@@ -149,6 +150,14 @@ def validate_presenter_script(session: SessionConfig, html_slide_count: int) -> 
 
 
 def validate_notebooks(session: SessionConfig, execute: bool = True) -> dict:
+    if not session.has_notebooks:
+        # Non-notebook course (e.g. Web & AI workshop): check optional playbook PDF/MD if linked
+        sjson = json.loads(session.sessions_json_path.read_text(encoding="utf-8"))
+        entry = next((s for s in sjson.get("sessions", []) if s.get("id") == session.id), {})
+        pb = entry.get("links", {}).get("playbookPdf") or entry.get("links", {}).get("playbook")
+        if pb:
+            assert (ROOT_DIR / pb).exists(), f"Missing playbook file: {pb}"
+        return {"skipped_non_notebook_course": True, "playbook_verified": bool(pb)}
     import nbformat
 
     assert session.notebook_student_path.exists(), f"Missing Student Notebook: {session.notebook_student_path}"
@@ -191,7 +200,7 @@ def validate_notebooks(session: SessionConfig, execute: bool = True) -> dict:
                 "--output", str(tmp_sol_out),
                 str(session.notebook_solution_path.resolve()),
             ]
-            res = subprocess.run(cmd, cwd=str(ROOT_DIR), env=env, capture_output=True, text=True)
+            res = subprocess.run(cmd, cwd=str(session.course_dir), env=env, capture_output=True, text=True)
             assert res.returncode == 0, (
                 f"Eksekusi Notebook Solusi GAGAL (SMOKE_TEST=1):\n{res.stderr[-1500:]}"
             )
@@ -212,7 +221,7 @@ def validate_notebooks(session: SessionConfig, execute: bool = True) -> dict:
                     "--output", str(tmp_stu_out),
                     str(tmp_stu_in.resolve()),
                 ]
-                res_stu = subprocess.run(cmd_stu, cwd=str(ROOT_DIR), env=env, capture_output=True, text=True)
+                res_stu = subprocess.run(cmd_stu, cwd=str(session.course_dir), env=env, capture_output=True, text=True)
                 assert res_stu.returncode == 0, (
                     f"Eksekusi sel awal Notebook Peserta (sebelum # TODO pertama) GAGAL:\n{res_stu.stderr[-1500:]}"
                 )
@@ -231,18 +240,26 @@ def validate_notebooks(session: SessionConfig, execute: bool = True) -> dict:
 
 
 def validate_portal_sync(session: SessionConfig) -> dict:
-    sessions_json = json.loads((ROOT_DIR / "sessions.json").read_text(encoding="utf-8"))
+    courses_json_path = ROOT_DIR / "courses.json"
+    assert courses_json_path.exists(), "courses.json tidak ditemukan di root HaloTech"
+    courses_cfg = json.loads(courses_json_path.read_text(encoding="utf-8"))
+    course_entry = next((c for c in courses_cfg.get("courses", []) if c.get("slug") == session.course_slug), None)
+    assert course_entry is not None, f"Kursus '{session.course_slug}' belum terdaftar di courses.json"
+
+    assert session.sessions_json_path.exists(), f"Missing course sessions.json: {session.sessions_json_path}"
+    sessions_json = json.loads(session.sessions_json_path.read_text(encoding="utf-8"))
     entry = next((s for s in sessions_json.get("sessions", []) if s.get("id") == session.id), None)
-    assert entry is not None, f"{session.id} tidak ditemukan di sessions.json"
+    assert entry is not None, f"{session.id} tidak ditemukan di {session.sessions_json_path.relative_to(ROOT_DIR)}"
 
     status = entry.get("status")
     if status != "available":
         return {"portal_status": status, "registered": False}
 
     links = entry.get("links", {})
-    for key in ("slidesHtml", "slidesPdf", "slidesPptx", "notebook", "solution"):
+    req_keys = ("slidesHtml", "slidesPdf", "slidesPptx", "notebook", "solution") if session.has_notebooks else ("slidesHtml", "slidesPdf", "slidesPptx")
+    for key in req_keys:
         rel = links.get(key)
-        assert rel, f"sessions.json {session.id}.links.{key} kosong"
+        assert rel, f"{session.course_slug}/sessions.json {session.id}.links.{key} kosong"
         assert (ROOT_DIR / rel).exists(), f"Target path sessions.json tidak ada: {rel}"
 
     vercel_cfg = json.loads((ROOT_DIR / "vercel.json").read_text(encoding="utf-8"))
@@ -255,7 +272,7 @@ def validate_portal_sync(session: SessionConfig) -> dict:
     sw_text = (ROOT_DIR / "sw.js").read_text(encoding="utf-8")
     assert f"./{session.rel_html}" in sw_text, f"sw.js belum memasukkan ./{session.rel_html} ke PRECACHE_ASSETS"
 
-    return {"portal_status": "available", "registered": True}
+    return {"course": session.course_slug, "portal_status": "available", "registered": True}
 
 
 def validate_session(
