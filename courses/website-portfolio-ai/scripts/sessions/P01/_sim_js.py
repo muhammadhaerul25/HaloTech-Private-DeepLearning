@@ -43,7 +43,7 @@ function copyTextById(id, btn) {
 }
 
 // ============================================================================
-// SIM #1 (S07): LIVE TOGGLE HTML / CSS / JS
+// SIM #1 (S06): LIVE TOGGLE HTML / CSS / JS
 // ============================================================================
 let webMode = 'js';
 let webDark = false;
@@ -88,10 +88,10 @@ function renderWebMode(highlight) {
     pv.innerHTML = `
       <div style="font-family:'Times New Roman', serif; color:#000; text-align:left; line-height:1.45;">
         <h3 style="margin:0 0 6px 0; font-size:20px; font-weight:700; font-family:'Times New Roman', serif;">Nadia Putri</h3>
-        <p style="margin:0 0 8px 0; font-size:13.5px;">Data Analyst &amp; Workflow Automation Specialist. Membangun BI dashboard &amp; integrasi data lintas platform.</p>
+        <p style="margin:0 0 8px 0; font-size:13.5px;">Digital Product &amp; Analytics Enthusiast. Membangun solusi digital &amp; presentasi karya yang mudah dipahami.</p>
         <ul style="margin:0 0 10px 18px; padding:0; font-size:13px;">
-          <li>Project 1: E-Commerce BI &amp; Revenue Dashboard</li>
-          <li>Project 2: Automated OCR &amp; Data Pipeline</li>
+          <li>Project 1: Personal Website Portfolio (Static AI)</li>
+          <li>Project 2: Studi Kasus &amp; Interactive Dashboard</li>
         </ul>
         <button type="button" style="font-family:sans-serif; font-size:12px; padding:2px 8px; margin-right:6px;">Dark Mode</button>
         <button type="button" style="font-family:sans-serif; font-size:12px; padding:2px 8px;">Salin Email</button>
@@ -112,13 +112,13 @@ function renderWebMode(highlight) {
           <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#4285F4,#34A853); color:#FFF; font-family:var(--font-title); font-weight:700; display:grid; place-items:center; flex-shrink:0;">NP</div>
           <div>
             <div style="font-family:var(--font-title); font-size:16px; font-weight:700; color:#202124;">Nadia Putri</div>
-            <div style="font-size:12px; color:#1A73E8; font-weight:600;">Data Analyst &amp; Workflow Automation Specialist</div>
+            <div style="font-size:12px; color:#1A73E8; font-weight:600;">Digital Product &amp; Analytics Enthusiast</div>
           </div>
         </div>
-        <div style="font-size:12.2px; color:#3C4043; line-height:1.48;">Mengolah data SQL, Python, &amp; REST API menjadi dashboard KPI yang actionable.</div>
+        <div style="font-size:12.2px; color:#3C4043; line-height:1.48;">Menyajikan karya, studi kasus, dan proyek nyata secara rapi dan mudah diakses HR maupun klien.</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div style="background:#E8F0FE; border-radius:8px; padding:8px 10px; font-size:11px; color:#174EA6;"><strong>Project 1</strong><br/>BI &amp; Revenue Dashboard</div>
-          <div style="background:#E6F4EA; border-radius:8px; padding:8px 10px; font-size:11px; color:#137333;"><strong>Project 2</strong><br/>Automated OCR Pipeline</div>
+          <div style="background:#E8F0FE; border-radius:8px; padding:8px 10px; font-size:11px; color:#174EA6;"><strong>Project 1</strong><br/>Personal Website Portfolio</div>
+          <div style="background:#E6F4EA; border-radius:8px; padding:8px 10px; font-size:11px; color:#137333;"><strong>Project 2</strong><br/>Studi Kasus &amp; Dashboard</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center;">
           <button type="button" style="background:#E8EAED; color:#5F6368; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:not-allowed;">&#9790; Dark Mode (Off)</button>
@@ -151,15 +151,15 @@ function renderWebMode(highlight) {
             <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#4285F4,#34A853); color:#FFF; font-family:var(--font-title); font-weight:700; display:grid; place-items:center; flex-shrink:0;">NP</div>
             <div>
               <div style="font-family:var(--font-title); font-size:16px; font-weight:700; color:${txtMain};">Nadia Putri</div>
-              <div style="font-size:12px; color:${webDark ? '#8AB4F8' : '#1A73E8'}; font-weight:600;">Data Analyst &amp; Workflow Automation Specialist</div>
+              <div style="font-size:12px; color:${webDark ? '#8AB4F8' : '#1A73E8'}; font-weight:600;">Digital Product &amp; Analytics Enthusiast</div>
             </div>
           </div>
           <span style="font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px; background:${webDark ? '#3C4043' : '#E6F4EA'}; color:${webDark ? '#81C995' : '#137333'};">${webDark ? 'Dark Mode On' : 'Light Mode On'}</span>
         </div>
-        <div style="font-size:12.2px; color:${txtSub}; line-height:1.48;">Mengolah data SQL, Python, &amp; REST API menjadi dashboard KPI yang actionable.</div>
+        <div style="font-size:12.2px; color:${txtSub}; line-height:1.48;">Menyajikan karya, studi kasus, dan proyek nyata secara rapi dan mudah diakses HR maupun klien.</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div style="background:${p1Bg}; border-radius:8px; padding:8px 10px; font-size:11px; color:${p1Col};"><strong>Project 1</strong><br/>BI &amp; Revenue Dashboard</div>
-          <div style="background:${p2Bg}; border-radius:8px; padding:8px 10px; font-size:11px; color:${p2Col};"><strong>Project 2</strong><br/>Automated OCR Pipeline</div>
+          <div style="background:${p1Bg}; border-radius:8px; padding:8px 10px; font-size:11px; color:${p1Col};"><strong>Project 1</strong><br/>Personal Website Portfolio</div>
+          <div style="background:${p2Bg}; border-radius:8px; padding:8px 10px; font-size:11px; color:${p2Col};"><strong>Project 2</strong><br/>Studi Kasus &amp; Dashboard</div>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button type="button" onclick="togglePreviewDark()" style="background:${webDark ? '#FBBC04' : '#202124'}; color:${webDark ? '#202124' : '#FFFFFF'}; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:pointer;">${webDark ? '&#9728; Light Mode' : '&#9790; Try Dark Mode'}</button>
@@ -184,39 +184,44 @@ const SEC_DATA = [
     why: '<strong>Kenapa penting:</strong> Bagian pertama yang dilihat HR dalam 6 detik awal. Jika kurang jelas, mereka langsung tutup tab.',
     doTxt: '<strong>Wajib ada:</strong> Nama lengkap, peran/target karier, tagline singkat, foto/initial avatar, &amp; tombol <em>View Projects</em>.',
     avoid: '<strong>Hindari:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my website"</em>.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat Hero 1 layar penuh berisi nama, target karier, tagline 1 kalimat, tombol View Projects, &amp; ikon LinkedIn/Email."</em>',
     ex: '<strong>Contoh (<code>muhammadhaerul.tech</code>):</strong> <em>"AI Full-Stack Specialist — I build, research and teach AI solutions"</em> + <code>View my work</code>!',
   },
   {
     title: '2. About / Profile Summary',
     pill: 'Section 2 / 6 · Singkat & Padat',
-    why: '<strong>Kenapa penting:</strong> Memberi gambaran singkat latar belakang pendidikan, spesialisasi, dan tujuan kariermu.',
-    doTxt: '<strong>Wajib ada:</strong> 3–4 kalimat padat: keahlian inti, pengalaman utama, dan peluang yang sedang dicari.',
+    why: '<strong>Kenapa penting:</strong> Memberi gambaran singkat latar belakang, spesialisasi, dan peluang karier yang kamu tuju.',
+    doTxt: '<strong>Wajib ada:</strong> 3–4 kalimat padat: keahlian inti, pengalaman utama, dan peran yang sedang dicari.',
     avoid: '<strong>Hindari:</strong> Cerita panjang dari SD sampai sekarang atau menempel seluruh teks CV mentah.',
-    ex: '<strong>Contoh:</strong> <em>"Data Analyst &amp; Automation Specialist — mengolah SQL, Python &amp; API menjadi dashboard KPI bisnis."</em>',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Ringkas biodata saya menjadi 3 kalimat profesional yang ramah dibaca recruiter di seksi About."</em>',
+    ex: '<strong>Contoh:</strong> <em>"Lulusan/profesional di bidang [bidangmu] yang fokus membangun solusi praktis &amp; kolaborasi proyek nyata."</em>',
   },
   {
     title: '3. Core Skills & Tools',
     pill: 'Section 3 / 6 · Per Kategori',
     why: '<strong>Kenapa penting:</strong> HR melakukan scan cepat kata kunci tools yang cocok dengan lowongan.',
-    doTxt: '<strong>Wajib ada:</strong> Dikelompokkan rapi per kategori (Data, Tools, Bahasa) dalam bentuk kartu/badge bersih.',
-    avoid: '<strong>Hindari:</strong> Bar persentase subjektif seperti <em>"SQL 95%"</em> atau <em>"Python 82%"</em> tanpa tolok ukur!',
+    doTxt: '<strong>Wajib ada:</strong> Dikelompokkan rapi per kategori (Keahlian Inti, Tools, Bahasa) dalam bentuk kartu/badge bersih.',
+    avoid: '<strong>Hindari:</strong> Bar persentase subjektif seperti <em>"Excel 95%"</em> atau <em>"Figma 82%"</em> tanpa tolok ukur!',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Kelompokkan skill saya ke 3 kartu kategori bersih (tanpa progress bar persentase)."</em>',
     ex: '<strong>Contoh (<code>muhammadhaerul.tech</code>):</strong> Kartu kategori bertopi warna + tab filter tanpa persen palsu!',
   },
   {
     title: '4. Featured Projects (★ Bukti Utama)',
     pill: 'Section 4 / 6 · Paling Berdampak',
     why: '<strong>Kenapa penting:</strong> Bukti paling kuat bahwa kamu benar-benar bisa mengeksekusi solusi, bukan cuma teori.',
-    doTxt: '<strong>Wajib ada:</strong> Min. 2–3 proyek terbaik: Masalah &rarr; Solusi &rarr; Tools &rarr; Hasil nyata &rarr; Link demo/repo.',
+    doTxt: '<strong>Wajib ada:</strong> Min. 2–3 proyek terbaik: Masalah &rarr; Solusi &rarr; Tools &rarr; Hasil nyata &rarr; Link demo/preview.',
     avoid: '<strong>Hindari:</strong> Mengarang angka palsu atau membocorkan data rahasia klien/perusahaan.',
-    ex: '<strong>Contoh:</strong> <em>"Automated OCR Pipeline (n8n, JS, PostgreSQL, LLM) — menstandarkan input dokumen otomatis."</em>',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Tampilkan 3 kartu proyek saya dalam format Problem–Action–Result lengkap dengan badge tools &amp; tombol Demo."</em>',
+    ex: '<strong>Contoh:</strong> <em>"Personal Website Portfolio (HTML/CSS/JS + Vercel) — live HTTPS 24 jam &amp; mulus di layar HP 375px."</em>',
   },
   {
     title: '5. Experience, Education & Certifications',
     pill: 'Section 5 / 6 · Kredibilitas',
-    why: '<strong>Kenapa penting:</strong> Menunjukkan rekam jejak nyata dari kantor, magang, organisasi kampus, maupun sertifikasi.',
+    why: '<strong>Kenapa penting:</strong> Menunjukkan rekam jejak nyata dari kerja, magang, organisasi kampus, maupun sertifikasi.',
     doTxt: '<strong>Wajib ada:</strong> Peran, organisasi/perusahaan, periode, tanggung jawab utama, dan pencapaian terverifikasi.',
     avoid: '<strong>Hindari:</strong> Memajang 20 gambar sertifikat webinar sekaligus yang bikin halaman lambat.',
-    ex: '<strong>Contoh:</strong> <em>"Senior Data Analyst (BI &amp; Automation) · S1 Geofisika UI · Verified Certifications."</em>',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Susun pengalaman, pendidikan, &amp; sertifikasi saya dalam timeline vertikal ringkas (terbaru di atas)."</em>',
+    ex: '<strong>Contoh:</strong> <em>"Magang / Organisasi / Proyek Kampus (Periode) · Pendidikan Terakhir · Sertifikasi Relevan."</em>',
   },
   {
     title: '6. Contact & Closing CTA',
@@ -224,6 +229,7 @@ const SEC_DATA = [
     why: '<strong>Kenapa penting:</strong> Memudahkan HR/klien menghubungimu dalam 1 klik begitu mereka tertarik.',
     doTxt: '<strong>Wajib ada:</strong> Ajakan ramah (<em>Let\'s talk</em>), tombol <strong>Salin Email</strong>, LinkedIn, GitHub, &amp; footer ringkas.',
     avoid: '<strong>Hindari:</strong> Alamat rumah lengkap, NIK/KTM, password, atau nomor pribadi yang rawan spam.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat seksi Contact bersih dengan tombol Salin Email otomatis + link LinkedIn &amp; GitHub (tanpa form server)."</em>',
     ex: '<strong>Contoh:</strong> <em>"Open for collaboration &amp; opportunities — klik Salin Email atau connect via LinkedIn!"</em>',
   },
 ];
@@ -240,6 +246,8 @@ function setSecIdx(i) {
   document.getElementById('sec-why').innerHTML = s.why;
   document.getElementById('sec-do').innerHTML = s.doTxt;
   document.getElementById('sec-avoid').innerHTML = s.avoid;
+  const pr = document.getElementById('sec-prompt');
+  if (pr) pr.innerHTML = s.prompt || '';
   document.getElementById('sec-example').innerHTML = s.ex;
   for (let k = 0; k < 6; k++) {
     const b = document.getElementById('wf-' + k);

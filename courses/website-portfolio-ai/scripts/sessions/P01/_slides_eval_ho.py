@@ -263,7 +263,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Cek File</span><span>Pastikan hanya <strong>HTML + CSS + JS</strong> (0 <code>package.json</code>, 0 React/Tailwind/npm!).</span></li>'
                 '<li><span class="ho-sub-tag">Preview</span><span>Klik-ganda <code>index.html</code> di browser &mdash; pastikan semua data aslimu muncul &amp; 0 <em>Lorem Ipsum</em>!</span></li>'
             ),
-            "theory": "Sesuai Bagian 1–2 (Slide 06 &amp; 15): Arsitektur Web &amp; Phase 4 Static Build",
+            "theory": "Sesuai Bagian 1–2 (Slide 07 &amp; 15): Arsitektur Web &amp; Phase 4 Static Build",
             "check": "File <code>index.html</code>, <code>style.css</code>, <code>script.js</code> terbentuk &middot; Website v1 terbuka normal di browser.",
             "callout": "<strong>Aha Moment:</strong> Dalam hitungan menit, website portfolio dengan desain pilihanmu &amp; konten aslimu sudah berdiri!",
             "code": (

@@ -24,18 +24,18 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "Transisi: Sekarang masuk Bagian 1 — bagaimana cara kerja website dan apa saja isi portfolio yang menarik HR?",
     ],
     5: [
-        "Tujuan Slide (2.0 menit): Mengenalkan fungsi 3 komponen inti website (HTML, CSS, JavaScript) tanpa perlu menghafal sintaks kodenya.",
-        "Naskah Pengajar: Tunjuk 3 diagram UI di bawah kartu: HTML = struktur & isi teks, CSS = warna, font, & layout HP, JavaScript = reaksi saat tombol diklik. Tekankan bahwa 3 file ini saja sudah cukup tanpa software rumit!",
-        "Transisi: Bagaimana 3 file dan folder foto kita bekerja sampai tampil di internet? Ini gambaran arsitektur ringkasnya.",
+        "Tujuan Slide (2.0 menit): Mengenalkan fungsi 3 komponen inti website (HTML, CSS, JavaScript) tanpa perlu menghafal sintaks kodenya, lengkap dengan contoh perintah praktis ke AI.",
+        "Naskah Pengajar: Tunjuk 3 diagram UI dan kotak 'Contoh ke AI' di tiap kartu: HTML = struktur & isi teks, CSS = warna, font, & layout HP, JavaScript = reaksi saat tombol diklik. Tekankan bahwa 3 file ini saja sudah cukup tanpa software rumit!",
+        "Transisi: Biar langsung kebayang bedanya HTML, CSS, dan JS, yuk langsung mainkan demo interaktif pertama!",
     ],
     6: [
-        "Tujuan Slide (2.5 menit): Menjelaskan Arsitektur Web Portfolio secara sederhana dalam 4 kotak besar dari kiri ke kanan (File di Laptop -> Browser -> GitHub -> Vercel Live).",
-        "Naskah Pengajar: Telusuri 4 kotak dengan tenang: (1) 4 elemen di laptop, (2) langsung dibuka di Chrome/Safari otomatis rapi di Laptop & HP tanpa server rumit, (3) disimpan gratis di GitHub, (4) otomatis online via HTTPS di Vercel!",
-        "Transisi: Biar langsung kebayang bedanya HTML, CSS, dan JS, mari mainkan demo interaktif pertama!",
+        "Tujuan Slide (2.5 menit): Demo Interaktif #1 — Live Toggle HTML / CSS / JavaScript langsung setelah pengenalan 3 file.",
+        "Naskah Pengajar: Klik berurutan HTML Only (polos hitam-putih), +CSS (rapi modern), lalu +JS Full — klik langsung Try Dark Mode dan Salin Email agar audiens melihat interaksi nyata!",
+        "Transisi: Nah, begitu 3 file ini jadi di laptopmu, bagaimana perjalanannya sampai bisa dibuka HR di internet?",
     ],
     7: [
-        "Tujuan Slide (2.5 menit): Demo Interaktif #1 — Live Toggle HTML / CSS / JavaScript.",
-        "Naskah Pengajar: Klik berurutan HTML Only (polos hitam-putih), +CSS (rapi modern), lalu +JS Full — klik langsung Try Dark Mode dan Salin Email agar audiens melihat interaksi nyata!",
+        "Tujuan Slide (2.5 menit): Menjelaskan Arsitektur Web Portfolio secara sederhana dalam 4 kotak besar dari kiri ke kanan (File di Laptop -> Browser -> GitHub -> Vercel Live).",
+        "Naskah Pengajar: Telusuri 4 kotak dengan tenang: (1) 4 elemen di laptop, (2) langsung dibuka di Chrome/Safari otomatis rapi di Laptop & HP tanpa server rumit, (3) disimpan gratis di GitHub dibantu AI Agent, (4) otomatis online via HTTPS di Vercel!",
         "Transisi: Cara kerja teknisnya sudah jelas — sekarang sisi isinya: apa yang dilihat HR dalam 6 detik pertama?",
     ],
     8: [

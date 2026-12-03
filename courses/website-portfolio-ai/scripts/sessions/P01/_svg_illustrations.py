@@ -78,7 +78,7 @@ SVG_S06_HTML = """
   <rect x="14" y="36" width="252" height="32" rx="5" fill="#F8FAFF" stroke="#4285F4" stroke-dasharray="3 2"/>
   <circle cx="34" cy="52" r="10" fill="#D2E3FC" stroke="#4285F4"/>
   <text x="52" y="49" font-family="Roboto Mono, monospace" font-size="8.6" font-weight="700" fill="#1A73E8">&lt;h1&gt; Nama &amp; Profesi</text>
-  <text x="52" y="61" font-family="Roboto Mono, monospace" font-size="8" fill="#5F6368">&lt;p&gt; Bio Singkat + Tombol CTA</text>
+  <text x="52" y="61" font-family="Roboto Mono, monospace" font-size="8" fill="#5F6368">&lt;p&gt; Bio Singkat + Tombol Proyek</text>
   <rect x="14" y="73" width="122" height="22" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
   <text x="75" y="87" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#174EA6">Proyek 1</text>
   <rect x="144" y="73" width="122" height="22" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
@@ -203,8 +203,8 @@ SVG_ARCH_WEB_SIMPLE = """
   <text x="674" y="128" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.5" fill="#5F6368">&amp; riwayat update</text>
 
   <rect x="588" y="164" width="172" height="78" rx="10" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.4"/>
-  <text x="674" y="190" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="11" font-weight="700" fill="#1A73E8">git push</text>
-  <text x="674" y="211" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.4" fill="#3C4043">Kirim perubahan baru</text>
+  <text x="674" y="190" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Upload / Push</text>
+  <text x="674" y="210" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.4" fill="#3C4043">Dibantu AI Agent</text>
   <text x="674" y="227" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.4" fill="#137333" font-weight="700">100% Gratis</text>
 
   <!-- ARROW 3->4 -->

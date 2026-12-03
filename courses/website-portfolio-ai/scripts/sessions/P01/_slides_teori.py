@@ -242,7 +242,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S05 · BAGIAN 1 — 3 KOMPONEN INTI WEBSITE: HTML, CSS, JS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 1 — 3 Komponen Inti Website (HTML, CSS, JavaScript)" data-notes="Alokasi waktu: 2.0 menit. Masuk Bagian 1 (Cara Kerja Web & Isi Portfolio): kenalkan fungsi 3 file utama tanpa perlu hafal kode, agar peserta tahu bagian mana yang harus diminta AI ubah.">
+    <section class="slide" data-title="Bagian 1 — 3 Komponen Inti Website (HTML, CSS, JavaScript)" data-notes="Alokasi waktu: 2.0 menit. Masuk Bagian 1 (Cara Kerja Web & Isi Portfolio): kenalkan fungsi 3 file utama tanpa perlu hafal kode, plus contoh perintah ke AI untuk tiap file.">
       <div class="kicker">BAGIAN 1 &middot; CARA KERJA WEB &amp; ISI PORTFOLIO</div>
       <h2>3 Komponen Inti Website: <span class="hl-blue">HTML</span>, <span class="hl-red">CSS</span>, &amp; <span class="hl-yellow">JavaScript</span></h2>
       <p class="subtitle">Kamu nggak perlu hafal kodenya &mdash; cukup tahu tugas 3 file ini supaya tahu file mana yang perlu diperbaiki AI.</p>
@@ -252,12 +252,13 @@ def build_teori_slides(footer: str) -> list[str]:
           <div>
             <span class="pill blue">1. HTML (index.html)</span>
             <div class="card-title" style="margin-top:6px;">Struktur &amp; Isi Halaman</div>
-            <div class="card-body" style="font-size:12px; margin-top:4px;">
+            <div class="card-body" style="font-size:11.8px; margin-top:4px;">
               <ul>
                 <li>Menyusun <strong>apa yang tampil</strong>: nama, bio, daftar proyek, foto, &amp; link.</li>
-                <li><strong>Minta AI edit file ini</strong> saat ingin menambah/mengubah teks atau seksi.</li>
+                <li><strong>Edit file ini</strong> saat ingin menambah atau mengubah teks dan seksi.</li>
               </ul>
             </div>
+            <div class="mini-box" style="margin-top:7px; padding:6px 9px; font-size:10.8px; background:#FFFFFF; border-color:#C6DAFC;"><strong style="color:#174EA6;">Contoh ke AI:</strong> &ldquo;Tambahkan seksi Sertifikasi di <code>index.html</code>.&rdquo;</div>
           </div>
           {SVG_S06_HTML}
         </div>
@@ -266,12 +267,13 @@ def build_teori_slides(footer: str) -> list[str]:
           <div>
             <span class="pill red">2. CSS (style.css)</span>
             <div class="card-title" style="margin-top:6px;">Tampilan &amp; Layout HP</div>
-            <div class="card-body" style="font-size:12px; margin-top:4px;">
+            <div class="card-body" style="font-size:11.8px; margin-top:4px;">
               <ul>
-                <li>Mengatur <strong>tampilan visual</strong>: warna, font, jarak kartu, &amp; tampilan HP.</li>
-                <li><strong>Minta AI edit file ini</strong> saat warna pudar, rapat, atau layout HP berantakan.</li>
+                <li>Mengatur <strong>tampilan visual</strong>: warna, font, jarak kartu, &amp; layout HP.</li>
+                <li><strong>Edit file ini</strong> saat warna pudar, rapat, atau tampilan HP berantakan.</li>
               </ul>
             </div>
+            <div class="mini-box" style="margin-top:7px; padding:6px 9px; font-size:10.8px; background:#FFFFFF; border-color:#F6AEA9;"><strong style="color:#C5221F;">Contoh ke AI:</strong> &ldquo;Ganti warna utama jadi biru tua di <code>style.css</code>.&rdquo;</div>
           </div>
           {SVG_S06_CSS}
         </div>
@@ -280,17 +282,18 @@ def build_teori_slides(footer: str) -> list[str]:
           <div>
             <span class="pill yellow">3. JavaScript (script.js)</span>
             <div class="card-title" style="margin-top:6px;">Interaksi Saat Diklik</div>
-            <div class="card-body" style="font-size:12px; margin-top:4px;">
+            <div class="card-body" style="font-size:11.8px; margin-top:4px;">
               <ul>
                 <li>Menjalankan <strong>aksi tombol</strong>: Dark Mode, Salin Email, &amp; filter proyek.</li>
-                <li><strong>Minta AI edit file ini</strong> saat ingin tombol bereaksi atau memunculkan notif.</li>
+                <li><strong>Edit file ini</strong> saat ingin tombol bereaksi atau memunculkan notif.</li>
               </ul>
             </div>
+            <div class="mini-box" style="margin-top:7px; padding:6px 9px; font-size:10.8px; background:#FFFFFF; border-color:#FDE293;"><strong style="color:#B06000;">Contoh ke AI:</strong> &ldquo;Tambah tombol Dark Mode di <code>script.js</code>.&rdquo;</div>
           </div>
           {SVG_S06_JS}
         </div>
       </div>
-      <div class="callout green" style="margin-top:11px;">
+      <div class="callout green" style="margin-top:10px;">
         <strong>Kenapa Cukup 3 File Static Ini?</strong> Ringan, bisa langsung dibuka di browser laptop, 0 error install software tambahan, &amp; 100% gratis di-online-kan!
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
@@ -298,50 +301,37 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S06 · ★ ARSITEKTUR WEB PORTFOLIO (VERSI RINGKAS & JELAS · 2.5m)
+    # S06 · SIM #1 LIVE TOGGLE HTML / CSS / JS (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 1 — Arsitektur Web Portfolio (Laptop ke Internet Live)" data-notes="Alokasi waktu: 2.5 menit. Jelaskan arsitektur website statis secara ringkas dari kiri ke kanan dalam 4 kotak besar: File di Laptop -> Langsung Dibuka Browser -> Simpan di GitHub -> Online Gratis di Vercel.">
-      <div class="kicker">BAGIAN 1 &middot; ARSITEKTUR WEB PORTFOLIO (RINGKAS)</div>
-      <h2>Arsitektur Web Portfolio: <span class="hl-blue">File Laptop</span> &rarr; <span class="hl-green">Live di Internet</span></h2>
-      <p class="subtitle">Cukup pahami 4 langkah sederhana ini &mdash; <strong>tanpa server rumit, tanpa database, &amp; tanpa biaya bulanan!</strong></p>
-
-      <div class="card surface" style="padding:14px 16px; flex:1; min-height:0; justify-content:center; background:#FFFFFF;">
-        {SVG_ARCH_WEB_SIMPLE}
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px;">
-        <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:8px 11px;"><strong>1. Terpisah Rapi:</strong> Isi (HTML), Gaya (CSS), &amp; Aksi (JS) dipisah agar mudah direvisi AI.</div>
-        <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.6px; padding:8px 11px;"><strong>2. Tanpa Server Rumit:</strong> Cukup klik-ganda <code>index.html</code> untuk langsung cek di laptop.</div>
-        <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.6px; padding:8px 11px;"><strong>3. Update Otomatis:</strong> Upload proyek baru ke GitHub &rarr; Vercel otomatis perbarui link live!</div>
-      </div>
-      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
-    </section>
-""")
-
-    # =========================================================================
-    # S07 · SIM #1 LIVE TOGGLE HTML / CSS / JS (2.5m)
-    # =========================================================================
-    slides.append(f"""
-    <section class="slide" id="sim-web-slide" data-title="Bagian 1 — Demo #1: Live Toggle HTML / CSS / JavaScript" data-notes="Alokasi waktu: 2.5 menit. Demo interaktif #1: klik HTML Only -> +CSS -> +JS Full, lalu klik langsung tombol Try Dark Mode &amp; Salin Email di kanan agar peserta merasakan perbedaannya.">
+    <section class="slide" id="sim-web-slide" data-title="Bagian 1 — Demo #1: Live Toggle HTML / CSS / JavaScript" data-notes="Alokasi waktu: 2.5 menit. Demo interaktif #1 langsung setelah pengenalan HTML/CSS/JS: klik HTML Only -> +CSS -> +JS Full, lalu klik langsung tombol Try Dark Mode &amp; Salin Email di kanan agar peserta merasakan perbedaannya.">
       <div class="kicker">BAGIAN 1 &middot; DEMO INTERAKTIF #1</div>
       <h2>Lihat Bedanya: <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:8px;">
-          <div class="card surface sync-card" id="sc-w-html" onclick="setWebMode('html')" style="padding:10px 13px; gap:3px; cursor:pointer;">
+          <div class="card surface sync-card" id="sc-w-html" onclick="setWebMode('html')" style="padding:12px 14px; gap:5px; cursor:pointer; justify-content:center;">
             <div class="card-top-bar bar-blue"></div>
-            <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#1A73E8;">1. HTML Only (Isi Mentah)</div>
-            <div style="font-size:11.4px; color:#3C4043;">Semua teks &amp; tombol ada, tapi tampil hitam-putih polos tanpa layout.</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#1A73E8;">1. HTML Only (Isi Mentah)</div>
+              <span style="font-family:var(--font-code); font-size:9.8px; font-weight:700; color:#174EA6; background:#E8F0FE; padding:1.5px 7px; border-radius:6px;">index.html</span>
+            </div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.4;">Semua teks &amp; tombol sudah ada, tapi masih hitam-putih polos tanpa layout.</div>
           </div>
-          <div class="card surface sync-card" id="sc-w-css" onclick="setWebMode('css')" style="padding:10px 13px; gap:3px; cursor:pointer;">
+          <div class="card surface sync-card" id="sc-w-css" onclick="setWebMode('css')" style="padding:12px 14px; gap:5px; cursor:pointer; justify-content:center;">
             <div class="card-top-bar bar-red"></div>
-            <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#C5221F;">2. HTML + CSS (Tampilan Rapi)</div>
-            <div style="font-size:11.4px; color:#3C4043;">Langsung berubah jadi kartu modern dengan font, warna, &amp; spasi lega!</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#C5221F;">2. HTML + CSS (Tampilan Rapi)</div>
+              <span style="font-family:var(--font-code); font-size:9.8px; font-weight:700; color:#C5221F; background:#FCE8E6; padding:1.5px 7px; border-radius:6px;">+ style.css</span>
+            </div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.4;">Langsung berubah jadi kartu modern dengan font, warna, &amp; spasi lega!</div>
           </div>
-          <div class="card surface sync-card" id="sc-w-js" onclick="setWebMode('js')" style="padding:10px 13px; gap:3px; cursor:pointer;">
+          <div class="card surface sync-card" id="sc-w-js" onclick="setWebMode('js')" style="padding:12px 14px; gap:5px; cursor:pointer; justify-content:center;">
             <div class="card-top-bar bar-green"></div>
-            <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333;">3. HTML + CSS + JS (Interaktif!)</div>
-            <div style="font-size:11.4px; color:#3C4043;">Klik <strong>Dark Mode</strong> dan <strong>Salin Email</strong> di kanan &mdash; langsung bereaksi!</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333;">3. HTML + CSS + JS (Interaktif!)</div>
+              <span style="font-family:var(--font-code); font-size:9.8px; font-weight:700; color:#137333; background:#E6F4EA; padding:1.5px 7px; border-radius:6px;">+ script.js</span>
+            </div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.4;">Klik <strong>Dark Mode</strong> dan <strong>Salin Email</strong> di kanan &mdash; langsung bereaksi!</div>
           </div>
           <div class="sim-bar">
             <button type="button" class="btn-ui outline" id="wb-btn-html" onclick="setWebMode('html')" style="padding:5px 10px; font-size:11px;">HTML Only</button>
@@ -363,6 +353,28 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
+    # S07 · ★ ARSITEKTUR WEB PORTFOLIO (VERSI RINGKAS & JELAS · 2.5m)
+    # =========================================================================
+    slides.append(f"""
+    <section class="slide" data-title="Bagian 1 — Arsitektur Web Portfolio (Laptop ke Internet Live)" data-notes="Alokasi waktu: 2.5 menit. Setelah peserta melihat langsung cara kerja HTML/CSS/JS, jelaskan arsitektur website statis secara ringkas dari kiri ke kanan dalam 4 kotak besar: File di Laptop -> Langsung Dibuka Browser -> Simpan di GitHub -> Online Gratis di Vercel.">
+      <div class="kicker">BAGIAN 1 &middot; ARSITEKTUR WEB PORTFOLIO (RINGKAS)</div>
+      <h2>Arsitektur Web Portfolio: <span class="hl-blue">File Laptop</span> &rarr; <span class="hl-green">Live di Internet</span></h2>
+      <p class="subtitle">Begitu 3 file tadi jadi, begini alur perjalanannya &mdash; <strong>tanpa server rumit, tanpa database, &amp; tanpa biaya bulanan!</strong></p>
+
+      <div class="card surface" style="padding:14px 16px; flex:1; min-height:0; justify-content:center; background:#FFFFFF;">
+        {SVG_ARCH_WEB_SIMPLE}
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px;">
+        <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:8px 11px;"><strong>1. Terpisah Rapi:</strong> Isi (HTML), Gaya (CSS), &amp; Aksi (JS) dipisah agar mudah direvisi AI.</div>
+        <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.6px; padding:8px 11px;"><strong>2. Tanpa Server Rumit:</strong> Cukup klik-ganda <code>index.html</code> untuk langsung cek di laptop.</div>
+        <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.6px; padding:8px 11px;"><strong>3. Update Otomatis:</strong> Upload proyek baru ke GitHub &rarr; Vercel otomatis perbarui link live!</div>
+      </div>
+      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
+    </section>
+""")
+
+    # =========================================================================
     # S08 · THE 6-SECOND RULE (muhammadhaerul.tech) (2.0m)
     # =========================================================================
     slides.append(f"""
@@ -376,22 +388,27 @@ def build_teori_slides(footer: str) -> list[str]:
             <span style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#1A73E8;">Contoh Nyata: <code>muhammadhaerul.tech</code></span>
             <span class="pill green" style="font-size:9.5px; padding:2px 8px;">4/4 Kriteria Pass</span>
           </div>
-          <div style="border:1.5px solid #4285F4; border-radius:11px; overflow:hidden; background:#FFF;">
-            <img src="assets/P01/ref_haerul_hero.png" alt="Contoh Hero Section muhammadhaerul.tech" style="width:100%; height:228px; object-fit:cover; object-position:top center; display:block;" />
+          <div style="border:1.5px solid #4285F4; border-radius:11px; overflow:hidden; background:#FFF; height:274px;">
+            <img src="assets/P01/ref_haerul_hero.png" alt="Contoh Hero Section muhammadhaerul.tech" style="width:calc(100% + 14px); max-width:none; height:100%; object-fit:cover; object-position:left top; display:block;" />
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:11.2px;">
             <div class="mini-box" style="padding:6px 9px; background:#E8F0FE; border-color:#C6DAFC;"><strong>Peran Jelas:</strong> Langsung tertulis profesi + 1 kalimat keahlian inti.</div>
             <div class="mini-box" style="padding:6px 9px; background:#E6F4EA; border-color:#A8DAB5;"><strong>Tombol &amp; Bukti:</strong> <code>View my work</code>, link sosial, &amp; angka fakta asli.</div>
           </div>
         </div>
-        <div class="card tint-green" style="padding:14px 16px; justify-content:center; gap:10px;">
+        <div class="card tint-green" style="padding:14px 16px; justify-content:space-between; gap:9px;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green">4 ELEMEN WAJIB UNTUK PEMULA</span>
-          <div style="display:flex; flex-direction:column; gap:9px;">
-            <div class="mini-box"><strong>1. Peran Spesifik:</strong> Belum kerja? Tulis target kariermu (mis. <em>Junior Data Analyst</em>).</div>
-            <div class="mini-box"><strong>2. Tagline Kuat:</strong> Hindari <em>&ldquo;Selamat datang di web saya&rdquo;</em> &mdash; tulis value yang kamu bawa!</div>
-            <div class="mini-box"><strong>3. Bukti Jujur:</strong> Pakai fakta asli saja (<strong>jangan mengarang angka</strong>!).</div>
-            <div class="mini-box"><strong>4. Tombol Aksi (CTA):</strong> <code>View Projects</code> + link LinkedIn/GitHub/Email 1-klik.</div>
+          <div>
+            <span class="pill green">4 ELEMEN WAJIB UNTUK PEMULA</span>
+            <div style="display:flex; flex-direction:column; gap:8.5px; margin-top:10px;">
+              <div class="mini-box"><strong>1. Peran Spesifik:</strong> Belum kerja? Tulis target kariermu (mis. <em>Junior Data Analyst</em>).</div>
+              <div class="mini-box"><strong>2. Tagline Kuat:</strong> Hindari <em>&ldquo;Selamat datang di web saya&rdquo;</em> &mdash; tulis value yang kamu bawa!</div>
+              <div class="mini-box"><strong>3. Bukti Jujur:</strong> Pakai fakta asli saja (<strong>jangan mengarang angka</strong>!).</div>
+              <div class="mini-box"><strong>4. Tombol Aksi (CTA):</strong> <code>View Projects</code> + link LinkedIn/GitHub/Email 1-klik.</div>
+            </div>
+          </div>
+          <div class="callout green" style="font-size:11.3px; padding:7.5px 10.5px; margin-top:0;">
+            <strong>Tes 6 Detik:</strong> Tunjukkan layar pembukamu ke teman selama 6 detik &mdash; langsung paham bidangmu?
           </div>
         </div>
       </div>
@@ -403,34 +420,35 @@ def build_teori_slides(footer: str) -> list[str]:
     # S09 · SIM #2 BREAKDOWN 6 ESSENTIAL SECTIONS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-sec-slide" data-title="Bagian 1 — Demo #2: 6 Seksi Penting Portfolio" data-notes="Alokasi waktu: 2.0 menit. Demo #2: klik cepat 6 seksi penting di 1 halaman portfolio (Hero, About, Skills, Projects, Experience, Contact) agar peserta tahu isi apa saja yang perlu disiapkan.">
+    <section class="slide" id="sim-sec-slide" data-title="Bagian 1 — Demo #2: 6 Seksi Penting Portfolio" data-notes="Alokasi waktu: 2.0 menit. Demo #2: klik cepat 6 seksi penting di 1 halaman portfolio (Hero, About, Skills, Projects, Experience, Contact) lengkap dengan contoh prompt ke AI untuk tiap seksi.">
       <div class="kicker">BAGIAN 1 &middot; DEMO INTERAKTIF #2</div>
       <h2><span class="hl-blue">6 Seksi Penting</span> dalam 1 Halaman Portfolio</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
-        <div class="card surface" style="padding:11px 13px; gap:6px; justify-content:space-between;">
+        <div class="card surface" style="padding:13px 14px; gap:10px; justify-content:space-between;">
           <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#5F6368;">KLIK SEKSI UNTUK MELIHAT ISINYA:</div>
-          <div style="display:flex; flex-direction:column; gap:6px; flex:1;" id="sec-wireframe">
-            <button type="button" class="wf-btn active" id="wf-0" onclick="setSecIdx(0)"><span>1. Hero Section</span><span class="wf-tag">6 detik awal</span></button>
-            <button type="button" class="wf-btn" id="wf-1" onclick="setSecIdx(1)"><span>2. About / Profile</span><span class="wf-tag">Max 3 kalimat</span></button>
-            <button type="button" class="wf-btn" id="wf-2" onclick="setSecIdx(2)"><span>3. Core Skills</span><span class="wf-tag">Per kategori</span></button>
-            <button type="button" class="wf-btn" id="wf-3" onclick="setSecIdx(3)"><span>4. Featured Projects</span><span class="wf-tag">Bukti utama ★</span></button>
-            <button type="button" class="wf-btn" id="wf-4" onclick="setSecIdx(4)"><span>5. Experience &amp; Certs</span><span class="wf-tag">Kredibilitas</span></button>
-            <button type="button" class="wf-btn" id="wf-5" onclick="setSecIdx(5)"><span>6. Contact &amp; CTA</span><span class="wf-tag">1-klik kontak</span></button>
+          <div style="display:flex; flex-direction:column; justify-content:space-between; gap:7px; flex:1;" id="sec-wireframe">
+            <button type="button" class="wf-btn active" id="wf-0" onclick="setSecIdx(0)" style="padding:11px 13px;"><span>1. Hero Section</span><span class="wf-tag">6 detik awal</span></button>
+            <button type="button" class="wf-btn" id="wf-1" onclick="setSecIdx(1)" style="padding:11px 13px;"><span>2. About / Profile</span><span class="wf-tag">Max 3 kalimat</span></button>
+            <button type="button" class="wf-btn" id="wf-2" onclick="setSecIdx(2)" style="padding:11px 13px;"><span>3. Core Skills</span><span class="wf-tag">Per kategori</span></button>
+            <button type="button" class="wf-btn" id="wf-3" onclick="setSecIdx(3)" style="padding:11px 13px;"><span>4. Featured Projects</span><span class="wf-tag">Bukti utama ★</span></button>
+            <button type="button" class="wf-btn" id="wf-4" onclick="setSecIdx(4)" style="padding:11px 13px;"><span>5. Experience &amp; Certs</span><span class="wf-tag">Kredibilitas</span></button>
+            <button type="button" class="wf-btn" id="wf-5" onclick="setSecIdx(5)" style="padding:11px 13px;"><span>6. Contact &amp; CTA</span><span class="wf-tag">1-klik kontak</span></button>
           </div>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn-ui green" id="sec-play-btn" onclick="toggleSecPlay()" style="padding:5px 10px; font-size:11px;">&#9654; Play Tour</button>
             <button type="button" class="btn-ui outline" onclick="stepSec()" style="padding:5px 10px; font-size:11px;">&#9197; Next</button>
           </div>
         </div>
-        <div class="card surface" style="padding:14px 18px; gap:11px; justify-content:space-between;">
+        <div class="card surface" style="padding:15px 18px; gap:10px; justify-content:space-between;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span id="sec-title" style="font-family:var(--font-title); font-size:17px; font-weight:700; color:#1A73E8;">1. Hero Section</span>
             <span id="sec-pill" class="pill blue" style="font-size:10px; padding:2px 9px;">Section 1 / 6</span>
           </div>
-          <div id="sec-why" class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.6px;"></div>
-          <div id="sec-do" class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.4px;"></div>
-          <div id="sec-avoid" class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:12.4px;"></div>
-          <div id="sec-example" class="callout" style="font-size:12px;"></div>
+          <div id="sec-why" class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.6px; padding:10px 13px;"></div>
+          <div id="sec-do" class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.5px; padding:10px 13px;"></div>
+          <div id="sec-avoid" class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:12.5px; padding:10px 13px;"></div>
+          <div id="sec-prompt" class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12.2px; padding:10px 13px;"></div>
+          <div id="sec-example" class="callout" style="font-size:12px; margin-top:0; padding:9px 12px;"></div>
         </div>
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
@@ -441,12 +459,12 @@ def build_teori_slides(footer: str) -> list[str]:
     # S10 · PROJECT STORYTELLING P-A-R + NDA DUMMY DATA (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 1 — Cara Menulis Proyek (Rumus P-A-R) &amp; NDA" data-notes="Alokasi waktu: 2.0 menit. Ajarkan rumus Problem -> Action -> Result lewat perbandingan kartu proyek Before vs After, plus solusi aman untuk proyek kantor yang rahasia (pakai data dummy).">
+    <section class="slide" data-title="Bagian 1 — Cara Menulis Proyek (Rumus P-A-R) &amp; NDA" data-notes="Alokasi waktu: 2.0 menit. Ajarkan rumus Problem -> Action -> Result lewat perbandingan kartu proyek Website Portfolio Before vs After, plus solusi aman untuk proyek kantor yang rahasia (pakai data dummy).">
       <div class="kicker">BAGIAN 1 &middot; MENULIS PROYEK YANG MENARIK HR</div>
       <h2>Cara Menulis Proyek: Rumus <span class="hl-green">P &rarr; A &rarr; R</span></h2>
       <p class="subtitle">Jangan cuma taruh judul! Pakai 3 kalimat ringkas: <strong>Problem</strong> (masalah), <strong>Action</strong> (solusi &amp; tools), &amp; <strong>Result</strong> (dampak nyata).</p>
       <div class="grid-2" style="align-items:stretch;">
-        <div class="card tint-red" style="padding:15px 17px; gap:14px; justify-content:center;">
+        <div class="card tint-red" style="padding:15px 17px; gap:16px; justify-content:center;">
           <div class="card-top-bar bar-red"></div>
           <span class="pill red">&#10005; CONTOH LEMAH (TERLALU SINGKAT)</span>
           {SVG_S11_WEAK_CARD}
@@ -454,11 +472,11 @@ def build_teori_slides(footer: str) -> list[str]:
             <strong style="color:#C5221F;">Kenapa kurang kuat?</strong> Recruiter tidak tahu masalah apa yang diselesaikan, tools-nya apa saja, maupun hasilnya &mdash; mudah dilewati!
           </div>
         </div>
-        <div class="card tint-green" style="padding:15px 17px; gap:14px; justify-content:center;">
+        <div class="card tint-green" style="padding:15px 17px; gap:16px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
           <span class="pill green">&#10003; CONTOH KUAT (FORMAT P &rarr; A &rarr; R)</span>
           {SVG_S11_STRONG_CARD}
-          <div class="callout yellow" style="font-size:11.8px; padding:10px 12px; line-height:1.45;">
+          <div class="callout yellow" style="font-size:11.8px; padding:10px 12px; line-height:1.45; margin-top:0;">
             <strong>Proyek Kantor / NDA?</strong> Tulis &ldquo;Link demo: private&rdquo; atau bikin demo memakai <strong>data dummy / sintetis</strong> &mdash; jangan bocorkan data asli perusahaan!
           </div>
         </div>
