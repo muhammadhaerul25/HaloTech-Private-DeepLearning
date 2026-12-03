@@ -1,40 +1,40 @@
-# PLAN.md — Building Website Portfolio with AI (Workshop 120 Menit)
+# PLAN.md — Building Website Portfolio with AI (1 Session · 120 Menit)
 
 **Track:** `courses/website-portfolio-ai/`  
-**Format:** 1 Pertemuan Tunggal Workshop Praktik (`120.0` menit = **45 menit Materi & Evaluasi + 75 menit Hands-On Live & Penutup**) · **Instruktur:** Muhammad Haerul  
-**Audiens:** Pemula / Non-IT / Mahasiswa umum (nol pengalaman coding, fokus struktur konten, prompting & cara mengarahkan AI).  
-**Stack:** AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**) → **HTML/CSS/JS bersih** → **Deploy gratis ke Vercel / GitHub Pages**.  
-**Standar & Referensi Portfolio Utama:** https://www.muhammadhaerul.tech/ (*Clean Light `#F8F9FA`, tipografi `Sora + Inter`, Hero 6 detik + metrik nyata, filter kategori Skills tanpa progress bar `%`, Dark Mode & bilingual `EN/ID`, SEO Open Graph lengkap, responsif HP*).
+**Format:** 1 Pertemuan Tunggal Workshop Praktik (`120.0` menit = **45.0m Core Theory & 4-Option Quiz + 75.0m 7-Phase Live Hands-On & Closing**) · **Instruktur:** Muhammad Haerul  
+**Audiens:** Pemula / Non-IT / Mahasiswa / Profesional umum (zero coding required; fokus alur end-to-end, desain, real content, QA, GitHub & Vercel).  
+**Metodologi Inti:** **AI Portfolio Builder — 7-Phase Interactive Design Wizard** (`Phase 1 Design Selection A–J` → `Phase 2 Formulir Data A–C` → `Phase 3 Design Spec + APPROVE Gate` → `Phase 4 Pure Static HTML5/CSS3/Vanilla JS` → `Phase 5 Quality Assurance` → `Phase 6 GitHub Push` → `Phase 7 Vercel Free Deploy & Final Report`).  
+**Standar & Referensi Portfolio Utama:** https://www.muhammadhaerul.tech/ (*Clean Pro `#F8F9FA`, `Sora + Inter`, 6-second Hero + real metrics, categorized Skills filter tanpa `%` bar, Dark Mode, SEO Open Graph, mobile-first*).
 
 ---
 
 ## 1. Tujuan Pembelajaran
-1. Memahami peran 3 lapisan website (**HTML, CSS, JavaScript**) dan **6 seksi portfolio** yang dicari perekrut/klien tanpa harus menghafal sintaks kode.
-2. Menyusun spesifikasi prompt terstruktur menggunakan **Formula R-C-S-D-C** (*Role, Context, Structure, Design, Constraints*) dan mengarahkan iterasi/debugging AI secara presisi.
-3. Mempublikasikan website portfolio pribadi secara gratis ke internet (**HTTPS** via Vercel atau GitHub Pages) lengkap dengan audit checklist 10 poin.
+1. Memahami alur **end-to-end 7 Phase Interactive Design Wizard** dan 3 lapisan pure static web (**HTML5, CSS3, Vanilla JS**) tanpa framework rumit.
+2. Mengarahkan AI Coding Agent secara bertahap: memilih **10 dimensi desain (A–J)**, mengisi **Formulir Data Portofolio (A–C)** sebagai *single source of truth*, mengunci CSS tokens lewat **Approval Gate (`APPROVE/REVISE/RESET`)**, dan menjalankan **10-Point QA & Mobile 375px**.
+3. Mempublikasikan website portfolio aman ke **GitHub** (0 credentials) dan men-deploy gratis **HTTPS** di **Vercel** (`Preset: Other`, Build Command kosong) lengkap dengan **10-Point Launch Checklist & Final Report**.
 
-## 2. Alokasi Waktu 120 Menit (1 Pertemuan: 45m Materi + 75m Hands-On · 48 Slide)
-- **PARUH 1 · MATERI & PEMANTAPAN KONSEP (0–45m · S01–S39 = 45.0m):**
-  - **Pembuka (0–4.5m · S01–S04 · 4.5m):** Cover, Agenda & 3 Target, Peran Baru (*Creative Director untuk AI*), Q&A #1.
-  - **Bab 1 · Fondasi Website & Anatomi Portfolio (4.5–13.5m · S05–S11 · 9.0m):** HTML/CSS/JS analogi rumah, **Sim #1 Sakelar Live**, Aturan 6 Detik (`muhammadhaerul.tech`), **Sim #2 Bedah 6 Seksi**, Rumus Proyek P-A-R, Q&A #2.
-  - **Bab 2 · Seni Prompting Website R-C-S-D-C (13.5–23.0m · S12–S18 · 9.5m):** Penyebab web AI generik, Formula R-C-S-D-C, **Sim #3 Lab Prompt**, **Sim #4 Interactive Prompt Builder**, AI Coding Agent & struktur folder, Q&A #3.
-  - **Bab 3 · Iterasi, Responsif & Debugging AI (23.0–32.5m · S19–S25 · 9.5m):** Pola 1 Prompt = 1 Fokus, **Sim #5 Lab Debugging 4 Kasus**, **Sim #6 Preview Responsif HP**, 5 Micro-Polish visual, Etika & privasi, Q&A #4.
-  - **Bab 4 · Publish Gratis & Studio End-to-End (32.5–40.0m · S26–S30 · 7.5m):** Hosting/Domain/HTTPS, **Sim #7 Simulator Deploy Gratis**, Checklist 10 Poin, **Ultimate Sim Portfolio AI Studio**.
-  - **Evaluasi Cepat & Referensi (40.0–45.0m · S31–S39 · 5.0m):** Cover Evaluasi, Kuis Cepat 5 Soal (`2.5m`), Kamus 16 Istilah (`2.0m`), 2 Slide Referensi & Tools Gratis (`0.0m`).
-- **PARUH 2 · HANDS-ON LIVE & PENUTUP (45–120m · S40–S48 = 75.0m):**
-  - **Hands-On Live Praktik (45.0–117.0m · S40–S46 · 72.0m):** Cover (`1m`) + 6 Langkah Visual-First: L1 Brief Diri (`9m`) → L2 Generate v1 (`15m`) → L3 Poles Visual & Proyek (`14m`) → L4 Cek Responsif HP & JS (`12m`) → L5 Deploy Gratis HTTPS (`14m`) → L6 Audit Checklist 10 Poin & Share (`7m`).
-  - **Penutup (117.0–120.0m · S47–S48 · 3.0m):** 3 Poin Utama Putih Google I/O (`2m`) + Closing & Apresiasi (`1m`).
+## 2. Alokasi Waktu 120 Menit (1 Pertemuan · 50 Slide · 45m Materi + 75m Hands-On)
+- **PARUH 1 · CORE THEORY, SIMULATORS & 4-OPTION QUIZ (0–45m · S01–S40 = 45.0m):**
+  - **Intro (S01–S04 · 4.5m):** Cover (`muhammadhaerul.tech`), Agenda, Creative Director & 7-Phase End-to-End Map, Q&A #1 (4 opsi).
+  - **Part 1 · Web Basics & Portfolio Anatomy (S05–S11 · 9.0m):** 3 Core Layers (Pure Static), **Sim #1 Live Toggle**, 6-Second Rule (`muhammadhaerul.tech`), **Sim #2 6 Sections**, P-A-R + NDA Dummy Data, Q&A #2 (4 opsi).
+  - **Part 2 · 7-Phase Interactive Design Wizard (S12–S19 · 10.5m):** One-Shot vs Wizard, Phase 1 (10 Dimensi A–J), **Sim #3 Prompt Lab**, **Sim #4 Design Spec & CSS Token Builder**, Phase 2–3 (Formulir + `APPROVE` Gate), Phase 4 (Pure Static & Forbidden Stack), Q&A #3 (4 opsi).
+  - **Part 3 · Phase 5 QA, Mobile & Privacy (S20–S26 · 8.5m):** Golden Rule `1 Prompt = 1 Focus`, **Sim #5 Debugging Lab 4 Cases**, **Sim #6 Mobile 375px Check**, Phase 5 10-Point QA Audit, Privacy & NDA, Q&A #4 (4 opsi).
+  - **Part 4 · Phase 6 GitHub, Phase 7 Vercel & 7-Phase Studio (S27–S31 · 7.5m):** GitHub & Vercel Static Settings, **Sim #7 Free Deploy**, 10-Point Launch Checklist, **Ultimate Sim 7-Phase End-to-End Studio**.
+  - **Evaluasi Cepat & Free Resources (S32–S40 · 5.0m):** Cover Evaluasi, **Quick Quiz 1–5 (4 opsi A/B/C/D)** (`2.5m`), 16-Term Tech Glossary (`2.0m`), 2 Slide Free Tools & Benchmark (`0.0m`).
+- **PARUH 2 · LIVE HANDS-ON 7 PHASES & CLOSING (45–120m · S41–S50 = 75.0m):**
+  - **Hands-On Live 7 Steps (S41–S48 · 72.0m):** Cover (`1m`) + **Step 1 Phase 1 Design A–J (`10m`)** → **Step 2 Phase 2 Formulir Data (`10m`)** → **Step 3 Phase 3 Review & `APPROVE` (`8m`)** → **Step 4 Phase 4 Pure Static Build (`14m`)** → **Step 5 Phase 5 QA & HP 375px (`12m`)** → **Step 6 Phase 6 GitHub Push (`9m`)** → **Step 7 Phase 7 Vercel Deploy + 10-Point Audit (`8m`)**.
+  - **Closing (S49–S50 · 3.0m):** 3 Key Takeaways Today (`2m`) + Closing (`1m`).
 
 ## 3. Keluaran Wajib Peserta
-- Website portfolio pribadi live di internet (`https://...vercel.app` atau `https://...github.io`).
-- Paket pendamping: `Prompt_Playbook_Portfolio_AI.pdf` (`.md`) & `Checklist_Portfolio_10_Poin.md`.
+- Website portfolio pribadi pure static (`HTML5 / CSS3 / Vanilla JS`) live di internet (`https://...vercel.app` atau `https://...github.io`) + repositori GitHub bersih.
+- Paket pendamping: `Prompt_Playbook_Portfolio_AI.pdf` (`.md`), `Formulir_Data_Portofolio.md`, & `Checklist_Portfolio_10_Poin.md`.
 
 ## 4. Sumber & Tools Referensi (Terverifikasi / Resmi)
 - Muhammad Haerul — Standar Referensi Portfolio Live: https://www.muhammadhaerul.tech/
 - MDN Web Docs — Getting Started with the Web: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website
 - Google Fonts (Tipografi Gratis): https://fonts.google.com/
 - Lucide Icons (Ikon SVG Ringan Gratis): https://lucide.dev/
-- Coolors / WebAIM Contrast Checker (Palet & Kontras Aksesibel): https://webaim.org/resources/contrastchecker/
+- WebAIM Contrast Checker (Audit Kontras WCAG AA): https://webaim.org/resources/contrastchecker/
 - Unsplash (Foto Bebas Royalti): https://unsplash.com/
 - Chrome DevTools Device Mode (Uji Responsif HP): https://developer.chrome.com/docs/devtools/device-mode
 - Vercel — Deploying Static Websites (Gratis): https://vercel.com/docs/deployments/overview

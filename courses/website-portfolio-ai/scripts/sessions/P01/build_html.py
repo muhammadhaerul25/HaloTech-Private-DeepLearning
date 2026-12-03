@@ -1,14 +1,14 @@
-"""Generate 48-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
+"""Generate 50-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
 
-Structure (1 pertemuan tunggal · exact 120.0 minutes = 45m Materi & Evaluasi + 75m Hands-On & Penutup · 48 slides):
-- Pembuka (S01–S04 · 4.5m): Cover, Agenda+Goals, Mindset Creative Director, Q&A #1
-- Bab 1 (S05–S11 · 9.0m): Fondasi Web (HTML/CSS/JS), Sim #1 Sakelar Live, Aturan 6 Detik, Sim #2 Bedah 6 Seksi, Rumus P-A-R, Q&A #2
-- Bab 2 (S12–S18 · 9.5m): Kenapa Generik, Formula R-C-S-D-C, Sim #3 Lab Prompt, Sim #4 Interactive Prompt Builder, AI Coding Agent & Folder, Q&A #3
-- Bab 3 (S19–S25 · 9.5m): Pola Iterasi 1 Fokus, Sim #5 Lab Debugging 4 Kasus, Sim #6 Uji Responsif HP, 5 Micro-Polish, Etika & Privasi, Q&A #4
-- Bab 4 (S26–S30 · 7.5m): Hosting/Domain/HTTPS, Sim #7 Deploy Gratis, Checklist 10 Poin, Ultimate Sim Portfolio AI Studio
-- Evaluasi (S31–S39 · 5.0m): Cover Evaluasi, Kuis Cepat 1–5, Kamus 16 Istilah, Referensi 1/2 & 2/2 (0.0m)
-- Hands-On (S40–S46 · 72.0m): Cover Hands-On (1m) + 6 Langkah Visual-First (9m + 15m + 14m + 12m + 14m + 7m)
-- Penutup (S47–S48 · 3.0m): 3 Poin Utama Putih (2m) + Closing Putih Google I/O (1m)
+Structure (1 session · exact 120.0 minutes = 45.0m Theory & Eval + 75.0m 7-Phase Live Hands-On & Closing · 50 slides):
+- Intro (S01–S04 · 4.5m): Cover (muhammadhaerul.tech), Agenda+Goals, 7-Phase End-to-End Map, Q&A #1 (4 opts)
+- Part 1 (S05–S11 · 9.0m): 3 Core Layers, Sim #1 Live Toggle, 6-Second Rule, Sim #2 6 Sections, P-A-R + NDA, Q&A #2 (4 opts)
+- Part 2 (S12–S19 · 10.5m): 7-Phase Design Wizard, Phase 1 (10 Dim A–J), Sim #3 Prompt Lab, Sim #4 Spec Builder, Phase 2–3 Form+APPROVE, Phase 4 Pure Static, Q&A #3 (4 opts)
+- Part 3 (S20–S26 · 8.5m): Golden Rule 1 Focus, Sim #5 Debug Lab, Sim #6 Mobile 375px, Phase 5 QA Audit, Privacy/NDA, Q&A #4 (4 opts)
+- Part 4 (S27–S31 · 7.5m): GitHub & Vercel Static Settings, Sim #7 Deploy, 10-Point Launch Checklist, Ultimate Sim 7-Phase Studio
+- Eval (S32–S40 · 5.0m): Cover Eval, Quick Quiz 1–5 (4 options each), 16-Term Glossary, 12 Free Tools (0.0m)
+- Hands-On (S41–S48 · 72.0m): Cover (1m) + 7 Steps matching exact Phase 1–Phase 7 (10+10+8+14+12+9+8m)
+- Closing (S49–S50 · 3.0m): 3 Key Takeaways (2m) + Closing (1m)
 """
 
 from __future__ import annotations
@@ -49,9 +49,9 @@ EXTRA_CSS = """
     .wf-btn.active .wf-tag { background: #1A73E8; color: #FFFFFF; }
 
     .pb-opt {
-      padding: 7px 9px; border-radius: 8px; border: 1.5px solid #DADCE0;
+      padding: 6.5px 8px; border-radius: 8px; border: 1.5px solid #DADCE0;
       background: #FFFFFF; color: #3C4043; font-family: var(--font-title);
-      font-size: 10.6px; font-weight: 600; cursor: pointer; text-align: center;
+      font-size: 10.3px; font-weight: 600; cursor: pointer; text-align: center;
       transition: all 0.16s ease;
     }
     .pb-opt:hover { border-color: #4285F4; background: #F8FAFF; }
@@ -62,17 +62,26 @@ EXTRA_CSS = """
 
     .pipe-node {
       background: #FFFFFF; border: 1.5px solid #DADCE0; border-radius: 10px;
-      padding: 8px 6px; text-align: center; transition: all 0.2s ease;
+      padding: 7px 5px; text-align: center; transition: all 0.2s ease;
     }
-    .pipe-node .pn-ttl { font-family: var(--font-title); font-size: 10.8px; font-weight: 700; color: #202124; line-height: 1.2; }
-    .pipe-node .pn-shp { font-family: var(--font-code); font-size: 9.6px; font-weight: 700; color: #1A73E8; margin-top: 2px; }
-    .pipe-node .pn-sub { font-size: 9px; color: #5F6368; margin-top: 1px; }
+    .pipe-node .pn-ttl { font-family: var(--font-title); font-size: 10.4px; font-weight: 700; color: #202124; line-height: 1.2; }
+    .pipe-node .pn-shp { font-family: var(--font-code); font-size: 9.2px; font-weight: 700; color: #1A73E8; margin-top: 2px; }
     .pipe-node.active-node { background: #E8F0FE; border-color: #1A73E8; box-shadow: 0 0 0 2.5px rgba(66,133,244,0.35); transform: translateY(-2px); }
     .pipe-node.done-node { background: #E6F4EA; border-color: #34A853; }
     .pipe-node.done-node .pn-shp { color: #137333; }
 
-    /* Balanced full-height left columns in simulator slides (zero vertical voids) */
+    /* Compact 4-option Q&A / Quiz spacing so 4 choices + revealed answer never overflow */
+    .qa-box { gap: 8px !important; }
+    .qa-question { font-size: 14.4px !important; line-height: 1.38 !important; }
+    .qa-choice { padding: 7px 12px !important; font-size: 12.6px !important; line-height: 1.32 !important; }
+    .qa-answer { padding: 8px 12px !important; font-size: 11.9px !important; line-height: 1.4 !important; }
+
+    /* Balanced full-height left columns in simulator slides */
     .split-40-60 > div:first-child > .sync-card { flex: 1; justify-content: center; }
+
+    /* Slightly tighter 7-step hands-on stepper so 7 pills fit cleanly on one row */
+    .ho-stepper { gap: 4px !important; }
+    .ho-step-dot { padding: 3px 7px !important; font-size: 9.6px !important; }
 """
 
 
