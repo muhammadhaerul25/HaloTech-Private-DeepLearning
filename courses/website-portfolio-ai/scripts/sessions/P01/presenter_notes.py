@@ -19,9 +19,9 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "Transisi: Yuk cek cepat pemahaman aturan emas ini lewat Q&A #1 (4 opsi).",
     ],
     4: [
-        "Tujuan Slide (0.5 menit): Warm-Up Q&A #1 (4 opsi A/B/C/D) menguji syarat wajib sebelum AI mulai coding di Phase 4.",
-        "Naskah Pengajar: Minta peserta pilih A/B/C/D cepat lalu buka kunci B: Phase 1 Desain, Phase 2 Formulir Data Asli, & ketik APPROVE di Phase 3.",
-        "Transisi: Sekarang kita masuk Part 1 (9.5 menit) untuk membedah 3 lapisan web, arsitektur sistem utuh, dan 6 seksi portfolio.",
+        "Tujuan Slide (0.5 menit): Warm-Up Q&A #1 (4 opsi A/B/C/D) menggali alasan utama (WHY) kita perlu memiliki website portfolio pribadi walaupun sudah punya CV PDF dan LinkedIn.",
+        "Naskah Pengajar: Minta peserta pilih A/B/C/D cepat lalu buka kunci B: website portfolio melengkapi CV dengan bukti nyata karya (Show, Don't Just Tell) dalam 1 link interaktif 24 jam — relevan untuk semua bidang, bukan cuma programmer!",
+        "Transisi: Setelah tahu alasannya, yuk masuk Part 1 (9.5 menit) untuk membedah 3 lapisan web, arsitektur sistem, dan 6 seksi portfolio.",
     ],
     5: [
         "Tujuan Slide (0.5 menit): Pembatas visual Part 1 — Web Basics, System Architecture & Portfolio Anatomy (total 9.5 menit).",

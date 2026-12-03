@@ -165,33 +165,36 @@ def build_teori_slides(footer: str) -> list[str]:
         make_qa_slide(
             qa_id="qa1",
             qa_num=1,
-            kicker="INTRO &middot; QUICK Q&amp;A #1 (4 OPTIONS)",
-            title_html='Warm-Up: Apa yang Wajib Selesai <span class="hl-blue">Sebelum AI Mulai Coding</span>?',
-            question_html="Dalam alur 7-Phase Interactive Design Wizard, apa syarat WAJIB sebelum AI Coding Agent boleh mulai membuat file <code>index.html</code> dan <code>style.css</code>?",
+            kicker="INTRO &middot; QUICK Q&amp;A #1 (WHY PORTFOLIO?)",
+            title_html='Warm-Up: Mengapa Kita Perlu <span class="hl-blue">Website Portfolio</span>?',
+            question_html="Jika kita sudah punya CV PDF dan akun LinkedIn, mengapa memiliki <strong>Website Portfolio pribadi</strong> tetap sangat penting untuk karier?",
             choices=[
-                "A. Membeli domain .com berbayar terlebih dulu",
-                "B. Selesai Phase 1 (Desain), Phase 2 (Formulir Data Asli), &amp; ketik APPROVE di Phase 3",
-                "C. Menginstal React, Next.js, dan database SQL di laptop",
-                "D. Menambahkan musik latar dan animasi 3D di halaman depan",
+                "A. Hanya relevan untuk programmer atau web developer yang jago coding saja",
+                "B. Menampilkan bukti nyata hasil karya, proyek, &amp; personal branding dalam 1 link interaktif 24 jam",
+                "C. Untuk menggantikan ijazah dan dokumen lamaran resmi sepenuhnya",
+                "D. Karena CV PDF sudah tidak lagi dibaca oleh perusahaan",
             ],
             correct_choice="B",
-            answer_html="<strong>Jawaban: B!</strong> Prinsip <em>Design + Content First + Approval Gate</em> menjamin AI membangun sesuai seleramu &amp; 100% memakai data aslimu — bebas template generik dan teks palsu.",
+            answer_html="<strong>Jawaban: B!</strong> CV PDF hanya merangkum riwayat dalam teks singkat, sedangkan <strong>Website Portfolio</strong> menampilkan bukti nyata karyamu (proyek, hasil, visual, &amp; kontak) yang mudah dibuka HR/klien dalam 1 klik &mdash; berlaku untuk <em>semua bidang</em>, bukan cuma IT!",
             vis_q_html="""
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124; margin-bottom:8px;">Aturan Sebelum Phase 4</div>
-              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.5px;">Phase 1 &rarr; Phase 2 &rarr; Phase 3 &rarr; [ ? ] &rarr; Phase 4 Coding</div>
+              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124; margin-bottom:10px;">CV PDF vs Website Portfolio</div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:12px;"><strong>CV PDF:</strong> Ringkasan teks riwayat &amp; pengalaman (statis 1–2 halaman).</div>
+                <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12px;"><strong>Website Portfolio (<code>https://</code>):</strong> Apa nilai tambah terbesarnya?</div>
+              </div>
             """,
             vis_a_html="""
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Design + Data + APPROVE!</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;">
-                1. Pilih 10 dimensi desain (A–J)<br/>
-                2. Isi Formulir Data Portofolio (asli)<br/>
-                3. Review Design Spec &rarr; ketik <code>APPROVE</code>!
+              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; 3 Alasan Utama Punya Website Portfolio</div>
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px; line-height:1.5;">
+                1. <strong>Show, Don&rsquo;t Just Tell:</strong> Bukti nyata proyek &amp; hasil kerja.<br/>
+                2. <strong>1 Link Praktis:</strong> Mudah dipasang di CV, LinkedIn, &amp; bio.<br/>
+                3. <strong>Untuk Semua Bidang:</strong> Data, Desain, Bisnis, Riset, &amp; Mahasiswa!
               </div>
             """,
             footer_label=footer,
-            notes="Alokasi waktu: 0.5 menit. Minta peserta memilih A/B/C/D dengan cepat. Kunci aturan utama: AI tidak boleh menulis kode sebelum Phase 1-3 beres dan disetujui.",
+            notes="Alokasi waktu: 0.5 menit. Pemanasan WHY: ajak peserta memilih A/B/C/D lalu tekankan bahwa website portfolio melengkapi CV (Show, Don't Just Tell) dan bermanfaat untuk semua jurusan/bidang.",
             bar_color="blue",
-            data_title="Q&A #1 — Syarat Sebelum AI Coding",
+            data_title="Q&A #1 — Mengapa Kita Perlu Website Portfolio",
         )
     )
 
