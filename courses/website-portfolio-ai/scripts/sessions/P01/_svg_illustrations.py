@@ -9,7 +9,7 @@ from __future__ import annotations
 # =============================================================================
 
 SVG_S03_CHAOS = """
-<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:135px; display:block;" role="img" aria-label="Ilustrasi hasil tanpa alur: prompt acak menghasilkan layout berantakan">
+<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:165px; display:block;" role="img" aria-label="Ilustrasi hasil tanpa alur: prompt acak menghasilkan layout berantakan">
   <rect x="2" y="6" width="128" height="84" rx="10" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.5"/>
   <rect x="12" y="16" width="108" height="18" rx="6" fill="#FCE8E6"/>
   <text x="66" y="28.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" font-weight="700" fill="#C5221F">"Buatin web keren"</text>
@@ -32,7 +32,7 @@ SVG_S03_CHAOS = """
 """
 
 SVG_S03_CONTROLLED = """
-<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:135px; display:block;" role="img" aria-label="Ilustrasi hasil 7-Phase Wizard: terkontrol dari desain hingga live HTTPS">
+<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:165px; display:block;" role="img" aria-label="Ilustrasi hasil 7-Phase Wizard: terkontrol dari desain hingga live HTTPS">
   <rect x="2" y="10" width="70" height="76" rx="9" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.5"/>
   <text x="37" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#174EA6">P1–P2</text>
   <circle cx="24" cy="44" r="5" fill="#4285F4"/><circle cx="37" cy="44" r="5" fill="#34A853"/><circle cx="50" cy="44" r="5" fill="#FBBC04"/>
@@ -43,10 +43,10 @@ SVG_S03_CONTROLLED = """
   <polygon points="95,44 103,48 95,52" fill="#1A73E8"/>
 
   <rect x="105" y="16" width="84" height="64" rx="9" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>
-  <text x="147" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#B06000">P3 GATE</text>
+  <text x="147" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#B06000">PHASE 3</text>
   <rect x="116" y="42" width="62" height="19" rx="9" fill="#137333"/>
   <text x="147" y="54.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#FFFFFF">APPROVE &#10003;</text>
-  <text x="147" y="73" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#5F6368">Sepakati Desain</text>
+  <text x="147" y="73" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#5F6368">Cek &amp; Setujui</text>
 
   <path d="M 193 48 L 213 48" stroke="#34A853" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
   <polygon points="212,44 220,48 212,52" fill="#34A853"/>
@@ -587,6 +587,31 @@ SVG_S30_VERCEL_UI = """
 # WARM-UP + 3 QUIZZES MINI VISUAL PANELS
 # =============================================================================
 
+SVG_QA1_WHY_Q = """
+<svg viewBox="0 0 280 128" style="width:100%; height:auto; max-height:185px; display:block; margin-bottom:12px;" role="img" aria-label="Perbandingan CV PDF statis vs Website Portfolio">
+  <rect x="8" y="10" width="104" height="108" rx="9" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="18" y="20" width="44" height="14" rx="4" fill="#F1F3F4"/>
+  <text x="40" y="30" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#5F6368">CV.pdf</text>
+  <rect x="18" y="42" width="84" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="54" width="70" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="66" width="80" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="78" width="56" height="6" rx="3" fill="#E8EAED"/>
+  <text x="60" y="106" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.2" fill="#5F6368">Teks Statis</text>
+
+  <text x="128" y="68" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1A73E8">vs</text>
+
+  <rect x="144" y="10" width="128" height="108" rx="9" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/>
+  <rect x="144" y="10" width="128" height="20" rx="9" fill="#E8F0FE"/><rect x="144" y="22" width="128" height="8" fill="#E8F0FE"/>
+  <text x="208" y="23.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" font-weight="700" fill="#174EA6">&#128274; portfolio.vercel.app</text>
+  <circle cx="164" cy="46" r="9" fill="#4285F4"/>
+  <rect x="178" y="40" width="78" height="5" rx="2.5" fill="#202124"/>
+  <rect x="178" y="49" width="58" height="4" rx="2" fill="#5F6368"/>
+  <rect x="154" y="64" width="50" height="28" rx="5" fill="#E6F4EA" stroke="#34A853"/>
+  <rect x="210" y="64" width="52" height="28" rx="5" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="208" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#1A73E8">1 Link Interaktif (?)</text>
+</svg>
+"""
+
 SVG_QA1_WHY = """
 <svg viewBox="0 0 280 128" style="width:100%; height:auto; max-height:185px; display:block; margin-bottom:12px;" role="img" aria-label="Perbandingan CV PDF statis vs Live Website Portfolio">
   <rect x="8" y="10" width="104" height="108" rx="9" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.5"/>
@@ -635,7 +660,7 @@ SVG_QUIZ2_ORDER = """
   <polygon points="137,50 144,53 137,56" fill="#5F6368"/>
   <rect x="146" y="24" width="58" height="58" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.8"/>
   <text x="175" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#B06000">P3</text>
-  <text x="175" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Gate</text>
+  <text x="175" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Approve</text>
   <polygon points="207,50 214,53 207,56" fill="#137333"/>
   <rect x="216" y="24" width="58" height="58" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
   <text x="245" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#137333">P4</text>

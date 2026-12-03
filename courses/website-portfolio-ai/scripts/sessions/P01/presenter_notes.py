@@ -9,19 +9,19 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "Transisi: Mari lihat peta perjalanan 2 jam yang ringkas dan 3 target utama hari ini.",
     ],
     2: [
-        "Tujuan Slide (1.0 menit): Menjelaskan alur 120 menit secara jernih: 45 menit pertama konsep berurutan (Tahap 1–4 + 3 kuis singkat), lalu 75 menit penuh praktik langsung hingga link live.",
-        "Naskah Pengajar: Soroti 3 tujuan di kanan: paham alur awal-akhir, bisa mengarahkan AI lewat Design Wizard, dan pulang membawa link portfolio live gratis.",
-        "Transisi: Sebelum bahas teknisnya, mari mulai Tahap 1 dengan 1 pertanyaan pemanasan singkat.",
+        "Tujuan Slide (1.0 menit): Menjelaskan alur 120 menit secara jernih: 45 menit pertama konsep berurutan (Pembukaan + Bagian 1–3 + 3 kuis singkat), lalu 75 menit penuh praktik langsung hingga link live.",
+        "Naskah Pengajar: Soroti 3 tujuan di kanan: paham alur awal-akhir, bisa mengarahkan AI lewat panduan prompt bertahap, dan pulang membawa link portfolio live gratis.",
+        "Transisi: Sebelum bahas teknisnya, mari mulai Pembukaan dengan 1 pertanyaan pemanasan singkat.",
     ],
     3: [
-        "Tujuan Slide (1.5 menit): Warm-Up WHY (4 opsi A/B/C/D) menggali alasan utama punya website portfolio pribadi meski sudah punya CV PDF dan LinkedIn.",
-        "Naskah Pengajar: Beri waktu 20–30 detik bagi peserta memilih A/B/C/D lalu buka jawaban B: website portfolio melengkapi CV lewat bukti karya nyata dalam 1 link 24 jam — relevan untuk semua bidang!",
-        "Transisi: Setelah tahu alasannya, ini gambaran besar 7 langkah yang akan kita jalani hari ini.",
+        "Tujuan Slide (1.5 menit): Warm-Up WHY (4 opsi A/B/C/D) menggali alasan utama punya website portfolio pribadi sekaligus meluruskan 3 mitos umum pemula.",
+        "Naskah Pengajar: Beri waktu 20–30 detik bagi peserta memilih A/B/C/D, lalu bahas singkat kenapa A (menggantikan CV), C (harus punya banyak proyek dulu), dan D (harus coding manual) adalah mitos — sebelum membuka jawaban B!",
+        "Transisi: Setelah tahu alasannya, ini gambaran besar 7 langkah (Phase 1–7) yang akan kita jalani hari ini.",
     ],
     4: [
-        "Tujuan Slide (2.0 menit): Menanamkan peta mental 7 langkah berurutan dari nol sampai live HTTPS.",
+        "Tujuan Slide (2.0 menit): Menanamkan peta mental 7 langkah praktik (Phase 1–7) yang dibagi ke 3 kelompok besar (Desain & Data, Build & Cek HP, Publish Gratis).",
         "Naskah Pengajar: Klik beberapa kartu fase di atas untuk menjelaskan cepat alurnya, lalu bandingkan 2 diagram di bawah: bahaya langsung suruh AI coding vs aturan emas Design Wizard (harus APPROVE dulu di Phase 3).",
-        "Transisi: Sekarang masuk Tahap 2 — bagaimana cara kerja website dan apa saja isi portfolio yang menarik HR?",
+        "Transisi: Sekarang masuk Bagian 1 — bagaimana cara kerja website dan apa saja isi portfolio yang menarik HR?",
     ],
     5: [
         "Tujuan Slide (2.0 menit): Mengenalkan fungsi 3 komponen inti website (HTML, CSS, JavaScript) tanpa perlu menghafal sintaks kodenya.",
@@ -51,7 +51,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     10: [
         "Tujuan Slide (2.0 menit): Mengajarkan rumus menulis proyek P -> A -> R (Problem, Action, Result) + etika data dummy untuk proyek kantor ber-NDA.",
         "Naskah Pengajar: Bandingkan mockup kartu lemah (kiri) vs kartu kuat (kanan). Tekankan callout kuning: untuk proyek kantor rahasia, gunakan data dummy/simulasi tanpa membocorkan data asli!",
-        "Transisi: Tahap 2 tuntas! Sekarang masuk Tahap 3: bagaimana cara mengarahkan AI dengan Design Thinking & Design Wizard.",
+        "Transisi: Bagian 1 tuntas! Sekarang masuk Bagian 2: bagaimana cara mengarahkan AI dengan Design Thinking & Design Wizard.",
     ],
     11: [
         "Tujuan Slide (2.5 menit): Menjelaskan Arsitektur Design Thinking x 4 Blok Prompt Wizard secara sederhana dan mudah dipahami.",
@@ -76,7 +76,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     15: [
         "Tujuan Slide (1.5 menit): Menjelaskan Phase 4 Build Static Bersih — 3 file utama + folder assets/ tanpa framework rumit.",
         "Naskah Pengajar: Tunjuk strip Dipakai vs Tidak Perlu dan isi folder portfolio/ di kanan. Ingatkan aturan nama file: huruf kecil semua tanpa spasi!",
-        "Transisi: Website versi 1 sudah jadi! Sekarang masuk Tahap 4 (terakhir sebelum kuis): cara perbaiki bug tanpa coding, cek HP, & publish gratis!",
+        "Transisi: Website versi 1 sudah jadi! Sekarang masuk Bagian 3 (terakhir sebelum kuis): cara perbaiki bug tanpa coding, cek HP, & publish gratis!",
     ],
     16: [
         "Tujuan Slide (3.0 menit): Demo Interaktif #4 — Aturan 1 Prompt = 1 Fokus + 4 Kasus Debugging Tanpa Coding.",
@@ -101,7 +101,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     20: [
         "Tujuan Slide (2.0 menit): Memaparkan 6 Poin Wajib Cek Interaktif sebelum membagikan link portfolio ke publik.",
         "Naskah Pengajar: Klik beberapa baris untuk memperlihatkan progress bar kesiapannya. Tekankan poin 5 & 6: wajib buka sendiri di HP untuk memastikan semua tombol & link berjalan mulus!",
-        "Transisi: Seluruh materi 4 tahap selesai! Yuk cek pemahaman cepat lewat 3 soal kuis ringan (4 opsi) sebelum masuk 75 menit praktik!",
+        "Transisi: Seluruh seluruh materi teori selesai! Yuk cek pemahaman cepat lewat 3 soal kuis ringan (4 opsi) sebelum masuk 75 menit praktik!",
     ],
     21: [
         "Tujuan Slide (1.5 menit): Quick Quiz 1/3 (4 opsi) — menguji pemahaman fungsi HTML, CSS, & JavaScript.",
