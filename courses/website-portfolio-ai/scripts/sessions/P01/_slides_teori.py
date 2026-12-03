@@ -1,4 +1,4 @@
-"""Slides 01-31 for Building Website Portfolio with AI: Intro + Parts 1-4 (7-Phase Interactive Design Wizard End-to-End, 4-Option Q&As, 8 Simulators)."""
+"""Slides 01-26 for Building Website Portfolio with AI: Intro + Parts 1-4 (Chronological 7-Phase Interactive Design Wizard, 2 Architecture Blueprints, 6 High-Impact Simulators · 41.0m)."""
 
 from __future__ import annotations
 
@@ -10,9 +10,6 @@ sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from _svg_illustrations import (  # noqa: E402
     SVG_QA1_WHY,
-    SVG_QA2_CSS,
-    SVG_QA3_GATE,
-    SVG_QA4_NDA,
     SVG_S03_CHAOS,
     SVG_S03_CONTROLLED,
     SVG_S06_CSS,
@@ -20,8 +17,6 @@ from _svg_illustrations import (  # noqa: E402
     SVG_S06_JS,
     SVG_S11_STRONG_CARD,
     SVG_S11_WEAK_CARD,
-    SVG_S14_ONESHOT,
-    SVG_S14_WIZARD,
     SVG_S16_THUMBS,
     SVG_S19_FORM_HEADER,
     SVG_S20_STACK_STRIP,
@@ -101,13 +96,13 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_agenda_goals_slide(
             footer_label=footer,
-            notes="Alokasi waktu: 1.0 menit. Paparkan peta 120 menit (1 session tunggal): 45 menit pertama konsep end-to-end 7-Phase Wizard + 2 Architecture Blueprints + 8 simulator + kuis cepat 4 opsi; 75 menit kedua full live hands-on dari Phase 1 sampai Phase 7 live HTTPS!",
+            notes="Alokasi waktu: 1.0 menit. Paparkan peta 120 menit (1 session tunggal): 45 menit pertama konsep end-to-end 7-Phase Wizard + 2 Architecture Blueprints + 6 simulator utama + kuis 4 opsi; 75 menit kedua full live hands-on eksekusi Phase 1 sampai Phase 7 live HTTPS!",
             steps=[
-                ("0", "blue", "Intro & 7-Phase End-to-End Map", "4.0m", "Peran kamu sebagai pengarah AI & gambaran utuh Phase 1 sampai Phase 7."),
-                ("1", "blue", "Part 1: Web Architecture & 6 Sections", "9.5m", "Arsitektur HTML/CSS/JS -> Vercel, bedah muhammadhaerul.tech, & rumus P-A-R."),
-                ("2", "red", "Part 2: Design Thinking & Wizard", "11.5m", "Arsitektur Design Thinking x Prompt + Phase 1–4 (10 Dimensi, Form, APPROVE)."),
-                ("3", "green", "Part 3: Phase 5 QA, Mobile & Debug", "8.0m", "Fix bug HP 375px tanpa coding, 10-point QA audit, & privacy/NDA."),
-                ("4", "yellow", "Part 4: GitHub, Vercel & Quick Quiz", "12.0m", "Phase 6 GitHub -> Phase 7 Vercel -> 7-Phase Studio Sim -> Quiz 4 Opsi."),
+                ("0", "blue", "Intro, 7-Phase Map & WHY", "5.0m", "Peran pengarah AI, gambaran utuh Phase 1–7, & alasan punya portfolio."),
+                ("1", "blue", "Part 1: Web Architecture & 6 Sections", "12.0m", "Arsitektur HTML/CSS/JS -> Vercel, bedah muhammadhaerul.tech, & rumus P-A-R."),
+                ("2", "red", "Part 2: Design Thinking & Wizard (P1–P4)", "12.5m", "Arsitektur Design Thinking x Prompt, Weak vs Wizard, 10 Dimensi, Form, APPROVE, & Static Build."),
+                ("3", "green", "Part 3: Debug, Mobile 375px & Safety", "7.5m", "Aturan 1 Prompt = 1 Focus, 4 bug tersering, uji HP 375px (F12), & NDA."),
+                ("4", "yellow", "Part 4: GitHub, Vercel & Quick Quiz", "8.0m", "Phase 6 GitHub -> Phase 7 Vercel -> 10-Point Checklist -> 4 Quick Quiz."),
                 ("5", "green", "Live Hands-On 7 Phases & Wrap-Up", "75.0m", "72m build & deploy your own live portfolio + 3m closing!"),
             ],
             goals=[
@@ -115,15 +110,15 @@ def build_teori_slides(footer: str) -> list[str]:
                 ("Direct AI via Design Wizard", "Mengarahkan AI Coding Agent menghasilkan static web HTML/CSS/JS bersih tanpa framework rumit."),
                 ("Publish Live ke GitHub + Vercel", "Push aman ke GitHub (0 credentials) & deploy gratis HTTPS di Vercel + 10-Point Audit."),
             ],
-            rhythm_callout="<strong>Workshop Flow (1 Session &middot; 120m):</strong> <strong>45 mins</strong> core concepts + 8 simulators + 4-option quiz &rarr; <strong>75 mins</strong> live hands-on 7-Phase sampai pulang bawa <strong>live portfolio link</strong>!",
+            rhythm_callout="<strong>Workshop Flow (1 Session &middot; 120m):</strong> <strong>45 mins</strong> core concepts + 6 high-impact simulators + 4-option quiz &rarr; <strong>75 mins</strong> live hands-on 7-Phase sampai pulang bawa <strong>live portfolio link</strong>!",
         )
     )
 
     # =========================================================================
-    # S03 · AI-FIRST MINDSET + PETA 7 PHASE END-TO-END (1.5m)
+    # S03 · AI-FIRST MINDSET + PETA 7 PHASE END-TO-END (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Intro — Creative Director Mindset &amp; 7-Phase End-to-End Map" data-notes="Alokasi waktu: 1.5 menit. Luruskan mindset Creative Director lalu tunjukkan peta berurutan 7 Phase End-to-End sehingga audiens langsung kebayang seluruh proses dari awal sampai link live di internet.">
+    <section class="slide" data-title="Intro — Creative Director Mindset &amp; 7-Phase End-to-End Map" data-notes="Alokasi waktu: 2.0 menit. Luruskan mindset Creative Director lalu klik &amp; jelaskan peta berurutan 7 Phase End-to-End sehingga audiens langsung kebayang seluruh proses dari awal sampai link live di internet.">
       <div class="kicker">INTRO &middot; AI-FIRST WORKFLOW &amp; END-TO-END PROCESS</div>
       <h2>Fokus ke Arah &amp; Kualitas &mdash; Pahami <span class="hl-green">7-Phase End-to-End Flow</span></h2>
       <p class="subtitle">AI membantu menulis kodenya; kamu memimpin <strong>desain, isi asli, dan standar kualitas</strong> lewat 7 tahapan berurutan ini:</p>
@@ -236,7 +231,7 @@ def build_teori_slides(footer: str) -> list[str]:
               </div>
             """,
             footer_label=footer,
-            notes="Alokasi waktu: 0.5 menit. Pemanasan WHY: ajak peserta memilih A/B/C/D lalu tekankan bahwa website portfolio melengkapi CV (Show, Don't Just Tell) dan bermanfaat untuk semua jurusan/bidang.",
+            notes="Alokasi waktu: 1.0 menit. Pemanasan WHY: ajak peserta memilih A/B/C/D lalu tekankan bahwa website portfolio melengkapi CV (Show, Don't Just Tell) dan bermanfaat untuk semua jurusan/bidang.",
             bar_color="blue",
             data_title="Q&A #1 — Mengapa Kita Perlu Website Portfolio",
         )
@@ -253,7 +248,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Paham peran HTML, CSS, dan JavaScript tanpa hafal syntax, plus bedah apa yang dilihat recruiter dalam 6 detik pertama.",
             footer_label=footer,
             data_title="Part 1 — Web Basics &amp; Portfolio Anatomy",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 1 (9.5 menit): pahami 3 lapisan web, arsitektur utuh static portfolio, dan anatomi 6 seksi pemikat HR.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 1 (12.0 menit): pahami 3 lapisan web, arsitektur utuh static portfolio, dan anatomi 6 seksi pemikat HR.",
         )
     )
 
@@ -261,7 +256,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S06 · 3 CORE LAYERS OF A WEBSITE (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.1 3 Core Layers of a Website (HTML5, CSS3, Vanilla JS)" data-notes="Alokasi waktu: 1.0 menit. Jelaskan peran langsung HTML5, CSS3, dan Vanilla JS secara lugas tanpa analogi berlebihan, serta kenapa static web murni paling ideal untuk pemula.">
+    <section class="slide" data-title="1.1 3 Core Layers of a Website (HTML5, CSS3, Vanilla JS)" data-notes="Alokasi waktu: 1.5 menit. Jelaskan peran langsung HTML5, CSS3, dan Vanilla JS secara lugas lewat 3 diagram UI, serta kenapa static web murni paling ideal untuk pemula.">
       <div class="kicker">PART 1 &middot; 1.1 &middot; WEB BASICS FOR NON-IT</div>
       <h2>3 Core Layers of a Website: <span class="hl-blue">HTML5</span>, <span class="hl-red">CSS3</span>, &amp; <span class="hl-yellow">Vanilla JS</span></h2>
       <p class="subtitle">Kamu nggak harus hafal sintaks kodenya &mdash; cukup tahu fungsi masing-masing file agar tahu bagian mana yang harus diminta AI perbaiki.</p>
@@ -320,10 +315,10 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S07 · SYSTEM ARCHITECTURE OF A PURE STATIC WEB PORTFOLIO (1.5m) ★ NEW!
+    # S07 · SYSTEM ARCHITECTURE OF A PURE STATIC WEB PORTFOLIO (2.5m) ★
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.2 System Architecture — Pure Static Web Portfolio (HTML/CSS/JS to Vercel)" data-notes="Alokasi waktu: 1.5 menit. Bedah arsitektur lengkap static web portfolio dari kiri ke kanan: Source Files (index.html, style.css, script.js, assets/) -> Browser Rendering (HTML Structure + CSS Rules + JS Interactivity) -> Cloud Delivery (GitHub -> Vercel CDN -> Visitor HTTPS).">
+    <section class="slide" data-title="1.2 System Architecture — Pure Static Web Portfolio (HTML/CSS/JS to Vercel)" data-notes="Alokasi waktu: 2.5 menit. Bedah dengan tenang arsitektur lengkap static web portfolio dari kiri ke kanan: Source Files (index.html, style.css, script.js, assets/) -> Browser Rendering (HTML Structure + CSS Rules + JS Interactivity) -> Cloud Delivery (GitHub -> Vercel CDN -> Visitor HTTPS).">
       <div class="kicker">PART 1 &middot; 1.2 &middot; TECHNICAL ARCHITECTURE BLUEPRINT</div>
       <h2>System Architecture: <span class="hl-blue">HTML / CSS / JS</span> &rarr; <span class="hl-green">Live Cloud Delivery</span></h2>
       <p class="subtitle">Bagaimana 4 file sederhana di laptopmu bekerja di dalam browser dan terkirim cepat via HTTPS ke seluruh dunia &mdash; <strong>tanpa server rumit &amp; tanpa database!</strong></p>
@@ -468,11 +463,11 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S08 · SIM #1 LIVE TOGGLE HTML / CSS / JS (1.5m)
+    # S08 · SIM #1 LIVE TOGGLE HTML / CSS / JS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-web-slide" data-title="1.2 Simulator #1 — Live Toggle HTML / CSS / JS" data-notes="Alokasi waktu: 1.5 menit. Simulator #1: mainkan sakelar HTML, CSS, dan JS secara live. Klik Coba Dark Mode & Salin Email di mode JS lengkap.">
-      <div class="kicker">PART 1 &middot; 1.2 &middot; INTERACTIVE SIMULATOR #1</div>
+    <section class="slide" id="sim-web-slide" data-title="1.3 Simulator #1 — Live Toggle HTML / CSS / JS" data-notes="Alokasi waktu: 2.0 menit. Simulator #1: mainkan sakelar HTML, CSS, dan JS secara live. Klik Coba Dark Mode &amp; Salin Email di mode JS lengkap.">
+      <div class="kicker">PART 1 &middot; 1.3 &middot; INTERACTIVE SIMULATOR #1</div>
       <h2>Live Toggle: Efek <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:8px;">
@@ -511,11 +506,11 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S08 · THE 6-SECOND RULE (muhammadhaerul.tech) (1.5m)
+    # S09 · THE 6-SECOND RULE (muhammadhaerul.tech) (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.3 The 6-Second Rule (Above the Fold)" data-notes="Alokasi waktu: 1.5 menit. Bedah studi kasus nyata Hero muhammadhaerul.tech untuk menjelaskan 4 elemen wajib di layar pertama sebelum scroll.">
-      <div class="kicker">PART 1 &middot; 1.3 &middot; RECRUITER FIRST IMPRESSION</div>
+    <section class="slide" data-title="1.4 The 6-Second Rule (Above the Fold)" data-notes="Alokasi waktu: 1.5 menit. Bedah studi kasus nyata Hero muhammadhaerul.tech untuk menjelaskan 4 elemen wajib di layar pertama sebelum scroll.">
+      <div class="kicker">PART 1 &middot; 1.4 &middot; RECRUITER FIRST IMPRESSION</div>
       <h2>The <span class="hl-blue">6-Second Rule</span> (<em>Above the Fold</em>)</h2>
       <p class="subtitle">Visitor memutuskan lanjut scroll atau close tab dalam beberapa detik awal. Pastikan <strong>4 core elements</strong> ini langsung kebaca di layar pertama!</p>
       <div class="split-60-40" style="align-items:stretch;">
@@ -548,11 +543,11 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S09 · SIM #2 BREAKDOWN 6 ESSENTIAL SECTIONS (2.0m)
+    # S10 · SIM #2 BREAKDOWN 6 ESSENTIAL SECTIONS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-sec-slide" data-title="1.5 Simulator #2 — Breakdown 6 Essential Sections" data-notes="Alokasi waktu: 1.5 menit. Simulator #2: klik tiap blok wireframe portfolio (Hero, About, Skills, Projects, Awards/Certs, Contact CTA) untuk membedah isi ideal dan referensinya di muhammadhaerul.tech.">
-      <div class="kicker">PART 1 &middot; 1.4 &middot; INTERACTIVE SIMULATOR #2</div>
+    <section class="slide" id="sim-sec-slide" data-title="1.5 Simulator #2 — Breakdown 6 Essential Sections" data-notes="Alokasi waktu: 2.0 menit. Simulator #2: klik tiap blok wireframe portfolio (Hero, About, Skills, Projects, Experience/Certs, Contact CTA) untuk membedah isi ideal dan referensinya di muhammadhaerul.tech.">
+      <div class="kicker">PART 1 &middot; 1.5 &middot; INTERACTIVE SIMULATOR #2</div>
       <h2>Breakdown <span class="hl-blue">6 Essential Sections</span> in 1 Portfolio Page</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:11px 13px; gap:6px; justify-content:space-between;">
@@ -586,11 +581,11 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S10 · PROJECT STORYTELLING P-A-R + NDA DUMMY DATA (1.5m)
+    # S11 · PROJECT STORYTELLING P-A-R + NDA DUMMY DATA (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.5 Project Storytelling (P-A-R) &amp; Handling Private Work" data-notes="Alokasi waktu: 1.5 menit. Ajarkan rumus Problem -> Action -> Result serta aturan penting untuk pekerja/intern: proyek kantor yang bersifat confidential tetap bisa dipajang memakai data dummy / agregat tanpa membocorkan rahasia perusahaan.">
-      <div class="kicker">PART 1 &middot; 1.5 &middot; PROJECT STORYTELLING</div>
+    <section class="slide" data-title="1.6 Project Storytelling (P-A-R) &amp; Handling Private Work" data-notes="Alokasi waktu: 2.0 menit. Ajarkan rumus Problem -> Action -> Result lewat perbandingan kartu Before vs After serta aturan penting proyek kantor ber-NDA (pakai data dummy / agregat tanpa membocorkan rahasia perusahaan).">
+      <div class="kicker">PART 1 &middot; 1.6 &middot; PROJECT STORYTELLING</div>
       <h2>Cara Menulis Proyek: Rumus <span class="hl-green">P &rarr; A &rarr; R</span></h2>
       <p class="subtitle">Jangan cuma taruh judul proyek! Pakai 3 kalimat ringkas: <strong>Problem</strong> (masalah), <strong>Action</strong> (solusi &amp; tools), &amp; <strong>Result</strong> (dampak nyata).</p>
       <div class="grid-2" style="align-items:stretch;">
@@ -616,103 +611,26 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S11 · Q&A #2 (4 OPTIONS · 0.5m)
-    # =========================================================================
-    slides.append(
-        make_qa_slide(
-            qa_id="qa2",
-            qa_num=2,
-            kicker="PART 1 &middot; QUICK Q&amp;A #2 (4 OPTIONS)",
-            title_html='Quick Check: Memilih Layer <span class="hl-blue">HTML / CSS / JS</span>',
-            question_html="Setelah AI membuat portfoliomu, warna teks deskripsi terlalu pudar dan spacing antar-kartu terlalu mepet di layar HP. File mana yang sebenarnya perlu diperbaiki AI?",
-            choices=[
-                "A. index.html (struktur teks &amp; semantic tags)",
-                "B. style.css (warna, kontras, spacing, &amp; responsive layout)",
-                "C. script.js (event listener &amp; aksi klik tombol)",
-                "D. .gitignore (daftar file yang diabaikan Git)",
-            ],
-            correct_choice="B",
-            answer_html="<strong>Jawaban: B (<code>style.css</code>).</strong> Semua urusan warna, font, padding/margin, CSS variables, dan media query layar HP berada di <code>style.css</code>. Menunjuk file tepat bikin revisi AI jauh lebih presisi!",
-            vis_q_html=f"""
-              {SVG_QA2_CSS}
-              <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:11.6px;"><strong>Issue:</strong> Teks pudar + kartu mepet di mobile <code>375px</code>.</div>
-              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11px; margin-top:7px;">index.html | style.css | script.js | .gitignore</div>
-            """,
-            vis_a_html=f"""
-              {SVG_QA2_CSS}
-              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333; margin-bottom:6px;">&#10003; Point to style.css!</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.5px;">
-                &bull; <strong>HTML:</strong> Isi &amp; semantic structure.<br/>
-                &bull; <strong>CSS:</strong> Warna, font, spacing, responsive.<br/>
-                &bull; <strong>JS:</strong> Aksi klik &amp; interaktivitas.
-              </div>
-            """,
-            footer_label=footer,
-            notes="Alokasi waktu: 0.5 menit. Quick check 4 opsi membedakan HTML, CSS, JS, dan .gitignore.",
-            bar_color="blue",
-            data_title="Q&A #2 — Peran style.css",
-        )
-    )
-
-    # =========================================================================
     # S12 · DIVIDER PART 2: 7-PHASE INTERACTIVE DESIGN WIZARD (0.5m)
     # =========================================================================
     slides.append(
         make_divider_slide(
             bg_class="bg-red",
-            kicker="PART 2 &middot; END-TO-END INTERACTIVE DESIGN WIZARD",
+            kicker="PART 2 &middot; DESIGN THINKING &amp; 7-PHASE WIZARD (PHASE 1–4)",
             title="Phase 1 &rarr; Phase 4: Design, Data, Approve &amp; Build",
             description="Mengubah AI dari code generator sekali jalan menjadi Interactive Design Wizard yang menuntunmu memilih desain, mengisi formulir data, lalu menyetujui spesifikasi sebelum 1 baris kode pun ditulis!",
             footer_label=footer,
-            data_title="Part 2 — 7-Phase Interactive Design Wizard",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 2 (11.5 menit): pahami arsitektur Design Thinking x Prompt Engineering lalu jalankan 7-Phase Interactive Design Wizard.",
+            data_title="Part 2 — Design Thinking &amp; 7-Phase Wizard (P1–P4)",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 2 (12.5 menit): arsitektur Design Thinking x Prompt, bukti live Weak vs Wizard, Phase 1–3, Live Spec Builder, dan Phase 4 Static Build.",
         )
     )
 
     # =========================================================================
-    # S13 · ONE-SHOT GENERIC PROMPT VS 7-PHASE DESIGN WIZARD (1.5m)
+    # S13 · 2.1 DESIGN THINKING × PROMPT ARCHITECTURE (2.5m) ★
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="2.1 One-Shot Prompt vs 7-Phase Interactive Design Wizard" data-notes="Alokasi waktu: 1.0 menit. Bandingkan hasil one-shot prompt 1 kalimat vs metode Interactive Design Wizard yang memaksa AI bertanya bertahap, mengunci token desain, dan menunggu APPROVE.">
-      <div class="kicker">PART 2 &middot; 2.1 &middot; WHY INTERACTIVE WIZARD WINS</div>
-      <h2>One-Shot Prompt vs <span class="hl-green">Interactive Design Wizard</span></h2>
-      <p class="subtitle">Jangan perlakukan AI sebagai generator sekali klik! Jadikan AI sebagai <strong>Design Consultant</strong> yang mewawancaraimu dulu sebelum mulai coding.</p>
-      <div class="grid-2" style="align-items:stretch;">
-        <div class="card tint-red" style="padding:15px 17px; gap:14px; justify-content:center;">
-          <div class="card-top-bar bar-red"></div>
-          <span class="pill red">&#10005; ONE-SHOT PROMPT (CARA LAMA)</span>
-          {SVG_S14_ONESHOT}
-          <div class="card-body" style="font-size:12.2px;">
-            <ul>
-              <li>AI menebak warna, font, &amp; layout secara <strong>generik</strong>.</li>
-              <li>Sering mengisi <em>Lorem Ipsum</em> &amp; angka pencapaian fiktif.</li>
-              <li>Tiba-tiba install React/Tailwind/npm yang bikin pemula bingung saat buka lokal atau deploy.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="card tint-green" style="padding:15px 17px; gap:14px; justify-content:center;">
-          <div class="card-top-bar bar-green"></div>
-          <span class="pill green">&#10003; 7-PHASE INTERACTIVE DESIGN WIZARD</span>
-          {SVG_S14_WIZARD}
-          <div class="card-body" style="font-size:12.2px;">
-            <ul>
-              <li>AI bertanya <strong>bertahap</strong> (tidak numpuk 1 pesan panjang).</li>
-              <li>Memakai <strong>Formulir Data Portofolio</strong> sebagai <strong>sumber data utama</strong> (0 data karangan!).</li>
-              <li>Wajib menampilkan <strong>Design Spec + CSS Tokens</strong> dan menunggu <code>APPROVE</code> sebelum menulis 1 baris kode pun!</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
-    </section>
-""")
-
-    # =========================================================================
-    # S15 · DESIGN THINKING × PROMPT ARCHITECTURE (1.5m) ★ NEW!
-    # =========================================================================
-    slides.append(f"""
-    <section class="slide" data-title="2.2 Architecture — Design Thinking &times; Prompt Engineering Stack" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan arsitektur dua lapis: (Atas) 5 tahap Design Thinking (Empathize, Define, Ideate, Prototype, Test) yang dipetakan 1-ke-1 ke 7 Phase Wizard, dan (Bawah) 5 lapis arsitektur Prompt (Role -> Workflow Rules -> Design Contract -> Real User Data -> QA & Deploy Spec) yang bikin output AI konsisten.">
-      <div class="kicker">PART 2 &middot; 2.2 &middot; DESIGN THINKING &times; PROMPT ARCHITECTURE</div>
+    <section class="slide" data-title="2.1 Architecture — Design Thinking &times; Prompt Engineering Stack" data-notes="Alokasi waktu: 2.5 menit. Bedah arsitektur dua lapis dengan tenang: (Atas) 5 tahap Design Thinking (Empathize, Define, Ideate, Prototype, Test) yang dipetakan 1-ke-1 ke 7 Phase Wizard, dan (Bawah) 5 lapis arsitektur Prompt (Role -> Workflow Rules -> Design Contract -> Real User Data -> QA &amp; Deploy Spec) yang bikin output AI konsisten.">
+      <div class="kicker">PART 2 &middot; 2.1 &middot; DESIGN THINKING &times; PROMPT ARCHITECTURE</div>
       <h2>Architecture: <span class="hl-red">Design Thinking</span> &times; <span class="hl-blue">Prompt Engineering Stack</span></h2>
       <p class="subtitle">Kenapa 7-Phase Wizard kita sangat rapi? Karena ia menggabungkan <strong>alur Design Thinking manusia</strong> di atas dengan <strong>arsitektur Prompt 5 lapis</strong> di bawah!</p>
 
@@ -849,13 +767,56 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S16 · PHASE 1 DETAIL: 10 DIMENSI DESIGN SELECTION A-J (1.5m)
+    # S14 · 2.2 SIM #3 PROMPT LAB: WEAK VS WIZARD (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="2.2 Phase 1 Detail — 10 Dimensi Design Selection (A–J)" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan 10 dimensi pilihan desain (A sampai J) yang ditanyakan AI Wizard di Phase 1 secara berurutan agar peserta paham keputusan apa saja yang akan mereka pilih nanti di Hands-On Step 1.">
-      <div class="kicker">PART 2 &middot; 2.2 &middot; PHASE 1 — DESIGN SELECTION (A–J)</div>
+    <section class="slide" id="sim-prompt-slide" data-title="2.2 Simulator #3 — Prompt Lab: Weak vs Interactive Wizard" data-notes="Alokasi waktu: 1.5 menit. Simulator #3: bandingkan langsung output AI dari weak 1-line prompt vs 7-Phase Interactive Design Wizard agar audiens langsung lihat bedanya sebelum masuk detail Phase 1–4.">
+      <div class="kicker">PART 2 &middot; 2.2 &middot; INTERACTIVE SIMULATOR #3</div>
+      <h2>Prompt Lab: <span class="hl-red">Weak Prompt</span> vs <span class="hl-green">7-Phase Design Wizard</span></h2>
+      <div class="split-40-60" style="align-items:stretch; gap:15px;">
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <div class="card tint-red sync-card" id="sc-pr-weak" onclick="setPromptLab('weak')" style="padding:11px 14px; gap:5px; cursor:pointer;">
+            <div class="card-top-bar bar-red"></div>
+            <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#C5221F;">&#10005; Mode 1: Weak 1-Line Prompt</div>
+            <div style="font-family:var(--font-code); font-size:10.5px; background:#FFF; border:1px solid #FAD2CF; border-radius:7px; padding:7px 9px; color:#202124;">&ldquo;Buatin website portfolio dong buat aku.&rdquo;</div>
+            <div style="font-size:11.2px; color:#3C4043;">No style tokens, no real form data, no approval gate, no static constraints.</div>
+          </div>
+          <div class="card tint-green sync-card" id="sc-pr-strong" onclick="setPromptLab('strong')" style="padding:11px 14px; gap:5px; cursor:pointer;">
+            <div class="card-top-bar bar-green"></div>
+            <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333;">&#10003; Mode 2: Interactive Design Wizard</div>
+            <div style="font-family:var(--font-code); font-size:10.1px; background:#FFF; border:1px solid #A8DAB5; border-radius:7px; padding:7px 9px; color:#202124;">Phase 1 (A–J) &rarr; Phase 2 (Formulir Data) &rarr; Phase 3 (CSS Tokens + APPROVE) &rarr; Phase 4 (Pure HTML/CSS/JS)</div>
+          </div>
+          <div class="sim-bar">
+            <button type="button" class="btn-ui outline" id="pl-btn-weak" onclick="setPromptLab('weak')" style="padding:5px 11px; font-size:11px;">1. Weak Output</button>
+            <button type="button" class="btn-ui green" id="pl-btn-strong" onclick="setPromptLab('strong')" style="padding:5px 11px; font-size:11px;">2. Wizard Output</button>
+          </div>
+        </div>
+        <div class="card surface" style="padding:12px 15px; gap:9px; justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124;">AI Output Comparison</span>
+            <span id="pl-pill" class="pill green" style="font-size:10px; padding:2px 9px;">Quality Score: 96 / 100</span>
+          </div>
+          <div id="pl-preview" style="flex:1; background:#FFF; border:1.5px solid #DADCE0; border-radius:11px; padding:14px; display:flex; flex-direction:column; justify-content:center; gap:9px;"></div>
+          <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr);">
+            <div class="kpi-mini"><div class="k-num" id="pl-k1" style="font-size:14px;">98%</div><div class="k-lbl">Real Data</div></div>
+            <div class="kpi-mini"><div class="k-num" id="pl-k2" style="font-size:14px;">95%</div><div class="k-lbl">Design Spec</div></div>
+            <div class="kpi-mini"><div class="k-num" id="pl-k3" style="font-size:14px;">96%</div><div class="k-lbl">Mobile Ready</div></div>
+            <div class="kpi-mini"><div class="k-num" id="pl-k4" style="font-size:14px;">95%</div><div class="k-lbl">Deploy Ready</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
+    </section>
+""")
+
+    # =========================================================================
+    # S15 · 2.3 PHASE 1 DETAIL: 10 DIMENSI DESIGN SELECTION A-J (1.5m)
+    # =========================================================================
+    slides.append(f"""
+    <section class="slide" data-title="2.3 Phase 1 Detail — 10 Dimensi Design Selection (A–J)" data-notes="Alokasi waktu: 1.5 menit. Fokus sorot 3 dimensi paling menentukan (A. Website Style, B. Color Palette, D. Layout) dan sampaikan bahwa 7 dimensi sisanya akan ditanyakan santai satu per satu oleh AI saat Hands-On Step 1.">
+      <div class="kicker">PART 2 &middot; 2.3 &middot; PHASE 1 — DESIGN SELECTION (A–J)</div>
       <h2>Phase 1: <span class="hl-blue">10 Dimensi Desain</span> yang Dipilih Bersama AI</h2>
-      <p class="subtitle">Di Phase 1, AI Wizard akan memandumu memilih 10 aspek ini satu per satu secara santai (selengkapnya ada di <code>Prompt_Playbook_Portfolio_AI.pdf</code>):</p>
+      <p class="subtitle">Di Phase 1, AI Wizard akan memandumu memilih 10 aspek ini satu per satu secara santai (cukup fokus ke <strong>Style, Palette, &amp; Layout</strong> dulu):</p>
       <div style="display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px; flex:1; min-height:0;">
         <div class="card tint-blue dim-card" id="dim-A" onclick="selectDimCard('A')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-blue"></div>
@@ -923,41 +884,48 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S15 · SIM #3 PROMPT LAB: WEAK VS WIZARD (1.5m)
+    # S16 · 2.4 PHASE 2 FORMULIR DATA & PHASE 3 APPROVAL GATE (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-prompt-slide" data-title="2.3 Simulator #3 — Prompt Lab: Weak vs Interactive Wizard" data-notes="Alokasi waktu: 1.5 menit. Simulator #3: bandingkan langsung output AI dari weak 1-line prompt vs Interactive Design Wizard (R-C-S-D-C + Phase 1-3 Gate).">
-      <div class="kicker">PART 2 &middot; 2.3 &middot; INTERACTIVE SIMULATOR #3</div>
-      <h2>Prompt Lab: <span class="hl-red">Weak Prompt</span> vs <span class="hl-green">7-Phase Design Wizard</span></h2>
-      <div class="split-40-60" style="align-items:stretch; gap:15px;">
-        <div style="display:flex; flex-direction:column; gap:9px;">
-          <div class="card tint-red sync-card" id="sc-pr-weak" onclick="setPromptLab('weak')" style="padding:11px 14px; gap:5px; cursor:pointer;">
-            <div class="card-top-bar bar-red"></div>
-            <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#C5221F;">&#10005; Mode 1: Weak 1-Line Prompt</div>
-            <div style="font-family:var(--font-code); font-size:10.5px; background:#FFF; border:1px solid #FAD2CF; border-radius:7px; padding:7px 9px; color:#202124;">&ldquo;Buatin website portfolio dong buat aku.&rdquo;</div>
-            <div style="font-size:11.2px; color:#3C4043;">No style tokens, no real form data, no approval gate, no static constraints.</div>
-          </div>
-          <div class="card tint-green sync-card" id="sc-pr-strong" onclick="setPromptLab('strong')" style="padding:11px 14px; gap:5px; cursor:pointer;">
-            <div class="card-top-bar bar-green"></div>
-            <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333;">&#10003; Mode 2: Interactive Design Wizard</div>
-            <div style="font-family:var(--font-code); font-size:10.1px; background:#FFF; border:1px solid #A8DAB5; border-radius:7px; padding:7px 9px; color:#202124;">Phase 1 (A–J) &rarr; Phase 2 (Formulir Data) &rarr; Phase 3 (CSS Tokens + APPROVE) &rarr; Phase 4 (Pure HTML/CSS/JS)</div>
-          </div>
-          <div class="sim-bar">
-            <button type="button" class="btn-ui outline" id="pl-btn-weak" onclick="setPromptLab('weak')" style="padding:5px 11px; font-size:11px;">1. Weak Output</button>
-            <button type="button" class="btn-ui green" id="pl-btn-strong" onclick="setPromptLab('strong')" style="padding:5px 11px; font-size:11px;">2. Wizard Output</button>
+    <section class="slide" data-title="2.4 Phase 2 Formulir Data &amp; Phase 3 Approval Gate" data-notes="Alokasi waktu: 2.5 menit. Jelaskan isi Formulir Data Portofolio (A Personal, B Proyek, C Tambahan) di Phase 2 lalu demo klik interaktif tombol APPROVE, REVISE, dan RESET di Phase 3.">
+      <div class="kicker">PART 2 &middot; 2.4 &middot; PHASE 2 (DATA FORM) &amp; PHASE 3 (APPROVAL GATE)</div>
+      <h2>Phase 2 <span class="hl-blue">Formulir Data</span> &rarr; Phase 3 <span class="hl-green">APPROVE Gate</span></h2>
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="card surface" style="padding:15px 17px; gap:11px; justify-content:center;">
+          <div class="card-top-bar bar-blue"></div>
+          <span class="pill blue">PHASE 2 &middot; FORMULIR DATA PORTOFOLIO (A–C)</span>
+          {SVG_S19_FORM_HEADER}
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.1px; padding:11px 13px;">
+              <strong>A. Data Personal:</strong> Nama, Profesi/Target Karier, Domisili (opsional), Tagline, Bio singkat, Pendidikan, Experience, Skills, Bahasa, Kontak, Foto.
+            </div>
+            <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.1px; padding:11px 13px;">
+              <strong>B. Data Proyek (Min. 2–3):</strong> Nama, Masalah/Latar Belakang, Solusi, Tools, Hasil/Dampak nyata, Link Demo/Repo (atau data dummy untuk proyek kantor).
+            </div>
+            <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12.1px; padding:11px 13px;">
+              <strong>C. Info Tambahan:</strong> Target portofolio (kerja/freelance/branding), target audiens, &amp; CV referensi. <strong>0 password / API key!</strong>
+            </div>
           </div>
         </div>
-        <div class="card surface" style="padding:12px 15px; gap:9px; justify-content:space-between;">
+        <div class="card tint-green" style="padding:15px 17px; gap:12px; justify-content:center;">
+          <div class="card-top-bar bar-green"></div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124;">AI Output Comparison</span>
-            <span id="pl-pill" class="pill green" style="font-size:10px; padding:2px 9px;">Quality Score: 96 / 100</span>
+            <span class="pill green">PHASE 3 &middot; CONFIRMATION GATE</span>
+            <span style="font-family:var(--font-title); font-size:10px; font-weight:700; color:#137333;">KLIK TOMBOL UNTUK SIMULASI</span>
           </div>
-          <div id="pl-preview" style="flex:1; background:#FFF; border:1.5px solid #DADCE0; border-radius:11px; padding:14px; display:flex; flex-direction:column; justify-content:center; gap:9px;"></div>
-          <div class="kpi-strip" style="grid-template-columns:repeat(4,1fr);">
-            <div class="kpi-mini"><div class="k-num" id="pl-k1" style="font-size:14px;">98%</div><div class="k-lbl">Real Data</div></div>
-            <div class="kpi-mini"><div class="k-num" id="pl-k2" style="font-size:14px;">95%</div><div class="k-lbl">Design Spec</div></div>
-            <div class="kpi-mini"><div class="k-num" id="pl-k3" style="font-size:14px;">96%</div><div class="k-lbl">Mobile Ready</div></div>
-            <div class="kpi-mini"><div class="k-num" id="pl-k4" style="font-size:14px;">95%</div><div class="k-lbl">Deploy Ready</div></div>
+          <div style="font-size:12.3px; color:#202124;">Sebelum menulis 1 baris kode pun, AI menampilkan <strong>Design Spec</strong> lengkap:</div>
+          <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; font-family:var(--font-code); font-size:10.8px; line-height:1.5; padding:11px 13px;">
+            --color-background, --color-surface, --color-primary,<br/>
+            --color-accent, --color-text, --color-muted, --color-border<br/>
+            + Heading/Body Font, Scale, Section Order &amp; Interactive List
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+            <button type="button" id="gate-btn-approve" class="gate-btn is-active" onclick="setGateSim('approve')" style="background:#137333; color:#FFF;">APPROVE<br/><span style="font-weight:400; font-size:9.6px;">Mulai Phase 4</span></button>
+            <button type="button" id="gate-btn-revise" class="gate-btn" onclick="setGateSim('revise')" style="background:#FEF7E0; border-color:#FBBC04; color:#B06000;">REVISE<br/><span style="font-weight:400; font-size:9.6px;">Ubah 1 poin</span></button>
+            <button type="button" id="gate-btn-reset" class="gate-btn" onclick="setGateSim('reset')" style="background:#FCE8E6; border-color:#EA4335; color:#C5221F;">RESET<br/><span style="font-weight:400; font-size:9.6px;">Ulang Phase 1</span></button>
+          </div>
+          <div id="gate-sim-out" class="callout green" style="font-size:12px; padding:11px 13px; line-height:1.46;">
+            <strong>&#10003; APPROVE Dipilih:</strong> Design Spec &amp; 7 CSS Tokens terkunci! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.
           </div>
         </div>
       </div>
@@ -966,11 +934,11 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S16 · SIM #4 INTERACTIVE DESIGN WIZARD SPEC BUILDER (2.0m)
+    # S17 · 2.5 SIM #4 INTERACTIVE DESIGN WIZARD SPEC BUILDER (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-builder-slide" data-title="2.4 Simulator #4 — Interactive Design Spec &amp; Prompt Builder" data-notes="Alokasi waktu: 2.0 menit. Simulator #4: simulasikan Phase 1 + Phase 3 secara live — pilih Website Style, Color Palette, Typography & Layout untuk melihat Design Specification + CSS Color Tokens siap APPROVE & salin!">
-      <div class="kicker">PART 2 &middot; 2.4 &middot; INTERACTIVE SIMULATOR #4 (PHASE 1 &rarr; PHASE 3 PREVIEW)</div>
+    <section class="slide" id="sim-builder-slide" data-title="2.5 Simulator #4 — Interactive Design Spec &amp; Prompt Builder" data-notes="Alokasi waktu: 2.5 menit. Simulator #4: lihat langsung hasil gabungan Phase 1 sampai Phase 3 secara live — pilih Website Style, Color Palette, &amp; Layout untuk menghasilkan Design Specification + 7 CSS Color Tokens siap APPROVE &amp; salin!">
+      <div class="kicker">PART 2 &middot; 2.5 &middot; INTERACTIVE SIMULATOR #4 (LIVE PHASE 1 &rarr; PHASE 3 SPEC)</div>
       <h2>Interactive <span class="hl-blue">Design Spec &amp; Prompt Builder</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:12px 14px; gap:9px; justify-content:space-between;">
@@ -1011,56 +979,6 @@ def build_teori_slides(footer: str) -> list[str]:
             <button type="button" class="ho-copy-btn" onclick="copyBuilderPrompt(this)">&#128203; Copy Spec</button>
           </div>
           <pre class="code" id="pb-output" style="flex:1; margin:0; font-size:10.6px; line-height:1.45; background:transparent; border:none; padding:2px; overflow-y:auto;"></pre>
-        </div>
-      </div>
-      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
-    </section>
-""")
-
-    # =========================================================================
-    # S17 · PHASE 2 FORMULIR DATA & PHASE 3 APPROVAL GATE (1.5m)
-    # =========================================================================
-    slides.append(f"""
-    <section class="slide" data-title="2.5 Phase 2 Formulir Data &amp; Phase 3 Approval Gate" data-notes="Alokasi waktu: 1.5 menit. Jelaskan isi Formulir Data Portofolio (A Personal, B Proyek, C Tambahan) di Phase 2 serta mekanisme Approval Gate (APPROVE / REVISE / RESET) di Phase 3.">
-      <div class="kicker">PART 2 &middot; 2.5 &middot; PHASE 2 (DATA FORM) &amp; PHASE 3 (APPROVAL GATE)</div>
-      <h2>Phase 2 <span class="hl-blue">Formulir Data</span> &rarr; Phase 3 <span class="hl-green">APPROVE Gate</span></h2>
-      <div class="grid-2" style="align-items:stretch;">
-        <div class="card surface" style="padding:15px 17px; gap:11px; justify-content:center;">
-          <div class="card-top-bar bar-blue"></div>
-          <span class="pill blue">PHASE 2 &middot; FORMULIR DATA PORTOFOLIO (A–C)</span>
-          {SVG_S19_FORM_HEADER}
-          <div style="display:flex; flex-direction:column; gap:10px;">
-            <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.1px; padding:11px 13px;">
-              <strong>A. Data Personal:</strong> Nama, Profesi/Target Karier, Domisili (opsional), Tagline, Bio singkat, Pendidikan, Experience, Skills, Bahasa, Kontak, Foto.
-            </div>
-            <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.1px; padding:11px 13px;">
-              <strong>B. Data Proyek (Min. 2–3):</strong> Nama, Masalah/Latar Belakang, Solusi, Tools, Hasil/Dampak nyata, Link Demo/Repo (atau data dummy untuk proyek kantor).
-            </div>
-            <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12.1px; padding:11px 13px;">
-              <strong>C. Info Tambahan:</strong> Target portofolio (kerja/freelance/branding), target audiens, &amp; CV referensi. <strong>0 password / API key!</strong>
-            </div>
-          </div>
-        </div>
-        <div class="card tint-green" style="padding:15px 17px; gap:12px; justify-content:center;">
-          <div class="card-top-bar bar-green"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span class="pill green">PHASE 3 &middot; CONFIRMATION GATE</span>
-            <span style="font-family:var(--font-title); font-size:10px; font-weight:700; color:#137333;">KLIK TOMBOL UNTUK SIMULASI</span>
-          </div>
-          <div style="font-size:12.3px; color:#202124;">Sebelum menulis 1 baris kode pun, AI menampilkan <strong>Design Spec</strong> lengkap:</div>
-          <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; font-family:var(--font-code); font-size:10.8px; line-height:1.5; padding:11px 13px;">
-            --color-background, --color-surface, --color-primary,<br/>
-            --color-accent, --color-text, --color-muted, --color-border<br/>
-            + Heading/Body Font, Scale, Section Order &amp; Interactive List
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
-            <button type="button" id="gate-btn-approve" class="gate-btn is-active" onclick="setGateSim('approve')" style="background:#137333; color:#FFF;">APPROVE<br/><span style="font-weight:400; font-size:9.6px;">Mulai Phase 4</span></button>
-            <button type="button" id="gate-btn-revise" class="gate-btn" onclick="setGateSim('revise')" style="background:#FEF7E0; border-color:#FBBC04; color:#B06000;">REVISE<br/><span style="font-weight:400; font-size:9.6px;">Ubah 1 poin</span></button>
-            <button type="button" id="gate-btn-reset" class="gate-btn" onclick="setGateSim('reset')" style="background:#FCE8E6; border-color:#EA4335; color:#C5221F;">RESET<br/><span style="font-weight:400; font-size:9.6px;">Ulang Phase 1</span></button>
-          </div>
-          <div id="gate-sim-out" class="callout green" style="font-size:12px; padding:11px 13px; line-height:1.46;">
-            <strong>&#10003; APPROVE Dipilih:</strong> Design Spec &amp; 7 CSS Tokens terkunci! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.
-          </div>
         </div>
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
@@ -1118,62 +1036,25 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S19 · Q&A #3 (4 OPTIONS · 0.5m)
-    # =========================================================================
-    slides.append(
-        make_qa_slide(
-            qa_id="qa3",
-            qa_num=3,
-            kicker="PART 2 &middot; QUICK Q&amp;A #3 (4 OPTIONS)",
-            title_html='Quick Check: Fungsi <span class="hl-red">APPROVE / REVISE / RESET</span>',
-            question_html="Di Phase 3 (Design Summary &amp; Confirmation), kamu sudah suka 90% rancangan AI tapi ingin mengganti warna aksen saja dari biru ke hijau hutan. Apa yang sebaiknya kamu ketik?",
-            choices=[
-                "A. Langsung tutup aplikasi AI karena desainnya gagal",
-                "B. Ketik REVISE lalu sebutkan hanya perubahan palet ke Forest Green",
-                "C. Ketik APPROVE dulu lalu hapus semua kode dari nol setelah selesai",
-                "D. Ketik RESET agar semua 10 pilihan desain dan biodata dihapus",
-            ],
-            correct_choice="B",
-            answer_html="<strong>Jawaban: B (<code>REVISE</code>).</strong> Opsi <code>REVISE</code> hanya memperbarui preferensi warna tanpa mengulang seluruh Phase 1–2. Setelah ringkasan diperbarui &amp; cocok, baru ketik <code>APPROVE</code>!",
-            vis_q_html=f"""
-              {SVG_QA3_GATE}
-              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:11.6px;">APPROVE &nbsp;|&nbsp; REVISE &nbsp;|&nbsp; RESET</div>
-              <div style="font-size:11.5px; color:#5F6368; margin-top:7px;">90% cocok, cuma mau ganti warna aksen ke Forest Green?</div>
-            """,
-            vis_a_html=f"""
-              {SVG_QA3_GATE}
-              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333; margin-bottom:6px;">&#10003; Ketik REVISE!</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;">
-                AI hanya mengupdate token warna &amp; menampilkan ulang Design Spec &rarr; cocok &rarr; <code>APPROVE</code>!
-              </div>
-            """,
-            footer_label=footer,
-            notes="Alokasi waktu: 0.5 menit. Cek pemahaman perbedaan APPROVE, REVISE, dan RESET pada Phase 3.",
-            bar_color="red",
-            data_title="Q&A #3 — Gate APPROVE vs REVISE",
-        )
-    )
-
-    # =========================================================================
-    # S20 · DIVIDER PART 3: PHASE 5 QA, MOBILE & DEBUGGING (0.5m)
+    # S19 · DIVIDER PART 3: PHASE 5 DEBUGGING, MOBILE 375PX & SAFETY (0.5m)
     # =========================================================================
     slides.append(
         make_divider_slide(
             bg_class="bg-green",
-            kicker="PART 3 &middot; PHASE 5 QUALITY ASSURANCE &amp; POLISHING",
+            kicker="PART 3 &middot; PHASE 5 DEBUGGING, MOBILE 375PX &amp; SAFETY",
             title="Polishing, Mobile Check &amp; Zero-Coding Debug",
-            description="Menguji hasil Phase 4 dengan 10-Point QA Audit, mengecek layar HP 375px, memperbaiki bug tanpa coding, serta menjaga privasi &amp; NDA proyek kantor.",
+            description="Memperbaiki bug tampilan tanpa coding (1 Prompt = 1 Focus), menguji layar HP 375px + Console 0 error di F12, serta menjaga privasi &amp; NDA proyek kantor.",
             footer_label=footer,
-            data_title="Part 3 — Phase 5 QA, Mobile &amp; Debugging",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 3 (8.0 menit): fase Quality Assurance (Phase 5) sebelum kita push ke GitHub dan deploy ke Vercel.",
+            data_title="Part 3 — Phase 5 Debugging, Mobile &amp; Safety",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 3 (7.5 menit): fokus praktik memperbaiki tampilan, cek HP 375px, &amp; keamanan privasi/NDA sebelum push ke GitHub.",
         )
     )
 
     # =========================================================================
-    # S21 · GOLDEN RULE OF ITERATION (1.0m)
+    # S20 · 3.1 GOLDEN RULE OF ITERATION (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="3.1 Golden Rule of Iteration: 1 Prompt = 1 Focus" data-notes="Alokasi waktu: 1.0 menit. Ajarkan pola revisi paling efektif setelah Phase 4: 1 Prompt = 1 Focus + lampirkan screenshot + kunci bagian yang sudah bagus.">
+    <section class="slide" data-title="3.1 Golden Rule of Iteration: 1 Prompt = 1 Focus" data-notes="Alokasi waktu: 1.5 menit. Ajarkan pola revisi paling efektif setelah Phase 4: 1 Prompt = 1 Focus + lampirkan screenshot + kunci bagian yang sudah bagus.">
       <div class="kicker">PART 3 &middot; 3.1 &middot; GOLDEN RULE OF ITERATION</div>
       <h2>Golden Rule of Iteration: <span class="hl-green">1 Prompt = 1 Focus</span></h2>
       <p class="subtitle">Kalau ada 1 bagian kurang pas setelah Phase 4, jangan suruh AI rebuild dari nol! Point langsung ke bagian spesifiknya seperti kasih review ke designer.</p>
@@ -1241,10 +1122,10 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S22 · SIM #5 ZERO-CODING DEBUGGING LAB (2.0m)
+    # S21 · 3.2 SIM #5 ZERO-CODING DEBUGGING LAB (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-dbg-slide" data-title="3.2 Simulator #5 — Zero-Coding Debugging Lab (4 Cases)" data-notes="Alokasi waktu: 1.5 menit. Simulator #5: klik 4 masalah paling sering ditemui di Phase 5 QA (HP nabrak, foto gepeng/404, kontras pudar, tambah Dark Mode + Salin Email) lengkap dengan fix prompt siap salin.">
+    <section class="slide" id="sim-dbg-slide" data-title="3.2 Simulator #5 — Zero-Coding Debugging Lab (4 Cases)" data-notes="Alokasi waktu: 2.0 menit. Simulator #5: klik 4 masalah paling sering ditemui di Phase 5 QA (HP nabrak, foto gepeng/404, kontras pudar, tambah Dark Mode + Salin Email) lengkap dengan fix prompt siap salin.">
       <div class="kicker">PART 3 &middot; 3.2 &middot; INTERACTIVE SIMULATOR #5</div>
       <h2>Zero-Coding Debugging Lab: <span class="hl-green">4 Most Common Cases</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -1300,10 +1181,10 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S23 · SIM #6 MOBILE-FIRST RESPONSIVE CHECK (1.5m)
+    # S22 · 3.3 SIM #6 MOBILE-FIRST RESPONSIVE CHECK (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-resp-slide" data-title="3.3 Simulator #6 — Mobile-First Responsive Check" data-notes="Alokasi waktu: 1.5 menit. Simulator #6: klik Desktop 1280px, Tablet 768px, dan HP 375px + ajarkan pintasan F12 DevTools untuk uji mobile sebelum deploy.">
+    <section class="slide" id="sim-resp-slide" data-title="3.3 Simulator #6 — Mobile-First Responsive Check" data-notes="Alokasi waktu: 2.0 menit. Simulator #6: klik Desktop 1280px, Tablet 768px, dan HP 375px + ajarkan pintasan F12 DevTools (Device Mode 375px + tab Console pastikan 0 error JS).">
       <div class="kicker">PART 3 &middot; 3.3 &middot; INTERACTIVE SIMULATOR #6</div>
       <h2>Mobile-First Check: <span class="hl-blue">Responsive Design</span> (Desktop &rarr; Mobile)</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -1318,7 +1199,7 @@ def build_teori_slides(footer: str) -> list[str]:
             <div class="card-title" style="font-size:14px;">3-Second Check di Laptop</div>
             <div class="card-body" style="font-size:12.2px;">
               1. Buka <code>index.html</code> di Chrome/Edge.<br/>
-              2. Tekan <code>F12</code> (atau Klik Kanan &rarr; <strong>Inspect</strong>).<br/>
+              2. Tekan <code>F12</code> &rarr; cek tab <strong>Console</strong> (0 error merah!).<br/>
               3. Klik ikon <strong>HP/Tablet</strong> &rarr; pilih <code>iPhone SE (375px)</code>!
             </div>
           </div>
@@ -1358,61 +1239,11 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S24 · PHASE 5 QUALITY ASSURANCE (10-POINT TECHNICAL & VISUAL QA) (1.5m)
+    # S23 · 3.4 BEFORE YOU GO LIVE: PRIVACY, NDA & ASSETS (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="3.4 Phase 5 — Quality Assurance &amp; Visual Check" data-notes="Alokasi waktu: 1.5 menit. Rangkum checklist Quality Assurance Phase 5 dari Interactive Design Wizard: HTML/CSS/JS path, contrast, fallback font/image, prefers-reduced-motion, dan kesesuaian Design Spec.">
-      <div class="kicker">PART 3 &middot; 3.4 &middot; PHASE 5 — QUALITY ASSURANCE AUDIT</div>
-      <h2>Phase 5 QA: <span class="hl-green">5 Technical + 5 Visual Polish Checks</span></h2>
-      <p class="subtitle">Sebelum pindah ke GitHub, suruh AI Agent melakukan audit Phase 5 &mdash; dan <strong>verifikasi sendiri di browser</strong> (jangan percaya klaim tanpa bukti!).</p>
-      <!-- Interactive QA Live Score Bar -->
-      <div style="display:flex; align-items:center; gap:10px; background:#F8F9FA; border:1.2px solid #DADCE0; border-radius:10px; padding:7px 12px; margin-bottom:8px;">
-        <span id="qa5-score" class="pill green" style="font-size:10px; padding:2.5px 9px; flex-shrink:0;">QA Score: 10 / 10 — READY FOR GITHUB!</span>
-        <div class="meter-track"><div id="qa5-bar" class="meter-fill" style="width:100%;"></div></div>
-        <button type="button" class="btn-ui outline" onclick="setAllQa5(false)" style="padding:3.5px 9px; font-size:10.5px;">Reset</button>
-        <button type="button" class="btn-ui green" onclick="setAllQa5(true)" style="padding:3.5px 9px; font-size:10.5px;">Check All</button>
-      </div>
-
-      <div class="grid-2" style="align-items:stretch; flex:1; min-height:0;">
-        <div class="card surface" style="padding:12px 14px; gap:6px; justify-content:flex-start;">
-          <div class="card-top-bar bar-blue"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="card-title" style="font-size:13.6px; color:#1A73E8;">A. 5 Technical QA Checks (Klik untuk Uji)</div>
-            <span class="pill blue" style="font-size:9px; padding:1.5px 7px;">F12 + Code</span>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center;">
-            <div class="qa-chk-row checked" id="qa5-r0" onclick="toggleQa5(0)"><span class="qa-chk-box">&#10003;</span><span><strong>Semantic HTML &amp; Paths:</strong> <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terhubung benar.</span></div>
-            <div class="qa-chk-row checked" id="qa5-r1" onclick="toggleQa5(1)"><span class="qa-chk-box">&#10003;</span><span><strong>0 Console JS Errors:</strong> Buka <code>F12 &rarr; Console</code>, pastikan tombol &amp; navigasi bekerja mulus.</span></div>
-            <div class="qa-chk-row checked" id="qa5-r2" onclick="toggleQa5(2)"><span class="qa-chk-box">&#10003;</span><span><strong>Responsive All Viewports:</strong> Desktop <code>1280px</code>, Tablet <code>768px</code>, &amp; HP <code>375px</code> (0 scroll samping).</span></div>
-            <div class="qa-chk-row checked" id="qa5-r3" onclick="toggleQa5(3)"><span class="qa-chk-box">&#10003;</span><span><strong>Safe Fallback:</strong> Tetap rapi jika font eksternal atau foto gagal termuat (initial avatar).</span></div>
-            <div class="qa-chk-row checked" id="qa5-r4" onclick="toggleQa5(4)"><span class="qa-chk-box">&#10003;</span><span><strong><code>prefers-reduced-motion</code>:</strong> Hormati preferensi aksesibilitas &amp; 0 library animasi berat.</span></div>
-          </div>
-        </div>
-        <div class="card surface" style="padding:12px 14px; gap:6px; justify-content:flex-start;">
-          <div class="card-top-bar bar-green"></div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div class="card-title" style="font-size:13.6px; color:#137333;">B. 5 Visual &amp; Content Polish Checks</div>
-            <span class="pill green" style="font-size:9px; padding:1.5px 7px;">UI + SEO</span>
-          </div>
-          <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center;">
-            <div class="qa-chk-row checked" id="qa5-r5" onclick="toggleQa5(5)"><span class="qa-chk-box">&#10003;</span><span><strong>Design Spec Match:</strong> Warna &amp; font cocok 100% dengan CSS tokens yang di-<code>APPROVE</code> di Phase 3.</span></div>
-            <div class="qa-chk-row checked" id="qa5-r6" onclick="toggleQa5(6)"><span class="qa-chk-box">&#10003;</span><span><strong>Whitespace &amp; 2 Fonts Max:</strong> Jarak lega &amp; tipografi rapi (seperti <code>Sora + Inter</code>).</span></div>
-            <div class="qa-chk-row checked" id="qa5-r7" onclick="toggleQa5(7)"><span class="qa-chk-box">&#10003;</span><span><strong>WCAG Contrast:</strong> Teks utama &amp; sekunder jelas terbaca di mode terang maupun gelap.</span></div>
-            <div class="qa-chk-row checked" id="qa5-r8" onclick="toggleQa5(8)"><span class="qa-chk-box">&#10003;</span><span><strong>Photo Ratio:</strong> Semua gambar memakai <code>object-fit: cover</code> (wajah tidak gepeng!).</span></div>
-            <div class="qa-chk-row checked" id="qa5-r9" onclick="toggleQa5(9)"><span class="qa-chk-box">&#10003;</span><span><strong>Title Tab &amp; Open Graph:</strong> <code>&lt;title&gt;</code> namamu + meta OG agar link preview rapi di WA/LinkedIn.</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
-    </section>
-""")
-
-    # =========================================================================
-    # S25 · BEFORE YOU GO LIVE: PRIVACY, NDA & ASSETS (1.5m)
-    # =========================================================================
-    slides.append(f"""
-    <section class="slide" data-title="3.5 Before You Go Live: Privacy, NDA &amp; Authenticity" data-notes="Alokasi waktu: 1.5 menit. Ingatkan 3 aturan etika, privasi & keamanan: jangan pajang credentials/API key/alamat rumah, gunakan data dummy untuk proyek kantor ber-NDA, dan pastikan 0 angka palsu karangan AI.">
-      <div class="kicker">PART 3 &middot; 3.5 &middot; DIGITAL SAFETY, PRIVACY &amp; NDA</div>
+    <section class="slide" data-title="3.4 Before You Go Live: Privacy, NDA &amp; Authenticity" data-notes="Alokasi waktu: 1.5 menit. Ingatkan 3 aturan etika, privasi &amp; keamanan: jangan pajang credentials/API key/alamat rumah, gunakan data dummy untuk proyek kantor ber-NDA, dan pastikan 0 angka palsu karangan AI.">
+      <div class="kicker">PART 3 &middot; 3.4 &middot; DIGITAL SAFETY, PRIVACY &amp; NDA</div>
       <h2>Before You Go Live: <span class="hl-red">Privacy</span>, <span class="hl-yellow">NDA</span> &amp; <span class="hl-green">Authenticity</span></h2>
       <p class="subtitle">Portfolio website &amp; GitHub repo sifatnya <strong>public</strong> &mdash; siapa saja di internet bisa lihat. Pastikan 3 hal ini 100% aman!</p>
       <div class="grid-3" style="align-items:stretch;">
@@ -1464,73 +1295,35 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S26 · Q&A #4 (4 OPTIONS · 0.5m)
-    # =========================================================================
-    slides.append(
-        make_qa_slide(
-            qa_id="qa4",
-            qa_num=4,
-            kicker="PART 3 &middot; QUICK Q&amp;A #4 (4 OPTIONS)",
-            title_html='Quick Check: Revisi &amp; <span class="hl-green">NDA Proyek Kantor</span>',
-            question_html="Kamu ingin memajang proyek dashboard BI kantor di portfoliomu, tetapi datanya bersifat rahasia perusahaan (NDA). Apa langkah paling profesional?",
-            choices=[
-                "A. Tetap upload screenshot data transaksi asli perusahaan agar terlihat meyakinkan",
-                "B. Jelaskan arsitektur &amp; dampaknya secara umum, lalu buat demo memakai data dummy / sintetis",
-                "C. Suruh AI mengarang angka revenue palsu 500% supaya recruiter terkesan",
-                "D. Cantumkan API key dan password database kantor di GitHub agar recruiter bisa coba",
-            ],
-            correct_choice="B",
-            answer_html="<strong>Jawaban: B!</strong> Itu standar profesional di industri data &amp; tech: ceritakan masalah, arsitektur solusi, &amp; tools-nya secara transparan, lalu gunakan <strong>data dummy / agregat</strong> jika ingin menampilkan visual demo.",
-            vis_q_html=f"""
-              {SVG_QA4_NDA}
-              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.6px; padding:10px 12px;">
-                <strong>Situasi Nyata:</strong> Proyek dashboard BI kantor bagus banget, tapi datanya confidential (NDA).
-              </div>
-            """,
-            vis_a_html=f"""
-              {SVG_QA4_NDA}
-              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333; margin-bottom:6px;">&#10003; Dummy Data + Clean Architecture!</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;">
-                Aman dari pelanggaran NDA, tetap kredibel saat wawancara, &amp; 0 credential bocor!
-              </div>
-            """,
-            footer_label=footer,
-            notes="Alokasi waktu: 0.5 menit. Mengunci pemahaman tentang NDA dan etika menampilkan proyek kantor di portfolio.",
-            bar_color="green",
-            data_title="Q&A #4 — Etika NDA Proyek Kantor",
-        )
-    )
-
-    # =========================================================================
-    # S27 · DIVIDER PART 4: PHASE 6 GITHUB & PHASE 7 VERCEL (0.5m)
+    # S24 · DIVIDER PART 4: PHASE 6 GITHUB & PHASE 7 VERCEL (0.5m)
     # =========================================================================
     slides.append(
         make_divider_slide(
             bg_class="bg-yellow",
             kicker="PART 4 &middot; PHASE 6 GITHUB &amp; PHASE 7 VERCEL DEPLOY",
             title="From Local Folder to Live HTTPS Link!",
-            description="Menyimpan proyek aman ke GitHub (Phase 6), men-deploy static website gratis ke Vercel dengan setting tepat (Phase 7), &amp; simulasi lengkap 7-Phase End-to-End!",
+            description="Menyimpan proyek aman ke GitHub (Phase 6), men-deploy static website gratis ke Vercel dengan setting tepat (Phase 7), &amp; lulus 10-Point Launch Checklist!",
             footer_label=footer,
             data_title="Part 4 — Phase 6 GitHub &amp; Phase 7 Vercel",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 4 (7.0 menit): dua fase terakhir yang mengubah folder lokal menjadi URL publik HTTPS.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 4 (4.0 menit): dua fase terakhir yang mengubah folder lokal menjadi URL publik HTTPS.",
         )
     )
 
     # =========================================================================
-    # S28 · HOSTING, DOMAIN, HTTPS & VERCEL STATIC SETTINGS (1.5m)
+    # S25 · 4.1 PHASE 6 GITHUB & PHASE 7 VERCEL STATIC SETTINGS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="4.1 Phase 6 GitHub &amp; Phase 7 Vercel Static Settings" data-notes="Alokasi waktu: 1.5 menit. Jelaskan alur konkret Phase 6 (GitHub: status, .gitignore, commit deskriptif, push tanpa force-push) dan Phase 7 (Vercel: Preset Other, Build Command kosong, Output Directory root).">
+    <section class="slide" data-title="4.1 Phase 6 GitHub &amp; Phase 7 Vercel Static Settings" data-notes="Alokasi waktu: 2.0 menit. Jelaskan alur konkret Phase 6 (GitHub: status, .gitignore, commit deskriptif, push tanpa force-push), Phase 7 (Vercel: Preset Other, Build Command kosong, Output Directory root), serta peringatan case-sensitive Linux untuk nama file index.html dan assets/foto.jpg.">
       <div class="kicker">PART 4 &middot; 4.1 &middot; HOW WEBSITES GO ONLINE (100% FREE)</div>
       <h2>Phase 6 <span class="hl-blue">GitHub Push</span> &rarr; Phase 7 <span class="hl-green">Vercel Settings</span></h2>
       <p class="subtitle">Dua langkah terakhir yang bikin file <code>index.html</code> di laptopmu resmi online 24 jam dengan sertifikat <strong>HTTPS gratis</strong>!</p>
-      <div class="grid-2" style="align-items:stretch;">
-        <div class="card tint-blue" style="padding:15px 17px; gap:14px; justify-content:center;">
+      <div class="grid-2" style="align-items:stretch; flex:1; min-height:0;">
+        <div class="card tint-blue" style="padding:13px 16px; gap:11px; justify-content:center;">
           <div class="card-top-bar bar-blue"></div>
           <div>
             <span class="pill blue">PHASE 6 &middot; GITHUB REPOSITORY</span>
-            <div class="card-title" style="font-size:15px; margin-top:7px;">Simpan Kode &amp; Versi dengan Aman</div>
-            <div class="card-body" style="font-size:12.2px; margin-top:5px;">
+            <div class="card-title" style="font-size:14.5px; margin-top:6px;">Simpan Kode &amp; Versi dengan Aman</div>
+            <div class="card-body" style="font-size:12px; margin-top:4px;">
               <ul>
                 <li>Cek <code>git status</code>, remote, &amp; <code>.gitignore</code> (0 file sampah / credentials).</li>
                 <li>Buat repo publik baru di <code>github.com</code> (mis. <code>portfolio</code>).</li>
@@ -1540,81 +1333,29 @@ def build_teori_slides(footer: str) -> list[str]:
           </div>
           {SVG_S30_GITHUB}
         </div>
-        <div class="card tint-green" style="padding:15px 17px; gap:12px; justify-content:center;">
+        <div class="card tint-green" style="padding:13px 16px; gap:10px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
           <div>
             <span class="pill green">PHASE 7 &middot; VERCEL STATIC DEPLOYMENT</span>
-            <div class="card-title" style="font-size:15px; margin-top:7px;">4 Setting Wajib di Vercel (Anti Gagal!)</div>
+            <div class="card-title" style="font-size:14.5px; margin-top:6px;">4 Setting Wajib di Vercel (Anti Gagal!)</div>
           </div>
           {SVG_S30_VERCEL_UI}
-          <div style="font-size:11.8px; color:#137333; font-weight:600;">&#128274; Gratis SSL HTTPS + otomatis update tiap kali kamu <code>git push</code> proyek baru!</div>
+          <div style="font-size:11.5px; color:#137333; font-weight:600;">&#128274; Gratis SSL HTTPS + otomatis update tiap kali kamu <code>git push</code> proyek baru!</div>
         </div>
+      </div>
+      <div class="callout red" style="margin-top:8px; font-size:11.6px; padding:7px 12px;">
+        <strong>Anti Error 404 di Vercel (Server Linux):</strong> Halaman utama wajib bernama <code>index.html</code> di root folder, &amp; path gambar harus relatif huruf kecil (<code>assets/foto.jpg</code>, <em>bukan</em> <code>C:\\Users\\...</code> atau <code>Foto.JPG</code>)!
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
     </section>
 """)
 
     # =========================================================================
-    # S29 · SIM #7 FREE DEPLOY SIMULATOR (2.0m)
+    # S26 · 4.2 10-POINT LAUNCH CHECKLIST & FINAL REPORT (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-dep-slide" data-title="4.2 Simulator #7 — Free Deploy Simulator (GitHub &rarr; Vercel)" data-notes="Alokasi waktu: 1.5 menit. Simulator #7: putar alur 4 langkah deploy dari cek index.html -> case-sensitive assets/ -> Phase 6 GitHub Push -> Phase 7 Vercel Live HTTPS.">
-      <div class="kicker">PART 4 &middot; 4.2 &middot; INTERACTIVE SIMULATOR #7</div>
-      <h2>Free Deploy Simulator: <span class="hl-green">Local &rarr; GitHub &rarr; Vercel HTTPS</span></h2>
-      <div class="split-40-60" style="align-items:stretch; gap:15px;">
-        <div style="display:flex; flex-direction:column; gap:7px;">
-          <div class="card surface sync-card" id="sc-dp-0" onclick="setDepStep(0)" style="padding:8.5px 12px; gap:2px; cursor:pointer;">
-            <div class="card-top-bar bar-blue"></div>
-            <div style="font-family:var(--font-title); font-size:11.8px; font-weight:700; color:#1A73E8;">1. Verify Root <code>index.html</code></div>
-            <div style="font-size:10.8px; color:#3C4043;">Server otomatis membuka <code>index.html</code> sebagai halaman utama!</div>
-          </div>
-          <div class="card surface sync-card" id="sc-dp-1" onclick="setDepStep(1)" style="padding:8.5px 12px; gap:2px; cursor:pointer;">
-            <div class="card-top-bar bar-yellow"></div>
-            <div style="font-family:var(--font-title); font-size:11.8px; font-weight:700; color:#B06000;">2. Check Relative Paths &amp; Lowercase</div>
-            <div style="font-size:10.8px; color:#3C4043;">Pakai <code>assets/foto.jpg</code> (bukan <code>C:\\Users\\...</code>!) &amp; persis huruf kecilnya.</div>
-          </div>
-          <div class="card surface sync-card" id="sc-dp-2" onclick="setDepStep(2)" style="padding:8.5px 12px; gap:2px; cursor:pointer;">
-            <div class="card-top-bar bar-red"></div>
-            <div style="font-family:var(--font-title); font-size:11.8px; font-weight:700; color:#C5221F;">3. Phase 6: Commit &amp; Push to GitHub</div>
-            <div style="font-size:10.8px; color:#3C4043;">Cek <code>.gitignore</code> &rarr; commit deskriptif &rarr; push aman ke repo GitHub.</div>
-          </div>
-          <div class="card surface sync-card" id="sc-dp-3" onclick="setDepStep(3)" style="padding:8.5px 12px; gap:2px; cursor:pointer;">
-            <div class="card-top-bar bar-green"></div>
-            <div style="font-family:var(--font-title); font-size:11.8px; font-weight:700; color:#137333;">4. Phase 7: Vercel Deploy (Other) &rarr; LIVE!</div>
-            <div style="font-size:10.8px; color:#3C4043;">Import repo &rarr; Preset <code>Other</code>, Build Command kosong &rarr; verify URL!</div>
-          </div>
-        </div>
-        <div class="card surface" style="padding:12px 15px; gap:10px; justify-content:space-between;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn-ui green" id="dp-play-btn" onclick="toggleDepPlay()" style="padding:5px 11px; font-size:11.5px;">&#9654; Play Deploy</button>
-              <button type="button" class="btn-ui outline" onclick="stepDep()" style="padding:5px 10px; font-size:11.5px;">&#9197; Next</button>
-              <button type="button" class="btn-ui outline" onclick="resetDep()" style="padding:5px 10px; font-size:11.5px;">&#8634; Reset</button>
-            </div>
-            <span id="dp-pill" class="pill green" style="font-size:10px; padding:3px 9px;">Step 4/4 &middot; LIVE!</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:7px;">
-            <div class="pipe-node" id="dp-n0"><div class="pn-ttl">1. index.html</div><div class="pn-shp">Root Check</div></div>
-            <div class="pipe-node" id="dp-n1"><div class="pn-ttl">2. assets/</div><div class="pn-shp">Case-Sensitive</div></div>
-            <div class="pipe-node" id="dp-n2"><div class="pn-ttl">3. GitHub</div><div class="pn-shp">Phase 6 Push</div></div>
-            <div class="pipe-node" id="dp-n3"><div class="pn-ttl">4. Vercel</div><div class="pn-shp">Phase 7 Live!</div></div>
-          </div>
-          <div id="dp-status-card" class="mini-box" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:8px; padding:14px;"></div>
-          <div class="callout red" style="font-size:11.4px; padding:7px 10px;">
-            <strong>Windows vs Linux Trap:</strong> Windows menganggap <code>Foto.JPG</code> = <code>foto.jpg</code>, tapi server Vercel (Linux) membedakannya! Samakan huruf kecil semua.
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
-    </section>
-""")
-
-    # =========================================================================
-    # S30 · 10-POINT LAUNCH CHECKLIST & FINAL REPORT (1.5m)
-    # =========================================================================
-    slides.append(f"""
-    <section class="slide" data-title="4.3 10-Point Launch Checklist &amp; Final Report" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan 10-Point Launch Checklist dan Final Report Verification sebelum peserta membagikan URL ke CV dan LinkedIn.">
-      <div class="kicker">PART 4 &middot; 4.3 &middot; PRE-LAUNCH QUALITY CONTROL &amp; FINAL REPORT</div>
+    <section class="slide" data-title="4.2 10-Point Launch Checklist &amp; Final Report" data-notes="Alokasi waktu: 1.5 menit. Satu-satunya checklist 10 poin terpadu (gabungan QA Phase 5 + Verifikasi Live Phase 7) sebelum peserta membagikan URL ke CV dan LinkedIn.">
+      <div class="kicker">PART 4 &middot; 4.2 &middot; PRE-LAUNCH QUALITY CONTROL &amp; FINAL REPORT</div>
       <h2><span class="hl-green">10-Point Launch Checklist</span> Before Sharing on CV &amp; LinkedIn</h2>
       <p class="subtitle">Jangan klaim live sebelum benar-benar diverifikasi di URL publik! Audit cepat 3 menit pakai <code>Checklist_Portfolio_10_Poin.md</code>:</p>
       <!-- Interactive Launch Readiness Meter -->
@@ -1639,59 +1380,13 @@ def build_teori_slides(footer: str) -> list[str]:
         </div>
         <div class="card surface" style="padding:12px 14px; gap:6px; justify-content:flex-start;">
           <div class="card-top-bar bar-green"></div>
-          <div class="card-title" style="font-size:13.8px; color:#137333;">B. Visual, Mobile &amp; Final Report (6–10)</div>
+          <div class="card-title" style="font-size:13.8px; color:#137333;">B. QA Teknis, Mobile &amp; Final Report (6–10)</div>
           <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
-            <div class="qa-chk-row checked" id="lchk-r5" onclick="toggleLaunchChk(5)"><span class="qa-chk-box">&#10003;</span><span><strong>6. All Assets Loaded:</strong> Foto &amp; font tampil tajam (+ fallback rapi).</span></div>
-            <div class="qa-chk-row checked" id="lchk-r6" onclick="toggleLaunchChk(6)"><span class="qa-chk-box">&#10003;</span><span><strong>7. Real Mobile Test:</strong> Dicek langsung di HP sendiri (0 horizontal scroll).</span></div>
-            <div class="qa-chk-row checked" id="lchk-r7" onclick="toggleLaunchChk(7)"><span class="qa-chk-box">&#10003;</span><span><strong>8. Working Links &amp; JS:</strong> Semua link LinkedIn/GitHub/email &amp; toggle jalan.</span></div>
-            <div class="qa-chk-row checked" id="lchk-r8" onclick="toggleLaunchChk(8)"><span class="qa-chk-box">&#10003;</span><span><strong>9. WCAG Contrast &amp; Tab:</strong> Kontras nyaman + <code>&lt;title&gt;</code> namamu.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r5" onclick="toggleLaunchChk(5)"><span class="qa-chk-box">&#10003;</span><span><strong>6. All Assets &amp; Fallback:</strong> Foto (<code>object-fit: cover</code>) &amp; font rapi + fallback siap.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r6" onclick="toggleLaunchChk(6)"><span class="qa-chk-box">&#10003;</span><span><strong>7. Real Mobile Test (375px):</strong> Dicek di HP sendiri (0 horizontal scroll).</span></div>
+            <div class="qa-chk-row checked" id="lchk-r7" onclick="toggleLaunchChk(7)"><span class="qa-chk-box">&#10003;</span><span><strong>8. 0 Console JS Errors:</strong> Semua link LinkedIn/GitHub/email &amp; toggle jalan.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r8" onclick="toggleLaunchChk(8)"><span class="qa-chk-box">&#10003;</span><span><strong>9. WCAG Contrast &amp; Tab:</strong> Kontras nyaman, <code>reduced-motion</code>, &amp; <code>&lt;title&gt;</code> namamu.</span></div>
             <div class="qa-chk-row checked" id="lchk-r9" onclick="toggleLaunchChk(9)"><span class="qa-chk-box">&#10003;</span><span><strong>10. Final Report Ready:</strong> Simpan URL Repo GitHub + URL Live Vercel!</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
-    </section>
-""")
-
-    # =========================================================================
-    # S31 · ULTIMATE SIMULATOR: 7-PHASE END-TO-END PORTFOLIO AI STUDIO (2.0m)
-    # =========================================================================
-    slides.append(f"""
-    <section class="slide" id="sim-studio-slide" data-title="4.4 Ultimate — 7-Phase End-to-End Portfolio AI Studio" data-notes="Alokasi waktu: 2.0 menit. Ultimate Simulator: putar perjalanan lengkap 7 Phase Interactive Design Wizard dari Phase 1 Design Selection sampai Phase 7 Vercel Live HTTPS agar audiens punya mental model 100% utuh sebelum Hands-On.">
-      <div class="kicker">PART 4 &middot; ULTIMATE SIMULATOR &middot; COMPLETE 7-PHASE END-TO-END FLOW</div>
-      <h2>End-to-End 7-Phase Studio: <span class="hl-green">Design Wizard &rarr; Live HTTPS</span></h2>
-      <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;">
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#F8F9FA; border:1px solid #DADCE0; border-radius:11px; padding:7px 12px;">
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn-ui green" id="st-play-btn" onclick="toggleStudioPlay()" style="padding:5px 12px; font-size:11.5px;">&#9654; Play 7 Phases</button>
-            <button type="button" class="btn-ui outline" onclick="stepStudio()" style="padding:5px 10px; font-size:11.5px;">&#9197; +1 Phase</button>
-            <button type="button" class="btn-ui outline" onclick="resetStudio()" style="padding:5px 10px; font-size:11.5px;">&#8634; Reset</button>
-          </div>
-          <span id="st-pill" class="pill green" style="font-size:10.5px; padding:3px 10px;">Phase 7/7 &middot; Vercel HTTPS Live!</span>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:6px;">
-          <div class="pipe-node" id="st-n0" onclick="setStudioStep(0)" style="cursor:pointer;"><div class="pn-ttl">P1. Design</div><div class="pn-shp">10 Dim A–J</div></div>
-          <div class="pipe-node" id="st-n1" onclick="setStudioStep(1)" style="cursor:pointer;"><div class="pn-ttl">P2. Form</div><div class="pn-shp">Data A–C</div></div>
-          <div class="pipe-node" id="st-n2" onclick="setStudioStep(2)" style="cursor:pointer;"><div class="pn-ttl">P3. Gate</div><div class="pn-shp">APPROVE</div></div>
-          <div class="pipe-node" id="st-n3" onclick="setStudioStep(3)" style="cursor:pointer;"><div class="pn-ttl">P4. Build</div><div class="pn-shp">Static Web</div></div>
-          <div class="pipe-node" id="st-n4" onclick="setStudioStep(4)" style="cursor:pointer;"><div class="pn-ttl">P5. QA</div><div class="pn-shp">HP 375px</div></div>
-          <div class="pipe-node" id="st-n5" onclick="setStudioStep(5)" style="cursor:pointer;"><div class="pn-ttl">P6. GitHub</div><div class="pn-shp">Git Push</div></div>
-          <div class="pipe-node" id="st-n6" onclick="setStudioStep(6)" style="cursor:pointer;"><div class="pn-ttl">P7. Vercel</div><div class="pn-shp">HTTPS Live</div></div>
-        </div>
-
-        <div style="display:grid; grid-template-columns:0.95fr 1.05fr; gap:14px; flex:1; min-height:0;">
-          <div class="card surface" style="padding:13px 16px; justify-content:space-between;">
-            <div>
-              <span id="st-badge" class="pill green" style="font-size:10px;">PHASE 7 · VERCEL LIVE</span>
-              <div id="st-ttl" class="card-title" style="margin-top:7px; font-size:15.5px;"></div>
-            </div>
-            <div id="st-desc" style="font-size:12.4px; color:#3C4043; line-height:1.5;"></div>
-            <div id="st-out-pill" class="callout green" style="font-size:11.5px; padding:8px 11px;"></div>
-          </div>
-          <div class="card surface" style="padding:12px 14px; gap:8px; justify-content:space-between;">
-            <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#5F6368;">LIVE SNAPSHOT OUTPUT PER PHASE:</div>
-            <div id="st-vis" style="flex:1; background:#FFF; border:1.5px solid #DADCE0; border-radius:11px; padding:14px; display:flex; flex-direction:column; justify-content:center; gap:8px;"></div>
           </div>
         </div>
       </div>

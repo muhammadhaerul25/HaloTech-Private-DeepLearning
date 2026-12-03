@@ -16,8 +16,8 @@
       "tint": "#E6F4EA",
       "planRef": "1 Session (45m Theory + 75m Hands-On)",
       "hasNotebooks": false,
-      "description": "Workshop 1 pertemuan (45m core theory + 8 interactive simulators, 75m live hands-on): pahami HTML/CSS/JS tanpa coding, bedah benchmark muhammadhaerul.tech, kuasai Master Prompt R-C-S-D-C, mobile check 375px, sampai free deploy HTTPS di Vercel / GitHub Pages.",
-      "topics": ["HTML/CSS/JS", "Prompt R-C-S-D-C", "AI Coding Agent", "Deploy Vercel/GitHub"],
+      "description": "Workshop 1 pertemuan (45m core theory + 2 architecture blueprints + 6 interactive simulators, 75m live hands-on): kuasai 7-Phase Interactive Design Wizard, bedah benchmark muhammadhaerul.tech, uji mobile 375px, sampai free deploy HTTPS di GitHub + Vercel.",
+      "topics": ["HTML/CSS/JS", "7-Phase Design Wizard", "AI Coding Agent", "Deploy GitHub + Vercel"],
       "duration": "120 menit",
       "status": "available",
       "links": {

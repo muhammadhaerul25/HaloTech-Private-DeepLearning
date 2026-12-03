@@ -1,4 +1,4 @@
-"""Slides 32-50 for Building Website Portfolio with AI: Quick Quiz (4 options), Glossary, 12 Tools + 7-Phase Live Hands-On + Closing."""
+"""Slides 27-43 for Building Website Portfolio with AI: 4 Quick Quizzes (4 options · 1.0m each), Self-Study Glossary & 12 Free Tools (0.0m) + 7-Phase Live Hands-On & Closing (75.0m)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,6 @@ sys.path.insert(0, str(ROOT_DIR / "tools"))
 from _svg_illustrations import (  # noqa: E402
     SVG_QUIZ1_JS,
     SVG_QUIZ2_ORDER,
-    SVG_QUIZ3_STATIC,
     SVG_QUIZ4_MOBILE,
     SVG_QUIZ5_VERCEL,
 )
@@ -30,96 +29,60 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides: list[str] = []
 
     # =========================================================================
-    # S32 · COVER EVALUASI (0.5m)
-    # =========================================================================
-    slides.append(
-        make_cover_roadmap_slide(
-            bg_class="bg-yellow",
-            kicker="QUICK CHECK &amp; FREE RESOURCES &middot; RECAP KONSEP",
-            title="Quick Quiz (4 Options), Glossary &amp; Free Tools",
-            description="Cek pemahaman 7-Phase workflow dalam 5 menit sebelum masuk 75 menit full live hands-on membangun &amp; deploy portfoliomu sendiri!",
-            chips=[
-                ("1", "Quick Quiz (5 Soal &middot; 4 Opsi)", "2.5m &middot; Klik A/B/C/D langsung cek jawaban"),
-                ("2", "16 Web &amp; AI Glossary", "2.0m &middot; Search, filter Part 1–4, &amp; jump slide"),
-                ("3", "12 Free Tools &amp; Benchmark", "0.0m &middot; muhammadhaerul.tech, fonts, icons &amp; Vercel"),
-            ],
-            footer_label=footer,
-            data_title="Cover — Quick Quiz, Glossary &amp; Free Tools",
-            notes="Alokasi waktu: 0.5 menit. Transisi dari teori 7-Phase ke Quick Quiz 5 soal (4 opsi A/B/C/D) sebelum masuk 75 menit live hands-on & penutup.",
-        )
-    )
-
-    # =========================================================================
-    # S33–S37 · QUICK QUIZ 1–5 (4 OPTIONS EACH · 5 × 0.5m = 2.5m)
+    # S27–S30 · QUICK QUIZ 1–4 (4 OPTIONS EACH · 4 × 1.0m = 4.0m)
     # =========================================================================
     quizzes = [
         {
             "id": "quiz1", "idx": 1, "bar": "blue", "ok": "C",
-            "kicker": "QUIZ 1/5 (4 OPTIONS) &middot; 3 CORE LAYERS",
+            "kicker": "QUIZ 1/4 (4 OPTIONS) &middot; PART 1: 3 CORE LAYERS",
             "title": 'Membedakan <span class="hl-blue">HTML5, CSS3 &amp; Vanilla JS</span>',
             "q": "Kamu ingin menambahkan tombol <strong>'Salin Email'</strong> yang saat diklik memunculkan notif <em>'Email Disalin!'</em> selama 2 detik. File mana yang menjalankan aksi klik tersebut?",
             "choices": [
                 "A. index.html (struktur teks &amp; semantic tags)",
-                "B. style.css (warna, font, &amp; media query HP)",
+                "B. style.css (warna, font, spacing, &amp; media query HP)",
                 "C. script.js (Vanilla JavaScript untuk interaksi klik)",
                 "D. assets/foto.jpg (aset gambar profil)",
             ],
-            "ans": "<strong>Jawaban: C (<code>script.js</code>).</strong> HTML menyiapkan tombolnya, CSS mengatur warnanya, sedangkan <strong>Vanilla JavaScript</strong> menjalankan aksi clipboard &amp; notifikasi saat tombol diklik!",
+            "ans": "<strong>Jawaban: C (<code>script.js</code>).</strong> HTML menyiapkan tombolnya, CSS mengatur warna &amp; jaraknya, sedangkan <strong>Vanilla JavaScript</strong> menjalankan aksi clipboard &amp; notifikasi saat tombol diklik!",
             "vq": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:10px;">Klik <code>Salin Email</code> &rarr; notif <strong>&ldquo;Email Disalin!&rdquo;</strong><br/><span style="color:#5F6368; font-size:10.6px;">HTML, CSS, JS, atau assets?</span></div>',
             "va": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Vanilla JS (script.js)!</strong> Menangani semua aksi klik: Dark Mode, Salin Email, &amp; filter proyek.</div>',
-            "dt": "Quiz 1/5 — HTML5, CSS3 &amp; Vanilla JS",
+            "dt": "Quiz 1/4 — HTML5, CSS3 &amp; Vanilla JS",
         },
         {
             "id": "quiz2", "idx": 2, "bar": "red", "ok": "B",
-            "kicker": "QUIZ 2/5 (4 OPTIONS) &middot; 7-PHASE DESIGN WIZARD",
+            "kicker": "QUIZ 2/4 (4 OPTIONS) &middot; PART 2: 7-PHASE WIZARD &amp; GATE",
             "title": 'Urutan Wajib <span class="hl-red">Phase 1 &rarr; Phase 4</span>',
-            "q": "Dalam <strong>Interactive Design Wizard</strong>, urutan tahapan yang BENAR sebelum AI mulai membangun kode website (Phase 4) adalah...",
+            "q": "Dalam <strong>Interactive Design Wizard</strong>, urutan tahapan yang BENAR sebelum AI mulai membangun pure static website (Phase 4) adalah...",
             "choices": [
-                "A. Langsung coding dulu &rarr; baru tanya warna &amp; biodata di akhir",
+                "A. Langsung install React &amp; coding dulu &rarr; baru tanya warna &amp; biodata di akhir",
                 "B. Design Selection (Phase 1) &rarr; Personal Data Form (Phase 2) &rarr; Design Spec + APPROVE (Phase 3)",
                 "C. Deploy ke Vercel dulu &rarr; baru isi Formulir Data Portofolio",
                 "D. Push ke GitHub kosong &rarr; lalu minta AI mengarang proyek fiktif",
             ],
-            "ans": "<strong>Jawaban: B!</strong> Memilih 10 dimensi desain (Phase 1), mengisi data asli (Phase 2), dan mengetik <code>APPROVE</code> atas CSS tokens (Phase 3) mencegah hasil generik &amp; data karangan!",
+            "ans": "<strong>Jawaban: B!</strong> Memilih desain (Phase 1), mengisi data asli (Phase 2), dan mengetik <code>APPROVE</code> atas CSS tokens (Phase 3) mencegah hasil generik, data palsu, maupun setup framework rumit!",
             "vq": SVG_QUIZ2_ORDER + '<div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-family:var(--font-code); font-size:11.6px; font-weight:700; padding:10px;">Phase 1 &rarr; Phase 2 &rarr; Phase 3 &rarr; Phase 4</div>',
             "va": SVG_QUIZ2_ORDER + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Design &rarr; Data Form &rarr; APPROVE Gate!</strong> AI dilarang membuat/mengubah file sebelum kamu ketik <code>APPROVE</code>.</div>',
-            "dt": "Quiz 2/5 — Urutan Phase 1 sampai Phase 4",
+            "dt": "Quiz 2/4 — Urutan Phase 1 sampai Phase 4",
         },
         {
-            "id": "quiz3", "idx": 3, "bar": "blue", "ok": "D",
-            "kicker": "QUIZ 3/5 (4 OPTIONS) &middot; PHASE 4 PURE STATIC STACK",
-            "title": 'Stack Wajib <span class="hl-blue">Static Website</span> Pemula',
-            "q": "Manakah kombinasi teknologi yang <strong>DIIZINKAN</strong> pada Phase 4 Interactive Design Wizard agar website ringan, mudah dibuka lokal, dan gratis di-deploy?",
-            "choices": [
-                "A. React + Next.js + Tailwind CSS + PostgreSQL",
-                "B. Vue.js + npm bundler + Express.js backend",
-                "C. Bootstrap CDN + PHP + MySQL Database",
-                "D. Pure static HTML5 + CSS3 native + Vanilla JavaScript (0 framework / 0 build system)",
-            ],
-            "ans": "<strong>Jawaban: D!</strong> Pure static <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> langsung berjalan di browser tanpa install npm/database dan siap deploy ke Vercel dalam 30 detik!",
-            "vq": SVG_QUIZ3_STATIC + '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.2px; padding:10px;">portfolio/ &rarr; index.html &middot; style.css &middot; script.js</div>',
-            "va": SVG_QUIZ3_STATIC + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Pure HTML5 + CSS3 + Vanilla JS!</strong> Nol ribet build system, cepat, &amp; 100% static.</div>',
-            "dt": "Quiz 3/5 — Pure Static Website Stack",
-        },
-        {
-            "id": "quiz4", "idx": 4, "bar": "green", "ok": "B",
-            "kicker": "QUIZ 4/5 (4 OPTIONS) &middot; PHASE 5 QUALITY ASSURANCE",
-            "title": 'Uji Responsif <span class="hl-green">HP 375px</span> di Laptop',
-            "q": "Pada Phase 5 (Quality Assurance), bagaimana cara tercepat menguji tampilan layar HP <code>375px</code> dan mengecek error JS langsung di browser laptop?",
+            "id": "quiz3", "idx": 3, "bar": "green", "ok": "B",
+            "kicker": "QUIZ 3/4 (4 OPTIONS) &middot; PART 3: MOBILE 375PX &amp; QA",
+            "title": 'Uji Responsif <span class="hl-green">HP 375px</span> &amp; Console',
+            "q": "Pada Phase 5 (QA &amp; Debugging), bagaimana cara tercepat menguji tampilan layar HP <code>375px</code> dan mengecek 0 error JS langsung di browser laptop?",
             "choices": [
                 "A. Meminjam 5 merek HP berbeda sebelum mencoba di laptop",
                 "B. Tekan F12 (DevTools) &rarr; aktifkan Device Mode 375px &amp; cek tab Console",
                 "C. Memperkecil zoom browser laptop menjadi 25%",
                 "D. Langsung deploy saja tanpa cek mobile karena semua HR pakai desktop",
             ],
-            "ans": "<strong>Jawaban: B (DevTools <code>F12</code>).</strong> Dalam 3 detik kita langsung tahu apakah ada horizontal overflow di <code>375px</code> maupun error JavaScript di tab Console!",
+            "ans": "<strong>Jawaban: B (DevTools <code>F12</code>).</strong> Dalam 3 detik kita langsung tahu apakah ada horizontal overflow di <code>375px</code> maupun error JavaScript di tab Console &mdash; plus ingat pakai <strong>data dummy</strong> jika proyek kantor ber-NDA!",
             "vq": SVG_QUIZ4_MOBILE + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.6px; padding:10px;">Phase 5 QA: Cek HP <code>375px</code> + <code>0 JS errors</code> di laptop?</div>',
             "va": SVG_QUIZ4_MOBILE + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; F12 &rarr; Device Mode + Console!</strong> Pastikan 0 overflow sebelum lanjut Phase 6 GitHub.</div>',
-            "dt": "Quiz 4/5 — Phase 5 QA &amp; Mobile DevTools",
+            "dt": "Quiz 3/4 — Phase 5 QA &amp; Mobile DevTools",
         },
         {
-            "id": "quiz5", "idx": 5, "bar": "yellow", "ok": "A",
-            "kicker": "QUIZ 5/5 (4 OPTIONS) &middot; PHASE 6 GITHUB &amp; PHASE 7 VERCEL",
+            "id": "quiz4", "idx": 4, "bar": "yellow", "ok": "A",
+            "kicker": "QUIZ 4/4 (4 OPTIONS) &middot; PART 4: GITHUB &amp; VERCEL DEPLOY",
             "title": 'Setting Wajib <span class="hl-yellow">Vercel Static Deploy</span>',
             "q": "Saat mengimpor repo static portfolio dari GitHub ke <strong>Vercel (Phase 7)</strong>, konfigurasi mana yang BENAR agar website langsung online tanpa error?",
             "choices": [
@@ -131,7 +94,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "ans": "<strong>Jawaban: A!</strong> Untuk static website HTML/CSS/JS di Vercel: pilih preset <code>Other</code>, kosongkan Build Command, pastikan <code>index.html</code> di root, &amp; pakai path relatif huruf kecil!",
             "vq": SVG_QUIZ5_VERCEL + '<div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:11px; padding:10px;">Vercel Import: Preset = ? | Build = ? | Root = ?</div>',
             "va": SVG_QUIZ5_VERCEL + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Preset: Other &middot; Build: empty &middot; Root: index.html!</strong> 30 detik langsung Live HTTPS!</div>',
-            "dt": "Quiz 5/5 — Vercel Static Deployment Settings",
+            "dt": "Quiz 4/4 — Vercel Static Deployment Settings",
         },
     ]
 
@@ -142,17 +105,17 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 question_html=q["q"], choices=q["choices"], correct_choice=q["ok"],
                 answer_html=q["ans"], vis_q_html=q["vq"], vis_a_html=q["va"],
                 footer_label=footer,
-                notes=f"Alokasi waktu: 0.5 menit. Quick Quiz {q['idx']}/5 (4 opsi A/B/C/D): ajak peserta klik opsi lalu bahas kunci singkat.",
-                bar_color=q["bar"], data_title=q["dt"], quiz_progress_idx=q["idx"], quiz_total=5,
+                notes=f"Alokasi waktu: 1.0 menit. Quick Quiz {q['idx']}/4 (4 opsi A/B/C/D): beri waktu peserta memilih opsi lalu bahas kunci singkat sebelum masuk Hands-On.",
+                bar_color=q["bar"], data_title=q["dt"], quiz_progress_idx=q["idx"], quiz_total=4,
             )
         )
 
     # =========================================================================
-    # S38 · QUICK GLOSSARY: 16 WEB & AI TERMS (2.0m)
+    # S31 · QUICK GLOSSARY: 16 WEB & AI TERMS (0.0m SELF-STUDY REFERENCE)
     # =========================================================================
     slides.append(
         make_glossary_slide(
-            kicker="TECH GLOSSARY &middot; BUILDING WEBSITE PORTFOLIO WITH AI",
+            kicker="SELF-STUDY REFERENCE &middot; QUICK GLOSSARY (0 MENIT LIVE)",
             title_html='Quick Glossary: <span class="hl-blue">16 Web &amp; AI Terms</span> untuk Pemula',
             groups=[
                 {
@@ -169,35 +132,35 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "ch": "b2", "color": "b2", "label": "Part 2", "heading": "Part 2 &middot; Design Thinking &amp; Wizard",
                     "col": "left", "grow": True,
                     "items": [
-                        ("Design Thinking", "5 tahap (Empathize&rarr;Define&rarr;Ideate&rarr;Prototype&rarr;Test) dipetakan ke 7 Phase Wizard.", 15, "design thinking prompt architecture"),
-                        ("CSS Tokens", "Variabel warna eksplisit (--color-primary, --color-surface) agar desain konsisten.", 19, "css tokens variables hex"),
-                        ("Approval Gate", "Aturan wajib ketik APPROVE / REVISE / RESET di Phase 3 sebelum AI menulis file.", 19, "approve revise reset gate"),
-                        ("Data Asli (Phase 2)", "Data Formulir Phase 2 menjadi satu-satunya sumber fakta (0 proyek/angka palsu).", 20, "data asli formulir dummy"),
+                        ("Design Thinking", "5 tahap (Empathize&rarr;Define&rarr;Ideate&rarr;Prototype&rarr;Test) dipetakan ke 7 Phase Wizard.", 13, "design thinking prompt architecture"),
+                        ("CSS Tokens", "Variabel warna eksplisit (--color-primary, --color-surface) agar desain konsisten.", 16, "css tokens variables hex"),
+                        ("Approval Gate", "Aturan wajib ketik APPROVE / REVISE / RESET di Phase 3 sebelum AI menulis file.", 16, "approve revise reset gate"),
+                        ("Data Asli (Phase 2)", "Data Formulir Phase 2 menjadi satu-satunya sumber fakta (0 proyek/angka palsu).", 18, "data asli formulir dummy"),
                     ],
                 },
                 {
-                    "ch": "b3", "color": "b3", "label": "Part 3", "heading": "Part 3 &middot; Phase 5 QA &amp; Mobile",
+                    "ch": "b3", "color": "b3", "label": "Part 3", "heading": "Part 3 &middot; Phase 5 Debug, Mobile &amp; NDA",
                     "col": "right", "grow": True,
                     "items": [
-                        ("Responsive Design", "Layout otomatis menyesuaikan layar Desktop (1280px), Tablet (768px), &amp; HP (375px).", 25, "responsive mobile hp"),
-                        ("DevTools (F12)", "Alat bawaan browser untuk Device Mode 375px &amp; cek 0 JS Console errors.", 25, "devtools inspect f12 console"),
+                        ("Responsive Design", "Layout otomatis menyesuaikan layar Desktop (1280px), Tablet (768px), &amp; HP (375px).", 22, "responsive mobile hp"),
+                        ("DevTools (F12)", "Alat bawaan browser untuk Device Mode 375px &amp; cek 0 JS Console errors.", 22, "devtools inspect f12 console"),
                         ("Reduced Motion", "Aturan prefers-reduced-motion agar animasi ringan ramah aksesibilitas.", 26, "prefers reduced motion animation"),
-                        ("NDA &amp; Dummy Data", "Pakai data sintetis/agregat untuk demo proyek kantor yang bersifat rahasia.", 27, "nda privacy dummy data"),
+                        ("NDA &amp; Dummy Data", "Pakai data sintetis/agregat untuk demo proyek kantor yang bersifat rahasia.", 23, "nda privacy dummy data"),
                     ],
                 },
                 {
                     "ch": "b4", "color": "b4", "label": "Part 4", "heading": "Part 4 &middot; GitHub &amp; Vercel",
                     "col": "right", "grow": True,
                     "items": [
-                        (".gitignore", "Daftar file lokal yang tidak boleh ikut ter-push ke repositori GitHub.", 30, "gitignore github commit"),
-                        ("Preset: Other", "Pilihan Framework Preset di Vercel untuk static website HTML/CSS/JS murni.", 30, "vercel preset other static"),
-                        ("Case-Sensitive", "Server Linux (Vercel/GitHub) membedakan Foto.JPG vs foto.jpg — pakai huruf kecil!", 31, "case sensitive path relatif"),
+                        (".gitignore", "Daftar file lokal yang tidak boleh ikut ter-push ke repositori GitHub.", 25, "gitignore github commit"),
+                        ("Preset: Other", "Pilihan Framework Preset di Vercel untuk static website HTML/CSS/JS murni.", 25, "vercel preset other static"),
+                        ("Case-Sensitive", "Server Linux (Vercel/GitHub) membedakan Foto.JPG vs foto.jpg — pakai huruf kecil!", 25, "case sensitive path relatif"),
                         ("Open Graph (OG)", "Meta tag di &lt;head&gt; agar preview link rapi saat dibagikan ke WA/LinkedIn.", 26, "open graph seo meta"),
                     ],
                 },
             ],
             footer_label=footer,
-            notes="Alokasi waktu: 2.0 menit. Tunjukkan kotak cari dan tombol lompat SXX sebagai contekan cepat selama 75 menit sesi Hands-On.",
+            notes="Alokasi waktu: 0.0 menit. Slide referensi mandiri — sebut 1 kalimat bahwa peserta bisa mencari istilah dan melompat ke slide terkait kapan saja selama 75 menit Hands-On.",
             data_title="Quick Glossary (16 Web &amp; AI Terms)",
         )
     )
@@ -215,21 +178,21 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://www.muhammadhaerul.tech/",
                     "tag": "Standar Utama ★", "tag_cls": "must", "featured": True,
                     "desc": "Referensi live standar industri: Hero 6 detik + metrik nyata, filter Skills, Dark Mode, EN/ID &amp; SEO Open Graph.",
-                    "ctx": "S01, S09, S18", "accent": "acc-blue",
+                    "ctx": "S01, S09, S17", "accent": "acc-blue",
                 },
                 {
                     "num": "2", "title": "Google Fonts — Tipografi Web Gratis",
                     "url": "https://fonts.google.com/",
                     "tag": "Tipografi", "tag_cls": "doc",
                     "desc": "Pasangan font modern gratis (Sora + Inter, Manrope, atau Poppins) siap dipakai di Phase 1C.",
-                    "ctx": "Phase 1C (S16)", "accent": "acc-yellow",
+                    "ctx": "Phase 1C (S15)", "accent": "acc-yellow",
                 },
                 {
                     "num": "3", "title": "Lucide Icons — Ikon SVG Ringan",
                     "url": "https://lucide.dev/",
                     "tag": "Aset Ikon", "tag_cls": "code",
                     "desc": "Ikon minimalis gratis (LinkedIn, Email, GitHub, Sun/Moon) untuk Phase 1F Component Style.",
-                    "ctx": "Phase 1F (S16)", "accent": "acc-green",
+                    "ctx": "Phase 1F (S15)", "accent": "acc-green",
                 },
                 {
                     "num": "4", "title": "WebAIM Contrast Checker",
@@ -243,14 +206,14 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://unsplash.com/",
                     "tag": "Foto Gratis", "tag_cls": "code",
                     "desc": "Sumber foto latar &amp; visual proyek berkualitas tinggi bebas watermark.",
-                    "ctx": "Phase 2 &amp; S27", "accent": "acc-blue",
+                    "ctx": "Phase 2 &amp; S23", "accent": "acc-blue",
                 },
                 {
                     "num": "6", "title": "Chrome DevTools — Device Mode Guide",
                     "url": "https://developer.chrome.com/docs/devtools/device-mode",
                     "tag": "Uji Mobile", "tag_cls": "doc",
                     "desc": "Panduan resmi menguji tampilan responsif HP 375px langsung di Chrome/Edge.",
-                    "ctx": "Phase 5 (S25)", "accent": "acc-green",
+                    "ctx": "Phase 5 (S22)", "accent": "acc-green",
                 },
             ],
             route_title="&#127912; Quick Design Asset Route Sebelum Hands-On",
@@ -275,7 +238,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://vercel.com/docs/deployments/overview",
                     "tag": "Phase 7 Utama ★", "tag_cls": "must", "featured": True,
                     "desc": "Import repo GitHub &rarr; Preset Other, Build Command kosong &rarr; live HTTPS dalam ~30 detik!",
-                    "ctx": "Phase 7 (S30, S50)", "accent": "acc-green",
+                    "ctx": "Phase 7 (S25, S41)", "accent": "acc-green",
                 },
                 {
                     "num": "8", "title": "GitHub Pages — Quickstart",
@@ -296,7 +259,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://aistudio.google.com/",
                     "tag": "AI Assistant", "tag_cls": "doc",
                     "desc": "Membantu merapikan penulisan biodata &amp; studi kasus proyek P-A-R.",
-                    "ctx": "Phase 2 (S43)", "accent": "acc-yellow",
+                    "ctx": "Phase 2 (S36)", "accent": "acc-yellow",
                 },
                 {
                     "num": "11", "title": "Anthropic — Prompt Engineering Overview",
@@ -366,7 +329,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Paste</span><span>Copy seluruh <strong>Interactive Design Wizard Prompt</strong> dari Playbook (bagian 1) dan kirim ke AI Agent.</span></li>'
                 '<li><span class="ho-sub-tag">Pilih A–J</span><span>Jawab pertanyaan AI satu per satu: Style, Palette, Font, Layout, Personality, Card/Button, Animasi, Foto, Proyek, &amp; Mode.</span></li>'
             ),
-            "theory": "Sesuai Part 2 (Slide 15–16 &amp; 18): Design Thinking &times; Prompt &amp; 10 Dimensi A–J",
+            "theory": "Sesuai Part 2 (Slide 13, 15 &amp; 17): Design Thinking &times; Prompt &amp; 10 Dimensi A–J",
             "check": "AI merespons secara interaktif (belum menulis file kode!) &middot; 10 dimensi desain A–J selesai dipilih.",
             "callout": "<strong>Bingung pilih?</strong> Pakai preset benchmark <code>muhammadhaerul.tech</code>: <em>Clean Minimal + Clean Pro / Ocean Blue + Modern Sans + Split Hero</em>!",
             "code": (
@@ -388,7 +351,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag red">Isi Form</span><span>Buka <code>Formulir_Data_Portofolio.md</code>, isi <strong>A. Personal</strong>, <strong>B. Min 2–3 Proyek (P-A-R)</strong>, &amp; <strong>C. Target</strong>.</span></li>'
                 '<li><span class="ho-sub-tag red">Cek Aman</span><span>Pastikan 0 password/API key &amp; pakai data dummy untuk proyek kantor yang ber-NDA, lalu kirim ke AI!</span></li>'
             ),
-            "theory": "Sesuai Part 1–2 (Slide 11 &amp; 19): Rumus P-A-R &amp; Formulir Data Portofolio",
+            "theory": "Sesuai Part 1–2 (Slide 11 &amp; 16): Rumus P-A-R &amp; Formulir Data Portofolio",
             "check": "Seluruh data A–C terkirim jujur &middot; 0 field sensitif/credential &middot; Foto (jika ada) rapi di <code>assets/</code>.",
             "callout": "<strong>Ada contoh lengkap!</strong> Cek contoh terisi (<em>Data Analyst &amp; Automation</em>) di <code>Prompt_Playbook_Portfolio_AI.md</code> sebagai panduan detail.",
             "code": (
@@ -411,7 +374,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag yellow">Cek Seksi</span><span>Pastikan struktur section, alasan kecocokan dengan profesimu, dan fitur interaktif sudah pas.</span></li>'
                 '<li><span class="ho-sub-tag yellow">Putuskan</span><span>Jika ada 1 detail kurang cocok ketik <code>REVISE: ...</code>; jika semua pas ketik <strong><code>APPROVE</code></strong>!</span></li>'
             ),
-            "theory": "Sesuai Part 2 (Slide 19): Phase 3 Design Summary &amp; Approval Gate",
+            "theory": "Sesuai Part 2 (Slide 16 &amp; 17): Phase 3 Design Summary &amp; Approval Gate",
             "check": "Ringkasan Design Specification lengkap tampil &middot; Kamu sudah mengetik <code>APPROVE</code> untuk membuka Phase 4!",
             "callout": "<strong>Kenapa Gate ini penting?</strong> Mengubah warna atau layout di Phase 3 cuma butuh 10 detik &mdash; jauh lebih cepat daripada rombak kode nanti!",
             "code": (
@@ -434,7 +397,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Cek Stack</span><span>Pastikan hanya <strong>HTML5 + CSS3 + Vanilla JS</strong> (0 <code>package.json</code>, 0 React/Tailwind/npm!).</span></li>'
                 '<li><span class="ho-sub-tag">Preview</span><span>Klik-ganda <code>index.html</code> di browser &mdash; pastikan semua data aslimu muncul &amp; 0 <em>Lorem Ipsum</em>!</span></li>'
             ),
-            "theory": "Sesuai Part 1–2 (Slide 07 &amp; 20): Static Architecture &amp; Phase 4 Rules",
+            "theory": "Sesuai Part 1–2 (Slide 07 &amp; 18): Static Architecture &amp; Phase 4 Rules",
             "check": "File <code>index.html</code>, <code>style.css</code>, <code>script.js</code> terbentuk &middot; Website v1 terbuka normal di browser.",
             "callout": "<strong>Aha Moment:</strong> Dalam hitungan menit, website portfolio dengan token desain pilihanmu &amp; konten aslimu sudah berdiri!",
             "code": (
@@ -457,7 +420,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag green">Polish</span><span>Cek foto (<code>object-fit: cover</code>), kontras teks terang/gelap, <code>prefers-reduced-motion</code>, &amp; tombol JS.</span></li>'
                 '<li><span class="ho-sub-tag green">Revisi 1-1</span><span>Jika ada bug, ambil <strong>screenshot</strong> &rarr; kirim fix prompt 1 fokus + kunci bagian yang sudah rapi!</span></li>'
             ),
-            "theory": "Sesuai Part 3 (Slide 23–26): Golden Rule, Debugging Lab &amp; Phase 5 QA Audit",
+            "theory": "Sesuai Part 3 (Slide 20–22 &amp; 26): Golden Rule, Debugging Lab &amp; Mobile 375px",
             "check": "Desktop &amp; HP 375px mulus (0 overflow) &middot; 0 Console error &middot; Semua tombol &amp; link berfungsi normal.",
             "callout": "<strong>Tips Cepat:</strong> Gunakan 6 Debugging Prompts siap copy di <code>Prompt_Playbook_Portfolio_AI.pdf</code> halaman 2!",
             "code": (
@@ -480,7 +443,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Buat Repo</span><span>Buat repo publik baru di <code>github.com</code> (mis. <code>my-portfolio</code>), atau minta AI pandu via GitHub CLI/Web Upload.</span></li>'
                 '<li><span class="ho-sub-tag">Push</span><span>Buat commit deskriptif &rarr; <code>git push -u origin main</code> (tanpa force-push!) &rarr; cek file muncul di GitHub.</span></li>'
             ),
-            "theory": "Sesuai Part 4 (Slide 30–31): Phase 6 GitHub Workflow &amp; Keamanan Repo",
+            "theory": "Sesuai Part 4 (Slide 25): Phase 6 GitHub Workflow &amp; Keamanan Repo",
             "check": "Repo GitHub publik terbentuk &middot; <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terlihat di root repo.",
             "callout": "<strong>Belum install Git di laptop?</strong> Alternatif 1 menit: buka repo baru di <code>github.com</code> &rarr; klik <em>uploading an existing file</em> &rarr; drag folder &rarr; Commit!",
             "code": (
@@ -503,7 +466,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag green">Setting</span><span>Pilih Preset <strong><code>Other</code></strong>, kosongkan <strong>Build Command</strong>, pastikan <strong>Output Directory</strong> = root (<code>index.html</code>) &rarr; <strong>Deploy</strong>!</span></li>'
                 '<li><span class="ho-sub-tag green">Verify</span><span>Buka URL <code>https://...vercel.app</code> di HP sendiri (Incognito) &rarr; centang 10-Point Checklist &rarr; share di chat kelas!</span></li>'
             ),
-            "theory": "Sesuai Part 4 (Slide 30–32): Phase 7 Vercel Settings &amp; 10-Point Launch Checklist",
+            "theory": "Sesuai Part 4 (Slide 25–26): Phase 7 Vercel Settings &amp; 10-Point Launch Checklist",
             "check": "URL publik <code>https://...vercel.app</code> terverifikasi 200 OK di HP &middot; 10/10 Checklist lulus &middot; Siap taruh di CV/LinkedIn!",
             "callout": "<strong>Congrats!</strong> Minta AI membuat <strong>Final Report</strong> (Design Spec, URL GitHub, &amp; URL Vercel Live) untuk dokumentasi pribadimu!",
             "code": (

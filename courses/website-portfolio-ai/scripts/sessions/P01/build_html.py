@@ -1,14 +1,14 @@
-"""Generate 52-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
+"""Generate 43-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
 
-Structure (1 session · exact 120.0 minutes = 45.0m Theory & Eval + 75.0m 7-Phase Live Hands-On & Closing · 52 slides):
-- Intro (S01–S04 · 4.0m): Cover (muhammadhaerul.tech), Agenda+Goals, 7-Phase End-to-End Map, Q&A #1 (4 opts)
-- Part 1 (S05–S12 · 9.5m): 3 Core Layers, ★ Web Portfolio System Architecture, Sim #1, 6-Second Rule, Sim #2, P-A-R + NDA, Q&A #2 (4 opts)
-- Part 2 (S13–S21 · 11.5m): One-Shot vs Wizard, ★ Design Thinking × Prompt Architecture, Phase 1 (10 Dim A–J), Sim #3, Sim #4, Phase 2–3 Form+APPROVE, Phase 4 Static, Q&A #3 (4 opts)
-- Part 3 (S22–S28 · 8.0m): Golden Rule 1 Focus, Sim #5 Debug Lab, Sim #6 Mobile 375px, Phase 5 QA Audit, Privacy/NDA, Q&A #4 (4 opts)
-- Part 4 (S29–S33 · 7.0m): GitHub & Vercel Static Settings, Sim #7 Deploy, 10-Point Launch Checklist, Ultimate Sim 7-Phase Studio
-- Eval (S34–S42 · 5.0m): Cover Eval, Quick Quiz 1–5 (4 options each), 16-Term Glossary, 12 Free Tools (0.0m)
-- Hands-On (S43–S50 · 72.0m): Cover (1m) + 7 Steps matching exact Phase 1–Phase 7 (10+10+8+14+12+9+8m)
-- Closing (S51–S52 · 3.0m): 3 Key Takeaways (2m) + Closing (1m)
+Structure (1 session · exact 120.0 minutes = 45.0m Chronological Theory & Quiz + 75.0m 7-Phase Live Hands-On & Closing · 43 slides):
+- Intro (S01–S04 · 5.0m): Cover (muhammadhaerul.tech), Agenda+Goals, 7-Phase Map (2m), Warm-Up WHY (4 opts · 1m)
+- Part 1 (S05–S11 · 12.0m): 3 Core Layers, ★ Web Portfolio System Architecture (2.5m), Sim #1 (2m), 6-Second Rule, Sim #2 (2m), P-A-R + NDA (2m)
+- Part 2 (S12–S18 · 12.5m): ★ Design Thinking × Prompt Architecture (2.5m), Sim #3 Weak vs Wizard, Phase 1 (10 Dim A–J), Phase 2–3 Form+APPROVE (2.5m), Sim #4 Live Spec Builder (2.5m), Phase 4 Static Build
+- Part 3 (S19–S23 · 7.5m): Golden Rule 1 Focus, Sim #5 Debug Lab (2m), Sim #6 Mobile 375px + F12 Console (2m), Privacy/NDA
+- Part 4 (S24–S26 · 4.0m): Phase 6 GitHub → Phase 7 Vercel UI + Linux Lowercase Rule (2m), 10-Point Launch Checklist & Readiness Meter
+- Quiz & Ref (S27–S33 · 4.0m active + 0.0m ref): Quick Quiz 1–4 (4 options · 1.0m each), Self-Study 16-Term Glossary (0m), 12 Free Tools (0m)
+- Hands-On (S34–S41 · 72.0m): Cover (1m) + 7 Steps matching exact Phase 1–Phase 7 (10+10+8+14+12+9+8m)
+- Closing (S42–S43 · 3.0m): 3 Key Takeaways (2m) + Closing (1m)
 """
 
 from __future__ import annotations
