@@ -720,6 +720,95 @@ function toggleStudioPlay() {
 }
 
 // ============================================================================
+// MICRO-INTERACTIONS FOR UPGRADED CONTENT SLIDES (S03, S16, S19, S26, S32)
+// ============================================================================
+const INTRO_PHASE_TIPS = [
+  '<strong>Phase 1 — Design Selection:</strong> AI menuntunmu memilih 10 dimensi desain (A–J) bertahap sebelum menulis kode.',
+  '<strong>Phase 2 — Data Collection:</strong> Isi Formulir Data Portofolio (A–C) dengan biodata &amp; proyek asli — 0 Lorem Ipsum!',
+  '<strong>Phase 3 — APPROVE Gate:</strong> Review Design Spec + 7 CSS Color Tokens. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!',
+  '<strong>Phase 4 — Static Dev:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa React/npm/database.',
+  '<strong>Phase 5 — QA &amp; Mobile:</strong> Uji layar HP <code>375px</code> + Console 0 error + WCAG contrast &amp; perbaiki 1 fokus per prompt.',
+  '<strong>Phase 6 — GitHub Push:</strong> Cek <code>.gitignore</code> (0 secrets), buat commit deskriptif, &amp; push aman ke repositori GitHub.',
+  '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset: <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24/7 + Final Report!',
+];
+
+function selectIntroPhase(idx) {
+  const tip = document.getElementById('s03-phase-tip');
+  if (tip && INTRO_PHASE_TIPS[idx]) tip.innerHTML = INTRO_PHASE_TIPS[idx];
+  for (let i = 0; i < 7; i++) {
+    const c = document.getElementById('s03-p' + i);
+    if (c) c.classList.toggle('is-active', i === idx);
+  }
+}
+
+function selectDimCard(letter) {
+  const letters = ['A','B','C','D','E','F','G','H','I','J'];
+  letters.forEach((L) => {
+    const el = document.getElementById('dim-' + L);
+    if (el) el.classList.toggle('is-active', L === letter);
+  });
+}
+
+const GATE_SIM_STATES = {
+  approve: {
+    cls: 'callout green',
+    html: '<strong>&#10003; APPROVE Dipilih:</strong> Design Spec &amp; 7 CSS Tokens terkunci! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.',
+  },
+  revise: {
+    cls: 'callout yellow',
+    html: '<strong>&#9998; REVISE Dipilih:</strong> AI <em>tidak</em> menulis kode dulu &mdash; hanya memperbarui bagian yang kamu minta (mis. ganti <code>--color-primary</code> ke Forest Green), lalu menampilkan ulang Design Spec!',
+  },
+  reset: {
+    cls: 'callout red',
+    html: '<strong>&#8634; RESET Dipilih:</strong> Semua pilihan desain Phase 1 diulang bersih dari <em>A. Website Style</em>. <strong>0 file proyek diubah</strong> sampai kamu mengetik <code>APPROVE</code>!',
+  },
+};
+
+function setGateSim(mode) {
+  const out = document.getElementById('gate-sim-out');
+  if (!out || !GATE_SIM_STATES[mode]) return;
+  out.className = GATE_SIM_STATES[mode].cls;
+  out.innerHTML = GATE_SIM_STATES[mode].html;
+  ['approve', 'revise', 'reset'].forEach((k) => {
+    const b = document.getElementById('gate-btn-' + k);
+    if (b) b.classList.toggle('is-active', k === mode);
+  });
+}
+
+const qa5Checked = [true, true, true, true, true, true, true, true, true, true];
+function renderQa5() {
+  let count = 0;
+  for (let i = 0; i < 10; i++) {
+    const row = document.getElementById('qa5-r' + i);
+    if (row) row.classList.toggle('checked', qa5Checked[i]);
+    if (qa5Checked[i]) count++;
+  }
+  const score = document.getElementById('qa5-score');
+  const bar = document.getElementById('qa5-bar');
+  if (score) score.textContent = `QA Score: ${count} / 10 ${count === 10 ? '— READY FOR GITHUB!' : 'Passed'}`;
+  if (bar) bar.style.width = `${count * 10}%`;
+}
+function toggleQa5(i) { qa5Checked[i] = !qa5Checked[i]; renderQa5(); }
+function setAllQa5(val) { for (let i = 0; i < 10; i++) qa5Checked[i] = val; renderQa5(); }
+
+const launchChecked = [true, true, true, true, true, true, true, true, true, true];
+function renderLaunchChk() {
+  let count = 0;
+  for (let i = 0; i < 10; i++) {
+    const row = document.getElementById('lchk-r' + i);
+    if (row) row.classList.toggle('checked', launchChecked[i]);
+    if (launchChecked[i]) count++;
+  }
+  const pct = count * 10;
+  const lbl = document.getElementById('lchk-score');
+  const bar = document.getElementById('lchk-bar');
+  if (lbl) lbl.textContent = `Launch Readiness: ${pct}% (${count}/10)${count === 10 ? ' — READY FOR CV & LINKEDIN!' : ''}`;
+  if (bar) bar.style.width = `${pct}%`;
+}
+function toggleLaunchChk(i) { launchChecked[i] = !launchChecked[i]; renderLaunchChk(); }
+function setAllLaunchChk(val) { for (let i = 0; i < 10; i++) launchChecked[i] = val; renderLaunchChk(); }
+
+// ============================================================================
 // INIT ALL 8 SIMULATORS (RESTING STATE: ALL LEFT CARDS 100% BRIGHT)
 // ============================================================================
 window.addEventListener('DOMContentLoaded', () => {
@@ -731,6 +820,10 @@ window.addEventListener('DOMContentLoaded', () => {
   setRespMode('desk');
   renderDep();
   renderStudio();
+  selectIntroPhase(0);
+  setGateSim('approve');
+  renderQa5();
+  renderLaunchChk();
 });
 
 // ============================================================================

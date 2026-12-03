@@ -644,6 +644,77 @@
     .ho-stepper { gap: 4px !important; }
     .ho-step-dot { padding: 3px 7px !important; font-size: 9.6px !important; }
 
+    /* Print-safe subtle SVG flow & micro-interaction styles */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -18; }
+    }
+    .anim-flow {
+      animation: flowDash 1.4s linear infinite;
+    }
+    .phase-step-card {
+      cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .phase-step-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(26, 115, 232, 0.14); }
+    .phase-step-card.is-active {
+      border-color: #1A73E8 !important; box-shadow: 0 0 0 2.5px rgba(66,133,244,0.32); transform: translateY(-2px);
+    }
+
+    .dim-card {
+      cursor: pointer; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .dim-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(32,33,36,0.1); border-color: #4285F4; }
+    .dim-card.is-active {
+      border-color: #1A73E8 !important; box-shadow: 0 0 0 2px rgba(66,133,244,0.3);
+    }
+
+    .gate-btn {
+      border-radius: 10px; padding: 11px 8px; font-family: var(--font-title);
+      font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+      border: 1.8px solid transparent;
+    }
+    .gate-btn:hover { transform: translateY(-1.5px); }
+    .gate-btn.is-active { box-shadow: 0 0 0 3px rgba(26,115,232,0.28); transform: translateY(-1px); }
+
+    .qa-chk-row {
+      display: flex; align-items: flex-start; gap: 9px; padding: 9.5px 11px;
+      border-radius: 9px; border: 1.2px solid #E8EAED; background: #FFFFFF;
+      cursor: pointer; transition: all 0.16s ease; font-size: 11.9px; line-height: 1.38; color: #202124;
+    }
+    .qa-chk-row:hover { border-color: #4285F4; background: #F8FAFF; }
+    .qa-chk-row.checked { background: #F4FBF6; border-color: #A8DAB5; }
+    .qa-chk-box {
+      width: 17px; height: 17px; border-radius: 5px; border: 1.6px solid #BDC1C6;
+      display: grid; place-items: center; font-size: 11px; font-weight: 700;
+      flex-shrink: 0; margin-top: 1px; background: #FFFFFF; color: transparent;
+      transition: all 0.15s ease;
+    }
+    .qa-chk-row.checked .qa-chk-box {
+      background: #34A853; border-color: #137333; color: #FFFFFF;
+    }
+
+    .meter-track {
+      flex: 1; height: 10px; border-radius: 999px; background: #E8EAED; overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%; border-radius: 999px; background: linear-gradient(90deg, #4285F4, #34A853);
+      transition: width 0.25s ease;
+    }
+
+    .ft-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 11px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E8EAED;
+      font-family: var(--font-code); font-size: 11.3px; color: #202124;
+    }
+    .ft-badge {
+      font-family: var(--font-title); font-size: 8.6px; font-weight: 700;
+      padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
+    }
+
+    @media print {
+      .anim-flow { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -735,57 +806,125 @@
       <h2>Fokus ke Arah &amp; Kualitas &mdash; Pahami <span class="hl-green">7-Phase End-to-End Flow</span></h2>
       <p class="subtitle">AI membantu menulis kodenya; kamu memimpin <strong>desain, isi asli, dan standar kualitas</strong> lewat 7 tahapan berurutan ini:</p>
       <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:7px;">
-        <div class="card tint-blue" style="padding:10px 8px; gap:4px; text-align:center;">
+        <div class="card tint-blue phase-step-card is-active" id="s03-p0" onclick="selectIntroPhase(0)" style="padding:8px 7px; gap:3px; text-align:center;">
           <div class="card-top-bar bar-blue"></div>
-          <span class="pill blue" style="font-size:9px; padding:1.5px 6px; margin:0 auto;">PHASE 1</span>
-          <div style="font-family:var(--font-title); font-size:11px; font-weight:700; color:#174EA6;">Design Selection</div>
-          <div style="font-size:9.8px; color:#3C4043;">Pilih 10 dimensi gaya (A–J)</div>
+          <span class="pill blue" style="font-size:8.8px; padding:1.5px 6px; margin:0 auto;">PHASE 1</span>
+          <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:#174EA6;">Design Selection</div>
+          <div style="font-size:9.4px; color:#3C4043;">Pilih 10 dimensi (A–J)</div>
         </div>
-        <div class="card tint-red" style="padding:10px 8px; gap:4px; text-align:center;">
+        <div class="card tint-red phase-step-card" id="s03-p1" onclick="selectIntroPhase(1)" style="padding:8px 7px; gap:3px; text-align:center;">
           <div class="card-top-bar bar-red"></div>
-          <span class="pill red" style="font-size:9px; padding:1.5px 6px; margin:0 auto;">PHASE 2</span>
-          <div style="font-family:var(--font-title); font-size:11px; font-weight:700; color:#C5221F;">Data Collection</div>
-          <div style="font-size:9.8px; color:#3C4043;">Isi Formulir A–C (real data)</div>
+          <span class="pill red" style="font-size:8.8px; padding:1.5px 6px; margin:0 auto;">PHASE 2</span>
+          <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:#C5221F;">Data Collection</div>
+          <div style="font-size:9.4px; color:#3C4043;">Isi Formulir A–C</div>
         </div>
-        <div class="card tint-yellow" style="padding:10px 8px; gap:4px; text-align:center;">
+        <div class="card tint-yellow phase-step-card" id="s03-p2" onclick="selectIntroPhase(2)" style="padding:8px 7px; gap:3px; text-align:center;">
           <div class="card-top-bar bar-yellow"></div>
-          <span class="pill yellow" style="font-size:9px; padding:1.5px 6px; margin:0 auto;">PHASE 3</span>
-          <div style="font-family:var(--font-title); font-size:11px; font-weight:700; color:#B06000;">APPROVE Gate</div>
-          <div style="font-size:9.8px; color:#3C4043;">Cek Spec &amp; Token sebelum coding</div>
+          <span class="pill yellow" style="font-size:8.8px; padding:1.5px 6px; margin:0 auto;">PHASE 3</span>
+          <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:#B06000;">APPROVE Gate</div>
+          <div style="font-size:9.4px; color:#3C4043;">Cek Spec &amp; Token</div>
         </div>
-        <div class="card tint-blue" style="padding:10px 8px; gap:4px; text-align:center;">
+        <div class="card tint-blue phase-step-card" id="s03-p3" onclick="selectIntroPhase(3)" style="padding:8px 7px; gap:3px; text-align:center;">
           <div class="card-top-bar bar-blue"></div>
-          <span class="pill blue" style="font-size:9px; padding:1.5px 6px; margin:0 auto;">PHASE 4</span>
-          <div style="font-family:var(--font-title); font-size:11px; font-weight:700; color:#174EA6;">Static Dev</div>
-          <div style="font-size:9.8px; color:#3C4043;">Build HTML, CSS &amp; Vanilla JS</div>
+          <span class="pill blue" style="font-size:8.8px; padding:1.5px 6px; margin:0 auto;">PHASE 4</span>
+          <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:#174EA6;">Static Dev</div>
+          <div style="font-size:9.4px; color:#3C4043;">Build HTML/CSS/JS</div>
         </div>
-        <div class="card tint-green" style="padding:10px 8px; gap:4px; text-align:center;">
+        <div class="card tint-green phase-step-card" id="s03-p4" onclick="selectIntroPhase(4)" style="padding:8px 7px; gap:3px; text-align:center;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green" style="font-size:9px; padding:1.5px 6px; margin:0 auto;">PHASE 5</span>
-          <div style="font-family:var(--font-title); font-size:11px; font-weight:700; color:#137333;">QA &amp; Mobile</div>
-          <div style="font-size:9.8px; color:#3C4043;">Test HP 375px, kontras, &amp; fix</div>
+          <span class="pill green" style="font-size:8.8px; padding:1.5px 6px; margin:0 auto;">PHASE 5</span>
+          <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:#137333;">QA &amp; Mobile</div>
+          <div style="font-size:9.4px; color:#3C4043;">Test HP 375px</div>
         </div>
-        <div class="card surface" style="padding:10px 8px; gap:4px; text-align:center; border:1.4px solid #5F6368;">
+        <div class="card surface phase-step-card" id="s03-p5" onclick="selectIntroPhase(5)" style="padding:8px 7px; gap:3px; text-align:center; border:1.4px solid #5F6368;">
           <div class="card-top-bar" style="background:#202124;"></div>
-          <span class="pill dark" style="font-size:9px; padding:1.5px 6px; margin:0 auto;">PHASE 6</span>
-          <div style="font-family:var(--font-title); font-size:11px; font-weight:700; color:#202124;">GitHub Push</div>
-          <div style="font-size:9.8px; color:#3C4043;">Commit rapi &amp; push aman</div>
+          <span class="pill dark" style="font-size:8.8px; padding:1.5px 6px; margin:0 auto;">PHASE 6</span>
+          <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:#202124;">GitHub Push</div>
+          <div style="font-size:9.4px; color:#3C4043;">Commit &amp; Push</div>
         </div>
-        <div class="card tint-green" style="padding:10px 8px; gap:4px; text-align:center; border:1.6px solid #34A853;">
+        <div class="card tint-green phase-step-card" id="s03-p6" onclick="selectIntroPhase(6)" style="padding:8px 7px; gap:3px; text-align:center; border:1.6px solid #34A853;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green" style="font-size:9px; padding:1.5px 6px; margin:0 auto;">PHASE 7</span>
-          <div style="font-family:var(--font-title); font-size:11px; font-weight:700; color:#137333;">Vercel Live!</div>
-          <div style="font-size:9.8px; color:#3C4043;">Deploy HTTPS &amp; Final Report</div>
+          <span class="pill green" style="font-size:8.8px; padding:1.5px 6px; margin:0 auto;">PHASE 7</span>
+          <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:#137333;">Vercel Live!</div>
+          <div style="font-size:9.4px; color:#3C4043;">Deploy HTTPS</div>
         </div>
       </div>
-      <div class="grid-2" style="margin-top:10px; align-items:stretch;">
-        <div class="card surface" style="padding:12px 15px; gap:4px; justify-content:center;">
-          <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#C5221F;">&#10005; Kenapa Jangan Langsung Suruh AI Coding?</div>
-          <div style="font-size:12px; color:#3C4043;">Tanpa Phase 1–3, AI akan menebak warna acak, mengarang proyek fiktif (<em>Lorem Ipsum</em>), atau menginstal React/npm yang bikin pemula stuck!</div>
+
+      <!-- Animated interactive phase flow strip -->
+      <div style="display:flex; align-items:center; gap:10px; background:#F8FAFF; border:1.2px solid #C6DAFC; border-radius:9px; padding:6px 12px; margin-top:7px;">
+        <span class="pill blue" style="font-size:9px; padding:2px 8px; flex-shrink:0;">KLIK FASE DI ATAS</span>
+        <div id="s03-phase-tip" style="font-size:11.5px; color:#202124; line-height:1.35;"><strong>Phase 1 — Design Selection:</strong> AI menuntunmu memilih 10 dimensi desain (A–J) bertahap sebelum menulis kode.</div>
+      </div>
+
+      <div class="grid-2" style="margin-top:8px; align-items:stretch; flex:1; min-height:0;">
+        <div class="card tint-red" style="padding:13px 16px; gap:14px; justify-content:center;">
+          <div class="card-top-bar bar-red"></div>
+          <div>
+            <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#C5221F;">&#10005; Kenapa Jangan Langsung Suruh AI Coding?</div>
+            <div style="font-size:12px; color:#3C4043; margin-top:4px; line-height:1.45;">Tanpa Phase 1–3, AI menebak warna acak, mengarang proyek fiktif (<em>Lorem Ipsum</em>), atau install React/npm yang bikin pemula stuck!</div>
+          </div>
+          
+<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:135px; display:block;" role="img" aria-label="Ilustrasi hasil tanpa alur: prompt acak menghasilkan layout berantakan">
+  <rect x="2" y="6" width="128" height="84" rx="10" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.5"/>
+  <rect x="12" y="16" width="108" height="18" rx="6" fill="#FCE8E6"/>
+  <text x="66" y="28.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" font-weight="700" fill="#C5221F">"Buatin web keren"</text>
+  <rect x="12" y="42" width="76" height="8" rx="4" fill="#F1F3F4"/>
+  <rect x="12" y="55" width="96" height="8" rx="4" fill="#F1F3F4"/>
+  <text x="66" y="80" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#C5221F">Skip Phase 1–3</text>
+
+  <path d="M 136 48 L 178 48" stroke="#EA4335" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
+  <polygon points="178,43 188,48 178,53" fill="#EA4335"/>
+
+  <rect x="194" y="6" width="224" height="84" rx="10" fill="#FFF8F7" stroke="#EA4335" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="204" y="15" width="204" height="18" rx="5" fill="#4A148C"/>
+  <text x="306" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#F3E5F5">WELCOME JOHN DOE · LOREM IPSUM</text>
+  <rect x="204" y="40" width="96" height="22" rx="5" fill="#FFFFFF" stroke="#F6AEA9"/>
+  <text x="252" y="54" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" fill="#C5221F">Fake: 999+ Clients</text>
+  <rect x="308" y="40" width="100" height="22" rx="5" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="358" y="54" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#C5221F">npm ERR! Failed</text>
+  <text x="306" y="80" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.8" font-weight="700" fill="#C5221F">&#10005; Generik, Data Palsu, &amp; Sulit Deploy</text>
+</svg>
+
         </div>
-        <div class="card tint-green" style="padding:12px 15px; gap:4px; justify-content:center;">
-          <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333;">&#10003; Aturan Emas Interactive Design Wizard</div>
-          <div style="font-size:12px; color:#3C4043;">AI <strong>dilarang membuat/mengubah file</strong> sebelum kamu selesai memilih desain (Phase 1), mengisi formulir data (Phase 2), dan mengetik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
+        <div class="card tint-green" style="padding:13px 16px; gap:14px; justify-content:center;">
+          <div class="card-top-bar bar-green"></div>
+          <div>
+            <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#137333;">&#10003; Aturan Emas Interactive Design Wizard</div>
+            <div style="font-size:12px; color:#3C4043; margin-top:4px; line-height:1.45;">AI <strong>dilarang membuat/mengubah file</strong> sebelum kamu selesai memilih desain (Phase 1), mengisi formulir data (Phase 2), &amp; ketik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
+          </div>
+          
+<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:135px; display:block;" role="img" aria-label="Ilustrasi hasil 7-Phase Wizard: terkontrol dari desain hingga live HTTPS">
+  <rect x="2" y="10" width="70" height="76" rx="9" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="37" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#174EA6">P1–P2</text>
+  <circle cx="24" cy="44" r="5" fill="#4285F4"/><circle cx="37" cy="44" r="5" fill="#34A853"/><circle cx="50" cy="44" r="5" fill="#FBBC04"/>
+  <text x="37" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#3C4043">10 Dim A–J</text>
+  <text x="37" y="76" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#3C4043">+ Data Asli</text>
+
+  <path d="M 76 48 L 96 48" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
+  <polygon points="95,44 103,48 95,52" fill="#1A73E8"/>
+
+  <rect x="105" y="16" width="84" height="64" rx="9" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>
+  <text x="147" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#B06000">P3 GATE</text>
+  <rect x="116" y="42" width="62" height="19" rx="9" fill="#137333"/>
+  <text x="147" y="54.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#FFFFFF">APPROVE &#10003;</text>
+  <text x="147" y="73" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#5F6368">Lock CSS Tokens</text>
+
+  <path d="M 193 48 L 213 48" stroke="#34A853" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
+  <polygon points="212,44 220,48 212,52" fill="#34A853"/>
+
+  <rect x="222" y="6" width="196" height="84" rx="10" fill="#FFFFFF" stroke="#34A853" stroke-width="1.8"/>
+  <rect x="222" y="6" width="196" height="20" rx="10" fill="#E6F4EA"/>
+  <rect x="222" y="18" width="196" height="8" fill="#E6F4EA"/>
+  <text x="320" y="20" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.3" font-weight="700" fill="#137333">&#128274; namamu.vercel.app (200 OK)</text>
+  <rect x="233" y="34" width="56" height="26" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <text x="261" y="50" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#174EA6">HTML/CSS</text>
+  <rect x="295" y="34" width="54" height="26" rx="5" fill="#FEF7E0" stroke="#FDE293"/>
+  <text x="322" y="50" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#B06000">QA 375px</text>
+  <rect x="355" y="34" width="54" height="26" rx="5" fill="#E6F4EA" stroke="#A8DAB5"/>
+  <text x="382" y="50" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#137333">Live &#10003;</text>
+  <text x="320" y="79" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.8" font-weight="700" fill="#137333">&#10003; Terstruktur, 100% Data Asli, &amp; Siap Pajang</text>
+</svg>
+
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>03 / 52</span></div>
@@ -807,15 +946,63 @@
         <div id="qa1-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-blue"></div>
           <div class="vis-q" style="width:100%;">
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124; margin-bottom:10px;">CV PDF vs Website Portfolio</div>
-              <div style="display:flex; flex-direction:column; gap:8px;">
-                <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:12px;"><strong>CV PDF:</strong> Ringkasan teks riwayat &amp; pengalaman (statis 1–2 halaman).</div>
-                <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12px;"><strong>Website Portfolio (<code>https://</code>):</strong> Apa nilai tambah terbesarnya?</div>
+              
+<svg viewBox="0 0 280 128" style="width:100%; height:auto; max-height:185px; display:block; margin-bottom:12px;" role="img" aria-label="Perbandingan CV PDF statis vs Live Website Portfolio">
+  <rect x="8" y="10" width="104" height="108" rx="9" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="18" y="20" width="44" height="14" rx="4" fill="#F1F3F4"/>
+  <text x="40" y="30" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#5F6368">CV.pdf</text>
+  <rect x="18" y="42" width="84" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="54" width="70" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="66" width="80" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="78" width="56" height="6" rx="3" fill="#E8EAED"/>
+  <text x="60" y="106" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.2" fill="#5F6368">Teks Statis</text>
+
+  <text x="128" y="68" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1A73E8">vs</text>
+
+  <rect x="144" y="10" width="128" height="108" rx="9" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/>
+  <rect x="144" y="10" width="128" height="20" rx="9" fill="#E8F0FE"/><rect x="144" y="22" width="128" height="8" fill="#E8F0FE"/>
+  <text x="208" y="23.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" font-weight="700" fill="#174EA6">&#128274; portfolio.vercel.app</text>
+  <circle cx="164" cy="46" r="9" fill="#4285F4"/>
+  <rect x="178" y="40" width="78" height="5" rx="2.5" fill="#202124"/>
+  <rect x="178" y="49" width="58" height="4" rx="2" fill="#5F6368"/>
+  <rect x="154" y="64" width="50" height="28" rx="5" fill="#E6F4EA" stroke="#34A853"/>
+  <rect x="210" y="64" width="52" height="28" rx="5" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="208" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#137333">Live Proof 24/7 &#10003;</text>
+</svg>
+
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#202124; margin-bottom:7px;">CV PDF vs Website Portfolio</div>
+              <div style="display:flex; flex-direction:column; gap:7px;">
+                <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:11.6px;"><strong>CV PDF:</strong> Ringkasan teks riwayat &amp; pengalaman (statis 1–2 halaman).</div>
+                <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px;"><strong>Website Portfolio (<code>https://</code>):</strong> Apa nilai tambah terbesarnya?</div>
               </div>
             </div>
           <div class="vis-a" style="width:100%;">
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; 3 Alasan Utama Punya Website Portfolio</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px; line-height:1.5;">
+              
+<svg viewBox="0 0 280 128" style="width:100%; height:auto; max-height:185px; display:block; margin-bottom:12px;" role="img" aria-label="Perbandingan CV PDF statis vs Live Website Portfolio">
+  <rect x="8" y="10" width="104" height="108" rx="9" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.5"/>
+  <rect x="18" y="20" width="44" height="14" rx="4" fill="#F1F3F4"/>
+  <text x="40" y="30" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#5F6368">CV.pdf</text>
+  <rect x="18" y="42" width="84" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="54" width="70" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="66" width="80" height="6" rx="3" fill="#E8EAED"/>
+  <rect x="18" y="78" width="56" height="6" rx="3" fill="#E8EAED"/>
+  <text x="60" y="106" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.2" fill="#5F6368">Teks Statis</text>
+
+  <text x="128" y="68" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1A73E8">vs</text>
+
+  <rect x="144" y="10" width="128" height="108" rx="9" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/>
+  <rect x="144" y="10" width="128" height="20" rx="9" fill="#E8F0FE"/><rect x="144" y="22" width="128" height="8" fill="#E8F0FE"/>
+  <text x="208" y="23.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" font-weight="700" fill="#174EA6">&#128274; portfolio.vercel.app</text>
+  <circle cx="164" cy="46" r="9" fill="#4285F4"/>
+  <rect x="178" y="40" width="78" height="5" rx="2.5" fill="#202124"/>
+  <rect x="178" y="49" width="58" height="4" rx="2" fill="#5F6368"/>
+  <rect x="154" y="64" width="50" height="28" rx="5" fill="#E6F4EA" stroke="#34A853"/>
+  <rect x="210" y="64" width="52" height="28" rx="5" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="208" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#137333">Live Proof 24/7 &#10003;</text>
+</svg>
+
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333; margin-bottom:7px;">&#10003; 3 Alasan Utama Punya Website Portfolio</div>
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px; line-height:1.48;">
                 1. <strong>Show, Don&rsquo;t Just Tell:</strong> Bukti nyata proyek &amp; hasil kerja.<br/>
                 2. <strong>1 Link Praktis:</strong> Mudah dipasang di CV, LinkedIn, &amp; bio.<br/>
                 3. <strong>Untuk Semua Bidang:</strong> Data, Desain, Bisnis, Riset, &amp; Mahasiswa!
@@ -842,41 +1029,117 @@
       <h2>3 Core Layers of a Website: <span class="hl-blue">HTML5</span>, <span class="hl-red">CSS3</span>, &amp; <span class="hl-yellow">Vanilla JS</span></h2>
       <p class="subtitle">Kamu nggak harus hafal sintaks kodenya &mdash; cukup tahu fungsi masing-masing file agar tahu bagian mana yang harus diminta AI perbaiki.</p>
       <div class="grid-3" style="align-items:stretch;">
-        <div class="card tint-blue">
+        <div class="card tint-blue" style="padding:13px 15px; justify-content:space-between; gap:8px;">
           <div class="card-top-bar bar-blue"></div>
-          <span class="pill blue">1. HTML5 (index.html)</span>
-          <div class="card-title">Structure &amp; Real Content</div>
-          <div class="card-body" style="font-size:12.5px;">
-            <ul>
-              <li><strong>Fungsi Utama:</strong> Menyusun kerangka struktur dan seluruh konten halaman.</li>
-              <li>Mengatur <em>apa yang tampil</em>: judul nama, bio, daftar proyek, foto, &amp; link.</li>
-              <li><strong>Sebut ke AI:</strong> Saat mau tambah/edit teks, section, atau tautan.</li>
-            </ul>
+          <div>
+            <span class="pill blue">1. HTML5 (index.html)</span>
+            <div class="card-title" style="margin-top:6px;">Structure &amp; Real Content</div>
+            <div class="card-body" style="font-size:11.9px; margin-top:4px;">
+              <ul>
+                <li><strong>Fungsi Utama:</strong> Menyusun kerangka struktur &amp; seluruh konten halaman.</li>
+                <li>Mengatur <em>apa yang tampil</em>: judul nama, bio, proyek, foto, &amp; link.</li>
+                <li><strong>Sebut ke AI:</strong> Saat mau tambah/edit teks, section, atau tautan.</li>
+              </ul>
+            </div>
           </div>
+          
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:155px; display:block;" role="img" aria-label="Diagram struktur semantic HTML5">
+  <rect x="4" y="4" width="272" height="112" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.6"/>
+  <rect x="14" y="13" width="252" height="18" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <text x="22" y="25" font-family="Roboto Mono, monospace" font-size="8.5" font-weight="700" fill="#174EA6">&lt;header&gt;</text>
+  <text x="258" y="25" text-anchor="end" font-family="Roboto, sans-serif" font-size="8" fill="#5F6368">Navbar &amp; Links</text>
+
+  <rect x="14" y="36" width="252" height="32" rx="5" fill="#F8FAFF" stroke="#4285F4" stroke-dasharray="3 2"/>
+  <circle cx="34" cy="52" r="10" fill="#D2E3FC" stroke="#4285F4"/>
+  <text x="52" y="49" font-family="Roboto Mono, monospace" font-size="8.5" font-weight="700" fill="#1A73E8">&lt;h1&gt; Nama &amp; Profesi</text>
+  <text x="52" y="61" font-family="Roboto Mono, monospace" font-size="7.8" fill="#5F6368">&lt;p&gt; Tagline + &lt;a&gt; View Projects</text>
+
+  <rect x="14" y="73" width="122" height="22" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <text x="75" y="87" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#174EA6">&lt;article&gt; Proyek 1</text>
+  <rect x="144" y="73" width="122" height="22" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <text x="205" y="87" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#174EA6">&lt;article&gt; Proyek 2</text>
+
+  <rect x="14" y="99" width="252" height="12" rx="4" fill="#F1F3F4"/>
+  <text x="140" y="108" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" fill="#5F6368">&lt;footer&gt; Email · LinkedIn · GitHub</text>
+</svg>
+
         </div>
-        <div class="card tint-red">
+        <div class="card tint-red" style="padding:13px 15px; justify-content:space-between; gap:8px;">
           <div class="card-top-bar bar-red"></div>
-          <span class="pill red">2. CSS3 (style.css)</span>
-          <div class="card-title">Visual, Tokens &amp; Responsive</div>
-          <div class="card-body" style="font-size:12.5px;">
-            <ul>
-              <li><strong>Fungsi Utama:</strong> Mengatur seluruh tampilan visual dan tata letak responsif.</li>
-              <li>Mengatur warna (CSS variables), font, jarak antar-kartu, &amp; layout HP <code>375px</code>.</li>
-              <li><strong>Sebut ke AI:</strong> Saat warna kurang kontras, rapat, atau mobile berantakan.</li>
-            </ul>
+          <div>
+            <span class="pill red">2. CSS3 (style.css)</span>
+            <div class="card-title" style="margin-top:6px;">Visual, Tokens &amp; Responsive</div>
+            <div class="card-body" style="font-size:11.9px; margin-top:4px;">
+              <ul>
+                <li><strong>Fungsi Utama:</strong> Mengatur seluruh tampilan visual &amp; tata letak responsif.</li>
+                <li>Mengatur warna (CSS variables), font, jarak kartu, &amp; layout HP <code>375px</code>.</li>
+                <li><strong>Sebut ke AI:</strong> Saat warna kurang kontras, rapat, atau mobile berantakan.</li>
+              </ul>
+            </div>
           </div>
+          
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:155px; display:block;" role="img" aria-label="Diagram CSS3 design tokens dan layout responsif">
+  <rect x="4" y="4" width="272" height="112" rx="10" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.6"/>
+  <text x="16" y="21" font-family="Roboto Mono, monospace" font-size="8.3" font-weight="700" fill="#C5221F">:root CSS Tokens</text>
+  <rect x="16" y="27" width="38" height="14" rx="4" fill="#1A73E8"/>
+  <rect x="59" y="27" width="38" height="14" rx="4" fill="#34A853"/>
+  <rect x="102" y="27" width="38" height="14" rx="4" fill="#202124"/>
+  <rect x="145" y="27" width="38" height="14" rx="4" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="192" y="37" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#202124">Aa Poppins</text>
+
+  <!-- Desktop -> Mobile responsive illustration -->
+  <rect x="16" y="50" width="138" height="58" rx="7" fill="#FFF8F7" stroke="#F6AEA9" stroke-width="1.3"/>
+  <text x="85" y="63" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">Desktop 1280px (3-Col)</text>
+  <rect x="24" y="69" width="36" height="31" rx="4" fill="#FFFFFF" stroke="#EA4335"/>
+  <rect x="67" y="69" width="36" height="31" rx="4" fill="#FFFFFF" stroke="#EA4335"/>
+  <rect x="110" y="69" width="36" height="31" rx="4" fill="#FFFFFF" stroke="#EA4335"/>
+
+  <path d="M 160 79 L 184 79" stroke="#EA4335" stroke-width="1.8" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="183,75 191,79 183,83" fill="#EA4335"/>
+
+  <rect x="196" y="48" width="68" height="62" rx="9" fill="#202124"/>
+  <rect x="201" y="55" width="58" height="48" rx="5" fill="#FFFFFF"/>
+  <text x="230" y="66" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" font-weight="700" fill="#137333">HP 375px</text>
+  <rect x="207" y="71" width="46" height="11" rx="3" fill="#FCE8E6" stroke="#EA4335"/>
+  <rect x="207" y="86" width="46" height="11" rx="3" fill="#FCE8E6" stroke="#EA4335"/>
+</svg>
+
         </div>
-        <div class="card tint-yellow">
+        <div class="card tint-yellow" style="padding:13px 15px; justify-content:space-between; gap:8px;">
           <div class="card-top-bar bar-yellow"></div>
-          <span class="pill yellow">3. Vanilla JS (script.js)</span>
-          <div class="card-title">Interaction &amp; Click Actions</div>
-          <div class="card-body" style="font-size:12.5px;">
-            <ul>
-              <li><strong>Fungsi Utama:</strong> Menjalankan logika interaksi saat tombol atau menu diklik.</li>
-              <li>Mengatur toggle Dark Mode, tombol Salin Email, filter proyek, &amp; mobile menu.</li>
-              <li><strong>Sebut ke AI:</strong> Saat ingin tombol bereaksi atau menampilkan notifikasi.</li>
-            </ul>
+          <div>
+            <span class="pill yellow">3. Vanilla JS (script.js)</span>
+            <div class="card-title" style="margin-top:6px;">Interaction &amp; Click Actions</div>
+            <div class="card-body" style="font-size:11.9px; margin-top:4px;">
+              <ul>
+                <li><strong>Fungsi Utama:</strong> Menjalankan logika interaksi saat tombol/menu diklik.</li>
+                <li>Mengatur Dark Mode, tombol Salin Email, filter proyek, &amp; mobile menu.</li>
+                <li><strong>Sebut ke AI:</strong> Saat ingin tombol bereaksi atau menampilkan notifikasi.</li>
+              </ul>
+            </div>
           </div>
+          
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:155px; display:block;" role="img" aria-label="Diagram interaksi Vanilla JS saat tombol diklik">
+  <rect x="4" y="4" width="272" height="112" rx="10" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.6"/>
+  <text x="16" y="21" font-family="Roboto Mono, monospace" font-size="8.3" font-weight="700" fill="#B06000">Click Event &rarr; Instant UI State</text>
+
+  <!-- Row 1: Dark mode toggle -->
+  <rect x="16" y="30" width="96" height="32" rx="7" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="64" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#202124">&#9790; Dark Mode</text>
+  <path d="M 116 46 L 144 46" stroke="#B06000" stroke-width="1.8" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="143,42 151,46 143,50" fill="#B06000"/>
+  <rect x="155" y="30" width="110" height="32" rx="7" fill="#202124" stroke="#5F6368"/>
+  <text x="210" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#FDD663">Theme: Dark &#10003;</text>
+
+  <!-- Row 2: Copy Email -->
+  <rect x="16" y="72" width="96" height="32" rx="7" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="64" y="91" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#174EA6">&#128203; Salin Email</text>
+  <path d="M 116 88 L 144 88" stroke="#137333" stroke-width="1.8" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="143,84 151,88 143,92" fill="#137333"/>
+  <rect x="155" y="72" width="110" height="32" rx="7" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="210" y="91" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">&#10003; Email Disalin!</text>
+</svg>
+
         </div>
       </div>
       <div class="callout green" style="margin-top:11px;">
@@ -1141,30 +1404,76 @@
       <h2>Cara Menulis Proyek: Rumus <span class="hl-green">P &rarr; A &rarr; R</span></h2>
       <p class="subtitle">Jangan cuma taruh judul proyek! Pakai 3 kalimat ringkas: <strong>Problem</strong> (masalah), <strong>Action</strong> (solusi &amp; tools), &amp; <strong>Result</strong> (dampak nyata).</p>
       <div class="grid-2" style="align-items:stretch;">
-        <div class="card tint-red" style="padding:14px 17px; justify-content:space-between;">
+        <div class="card tint-red" style="padding:15px 17px; gap:14px; justify-content:center;">
           <div class="card-top-bar bar-red"></div>
           <span class="pill red">&#10005; WEAK EXAMPLE (TERLALU SINGKAT)</span>
-          <div class="mini-box" style="background:#FFF; border-color:#F6AEA9; padding:13px;">
-            <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#202124;">E-Commerce Dashboard</div>
-            <p style="font-size:12.3px; color:#5F6368; margin-top:5px;">&ldquo;Saya membuat dashboard penjualan dan automasi data di kantor pakai SQL dan Python.&rdquo;</p>
-          </div>
-          <div class="card-body" style="font-size:12.2px;">
-            <strong>Kenapa kurang kuat?</strong> Recruiter tidak tahu seberapa kompleks masalahnya, arsitektur solusinya, maupun dampak bisnisnya.
+          
+<svg viewBox="0 0 430 142" style="width:100%; height:auto; max-height:185px; display:block;" role="img" aria-label="Mockup kartu proyek yang lemah dan terlalu singkat">
+  <rect x="4" y="4" width="422" height="134" rx="12" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.6"/>
+  <!-- Empty gray thumbnail -->
+  <rect x="18" y="18" width="128" height="106" rx="8" fill="#F1F3F4" stroke="#DADCE0" stroke-dasharray="4 3"/>
+  <circle cx="82" cy="62" r="18" fill="#E8EAED"/>
+  <text x="82" y="68" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16" font-weight="700" fill="#9AA0A6">?</text>
+  <text x="82" y="98" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.8" fill="#80868B">Tanpa Visual / Demo</text>
+
+  <!-- Sparse text -->
+  <text x="162" y="36" font-family="Poppins, sans-serif" font-size="13.5" font-weight="700" fill="#202124">E-Commerce Dashboard</text>
+  <text x="162" y="56" font-family="Roboto, sans-serif" font-size="10.2" fill="#5F6368">"Saya membuat dashboard penjualan dan</text>
+  <text x="162" y="71" font-family="Roboto, sans-serif" font-size="10.2" fill="#5F6368">automasi data di kantor pakai SQL &amp; Python."</text>
+
+  <!-- Missing badges -->
+  <rect x="162" y="88" width="80" height="20" rx="10" fill="#FCE8E6" stroke="#F6AEA9"/>
+  <text x="202" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.3" font-weight="700" fill="#C5221F">&#10005; No Problem</text>
+  <rect x="248" y="88" width="80" height="20" rx="10" fill="#FCE8E6" stroke="#F6AEA9"/>
+  <text x="288" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.3" font-weight="700" fill="#C5221F">&#10005; No Impact</text>
+  <rect x="334" y="88" width="76" height="20" rx="10" fill="#FCE8E6" stroke="#F6AEA9"/>
+  <text x="372" y="101" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.3" font-weight="700" fill="#C5221F">&#10005; No Link</text>
+</svg>
+
+          <div class="mini-box" style="background:#FFF; border-color:#F6AEA9; font-size:12.2px; line-height:1.48; padding:11px 13px;">
+            <strong style="color:#C5221F;">Kenapa kurang kuat?</strong> Recruiter tidak tahu seberapa kompleks masalahnya, arsitektur solusinya, maupun dampak bisnisnya &mdash; mudah dilewati dalam 2 detik!
           </div>
         </div>
-        <div class="card tint-green" style="padding:14px 17px; justify-content:space-between;">
+        <div class="card tint-green" style="padding:15px 17px; gap:14px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
           <span class="pill green">&#10003; STRONG EXAMPLE (FORMAT P &rarr; A &rarr; R)</span>
-          <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; padding:13px;">
-            <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#137333;">E-Commerce BI &amp; Revenue Dashboard</div>
-            <div style="font-size:11.9px; color:#3C4043; margin-top:5px; line-height:1.48;">
-              <strong>Problem:</strong> Data multi-brand tersebar di berbagai marketplace &amp; ads platform.<br/>
-              <strong>Action:</strong> Konsolidasi SQL/PostgreSQL + Metabase &amp; REST API (metrik Net Sales, ROAS, tren).<br/>
-              <strong>Result:</strong> Monitoring KPI terpusat &amp; insight efisiensi marketing jauh lebih cepat!
-            </div>
-          </div>
-          <div class="callout yellow" style="font-size:11.4px; padding:7px 10px;">
-            <strong>Proyek Kantor / NDA?</strong> Tulis &ldquo;Link demo: private&rdquo; atau bikin demo pakai <strong>data dummy / sintetis</strong> — jangan pernah tampilkan data rahasia atau mengarang angka dampak!
+          
+<svg viewBox="0 0 430 142" style="width:100%; height:auto; max-height:185px; display:block;" role="img" aria-label="Mockup kartu proyek kuat memakai format Problem Action Result">
+  <rect x="4" y="4" width="422" height="134" rx="12" fill="#FFFFFF" stroke="#34A853" stroke-width="1.8"/>
+  <!-- Mini BI Dashboard SVG Thumbnail -->
+  <rect x="16" y="16" width="128" height="110" rx="8" fill="#F8FAFF" stroke="#C6DAFC"/>
+  <rect x="16" y="16" width="128" height="18" rx="8" fill="#1A73E8"/>
+  <rect x="16" y="26" width="128" height="8" fill="#1A73E8"/>
+  <text x="80" y="28.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#FFFFFF">BI REVENUE DEMO</text>
+  <!-- Mini bar chart -->
+  <rect x="28" y="72" width="14" height="24" rx="3" fill="#4285F4"/>
+  <rect x="48" y="58" width="14" height="38" rx="3" fill="#34A853"/>
+  <rect x="68" y="64" width="14" height="32" rx="3" fill="#FBBC04"/>
+  <rect x="88" y="46" width="14" height="50" rx="3" fill="#1A73E8"/>
+  <rect x="108" y="40" width="14" height="56" rx="3" fill="#137333"/>
+  <rect x="24" y="103" width="112" height="16" rx="8" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="80" y="114" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" font-weight="700" fill="#B06000">NDA: Dummy Data &#10003;</text>
+
+  <!-- P-A-R Structured Content -->
+  <text x="156" y="30" font-family="Poppins, sans-serif" font-size="12.6" font-weight="700" fill="#137333">E-Commerce BI &amp; Revenue Dashboard</text>
+  <rect x="156" y="38" width="22" height="16" rx="4" fill="#FCE8E6"/><text x="167" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#C5221F">P</text>
+  <text x="184" y="49.5" font-family="Roboto, sans-serif" font-size="9.5" fill="#202124">Data multi-brand tersebar di banyak platform.</text>
+
+  <rect x="156" y="60" width="22" height="16" rx="4" fill="#E8F0FE"/><text x="167" y="71" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#174EA6">A</text>
+  <text x="184" y="71.5" font-family="Roboto, sans-serif" font-size="9.5" fill="#202124">SQL + PostgreSQL + Metabase &amp; REST API.</text>
+
+  <rect x="156" y="82" width="22" height="16" rx="4" fill="#E6F4EA"/><text x="167" y="93" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#137333">R</text>
+  <text x="184" y="93.5" font-family="Roboto, sans-serif" font-size="9.5" fill="#202124">Monitoring KPI terpusat &amp; insight lebih cepat!</text>
+
+  <!-- Tech pills -->
+  <rect x="156" y="106" width="44" height="18" rx="9" fill="#E8F0FE"/><text x="178" y="118" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#174EA6">SQL</text>
+  <rect x="206" y="106" width="66" height="18" rx="9" fill="#E8F0FE"/><text x="239" y="118" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#174EA6">Metabase</text>
+  <rect x="278" y="106" width="60" height="18" rx="9" fill="#E6F4EA"/><text x="308" y="118" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#137333">REST API</text>
+  <rect x="344" y="106" width="70" height="18" rx="9" fill="#202124"/><text x="379" y="118" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">Demo &rarr;</text>
+</svg>
+
+          <div class="callout yellow" style="font-size:11.8px; padding:10px 12px; line-height:1.45;">
+            <strong>Proyek Kantor / NDA?</strong> Tulis &ldquo;Link demo: private&rdquo; atau buat versi demo memakai <strong>data dummy / sintetis</strong> &mdash; jangan pernah bocorkan data rahasia atau mengarang angka dampak!
           </div>
         </div>
       </div>
@@ -1187,12 +1496,54 @@
         <div id="qa2-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-blue"></div>
           <div class="vis-q" style="width:100%;">
-              <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:12px;"><strong>Issue:</strong> Teks pudar + kartu mepet di mobile <code>375px</code>.</div>
-              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.5px; margin-top:8px;">index.html | style.css | script.js | .gitignore</div>
+              
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Perbandingan tampilan sebelum dan sesudah style.css diperbaiki">
+  <rect x="8" y="10" width="112" height="100" rx="8" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.5"/>
+  <text x="64" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#C5221F">Before (Issue)</text>
+  <rect x="18" y="36" width="92" height="16" rx="3" fill="#F1F3F4"/>
+  <text x="64" y="47" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#BDC1C6">Teks Pudar &amp; Mepet</text>
+  <rect x="18" y="55" width="44" height="22" rx="3" fill="#FCE8E6"/><rect x="64" y="55" width="46" height="22" rx="3" fill="#FCE8E6"/>
+  <text x="64" y="96" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" fill="#C5221F">Kontras &amp; Jarak?</text>
+
+  <path d="M 125 60 L 151 60" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="149,56 157,60 149,64" fill="#1A73E8"/>
+
+  <rect x="160" y="10" width="112" height="100" rx="8" fill="#FFFFFF" stroke="#34A853" stroke-width="1.6"/>
+  <text x="216" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">After (Clean!)</text>
+  <rect x="172" y="36" width="88" height="18" rx="5" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="216" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#174EA6">Kontras Tajam</text>
+  <rect x="172" y="61" width="88" height="22" rx="5" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="216" y="75" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" font-weight="700" fill="#137333">Spacing HP Lega</text>
+  <text x="216" y="99" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#1A73E8">style.css &#10003;</text>
+</svg>
+
+              <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:11.6px;"><strong>Issue:</strong> Teks pudar + kartu mepet di mobile <code>375px</code>.</div>
+              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11px; margin-top:7px;">index.html | style.css | script.js | .gitignore</div>
             </div>
           <div class="vis-a" style="width:100%;">
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Point to style.css!</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;">
+              
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Perbandingan tampilan sebelum dan sesudah style.css diperbaiki">
+  <rect x="8" y="10" width="112" height="100" rx="8" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.5"/>
+  <text x="64" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#C5221F">Before (Issue)</text>
+  <rect x="18" y="36" width="92" height="16" rx="3" fill="#F1F3F4"/>
+  <text x="64" y="47" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#BDC1C6">Teks Pudar &amp; Mepet</text>
+  <rect x="18" y="55" width="44" height="22" rx="3" fill="#FCE8E6"/><rect x="64" y="55" width="46" height="22" rx="3" fill="#FCE8E6"/>
+  <text x="64" y="96" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" fill="#C5221F">Kontras &amp; Jarak?</text>
+
+  <path d="M 125 60 L 151 60" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="149,56 157,60 149,64" fill="#1A73E8"/>
+
+  <rect x="160" y="10" width="112" height="100" rx="8" fill="#FFFFFF" stroke="#34A853" stroke-width="1.6"/>
+  <text x="216" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">After (Clean!)</text>
+  <rect x="172" y="36" width="88" height="18" rx="5" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="216" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#174EA6">Kontras Tajam</text>
+  <rect x="172" y="61" width="88" height="22" rx="5" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="216" y="75" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" font-weight="700" fill="#137333">Spacing HP Lega</text>
+  <text x="216" y="99" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#1A73E8">style.css &#10003;</text>
+</svg>
+
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333; margin-bottom:6px;">&#10003; Point to style.css!</div>
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.5px;">
                 &bull; <strong>HTML:</strong> Isi &amp; semantic structure.<br/>
                 &bull; <strong>CSS:</strong> Warna, font, spacing, responsive.<br/>
                 &bull; <strong>JS:</strong> Aksi klik &amp; interaktivitas.
@@ -1219,11 +1570,36 @@
       <h2>One-Shot Prompt vs <span class="hl-green">Interactive Design Wizard</span></h2>
       <p class="subtitle">Jangan perlakukan AI sebagai generator sekali klik! Jadikan AI sebagai <strong>Design Consultant</strong> yang mewawancaraimu dulu sebelum mulai coding.</p>
       <div class="grid-2" style="align-items:stretch;">
-        <div class="card tint-red" style="padding:15px 17px; justify-content:space-between;">
+        <div class="card tint-red" style="padding:15px 17px; gap:14px; justify-content:center;">
           <div class="card-top-bar bar-red"></div>
           <span class="pill red">&#10005; ONE-SHOT PROMPT (CARA LAMA)</span>
-          <div class="mini-box" style="font-family:var(--font-code); font-size:11px; background:#FFF; border-color:#F6AEA9;">&ldquo;Buatin website portfolio dong yang keren dan modern.&rdquo;</div>
-          <div class="card-body" style="font-size:12.4px;">
+          
+<svg viewBox="0 0 430 124" style="width:100%; height:auto; max-height:168px; display:block;" role="img" aria-label="Chat UI One-Shot Prompt menghasilkan output acak">
+  <rect x="3" y="4" width="186" height="116" rx="10" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.5"/>
+  <text x="14" y="21" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#5F6368">AI CHAT (1 PESAN SINGKAT)</text>
+  <rect x="14" y="30" width="164" height="32" rx="8" fill="#FCE8E6"/>
+  <text x="22" y="44" font-family="Roboto, sans-serif" font-size="8.6" font-weight="700" fill="#C5221F">User:</text>
+  <text x="22" y="55" font-family="Roboto Mono, monospace" font-size="7.8" fill="#202124">"Buatin portfolio keren dong!"</text>
+  <rect x="14" y="70" width="164" height="40" rx="8" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="22" y="84" font-family="Roboto, sans-serif" font-size="8.4" font-weight="700" fill="#5F6368">AI langsung menebak:</text>
+  <text x="22" y="97" font-family="Roboto Mono, monospace" font-size="7.6" fill="#C5221F">install React + Lorem Ipsum...</text>
+
+  <path d="M 194 62 L 222 62" stroke="#EA4335" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
+  <polygon points="221,58 229,62 221,66" fill="#EA4335"/>
+
+  <rect x="234" y="4" width="192" height="116" rx="10" fill="#FFF8F7" stroke="#EA4335" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="244" y="14" width="172" height="22" rx="5" fill="#4A148C"/>
+  <text x="330" y="28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#F3E5F5">HELLO WORLD · LOREM IPSUM</text>
+  <rect x="244" y="44" width="82" height="34" rx="5" fill="#FFFFFF" stroke="#F6AEA9"/>
+  <text x="285" y="60" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#C5221F">Warna Acak</text>
+  <text x="285" y="71" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.4" fill="#80868B">Kontras Buruk</text>
+  <rect x="334" y="44" width="82" height="34" rx="5" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="375" y="60" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">npm build ERR</text>
+  <text x="375" y="71" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.4" fill="#C5221F">Stuck Deploy</text>
+  <text x="330" y="103" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.8" font-weight="700" fill="#C5221F">&#10005; Rombak Ulang Berulang Kali</text>
+</svg>
+
+          <div class="card-body" style="font-size:12.2px;">
             <ul>
               <li>AI menebak warna, font, &amp; layout secara <strong>generik</strong>.</li>
               <li>Sering mengisi <em>Lorem Ipsum</em> &amp; angka pencapaian fiktif.</li>
@@ -1231,11 +1607,40 @@
             </ul>
           </div>
         </div>
-        <div class="card tint-green" style="padding:15px 17px; justify-content:space-between;">
+        <div class="card tint-green" style="padding:15px 17px; gap:14px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
           <span class="pill green">&#10003; 7-PHASE INTERACTIVE DESIGN WIZARD</span>
-          <div class="mini-box" style="font-family:var(--font-code); font-size:10.8px; background:#FFF; border-color:#A8DAB5;">Phase 1 (Desain A–J) &rarr; Phase 2 (Form Data) &rarr; Phase 3 (APPROVE) &rarr; Phase 4–7</div>
-          <div class="card-body" style="font-size:12.4px;">
+          
+<svg viewBox="0 0 430 124" style="width:100%; height:auto; max-height:168px; display:block;" role="img" aria-label="Chat UI 7-Phase Interactive Wizard menghasilkan website rapi">
+  <rect x="3" y="4" width="186" height="116" rx="10" fill="#FFFFFF" stroke="#34A853" stroke-width="1.6"/>
+  <text x="14" y="20" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">INTERACTIVE WIZARD DIALOG</text>
+  <rect x="14" y="27" width="144" height="20" rx="7" fill="#E8F0FE"/>
+  <text x="22" y="40" font-family="Roboto, sans-serif" font-size="8" fill="#174EA6">AI: Pilih Style &amp; Palette (A–J)?</text>
+  <rect x="44" y="51" width="134" height="20" rx="7" fill="#F1F3F4"/>
+  <text x="52" y="64" font-family="Roboto, sans-serif" font-size="8" fill="#202124">User: Clean Minimal + Form Data</text>
+  <rect x="14" y="75" width="144" height="18" rx="7" fill="#FEF7E0"/>
+  <text x="22" y="87" font-family="Roboto, sans-serif" font-size="7.8" fill="#B06000">AI: Ini Spec + 7 CSS Tokens...</text>
+  <rect x="92" y="96" width="86" height="18" rx="9" fill="#137333"/>
+  <text x="135" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF">User: APPROVE &#10003;</text>
+
+  <path d="M 194 62 L 222 62" stroke="#34A853" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
+  <polygon points="221,58 229,62 221,66" fill="#34A853"/>
+
+  <rect x="234" y="4" width="192" height="116" rx="10" fill="#FFFFFF" stroke="#34A853" stroke-width="1.8"/>
+  <rect x="234" y="4" width="192" height="19" rx="10" fill="#E6F4EA"/>
+  <rect x="234" y="16" width="192" height="7" fill="#E6F4EA"/>
+  <text x="330" y="17" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#137333">SPEC APPROVED &rarr; CLEAN BUILD</text>
+  <rect x="244" y="30" width="172" height="26" rx="6" fill="#E8F0FE"/>
+  <circle cx="258" cy="43" r="8" fill="#1A73E8"/>
+  <rect x="272" y="37" width="80" height="5" rx="2.5" fill="#174EA6"/>
+  <rect x="272" y="45" width="118" height="4" rx="2" fill="#5F6368"/>
+  <rect x="244" y="63" width="54" height="26" rx="5" fill="#F8F9FA" stroke="#DADCE0"/>
+  <rect x="303" y="63" width="54" height="26" rx="5" fill="#F8F9FA" stroke="#DADCE0"/>
+  <rect x="362" y="63" width="54" height="26" rx="5" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="330" y="106" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.8" font-weight="700" fill="#137333">&#10003; Pure HTML/CSS/JS · 0 Data Palsu</text>
+</svg>
+
+          <div class="card-body" style="font-size:12.2px;">
             <ul>
               <li>AI bertanya <strong>bertahap</strong> (tidak numpuk 1 pesan panjang).</li>
               <li>Memakai <strong>Formulir Data Portofolio</strong> sebagai <strong>sumber data utama</strong> (0 data karangan!).</li>
@@ -1390,55 +1795,65 @@
       <h2>Phase 1: <span class="hl-blue">10 Dimensi Desain</span> yang Dipilih Bersama AI</h2>
       <p class="subtitle">Di Phase 1, AI Wizard akan memandumu memilih 10 aspek ini satu per satu secara santai (selengkapnya ada di <code>Prompt_Playbook_Portfolio_AI.pdf</code>):</p>
       <div style="display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:8px; flex:1; min-height:0;">
-        <div class="card tint-blue" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card tint-blue dim-card" id="dim-A" onclick="selectDimCard('A')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-blue"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#174EA6;">A. Website Style (10)</div>
-          <div style="font-size:10.3px; color:#3C4043;">Clean Minimal, Modern Editorial, Dark Cinematic, Corporate, Neo-Brutalist, Soft, Swiss...</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="44" height="32" rx="5" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.3"/><rect x="8" y="10" width="22" height="4" rx="2" fill="#1A73E8"/><rect x="8" y="18" width="32" height="3" rx="1.5" fill="#DADCE0"/><rect x="53" y="3" width="44" height="32" rx="5" fill="#202124" stroke="#5F6368"/><rect x="59" y="10" width="24" height="4" rx="2" fill="#8AB4F8"/><rect x="59" y="18" width="30" height="3" rx="1.5" fill="#5F6368"/><rect x="104" y="3" width="44" height="32" rx="5" fill="#FEF7E0" stroke="#202124" stroke-width="1.6"/><rect x="110" y="10" width="26" height="5" rx="1" fill="#202124"/><rect x="110" y="20" width="20" height="5" rx="1" fill="#EA4335"/></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#174EA6;">A. Website Style (10)</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Clean Minimal, Editorial, Dark Cinematic, Corporate, Neo-Brutalist, Soft...</div>
         </div>
-        <div class="card tint-green" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card tint-green dim-card" id="dim-B" onclick="selectDimCard('B')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#137333;">B. Color Palette (10)</div>
-          <div style="font-size:10.3px; color:#3C4043;">Monochrome, Midnight Blue, Forest Green, Warm Earth, Ocean Blue, Purple, Neon, Custom.</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#FFFFFF" stroke="#A8DAB5"/><circle cx="24" cy="19" r="9" fill="#1A73E8"/><circle cx="49" cy="19" r="9" fill="#123B5D"/><circle cx="74" cy="19" r="9" fill="#173D32"/><circle cx="99" cy="19" r="9" fill="#6D4AFF"/><circle cx="124" cy="19" r="9" fill="#202124"/></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#137333;">B. Color Palette (10)</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Monochrome, Midnight Blue, Forest Green, Ocean Blue, Purple, Custom HEX.</div>
         </div>
-        <div class="card tint-yellow" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card tint-yellow dim-card" id="dim-C" onclick="selectDimCard('C')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-yellow"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#B06000;">C. Typography (7)</div>
-          <div style="font-size:10.3px; color:#3C4043;">Modern Sans, Geometric, Editorial, Technical (Mono), Elegant Serif, Rounded (+ fallback!).</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#FFFFFF" stroke="#FDE293"/><text x="26" y="25" text-anchor="middle" font-family="Poppins, sans-serif" font-size="16" font-weight="700" fill="#202124">Aa</text><text x="76" y="25" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#B06000">Aa</text><text x="122" y="24" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="13" font-weight="700" fill="#1A73E8">&lt;/&gt;</text></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#B06000;">C. Typography (7)</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Modern Sans, Geometric, Editorial, Technical (Mono), Serif (+ fallback!).</div>
         </div>
-        <div class="card tint-red" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card tint-red dim-card" id="dim-D" onclick="selectDimCard('D')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-red"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#C5221F;">D. Layout (7)</div>
-          <div style="font-size:10.3px; color:#3C4043;">Centered Hero, Split Hero, Left-Aligned Editorial, Bento Grid, Sidebar, Full-Width.</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="68" height="32" rx="5" fill="#FFFFFF" stroke="#F6AEA9"/><rect x="8" y="9" width="28" height="20" rx="3" fill="#FCE8E6"/><rect x="40" y="9" width="24" height="20" rx="3" fill="#EA4335" opacity="0.75"/><rect x="78" y="3" width="70" height="32" rx="5" fill="#FFFFFF" stroke="#F6AEA9"/><rect x="84" y="8" width="28" height="10" rx="2" fill="#E8F0FE"/><rect x="116" y="8" width="26" height="22" rx="2" fill="#E6F4EA"/><rect x="84" y="21" width="28" height="9" rx="2" fill="#FEF7E0"/></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#C5221F;">D. Layout (7)</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Centered Hero, Split Hero, Left-Aligned Editorial, Bento Grid, Sidebar.</div>
         </div>
-        <div class="card surface" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card surface dim-card" id="dim-E" onclick="selectDimCard('E')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar" style="background:#202124;"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#202124;">E. Personality (8)</div>
-          <div style="font-size:10.3px; color:#3C4043;">Minimal, Elegant, Bold, Futuristic, Playful, Editorial, Data-Inspired (0 fake stats!).</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#FFFFFF" stroke="#DADCE0"/><rect x="14" y="21" width="12" height="10" rx="2" fill="#4285F4"/><rect x="30" y="14" width="12" height="17" rx="2" fill="#34A853"/><rect x="46" y="9" width="12" height="22" rx="2" fill="#FBBC04"/><text x="103" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#202124">Tone &amp; Vibe</text></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#202124;">E. Personality (8)</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Minimal, Elegant, Bold, Futuristic, Playful, Data-Inspired (0 fake stats!).</div>
         </div>
-        <div class="card surface" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card surface dim-card" id="dim-F" onclick="selectDimCard('F')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-blue"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#174EA6;">F. Components</div>
-          <div style="font-size:10.3px; color:#3C4043;">Card (Flat/Border/Soft/Glass), Button (Solid/Outline/Pill), Radius, &amp; Icon style.</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#F8FAFF" stroke="#C6DAFC"/><rect x="10" y="10" width="40" height="18" rx="4" fill="#1A73E8"/><text x="30" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.5" font-weight="700" fill="#FFF">Solid</text><rect x="55" y="10" width="42" height="18" rx="9" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.3"/><text x="76" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.5" font-weight="700" fill="#1A73E8">Pill</text><rect x="102" y="10" width="38" height="18" rx="6" fill="#E8F0FE"/><text x="121" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.5" font-weight="700" fill="#174EA6">Soft</text></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#174EA6;">F. Components</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Card (Flat/Border/Soft/Glass), Button (Solid/Outline/Pill), Radius, Icon.</div>
         </div>
-        <div class="card surface" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card surface dim-card" id="dim-G" onclick="selectDimCard('G')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#137333;">G. Animation</div>
-          <div style="font-size:10.3px; color:#3C4043;">None / Subtle / Smooth / Expressive — wajib ringan &amp; <code>prefers-reduced-motion</code>!</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#F4FBF6" stroke="#A8DAB5"/><path d="M 16 28 Q 52 6 88 26 T 134 12" fill="none" stroke="#34A853" stroke-width="2.2" stroke-dasharray="5 3" class="anim-flow"/><circle cx="16" cy="28" r="3.5" fill="#137333"/><circle cx="134" cy="12" r="4" fill="#34A853"/></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#137333;">G. Animation</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">None / Subtle / Smooth / Expressive &mdash; ringan &amp; <code>reduced-motion</code>!</div>
         </div>
-        <div class="card surface" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card surface dim-card" id="dim-H" onclick="selectDimCard('H')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-yellow"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#B06000;">H. Profile Image</div>
-          <div style="font-size:10.3px; color:#3C4043;">Circular, Rounded, Square, atau Initial Avatar / No Photo (0 identitas palsu!).</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#FEFBF0" stroke="#FDE293"/><circle cx="32" cy="19" r="11" fill="#4285F4"/><circle cx="32" cy="16" r="4" fill="#FFF"/><path d="M 24 27 Q 32 21 40 27" fill="#FFF"/><rect x="64" y="8" width="22" height="22" rx="6" fill="#34A853"/><text x="75" y="23" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#FFF">MH</text><rect x="106" y="8" width="22" height="22" rx="2" fill="#F1F3F4" stroke="#B06000" stroke-dasharray="3 2"/><text x="117" y="22" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.5" fill="#5F6368">None</text></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#B06000;">H. Profile Image</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Circular, Rounded, Square, atau Initial Avatar / No Photo (0 foto palsu!).</div>
         </div>
-        <div class="card surface" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card surface dim-card" id="dim-I" onclick="selectDimCard('I')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-red"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#C5221F;">I. Project View</div>
-          <div style="font-size:10.3px; color:#3C4043;">Grid Cards, Bento Grid, Featured Project, Alternating Editorial Rows, Compact List.</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#FFF8F7" stroke="#F6AEA9"/><rect x="10" y="9" width="38" height="20" rx="4" fill="#FFFFFF" stroke="#EA4335"/><rect x="55" y="9" width="38" height="20" rx="4" fill="#FFFFFF" stroke="#EA4335"/><rect x="100" y="9" width="40" height="20" rx="4" fill="#FCE8E6" stroke="#EA4335"/></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#C5221F;">I. Project View</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Grid Cards, Bento Grid, Featured Project, Alternating Rows, Compact List.</div>
         </div>
-        <div class="card tint-green" style="padding:9px 10px; gap:3px; justify-content:center;">
+        <div class="card tint-green dim-card" id="dim-J" onclick="selectDimCard('J')" style="padding:10px 10px; gap:7px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#137333;">J. Extras</div>
-          <div style="font-size:10.3px; color:#3C4043;">Light / Dark / Both, Bahasa (ID / EN / Bilingual), Sticky / Fixed / Normal Navbar.</div>
+          <svg viewBox="0 0 150 38" style="width:100%; height:auto; max-height:54px; display:block;"><rect x="2" y="3" width="146" height="32" rx="7" fill="#FFFFFF" stroke="#A8DAB5"/><rect x="12" y="10" width="46" height="18" rx="9" fill="#202124"/><circle cx="23" cy="19" r="6" fill="#FBBC04"/><text x="43" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.5" font-weight="700" fill="#FFF">&#9790;</text><rect x="68" y="10" width="34" height="18" rx="9" fill="#E8F0FE" stroke="#4285F4"/><text x="85" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.5" font-weight="700" fill="#174EA6">ID/EN</text><rect x="108" y="10" width="32" height="18" rx="5" fill="#E6F4EA"/><text x="124" y="22" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.2" font-weight="700" fill="#137333">Nav</text></svg>
+          <div style="font-family:var(--font-title); font-size:11.2px; font-weight:700; color:#137333;">J. Extras</div>
+          <div style="font-size:9.9px; color:#3C4043; line-height:1.35;">Light / Dark / Both, Bahasa (ID / EN / Bilingual), Sticky / Fixed Navbar.</div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>16 / 52</span></div>
@@ -1532,39 +1947,57 @@
     </section>
 
 
-    <section class="slide" data-title="2.5 Phase 2 Formulir Data &amp; Phase 3 Approval Gate" data-notes="Alokasi waktu: 1.5 menit. Jelaskan isi Formulir Data Portofolio (A Personal, B Proyek, C Tambahan) di Phase 2 serta mekanisme Hard Approval Gate (APPROVE / REVISE / RESET) di Phase 3.">
+    <section class="slide" data-title="2.5 Phase 2 Formulir Data &amp; Phase 3 Approval Gate" data-notes="Alokasi waktu: 1.5 menit. Jelaskan isi Formulir Data Portofolio (A Personal, B Proyek, C Tambahan) di Phase 2 serta mekanisme Approval Gate (APPROVE / REVISE / RESET) di Phase 3.">
       <div class="kicker">PART 2 &middot; 2.5 &middot; PHASE 2 (DATA FORM) &amp; PHASE 3 (APPROVAL GATE)</div>
       <h2>Phase 2 <span class="hl-blue">Formulir Data</span> &rarr; Phase 3 <span class="hl-green">APPROVE Gate</span></h2>
       <div class="grid-2" style="align-items:stretch;">
-        <div class="card surface" style="padding:14px 17px; justify-content:space-between;">
+        <div class="card surface" style="padding:15px 17px; gap:11px; justify-content:center;">
           <div class="card-top-bar bar-blue"></div>
           <span class="pill blue">PHASE 2 &middot; FORMULIR DATA PORTOFOLIO (A–C)</span>
-          <div style="display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center;">
-            <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12px;">
+          
+<svg viewBox="0 0 430 62" style="width:100%; height:auto; max-height:74px; display:block;" role="img" aria-label="Ilustrasi Formulir Data Portofolio A sampai C">
+  <rect x="2" y="4" width="426" height="54" rx="10" fill="#F8FAFF" stroke="#C6DAFC" stroke-width="1.4"/>
+  <rect x="14" y="13" width="34" height="36" rx="6" fill="#1A73E8"/>
+  <rect x="20" y="21" width="22" height="3.5" rx="1.5" fill="#FFFFFF"/>
+  <rect x="20" y="28" width="16" height="3.5" rx="1.5" fill="#D2E3FC"/>
+  <rect x="20" y="35" width="20" height="3.5" rx="1.5" fill="#D2E3FC"/>
+  <text x="60" y="27" font-family="Roboto Mono, monospace" font-size="10.2" font-weight="700" fill="#174EA6">Formulir_Data_Portofolio.md</text>
+  <text x="60" y="43" font-family="Roboto, sans-serif" font-size="9.2" fill="#5F6368">Sumber Fakta Utama &middot; A. Personal &middot; B. Proyek &middot; C. Target</text>
+  <rect x="332" y="17" width="84" height="26" rx="13" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="374" y="33.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">&#10003; 0 Secrets</text>
+</svg>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.1px; padding:11px 13px;">
               <strong>A. Data Personal:</strong> Nama, Profesi/Target Karier, Domisili (opsional), Tagline, Bio singkat, Pendidikan, Experience, Skills, Bahasa, Kontak, Foto.
             </div>
-            <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12px;">
+            <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.1px; padding:11px 13px;">
               <strong>B. Data Proyek (Min. 2–3):</strong> Nama, Masalah/Latar Belakang, Solusi, Tools, Hasil/Dampak nyata, Link Demo/Repo (atau data dummy untuk proyek kantor).
             </div>
-            <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12px;">
+            <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12.1px; padding:11px 13px;">
               <strong>C. Info Tambahan:</strong> Target portofolio (kerja/freelance/branding), target audiens, &amp; CV referensi. <strong>0 password / API key!</strong>
             </div>
           </div>
-          <div style="font-size:11px; color:#5F6368;">Template kosong siap isi tersedia di file <code>Formulir_Data_Portofolio.md</code>!</div>
         </div>
-        <div class="card tint-green" style="padding:14px 17px; justify-content:space-between;">
+        <div class="card tint-green" style="padding:15px 17px; gap:12px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green">PHASE 3 &middot; DESIGN SUMMARY &amp; CONFIRMATION</span>
-          <div style="font-size:12.2px; color:#202124;">Sebelum menulis 1 baris kode pun, AI wajib menampilkan <strong>Design Specification</strong> lengkap berisi:</div>
-          <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; font-family:var(--font-code); font-size:10.6px; line-height:1.48;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill green">PHASE 3 &middot; CONFIRMATION GATE</span>
+            <span style="font-family:var(--font-title); font-size:10px; font-weight:700; color:#137333;">KLIK TOMBOL UNTUK SIMULASI</span>
+          </div>
+          <div style="font-size:12.3px; color:#202124;">Sebelum menulis 1 baris kode pun, AI menampilkan <strong>Design Spec</strong> lengkap:</div>
+          <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; font-family:var(--font-code); font-size:10.8px; line-height:1.5; padding:11px 13px;">
             --color-background, --color-surface, --color-primary,<br/>
             --color-accent, --color-text, --color-muted, --color-border<br/>
             + Heading/Body Font, Scale, Section Order &amp; Interactive List
           </div>
-          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px; text-align:center;">
-            <div style="background:#137333; color:#FFF; border-radius:8px; padding:8px 5px; font-family:var(--font-title); font-size:11px; font-weight:700;">APPROVE<br/><span style="font-weight:400; font-size:9.5px;">Mulai Phase 4</span></div>
-            <div style="background:#FEF7E0; border:1.5px solid #FBBC04; color:#B06000; border-radius:8px; padding:8px 5px; font-family:var(--font-title); font-size:11px; font-weight:700;">REVISE<br/><span style="font-weight:400; font-size:9.5px;">Ubah 1 poin</span></div>
-            <div style="background:#FCE8E6; border:1.5px solid #EA4335; color:#C5221F; border-radius:8px; padding:8px 5px; font-family:var(--font-title); font-size:11px; font-weight:700;">RESET<br/><span style="font-weight:400; font-size:9.5px;">Ulang Phase 1</span></div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+            <button type="button" id="gate-btn-approve" class="gate-btn is-active" onclick="setGateSim('approve')" style="background:#137333; color:#FFF;">APPROVE<br/><span style="font-weight:400; font-size:9.6px;">Mulai Phase 4</span></button>
+            <button type="button" id="gate-btn-revise" class="gate-btn" onclick="setGateSim('revise')" style="background:#FEF7E0; border-color:#FBBC04; color:#B06000;">REVISE<br/><span style="font-weight:400; font-size:9.6px;">Ubah 1 poin</span></button>
+            <button type="button" id="gate-btn-reset" class="gate-btn" onclick="setGateSim('reset')" style="background:#FCE8E6; border-color:#EA4335; color:#C5221F;">RESET<br/><span style="font-weight:400; font-size:9.6px;">Ulang Phase 1</span></button>
+          </div>
+          <div id="gate-sim-out" class="callout green" style="font-size:12px; padding:11px 13px; line-height:1.46;">
+            <strong>&#10003; APPROVE Dipilih:</strong> Design Spec &amp; 7 CSS Tokens terkunci! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.
           </div>
         </div>
       </div>
@@ -1577,10 +2010,10 @@
       <h2>Phase 4: <span class="hl-blue">Pure Static Build</span> &amp; Clean Folder Structure</h2>
       <div class="split-60-40" style="align-items:stretch;">
         <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
-          <div class="card tint-green" style="padding:13px 16px; gap:5px; flex:1; justify-content:center;">
+          <div class="card tint-green" style="padding:12px 15px; gap:5px; justify-content:center;">
             <div class="card-top-bar bar-green"></div>
-            <div class="card-title" style="font-size:14.2px;">&#10003; Implementation Rules (Wajib Dipatuhi AI Agent)</div>
-            <div class="card-body" style="font-size:12.2px;">
+            <div class="card-title" style="font-size:13.8px;">&#10003; Implementation Rules (Wajib Dipatuhi AI Agent)</div>
+            <div class="card-body" style="font-size:11.9px;">
               <ul>
                 <li><strong>HTML5 Semantic + CSS3 Native + Vanilla JS</strong> memakai CSS Variables dari Phase 3.</li>
                 <li>Data dari Phase 2 = <strong>sumber fakta utama</strong> (0 section tambahan ngawur, 0 angka karangan).</li>
@@ -1588,26 +2021,56 @@
               </ul>
             </div>
           </div>
-          <div class="card tint-red" style="padding:13px 16px; gap:5px; flex:1; justify-content:center;">
+          <div class="card tint-red" style="padding:14px 16px; gap:12px; flex:1; justify-content:center;">
             <div class="card-top-bar bar-red"></div>
-            <div class="card-title" style="font-size:14.2px;">&#10005; Forbidden Stack di Workshop Pemula Ini</div>
-            <div class="card-body" style="font-size:12.2px;">
-              <strong>Dilarang pakai:</strong> <code>React</code>, <code>Next.js</code>, <code>Vue</code>, <code>Tailwind</code>, <code>Bootstrap</code>, <code>npm/Node build</code>, bundler, database, atau backend API &mdash; agar 0 error setup &amp; deploy instan!
-            </div>
+            <div class="card-title" style="font-size:14.2px;">Allowed vs Not Needed di Workshop Pemula Ini</div>
+            
+<svg viewBox="0 0 510 74" style="width:100%; height:auto; max-height:115px; display:block;" role="img" aria-label="Perbandingan teknologi yang diizinkan vs tidak diperlukan">
+  <!-- Allowed side -->
+  <rect x="2" y="4" width="202" height="66" rx="9" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
+  <text x="103" y="21" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.8" font-weight="700" fill="#137333">&#10003; ALLOWED (PURE STATIC)</text>
+  <rect x="12" y="29" width="56" height="30" rx="6" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="40" y="48" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#174EA6">HTML5</text>
+  <rect x="75" y="29" width="56" height="30" rx="6" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="103" y="48" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#C5221F">CSS3</text>
+  <rect x="138" y="29" width="56" height="30" rx="6" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="166" y="48" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#B06000">JS</text>
+
+  <!-- Forbidden side -->
+  <rect x="216" y="4" width="292" height="66" rx="9" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="362" y="21" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.8" font-weight="700" fill="#C5221F">&#10005; NOT NEEDED (SKIP FOR BEGINNERS)</text>
+  <g font-family="Roboto Mono, monospace" font-size="8.5" font-weight="700" fill="#C5221F">
+    <rect x="225" y="30" width="50" height="27" rx="6" fill="#FCE8E6" stroke="#F6AEA9"/>
+    <text x="250" y="47" text-anchor="middle" text-decoration="line-through">React</text>
+    <rect x="281" y="30" width="54" height="27" rx="6" fill="#FCE8E6" stroke="#F6AEA9"/>
+    <text x="308" y="47" text-anchor="middle" text-decoration="line-through">Next.js</text>
+    <rect x="341" y="30" width="60" height="27" rx="6" fill="#FCE8E6" stroke="#F6AEA9"/>
+    <text x="371" y="47" text-anchor="middle" text-decoration="line-through">Tailwind</text>
+    <rect x="407" y="30" width="42" height="27" rx="6" fill="#FCE8E6" stroke="#F6AEA9"/>
+    <text x="428" y="47" text-anchor="middle" text-decoration="line-through">npm</text>
+    <rect x="455" y="30" width="44" height="27" rx="6" fill="#FCE8E6" stroke="#F6AEA9"/>
+    <text x="477" y="47" text-anchor="middle" text-decoration="line-through">SQL DB</text>
+  </g>
+</svg>
+
+            <div style="font-size:11.8px; color:#5F6368;">Cukup 3 file static standar &rarr; <strong>0 error install dependency</strong>, langsung dibuka lokal, &amp; deploy instan di Vercel!</div>
           </div>
         </div>
-        <div class="card surface" style="padding:14px 16px; justify-content:space-between;">
+        <div class="card surface" style="padding:13px 15px; gap:8px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
-          <span class="pill blue">STANDARD STATIC FOLDER</span>
-          <pre class="code" style="font-size:11.6px; margin:0; flex:1; display:flex; align-items:center;">portfolio/
-├── index.html      &larr; WAJIB nama ini!
-├── style.css       &larr; CSS Vars + Mobile
-├── script.js       &larr; Vanilla JS murni
-└── assets/
-    ├── foto.jpg    &larr; Huruf kecil semua!
-    ├── proyek1.jpg
-    └── proyek2.jpg</pre>
-          <div class="callout yellow" style="font-size:11.3px; padding:7px 10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill blue">STANDARD STATIC FOLDER</span>
+            <span style="font-family:var(--font-code); font-size:10px; color:#5F6368;">portfolio/</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:6px; flex:1; justify-content:center;">
+            <div class="ft-row"><span>&#128196; <strong>index.html</strong></span><span class="ft-badge" style="background:#E8F0FE; color:#174EA6;">HTML5 · WAJIB</span></div>
+            <div class="ft-row"><span>&#127912; <strong>style.css</strong></span><span class="ft-badge" style="background:#FCE8E6; color:#C5221F;">CSS Tokens</span></div>
+            <div class="ft-row"><span>&#9889; <strong>script.js</strong></span><span class="ft-badge" style="background:#FEF7E0; color:#B06000;">Vanilla JS</span></div>
+            <div class="ft-row" style="background:#F8FAFF; border-color:#C6DAFC;"><span>&#128193; <strong>assets/</strong></span><span class="ft-badge" style="background:#E6F4EA; color:#137333;">Static Media</span></div>
+            <div class="ft-row" style="margin-left:16px;"><span>&#128247; foto.jpg</span><span class="ft-badge" style="background:#F1F3F4; color:#5F6368;">lowercase</span></div>
+            <div class="ft-row" style="margin-left:16px;"><span>&#128444; proyek1.png</span><span class="ft-badge" style="background:#F1F3F4; color:#5F6368;">lowercase</span></div>
+          </div>
+          <div class="callout yellow" style="font-size:11px; padding:7px 10px;">
             <strong>Naming Rule:</strong> Tanpa spasi &amp; huruf kecil semua (<code>foto-profil.jpg</code>, bukan <code>Foto (1).JPG</code>).
           </div>
         </div>
@@ -1631,12 +2094,58 @@
         <div id="qa3-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-red"></div>
           <div class="vis-q" style="width:100%;">
-              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:12px;">APPROVE &nbsp;|&nbsp; REVISE &nbsp;|&nbsp; RESET</div>
-              <div style="font-size:11.8px; color:#5F6368; margin-top:8px;">90% cocok, cuma mau ganti warna aksen ke Forest Green?</div>
+              
+<svg viewBox="0 0 280 124" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Diagram 3 keputusan Phase 3: APPROVE, REVISE, RESET">
+  <rect x="74" y="6" width="132" height="28" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="140" y="24" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#174EA6">Phase 3: Design Spec</text>
+
+  <path d="M 140 34 L 140 50 M 140 50 L 48 50 L 48 64 M 140 50 L 140 64 M 140 50 L 232 50 L 232 64" fill="none" stroke="#5F6368" stroke-width="1.6"/>
+
+  <rect x="8" y="64" width="80" height="52" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
+  <text x="48" y="83" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">APPROVE</text>
+  <text x="48" y="99" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Lanjut Coding</text>
+  <text x="48" y="109" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Phase 4</text>
+
+  <rect x="100" y="64" width="80" height="52" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <text x="140" y="83" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#B06000">REVISE</text>
+  <text x="140" y="99" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#202124">Ubah 1 Poin</text>
+  <text x="140" y="109" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#202124">(Warna Saja)</text>
+
+  <rect x="192" y="64" width="80" height="52" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="232" y="83" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#C5221F">RESET</text>
+  <text x="232" y="99" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Ulang Semua</text>
+  <text x="232" y="109" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Phase 1</text>
+</svg>
+
+              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:11.6px;">APPROVE &nbsp;|&nbsp; REVISE &nbsp;|&nbsp; RESET</div>
+              <div style="font-size:11.5px; color:#5F6368; margin-top:7px;">90% cocok, cuma mau ganti warna aksen ke Forest Green?</div>
             </div>
           <div class="vis-a" style="width:100%;">
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Ketik REVISE!</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;">
+              
+<svg viewBox="0 0 280 124" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Diagram 3 keputusan Phase 3: APPROVE, REVISE, RESET">
+  <rect x="74" y="6" width="132" height="28" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="140" y="24" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#174EA6">Phase 3: Design Spec</text>
+
+  <path d="M 140 34 L 140 50 M 140 50 L 48 50 L 48 64 M 140 50 L 140 64 M 140 50 L 232 50 L 232 64" fill="none" stroke="#5F6368" stroke-width="1.6"/>
+
+  <rect x="8" y="64" width="80" height="52" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
+  <text x="48" y="83" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">APPROVE</text>
+  <text x="48" y="99" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Lanjut Coding</text>
+  <text x="48" y="109" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Phase 4</text>
+
+  <rect x="100" y="64" width="80" height="52" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <text x="140" y="83" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#B06000">REVISE</text>
+  <text x="140" y="99" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#202124">Ubah 1 Poin</text>
+  <text x="140" y="109" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#202124">(Warna Saja)</text>
+
+  <rect x="192" y="64" width="80" height="52" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="232" y="83" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#C5221F">RESET</text>
+  <text x="232" y="99" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Ulang Semua</text>
+  <text x="232" y="109" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#3C4043">Phase 1</text>
+</svg>
+
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333; margin-bottom:6px;">&#10003; Ketik REVISE!</div>
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;">
                 AI hanya mengupdate token warna &amp; menampilkan ulang Design Spec &rarr; cocok &rarr; <code>APPROVE</code>!
               </div>
             </div>
@@ -1660,30 +2169,118 @@
       <div class="kicker">PART 3 &middot; 3.1 &middot; GOLDEN RULE OF ITERATION</div>
       <h2>Golden Rule of Iteration: <span class="hl-green">1 Prompt = 1 Focus</span></h2>
       <p class="subtitle">Kalau ada 1 bagian kurang pas setelah Phase 4, jangan suruh AI rebuild dari nol! Point langsung ke bagian spesifiknya seperti kasih review ke designer.</p>
+      <!-- Animated 1->2->3->4 flow connector -->
+      <svg viewBox="0 0 1000 34" style="width:100%; height:30px; display:block; margin-bottom:6px;" role="img" aria-label="Alur iterasi langkah 1 hingga 4">
+        <rect x="6" y="4" width="170" height="26" rx="13" fill="#E8F0FE" stroke="#4285F4"/>
+        <text x="91" y="21" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#174EA6">1. Inspect Browser</text>
+        <path d="M 182 17 L 258 17" stroke="#4285F4" stroke-width="2.2" stroke-dasharray="5 3" class="anim-flow"/>
+        <polygon points="256,12 266,17 256,22" fill="#4285F4"/>
+
+        <rect x="270" y="4" width="170" height="26" rx="13" fill="#FEF7E0" stroke="#FBBC04"/>
+        <text x="355" y="21" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#B06000">2. Point 1 Target</text>
+        <path d="M 446 17 L 522 17" stroke="#FBBC04" stroke-width="2.2" stroke-dasharray="5 3" class="anim-flow"/>
+        <polygon points="520,12 530,17 520,22" fill="#FBBC04"/>
+
+        <rect x="534" y="4" width="170" height="26" rx="13" fill="#E6F4EA" stroke="#34A853"/>
+        <text x="619" y="21" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#137333">3. Send Screenshot</text>
+        <path d="M 710 17 L 786 17" stroke="#34A853" stroke-width="2.2" stroke-dasharray="5 3" class="anim-flow"/>
+        <polygon points="784,12 794,17 784,22" fill="#34A853"/>
+
+        <rect x="798" y="4" width="196" height="26" rx="13" fill="#FCE8E6" stroke="#EA4335"/>
+        <text x="896" y="21" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#C5221F">4. Lock Good Sections</text>
+      </svg>
+
       <div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:11px; flex:1; min-height:0;">
-        <div class="card tint-blue" style="padding:14px 13px; justify-content:space-between;">
+        <div class="card tint-blue" style="padding:12px 13px; gap:8px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
-          <span class="pill blue">STEP 1</span>
-          <div class="card-title" style="font-size:15px;">Inspect in Browser</div>
-          <div style="font-size:12px; color:#3C4043; line-height:1.45;">Buka <code>index.html</code> di Chrome/Edge. Scroll dari atas ke bawah: mana yang terlalu rapat, pudar, atau kepotong?</div>
+          <div>
+            <span class="pill blue">STEP 1</span>
+            <div class="card-title" style="font-size:14.2px; margin-top:6px;">Inspect in Browser</div>
+          </div>
+          
+<svg viewBox="0 0 180 92" style="width:100%; height:auto; max-height:130px; display:block;" role="img" aria-label="Ilustrasi memeriksa halaman di browser">
+  <rect x="8" y="8" width="134" height="76" rx="8" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.5"/>
+  <rect x="8" y="8" width="134" height="16" rx="8" fill="#E8F0FE"/><rect x="8" y="18" width="134" height="6" fill="#E8F0FE"/>
+  <circle cx="19" cy="16" r="2.8" fill="#EA4335"/><circle cx="28" cy="16" r="2.8" fill="#FBBC04"/><circle cx="37" cy="16" r="2.8" fill="#34A853"/>
+  <rect x="18" y="32" width="114" height="14" rx="4" fill="#F1F3F4"/>
+  <rect x="18" y="52" width="52" height="24" rx="4" fill="#FCE8E6" stroke="#EA4335" stroke-dasharray="3 2"/>
+  <rect x="76" y="52" width="56" height="24" rx="4" fill="#E6F4EA"/>
+  <!-- Magnifying glass -->
+  <circle cx="136" cy="56" r="18" fill="#E8F0FE" fill-opacity="0.72" stroke="#1A73E8" stroke-width="2.4"/>
+  <line x1="149" y1="69" x2="165" y2="84" stroke="#1A73E8" stroke-width="4" stroke-linecap="round"/>
+</svg>
+
+          <div style="font-size:11.6px; color:#3C4043; line-height:1.42;">Buka <code>index.html</code> di Chrome/Edge. Scroll dari atas ke bawah: mana yang terlalu rapat, pudar, atau kepotong?</div>
         </div>
-        <div class="card tint-yellow" style="padding:14px 13px; justify-content:space-between;">
+        <div class="card tint-yellow" style="padding:12px 13px; gap:8px; justify-content:space-between;">
           <div class="card-top-bar bar-yellow"></div>
-          <span class="pill yellow">STEP 2</span>
-          <div class="card-title" style="font-size:15px;">Point Specifically</div>
-          <div style="font-size:12px; color:#3C4043; line-height:1.45;">Sebutkan persis: <em>&ldquo;Di kartu Proyek bagian deskripsi...&rdquo;</em> atau <em>&ldquo;Di Navbar mode HP 375px...&rdquo;</em>.</div>
+          <div>
+            <span class="pill yellow">STEP 2</span>
+            <div class="card-title" style="font-size:14.2px; margin-top:6px;">Point Specifically</div>
+          </div>
+          
+<svg viewBox="0 0 180 92" style="width:100%; height:auto; max-height:130px; display:block;" role="img" aria-label="Ilustrasi menunjuk satu bagian spesifik">
+  <rect x="12" y="10" width="156" height="72" rx="8" fill="#FFFFFF" stroke="#FDE293" stroke-width="1.5"/>
+  <rect x="22" y="20" width="40" height="52" rx="5" fill="#F1F3F4"/>
+  <rect x="70" y="20" width="40" height="52" rx="5" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <rect x="118" y="20" width="40" height="52" rx="5" fill="#F1F3F4"/>
+  <!-- Target reticle on center card -->
+  <circle cx="90" cy="46" r="18" fill="none" stroke="#EA4335" stroke-width="2"/>
+  <circle cx="90" cy="46" r="6" fill="#EA4335"/>
+  <line x1="90" y1="22" x2="90" y2="33" stroke="#EA4335" stroke-width="2"/>
+  <line x1="90" y1="59" x2="90" y2="70" stroke="#EA4335" stroke-width="2"/>
+  <line x1="66" y1="46" x2="77" y2="46" stroke="#EA4335" stroke-width="2"/>
+  <line x1="103" y1="46" x2="114" y2="46" stroke="#EA4335" stroke-width="2"/>
+</svg>
+
+          <div style="font-size:11.6px; color:#3C4043; line-height:1.42;">Sebutkan persis: <em>&ldquo;Di kartu Proyek bagian deskripsi...&rdquo;</em> atau <em>&ldquo;Di Navbar mode HP 375px...&rdquo;</em>.</div>
         </div>
-        <div class="card tint-green" style="padding:14px 13px; justify-content:space-between;">
+        <div class="card tint-green" style="padding:12px 13px; gap:8px; justify-content:space-between;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green">STEP 3</span>
-          <div class="card-title" style="font-size:15px;">Attach Screenshot!</div>
-          <div style="font-size:12px; color:#3C4043; line-height:1.45;">AI modern bisa <strong>melihat gambar</strong>! Paste screenshot bug tampilan agar AI langsung paham 100%.</div>
+          <div>
+            <span class="pill green">STEP 3</span>
+            <div class="card-title" style="font-size:14.2px; margin-top:6px;">Attach Screenshot!</div>
+          </div>
+          
+<svg viewBox="0 0 180 92" style="width:100%; height:auto; max-height:130px; display:block;" role="img" aria-label="Ilustrasi lampirkan screenshot ke AI">
+  <!-- Screenshot crop box -->
+  <rect x="10" y="14" width="68" height="64" rx="7" fill="#FFFFFF" stroke="#34A853" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <rect x="18" y="24" width="52" height="28" rx="4" fill="#E6F4EA"/>
+  <polygon points="24,48 38,34 48,44 56,37 64,48" fill="#34A853"/>
+  <circle cx="30" cy="32" r="3.5" fill="#FBBC04"/>
+  <text x="44" y="66" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#137333">bug.png</text>
+
+  <path d="M 83 46 L 106 46" stroke="#137333" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="104,42 112,46 104,50" fill="#137333"/>
+
+  <!-- AI Chat box -->
+  <rect x="115" y="16" width="56" height="60" rx="9" fill="#202124"/>
+  <text x="143" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#81C995">AI Vision</text>
+  <rect x="123" y="47" width="40" height="18" rx="5" fill="#137333"/>
+  <text x="143" y="59" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#FFF">Fix 100%</text>
+</svg>
+
+          <div style="font-size:11.6px; color:#3C4043; line-height:1.42;">AI modern bisa <strong>melihat gambar</strong>! Paste screenshot bug tampilan agar AI langsung paham 100%.</div>
         </div>
-        <div class="card surface" style="padding:14px 13px; justify-content:space-between;">
+        <div class="card surface" style="padding:12px 13px; gap:8px; justify-content:space-between;">
           <div class="card-top-bar bar-red"></div>
-          <span class="pill red">STEP 4</span>
-          <div class="card-title" style="font-size:15px;">Lock Good Sections</div>
-          <div style="font-size:12px; color:#3C4043; line-height:1.45;">Tutup dengan: <em>&ldquo;Jangan ubah Hero section dan CSS tokens yang sudah sesuai Design Spec.&rdquo;</em></div>
+          <div>
+            <span class="pill red">STEP 4</span>
+            <div class="card-title" style="font-size:14.2px; margin-top:6px;">Lock Good Sections</div>
+          </div>
+          
+<svg viewBox="0 0 180 92" style="width:100%; height:auto; max-height:130px; display:block;" role="img" aria-label="Ilustrasi mengunci bagian yang sudah bagus">
+  <rect x="10" y="10" width="160" height="72" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.5"/>
+  <!-- Locked Hero Banner -->
+  <rect x="20" y="18" width="140" height="32" rx="6" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+  <text x="30" y="38" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#137333">Hero + CSS Tokens</text>
+  <!-- Padlock icon -->
+  <rect x="134" y="29" width="16" height="13" rx="3" fill="#137333"/>
+  <path d="M 138 29 V 25 A 4 4 0 0 1 146 25 V 29" fill="none" stroke="#137333" stroke-width="2.2"/>
+  <text x="90" y="69" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#C5221F">LOCKED: DO NOT MODIFY</text>
+</svg>
+
+          <div style="font-size:11.6px; color:#3C4043; line-height:1.42;">Tutup dengan: <em>&ldquo;Jangan ubah Hero section dan CSS tokens yang sudah sesuai Design Spec.&rdquo;</em></div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>23 / 52</span></div>
@@ -1803,31 +2400,41 @@
       <div class="kicker">PART 3 &middot; 3.4 &middot; PHASE 5 — QUALITY ASSURANCE AUDIT</div>
       <h2>Phase 5 QA: <span class="hl-green">5 Technical + 5 Visual Polish Checks</span></h2>
       <p class="subtitle">Sebelum pindah ke GitHub, suruh AI Agent melakukan audit Phase 5 &mdash; dan <strong>verifikasi sendiri di browser</strong> (jangan percaya klaim tanpa bukti!).</p>
-      <div class="grid-2" style="align-items:stretch;">
-        <div class="card surface" style="padding:14px 17px; justify-content:space-between;">
+      <!-- Interactive QA Live Score Bar -->
+      <div style="display:flex; align-items:center; gap:10px; background:#F8F9FA; border:1.2px solid #DADCE0; border-radius:10px; padding:7px 12px; margin-bottom:8px;">
+        <span id="qa5-score" class="pill green" style="font-size:10px; padding:2.5px 9px; flex-shrink:0;">QA Score: 10 / 10 — READY FOR GITHUB!</span>
+        <div class="meter-track"><div id="qa5-bar" class="meter-fill" style="width:100%;"></div></div>
+        <button type="button" class="btn-ui outline" onclick="setAllQa5(false)" style="padding:3.5px 9px; font-size:10.5px;">Reset</button>
+        <button type="button" class="btn-ui green" onclick="setAllQa5(true)" style="padding:3.5px 9px; font-size:10.5px;">Check All</button>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch; flex:1; min-height:0;">
+        <div class="card surface" style="padding:12px 14px; gap:6px; justify-content:flex-start;">
           <div class="card-top-bar bar-blue"></div>
-          <div class="card-title" style="font-size:14.2px; color:#1A73E8;">A. 5 Technical QA Checks (Wizard Phase 5)</div>
-          <div class="card-body" style="font-size:12.2px;">
-            <ul>
-              <li><strong>Semantic HTML &amp; Paths:</strong> <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terhubung benar.</li>
-              <li><strong>0 Console JS Errors:</strong> Buka <code>F12 &rarr; Console</code>, pastikan tombol &amp; navigasi bekerja mulus.</li>
-              <li><strong>Responsive All Viewports:</strong> Desktop <code>1280px</code>, Tablet <code>768px</code>, &amp; HP <code>375px</code> (0 scroll samping).</li>
-              <li><strong>Safe Fallback:</strong> Tetap rapi jika Google Fonts atau foto gagal termuat (<code>system sans-serif</code> / initial avatar).</li>
-              <li><strong><code>prefers-reduced-motion</code>:</strong> Hormati preferensi aksesibilitas &amp; 0 library animasi berat.</li>
-            </ul>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="card-title" style="font-size:13.6px; color:#1A73E8;">A. 5 Technical QA Checks (Klik untuk Uji)</div>
+            <span class="pill blue" style="font-size:9px; padding:1.5px 7px;">F12 + Code</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center;">
+            <div class="qa-chk-row checked" id="qa5-r0" onclick="toggleQa5(0)"><span class="qa-chk-box">&#10003;</span><span><strong>Semantic HTML &amp; Paths:</strong> <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terhubung benar.</span></div>
+            <div class="qa-chk-row checked" id="qa5-r1" onclick="toggleQa5(1)"><span class="qa-chk-box">&#10003;</span><span><strong>0 Console JS Errors:</strong> Buka <code>F12 &rarr; Console</code>, pastikan tombol &amp; navigasi bekerja mulus.</span></div>
+            <div class="qa-chk-row checked" id="qa5-r2" onclick="toggleQa5(2)"><span class="qa-chk-box">&#10003;</span><span><strong>Responsive All Viewports:</strong> Desktop <code>1280px</code>, Tablet <code>768px</code>, &amp; HP <code>375px</code> (0 scroll samping).</span></div>
+            <div class="qa-chk-row checked" id="qa5-r3" onclick="toggleQa5(3)"><span class="qa-chk-box">&#10003;</span><span><strong>Safe Fallback:</strong> Tetap rapi jika font eksternal atau foto gagal termuat (initial avatar).</span></div>
+            <div class="qa-chk-row checked" id="qa5-r4" onclick="toggleQa5(4)"><span class="qa-chk-box">&#10003;</span><span><strong><code>prefers-reduced-motion</code>:</strong> Hormati preferensi aksesibilitas &amp; 0 library animasi berat.</span></div>
           </div>
         </div>
-        <div class="card surface" style="padding:14px 17px; justify-content:space-between;">
+        <div class="card surface" style="padding:12px 14px; gap:6px; justify-content:flex-start;">
           <div class="card-top-bar bar-green"></div>
-          <div class="card-title" style="font-size:14.2px; color:#137333;">B. 5 Visual &amp; Content Polish Checks</div>
-          <div class="card-body" style="font-size:12.2px;">
-            <ul>
-              <li><strong>Design Spec Match:</strong> Cek warna &amp; font cocok 100% dengan CSS tokens yang kamu <code>APPROVE</code> di Phase 3.</li>
-              <li><strong>Whitespace &amp; 2 Fonts Max:</strong> Jarak lega &amp; tipografi rapi (seperti <code>Sora + Inter</code> di <code>muhammadhaerul.tech</code>).</li>
-              <li><strong>WCAG Contrast:</strong> Teks utama &amp; sekunder jelas terbaca di mode terang maupun gelap.</li>
-              <li><strong>Photo Ratio:</strong> Semua gambar memakai <code>object-fit: cover</code> (tidak gepeng!).</li>
-              <li><strong>Title Tab &amp; Open Graph:</strong> <code>&lt;title&gt;</code> namamu + meta OG agar link preview cantik di WA/LinkedIn.</li>
-            </ul>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div class="card-title" style="font-size:13.6px; color:#137333;">B. 5 Visual &amp; Content Polish Checks</div>
+            <span class="pill green" style="font-size:9px; padding:1.5px 7px;">UI + SEO</span>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:9px; flex:1; justify-content:center;">
+            <div class="qa-chk-row checked" id="qa5-r5" onclick="toggleQa5(5)"><span class="qa-chk-box">&#10003;</span><span><strong>Design Spec Match:</strong> Warna &amp; font cocok 100% dengan CSS tokens yang di-<code>APPROVE</code> di Phase 3.</span></div>
+            <div class="qa-chk-row checked" id="qa5-r6" onclick="toggleQa5(6)"><span class="qa-chk-box">&#10003;</span><span><strong>Whitespace &amp; 2 Fonts Max:</strong> Jarak lega &amp; tipografi rapi (seperti <code>Sora + Inter</code>).</span></div>
+            <div class="qa-chk-row checked" id="qa5-r7" onclick="toggleQa5(7)"><span class="qa-chk-box">&#10003;</span><span><strong>WCAG Contrast:</strong> Teks utama &amp; sekunder jelas terbaca di mode terang maupun gelap.</span></div>
+            <div class="qa-chk-row checked" id="qa5-r8" onclick="toggleQa5(8)"><span class="qa-chk-box">&#10003;</span><span><strong>Photo Ratio:</strong> Semua gambar memakai <code>object-fit: cover</code> (wajah tidak gepeng!).</span></div>
+            <div class="qa-chk-row checked" id="qa5-r9" onclick="toggleQa5(9)"><span class="qa-chk-box">&#10003;</span><span><strong>Title Tab &amp; Open Graph:</strong> <code>&lt;title&gt;</code> namamu + meta OG agar link preview rapi di WA/LinkedIn.</span></div>
           </div>
         </div>
       </div>
@@ -1840,38 +2447,107 @@
       <h2>Before You Go Live: <span class="hl-red">Privacy</span>, <span class="hl-yellow">NDA</span> &amp; <span class="hl-green">Authenticity</span></h2>
       <p class="subtitle">Portfolio website &amp; GitHub repo sifatnya <strong>public</strong> &mdash; siapa saja di internet bisa lihat. Pastikan 3 hal ini 100% aman!</p>
       <div class="grid-3" style="align-items:stretch;">
-        <div class="card tint-red">
+        <div class="card tint-red" style="padding:13px 14px; justify-content:space-between; gap:8px;">
           <div class="card-top-bar bar-red"></div>
-          <span class="pill red">1. ZERO CREDENTIALS &amp; PRIVACY</span>
-          <div class="card-title" style="font-size:14.5px;">Lindungi Data Sensitif</div>
-          <div class="card-body" style="font-size:12.2px;">
-            <ul>
-              <li><strong>Dilarang keras:</strong> Password, API key, token, NIK/KTM, alamat rumah lengkap, atau nomor pribadi.</li>
-              <li><strong>Aman dipajang:</strong> Email profesional, LinkedIn, GitHub, Medium, &amp; domisili kota saja.</li>
-            </ul>
+          <div>
+            <span class="pill red">1. ZERO CREDENTIALS &amp; PRIVACY</span>
+            <div class="card-title" style="font-size:14px; margin-top:6px;">Lindungi Data Sensitif</div>
+            <div class="card-body" style="font-size:11.6px; margin-top:4px;">
+              <ul>
+                <li><strong>Dilarang keras:</strong> Password, API key, token, NIK/KTM, alamat rumah lengkap, atau nomor pribadi.</li>
+                <li><strong>Aman dipajang:</strong> Email profesional, LinkedIn, GitHub, Medium, &amp; domisili kota saja.</li>
+              </ul>
+            </div>
           </div>
+          
+<svg viewBox="0 0 280 124" style="width:100%; height:auto; max-height:155px; display:block;" role="img" aria-label="Ilustrasi pemblokiran API key dan data sensitif">
+  <rect x="4" y="4" width="272" height="116" rx="10" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.5"/>
+  <rect x="16" y="14" width="142" height="44" rx="7" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="26" y="30" font-family="Roboto Mono, monospace" font-size="8.4" font-weight="700" fill="#C5221F">API_KEY=sk-xxxx</text>
+  <text x="26" y="45" font-family="Roboto Mono, monospace" font-size="8.2" fill="#C5221F">NIK · Alamat · Pass</text>
+  <rect x="166" y="21" width="98" height="30" rx="15" fill="#EA4335"/>
+  <text x="215" y="40" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">&#10005; BLOCKED!</text>
+
+  <line x1="16" y1="68" x2="264" y2="68" stroke="#E8EAED" stroke-width="1.2"/>
+
+  <text x="16" y="84" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">&#10003; AMAN UNTUK PUBLIK:</text>
+  <rect x="16" y="92" width="76" height="20" rx="10" fill="#E6F4EA" stroke="#A8DAB5"/><text x="54" y="105" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#137333">Email Kerja</text>
+  <rect x="98" y="92" width="74" height="20" rx="10" fill="#E8F0FE" stroke="#C6DAFC"/><text x="135" y="105" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#174EA6">LinkedIn</text>
+  <rect x="178" y="92" width="86" height="20" rx="10" fill="#F1F3F4" stroke="#DADCE0"/><text x="221" y="105" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#202124">GitHub + Kota</text>
+</svg>
+
         </div>
-        <div class="card tint-yellow">
+        <div class="card tint-yellow" style="padding:13px 14px; justify-content:space-between; gap:8px;">
           <div class="card-top-bar bar-yellow"></div>
-          <span class="pill yellow">2. NDA &amp; ZERO FAKE STATS</span>
-          <div class="card-title" style="font-size:14.5px;">Proyek Kantor &amp; Kejujuran</div>
-          <div class="card-body" style="font-size:12.2px;">
-            <ul>
-              <li>Proyek internal kantor? Pakai <strong>data dummy / agregat</strong> dan hindari detail rahasia pelanggan!</li>
-              <li>Hapus angka pencapaian atau testimoni karangan AI yang tidak bisa kamu pertanggungjawabkan.</li>
-            </ul>
+          <div>
+            <span class="pill yellow">2. NDA &amp; ZERO FAKE STATS</span>
+            <div class="card-title" style="font-size:14px; margin-top:6px;">Proyek Kantor &amp; Kejujuran</div>
+            <div class="card-body" style="font-size:11.6px; margin-top:4px;">
+              <ul>
+                <li>Proyek internal kantor? Pakai <strong>data dummy / agregat</strong> dan hindari detail rahasia pelanggan!</li>
+                <li>Hapus angka pencapaian atau testimoni karangan AI yang tidak bisa kamu pertanggungjawabkan.</li>
+              </ul>
+            </div>
           </div>
+          
+<svg viewBox="0 0 280 124" style="width:100%; height:auto; max-height:155px; display:block;" role="img" aria-label="Ilustrasi konversi data rahasia kantor ke data dummy publik">
+  <rect x="4" y="4" width="272" height="116" rx="10" fill="#FFFFFF" stroke="#FDE293" stroke-width="1.5"/>
+  <!-- Locked real table -->
+  <rect x="14" y="16" width="106" height="92" rx="8" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="67" y="33" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#C5221F">Data Kantor (NDA)</text>
+  <rect x="24" y="42" width="86" height="12" rx="3" fill="#F6AEA9"/>
+  <rect x="24" y="59" width="86" height="12" rx="3" fill="#F6AEA9"/>
+  <rect x="24" y="76" width="86" height="12" rx="3" fill="#F6AEA9"/>
+  <text x="67" y="101" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#C5221F">PRIVATE · LOCKED</text>
+
+  <path d="M 125 62 L 150 62" stroke="#B06000" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="148,58 156,62 148,66" fill="#B06000"/>
+
+  <!-- Safe dummy table -->
+  <rect x="160" y="16" width="106" height="92" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+  <text x="213" y="33" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">Demo Dummy &#10003;</text>
+  <rect x="170" y="42" width="86" height="12" rx="3" fill="#FFFFFF"/><text x="213" y="51" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" fill="#202124">Brand_A · 1.2x</text>
+  <rect x="170" y="59" width="86" height="12" rx="3" fill="#FFFFFF"/><text x="213" y="68" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" fill="#202124">Brand_B · 1.5x</text>
+  <rect x="170" y="76" width="86" height="12" rx="3" fill="#FFFFFF"/><text x="213" y="85" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" fill="#202124">Synthetic CSV</text>
+  <text x="213" y="101" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#137333">PUBLIC SAFE</text>
+</svg>
+
         </div>
-        <div class="card tint-green">
+        <div class="card tint-green" style="padding:13px 14px; justify-content:space-between; gap:8px;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green">3. ASSET COPYRIGHT</span>
-          <div class="card-title" style="font-size:14.5px;">Foto &amp; Ikon Bebas Lisensi</div>
-          <div class="card-body" style="font-size:12.2px;">
-            <ul>
-              <li>Pakai foto karyamu, diagram workflow/arsitektur buatan sendiri, <strong>Unsplash</strong>, atau <strong>Lucide Icons</strong>.</li>
-              <li>Belum ada foto profil? Gunakan <em>initial avatar</em> bersih (0 foto identitas palsu!).</li>
-            </ul>
+          <div>
+            <span class="pill green">3. ASSET COPYRIGHT</span>
+            <div class="card-title" style="font-size:14px; margin-top:6px;">Foto &amp; Ikon Bebas Lisensi</div>
+            <div class="card-body" style="font-size:11.6px; margin-top:4px;">
+              <ul>
+                <li>Pakai foto karyamu, diagram workflow/arsitektur buatan sendiri, <strong>Unsplash</strong>, atau <strong>Lucide Icons</strong>.</li>
+                <li>Belum ada foto profil? Gunakan <em>initial avatar</em> bersih (0 foto identitas palsu!).</li>
+              </ul>
+            </div>
           </div>
+          
+<svg viewBox="0 0 280 124" style="width:100%; height:auto; max-height:155px; display:block;" role="img" aria-label="Ilustrasi sumber aset visual legal dan initial avatar">
+  <rect x="4" y="4" width="272" height="116" rx="10" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.5"/>
+  <!-- 3 Legal asset tiles -->
+  <rect x="14" y="16" width="78" height="68" rx="8" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <polygon points="24,58 42,38 56,52 66,42 82,58" fill="#4285F4"/>
+  <circle cx="34" cy="33" r="5" fill="#FBBC04"/>
+  <text x="53" y="76" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#174EA6">Unsplash</text>
+
+  <rect x="101" y="16" width="78" height="68" rx="8" fill="#FEF7E0" stroke="#FDE293"/>
+  <rect x="122" y="28" width="16" height="16" rx="4" fill="none" stroke="#B06000" stroke-width="2"/>
+  <circle cx="152" cy="46" r="8" fill="none" stroke="#137333" stroke-width="2"/>
+  <text x="140" y="76" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#B06000">Lucide SVG</text>
+
+  <rect x="188" y="16" width="78" height="68" rx="8" fill="#E6F4EA" stroke="#A8DAB5"/>
+  <circle cx="227" cy="44" r="16" fill="#137333"/>
+  <text x="227" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">MH</text>
+  <text x="227" y="76" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#137333">Initial Avatar</text>
+
+  <rect x="14" y="92" width="252" height="20" rx="10" fill="#E6F4EA"/>
+  <text x="140" y="105" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">&#10003; 100% Free License &middot; 0 Watermark &middot; 0 Fake Photos</text>
+</svg>
+
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>27 / 52</span></div>
@@ -1893,13 +2569,55 @@
         <div id="qa4-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-green"></div>
           <div class="vis-q" style="width:100%;">
-              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12.2px; padding:13px;">
+              
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi perisai privasi NDA mengubah data rahasia jadi demo dummy">
+  <rect x="8" y="14" width="96" height="92" rx="9" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="56" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#C5221F">Data Asli</text>
+  <rect x="20" y="44" width="72" height="10" rx="3" fill="#F6AEA9"/>
+  <rect x="20" y="59" width="72" height="10" rx="3" fill="#F6AEA9"/>
+  <text x="56" y="92" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">NDA LOCKED</text>
+
+  <!-- Center shield -->
+  <path d="M 140 24 L 164 34 V 58 C 164 76 140 88 140 88 C 140 88 116 76 116 58 V 34 Z" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <text x="140" y="60" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#B06000">NDA</text>
+
+  <rect x="176" y="14" width="96" height="92" rx="9" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+  <text x="224" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">Public Demo</text>
+  <rect x="190" y="64" width="12" height="16" rx="2" fill="#4285F4"/>
+  <rect x="207" y="52" width="12" height="28" rx="2" fill="#34A853"/>
+  <rect x="224" y="58" width="12" height="22" rx="2" fill="#FBBC04"/>
+  <rect x="241" y="44" width="12" height="36" rx="2" fill="#137333"/>
+  <text x="224" y="96" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#137333">Dummy Safe &#10003;</text>
+</svg>
+
+              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.6px; padding:10px 12px;">
                 <strong>Situasi Nyata:</strong> Proyek dashboard BI kantor bagus banget, tapi datanya confidential (NDA).
               </div>
             </div>
           <div class="vis-a" style="width:100%;">
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Dummy Data + Clean Architecture!</div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;">
+              
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi perisai privasi NDA mengubah data rahasia jadi demo dummy">
+  <rect x="8" y="14" width="96" height="92" rx="9" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="56" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#C5221F">Data Asli</text>
+  <rect x="20" y="44" width="72" height="10" rx="3" fill="#F6AEA9"/>
+  <rect x="20" y="59" width="72" height="10" rx="3" fill="#F6AEA9"/>
+  <text x="56" y="92" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">NDA LOCKED</text>
+
+  <!-- Center shield -->
+  <path d="M 140 24 L 164 34 V 58 C 164 76 140 88 140 88 C 140 88 116 76 116 58 V 34 Z" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <text x="140" y="60" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#B06000">NDA</text>
+
+  <rect x="176" y="14" width="96" height="92" rx="9" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+  <text x="224" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">Public Demo</text>
+  <rect x="190" y="64" width="12" height="16" rx="2" fill="#4285F4"/>
+  <rect x="207" y="52" width="12" height="28" rx="2" fill="#34A853"/>
+  <rect x="224" y="58" width="12" height="22" rx="2" fill="#FBBC04"/>
+  <rect x="241" y="44" width="12" height="36" rx="2" fill="#137333"/>
+  <text x="224" y="96" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#137333">Dummy Safe &#10003;</text>
+</svg>
+
+              <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333; margin-bottom:6px;">&#10003; Dummy Data + Clean Architecture!</div>
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;">
                 Aman dari pelanggaran NDA, tetap kredibel saat wawancara, &amp; 0 credential bocor!
               </div>
             </div>
@@ -1924,29 +2642,92 @@
       <h2>Phase 6 <span class="hl-blue">GitHub Push</span> &rarr; Phase 7 <span class="hl-green">Vercel Settings</span></h2>
       <p class="subtitle">Dua langkah terakhir yang bikin file <code>index.html</code> di laptopmu resmi online 24 jam dengan sertifikat <strong>HTTPS gratis</strong>!</p>
       <div class="grid-2" style="align-items:stretch;">
-        <div class="card tint-blue" style="padding:14px 17px; justify-content:space-between;">
+        <div class="card tint-blue" style="padding:15px 17px; gap:14px; justify-content:center;">
           <div class="card-top-bar bar-blue"></div>
-          <span class="pill blue">PHASE 6 &middot; GITHUB REPOSITORY</span>
-          <div class="card-title" style="font-size:15px;">Simpan Kode &amp; Versi dengan Aman</div>
-          <div class="card-body" style="font-size:12.4px;">
-            <ul>
-              <li>Cek <code>git status</code>, remote, &amp; <code>.gitignore</code> (pastikan 0 file sampah / credentials).</li>
-              <li>Buat repo publik baru di <code>github.com</code> (mis. <code>portfolio</code>).</li>
-              <li>Buat <strong>commit deskriptif</strong> &rarr; <code>git push</code> (dilarang force-push!) &rarr; verifikasi file muncul di GitHub.</li>
-            </ul>
+          <div>
+            <span class="pill blue">PHASE 6 &middot; GITHUB REPOSITORY</span>
+            <div class="card-title" style="font-size:15px; margin-top:7px;">Simpan Kode &amp; Versi dengan Aman</div>
+            <div class="card-body" style="font-size:12.2px; margin-top:5px;">
+              <ul>
+                <li>Cek <code>git status</code>, remote, &amp; <code>.gitignore</code> (0 file sampah / credentials).</li>
+                <li>Buat repo publik baru di <code>github.com</code> (mis. <code>portfolio</code>).</li>
+                <li>Buat <strong>commit deskriptif</strong> &rarr; <code>git push</code> (tanpa force-push!) &rarr; cek file di GitHub.</li>
+              </ul>
+            </div>
           </div>
+          
+<svg viewBox="0 0 430 116" style="width:100%; height:auto; max-height:145px; display:block;" role="img" aria-label="Alur Phase 6 dari folder lokal ke GitHub repository">
+  <rect x="2" y="4" width="426" height="108" rx="10" fill="#FFFFFF" stroke="#C6DAFC" stroke-width="1.5"/>
+  <!-- Node 1: Local -->
+  <rect x="14" y="18" width="106" height="76" rx="8" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="67" y="36" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#174EA6">1. portfolio/</text>
+  <text x="67" y="53" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" fill="#202124">index.html</text>
+  <text x="67" y="65" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" fill="#202124">style.css + js</text>
+  <text x="67" y="83" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#137333">.gitignore OK</text>
+
+  <path d="M 124 56 L 150 56" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="148,52 156,56 148,60" fill="#1A73E8"/>
+
+  <!-- Node 2: Commit -->
+  <rect x="159" y="18" width="112" height="76" rx="8" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="215" y="36" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#B06000">2. Safe Commit</text>
+  <rect x="168" y="44" width="94" height="19" rx="5" fill="#FFFFFF" stroke="#FDE293"/>
+  <text x="215" y="56.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" fill="#202124">git commit -m</text>
+  <text x="215" y="81" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#C5221F">No Force-Push!</text>
+
+  <path d="M 275 56 L 301 56" stroke="#202124" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="299,52 307,56 299,60" fill="#202124"/>
+
+  <!-- Node 3: GitHub -->
+  <rect x="310" y="18" width="106" height="76" rx="8" fill="#202124" stroke="#34A853" stroke-width="1.6"/>
+  <text x="363" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">3. GitHub Repo</text>
+  <rect x="322" y="47" width="82" height="18" rx="9" fill="#137333"/>
+  <text x="363" y="59" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#FFFFFF">branch: main &#10003;</text>
+  <text x="363" y="81" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#A8DAB5">Public &middot; 0 Secrets</text>
+</svg>
+
         </div>
-        <div class="card tint-green" style="padding:14px 17px; justify-content:space-between;">
+        <div class="card tint-green" style="padding:15px 17px; gap:12px; justify-content:center;">
           <div class="card-top-bar bar-green"></div>
-          <span class="pill green">PHASE 7 &middot; VERCEL STATIC DEPLOYMENT</span>
-          <div class="card-title" style="font-size:15px;">4 Setting Wajib di Vercel (Anti Gagal!)</div>
-          <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; font-family:var(--font-code); font-size:11.2px; line-height:1.58;">
-            1. Import Repo GitHub di <strong>vercel.com</strong><br/>
-            2. Framework Preset : <strong style="color:#137333;">Other</strong> (Static Website)<br/>
-            3. Build Command    : <strong style="color:#137333;">(kosongkan / empty)</strong><br/>
-            4. Output Directory : <strong style="color:#137333;">./</strong> (folder berisi <code>index.html</code>)
+          <div>
+            <span class="pill green">PHASE 7 &middot; VERCEL STATIC DEPLOYMENT</span>
+            <div class="card-title" style="font-size:15px; margin-top:7px;">4 Setting Wajib di Vercel (Anti Gagal!)</div>
           </div>
-          <div style="font-size:11.8px; color:#137333; font-weight:600;">&#128274; Otomatis dapat <code>https://namamu.vercel.app</code> + auto-update tiap push baru!</div>
+          
+<svg viewBox="0 0 430 168" style="width:100%; height:auto; max-height:205px; display:block;" role="img" aria-label="Mockup tampilan konfigurasi Vercel Import Project">
+  <rect x="2" y="3" width="426" height="162" rx="11" fill="#FFFFFF" stroke="#34A853" stroke-width="1.6"/>
+  <!-- Top Vercel bar -->
+  <rect x="2" y="3" width="426" height="26" rx="11" fill="#202124"/>
+  <rect x="2" y="19" width="426" height="10" fill="#202124"/>
+  <polygon points="18,21 24,11 30,21" fill="#FFFFFF"/>
+  <text x="38" y="19.5" font-family="Poppins, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">Vercel &middot; Configure Project</text>
+  <rect x="328" y="9" width="88" height="14" rx="7" fill="#137333"/>
+  <text x="372" y="19" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#FFFFFF">Static Preset</text>
+
+  <!-- Form rows -->
+  <text x="16" y="49" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#5F6368">Framework Preset</text>
+  <rect x="148" y="36" width="264" height="20" rx="5" fill="#E6F4EA" stroke="#34A853" stroke-width="1.3"/>
+  <text x="158" y="49.5" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#137333">Other  (Static HTML/CSS/JS)</text>
+  <text x="402" y="49.5" text-anchor="end" font-family="sans-serif" font-size="8" fill="#137333">&#9662;</text>
+
+  <text x="16" y="77" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#5F6368">Build Command</text>
+  <rect x="148" y="64" width="264" height="20" rx="5" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="158" y="77.5" font-family="Roboto Mono, monospace" font-size="8.6" fill="#5F6368">(kosongkan / leave empty)</text>
+
+  <text x="16" y="105" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#5F6368">Output Directory</text>
+  <rect x="148" y="92" width="264" height="20" rx="5" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="158" y="105.5" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#174EA6">./  (root folder berisi index.html)</text>
+
+  <!-- Deploy button + Live badge -->
+  <rect x="16" y="124" width="120" height="28" rx="8" fill="#202124"/>
+  <polygon points="34,142 39,133 44,142" fill="#FFFFFF"/>
+  <text x="84" y="142" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Deploy Now</text>
+
+  <rect x="148" y="124" width="264" height="28" rx="8" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="280" y="142" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#137333">&#128274; https://namamu.vercel.app &middot; LIVE!</text>
+</svg>
+
+          <div style="font-size:11.8px; color:#137333; font-weight:600;">&#128274; Gratis SSL HTTPS + otomatis update tiap kali kamu <code>git push</code> proyek baru!</div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>30 / 52</span></div>
@@ -2008,31 +2789,35 @@
       <div class="kicker">PART 4 &middot; 4.3 &middot; PRE-LAUNCH QUALITY CONTROL &amp; FINAL REPORT</div>
       <h2><span class="hl-green">10-Point Launch Checklist</span> Before Sharing on CV &amp; LinkedIn</h2>
       <p class="subtitle">Jangan klaim live sebelum benar-benar diverifikasi di URL publik! Audit cepat 3 menit pakai <code>Checklist_Portfolio_10_Poin.md</code>:</p>
-      <div class="grid-2" style="align-items:stretch;">
-        <div class="card surface" style="padding:14px 18px; justify-content:space-between;">
+      <!-- Interactive Launch Readiness Meter -->
+      <div style="display:flex; align-items:center; gap:10px; background:#F4FBF6; border:1.2px solid #A8DAB5; border-radius:10px; padding:7px 12px; margin-bottom:8px;">
+        <span id="lchk-score" class="pill green" style="font-size:10px; padding:2.5px 9px; flex-shrink:0;">Launch Readiness: 100% (10/10) — READY FOR CV &amp; LINKEDIN!</span>
+        <div class="meter-track"><div id="lchk-bar" class="meter-fill" style="width:100%;"></div></div>
+        <button type="button" class="btn-ui outline" onclick="setAllLaunchChk(false)" style="padding:3.5px 9px; font-size:10.5px;">Reset</button>
+        <button type="button" class="btn-ui green" onclick="setAllLaunchChk(true)" style="padding:3.5px 9px; font-size:10.5px;">Check All</button>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch; flex:1; min-height:0;">
+        <div class="card surface" style="padding:12px 14px; gap:6px; justify-content:flex-start;">
           <div class="card-top-bar bar-blue"></div>
-          <div class="card-title" style="font-size:14.5px; color:#1A73E8;">A. Content &amp; First Impression (1–5)</div>
-          <div class="card-body" style="font-size:12.5px;">
-            <ul>
-              <li><strong>1. Live HTTPS Verified:</strong> Terbuka mulus di mode <em>Incognito</em> (0 error 404).</li>
-              <li><strong>2. 6-Second Rule Pass:</strong> Nama, peran, tagline, &amp; CTA langsung jelas.</li>
-              <li><strong>3. Zero Dummy Text:</strong> Bersih dari <em>Lorem Ipsum</em> &amp; angka karangan.</li>
-              <li><strong>4. Format P-A-R:</strong> Proyek jelaskan <em>Problem &rarr; Action &rarr; Result</em> (NDA aman).</li>
-              <li><strong>5. Safe Privacy:</strong> 0 password, 0 API key, 0 nomor/alamat pribadi.</li>
-            </ul>
+          <div class="card-title" style="font-size:13.8px; color:#1A73E8;">A. Content &amp; First Impression (1–5)</div>
+          <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+            <div class="qa-chk-row checked" id="lchk-r0" onclick="toggleLaunchChk(0)"><span class="qa-chk-box">&#10003;</span><span><strong>1. Live HTTPS Verified:</strong> Terbuka mulus di mode <em>Incognito</em> (0 error 404).</span></div>
+            <div class="qa-chk-row checked" id="lchk-r1" onclick="toggleLaunchChk(1)"><span class="qa-chk-box">&#10003;</span><span><strong>2. 6-Second Rule Pass:</strong> Nama, peran, tagline, &amp; CTA langsung jelas.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r2" onclick="toggleLaunchChk(2)"><span class="qa-chk-box">&#10003;</span><span><strong>3. Zero Dummy Text:</strong> Bersih dari <em>Lorem Ipsum</em> &amp; angka karangan.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r3" onclick="toggleLaunchChk(3)"><span class="qa-chk-box">&#10003;</span><span><strong>4. Format P-A-R:</strong> Proyek jelaskan <em>Problem &rarr; Action &rarr; Result</em> (NDA aman).</span></div>
+            <div class="qa-chk-row checked" id="lchk-r4" onclick="toggleLaunchChk(4)"><span class="qa-chk-box">&#10003;</span><span><strong>5. Safe Privacy:</strong> 0 password, 0 API key, 0 nomor/alamat pribadi.</span></div>
           </div>
         </div>
-        <div class="card surface" style="padding:14px 18px; justify-content:space-between;">
+        <div class="card surface" style="padding:12px 14px; gap:6px; justify-content:flex-start;">
           <div class="card-top-bar bar-green"></div>
-          <div class="card-title" style="font-size:14.5px; color:#137333;">B. Visual, Mobile &amp; Final Report (6–10)</div>
-          <div class="card-body" style="font-size:12.5px;">
-            <ul>
-              <li><strong>6. All Assets Loaded:</strong> Foto &amp; font tampil tajam (+ fallback rapi).</li>
-              <li><strong>7. Real Mobile Test:</strong> Dicek langsung di HP sendiri (0 horizontal scroll).</li>
-              <li><strong>8. Working Links &amp; JS:</strong> Semua link LinkedIn/GitHub/email &amp; toggle jalan.</li>
-              <li><strong>9. WCAG Contrast &amp; Tab:</strong> Kontras nyaman + <code>&lt;title&gt;</code> namamu.</li>
-              <li><strong>10. Final Report Ready:</strong> Simpan URL Repo GitHub + URL Live Vercel!</li>
-            </ul>
+          <div class="card-title" style="font-size:13.8px; color:#137333;">B. Visual, Mobile &amp; Final Report (6–10)</div>
+          <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+            <div class="qa-chk-row checked" id="lchk-r5" onclick="toggleLaunchChk(5)"><span class="qa-chk-box">&#10003;</span><span><strong>6. All Assets Loaded:</strong> Foto &amp; font tampil tajam (+ fallback rapi).</span></div>
+            <div class="qa-chk-row checked" id="lchk-r6" onclick="toggleLaunchChk(6)"><span class="qa-chk-box">&#10003;</span><span><strong>7. Real Mobile Test:</strong> Dicek langsung di HP sendiri (0 horizontal scroll).</span></div>
+            <div class="qa-chk-row checked" id="lchk-r7" onclick="toggleLaunchChk(7)"><span class="qa-chk-box">&#10003;</span><span><strong>8. Working Links &amp; JS:</strong> Semua link LinkedIn/GitHub/email &amp; toggle jalan.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r8" onclick="toggleLaunchChk(8)"><span class="qa-chk-box">&#10003;</span><span><strong>9. WCAG Contrast &amp; Tab:</strong> Kontras nyaman + <code>&lt;title&gt;</code> namamu.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r9" onclick="toggleLaunchChk(9)"><span class="qa-chk-box">&#10003;</span><span><strong>10. Final Report Ready:</strong> Simpan URL Repo GitHub + URL Live Vercel!</span></div>
           </div>
         </div>
       </div>
@@ -2111,8 +2896,26 @@
         </div>
         <div id="quiz1-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-blue"></div>
-          <div class="vis-q" style="width:100%;"><div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.2px; padding:13px;">Klik <code>Salin Email</code> &rarr; notif <strong>&ldquo;Email Disalin!&rdquo;</strong><br/><span style="color:#5F6368; font-size:11px;">HTML, CSS, JS, atau assets?</span></div></div>
-          <div class="vis-a" style="width:100%;"><div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Vanilla JS (script.js)!</strong> Menangani semua aksi klik: Dark Mode, Salin Email, &amp; filter proyek.</div></div>
+          <div class="vis-q" style="width:100%;">
+<svg viewBox="0 0 280 116" style="width:100%; height:auto; max-height:175px; display:block; margin-bottom:12px;" role="img" aria-label="Tumpukan 3 lapisan HTML CSS JS">
+  <rect x="24" y="8" width="232" height="26" rx="7" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="140" y="25" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#174EA6">1. HTML5 &mdash; Tombol &lt;button&gt;</text>
+  <rect x="24" y="42" width="232" height="26" rx="7" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="140" y="59" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#C5221F">2. CSS3 &mdash; Warna &amp; Bentuk Tombol</text>
+  <rect x="24" y="76" width="232" height="32" rx="7" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <text x="140" y="96" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#B06000">3. ??? &mdash; Klik &rarr; "Email Disalin!"</text>
+</svg>
+<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:10px;">Klik <code>Salin Email</code> &rarr; notif <strong>&ldquo;Email Disalin!&rdquo;</strong><br/><span style="color:#5F6368; font-size:10.6px;">HTML, CSS, JS, atau assets?</span></div></div>
+          <div class="vis-a" style="width:100%;">
+<svg viewBox="0 0 280 116" style="width:100%; height:auto; max-height:175px; display:block; margin-bottom:12px;" role="img" aria-label="Tumpukan 3 lapisan HTML CSS JS">
+  <rect x="24" y="8" width="232" height="26" rx="7" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="140" y="25" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#174EA6">1. HTML5 &mdash; Tombol &lt;button&gt;</text>
+  <rect x="24" y="42" width="232" height="26" rx="7" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="140" y="59" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#C5221F">2. CSS3 &mdash; Warna &amp; Bentuk Tombol</text>
+  <rect x="24" y="76" width="232" height="32" rx="7" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <text x="140" y="96" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#B06000">3. ??? &mdash; Klik &rarr; "Email Disalin!"</text>
+</svg>
+<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Vanilla JS (script.js)!</strong> Menangani semua aksi klik: Dark Mode, Salin Email, &amp; filter proyek.</div></div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>35 / 52</span></div>
@@ -2132,8 +2935,44 @@
         </div>
         <div id="quiz2-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-red"></div>
-          <div class="vis-q" style="width:100%;"><div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-family:var(--font-code); font-size:12.5px; font-weight:700; padding:13px;">Phase 1 &rarr; Phase 2 &rarr; Phase 3 &rarr; Phase 4</div></div>
-          <div class="vis-a" style="width:100%;"><div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Design &rarr; Data Form &rarr; APPROVE Gate!</strong> AI dilarang membuat/mengubah file sebelum kamu ketik <code>APPROVE</code>.</div></div>
+          <div class="vis-q" style="width:100%;">
+<svg viewBox="0 0 280 108" style="width:100%; height:auto; max-height:170px; display:block; margin-bottom:12px;" role="img" aria-label="Urutan Phase 1 hingga Phase 4">
+  <rect x="6" y="24" width="58" height="58" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="35" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#174EA6">P1</text>
+  <text x="35" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Design</text>
+  <polygon points="67,50 74,53 67,56" fill="#5F6368"/>
+  <rect x="76" y="24" width="58" height="58" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="105" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#C5221F">P2</text>
+  <text x="105" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Form</text>
+  <polygon points="137,50 144,53 137,56" fill="#5F6368"/>
+  <rect x="146" y="24" width="58" height="58" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.8"/>
+  <text x="175" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#B06000">P3</text>
+  <text x="175" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Gate</text>
+  <polygon points="207,50 214,53 207,56" fill="#137333"/>
+  <rect x="216" y="24" width="58" height="58" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
+  <text x="245" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#137333">P4</text>
+  <text x="245" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Code</text>
+</svg>
+<div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-family:var(--font-code); font-size:11.6px; font-weight:700; padding:10px;">Phase 1 &rarr; Phase 2 &rarr; Phase 3 &rarr; Phase 4</div></div>
+          <div class="vis-a" style="width:100%;">
+<svg viewBox="0 0 280 108" style="width:100%; height:auto; max-height:170px; display:block; margin-bottom:12px;" role="img" aria-label="Urutan Phase 1 hingga Phase 4">
+  <rect x="6" y="24" width="58" height="58" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="35" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#174EA6">P1</text>
+  <text x="35" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Design</text>
+  <polygon points="67,50 74,53 67,56" fill="#5F6368"/>
+  <rect x="76" y="24" width="58" height="58" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="105" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#C5221F">P2</text>
+  <text x="105" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Form</text>
+  <polygon points="137,50 144,53 137,56" fill="#5F6368"/>
+  <rect x="146" y="24" width="58" height="58" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.8"/>
+  <text x="175" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#B06000">P3</text>
+  <text x="175" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Gate</text>
+  <polygon points="207,50 214,53 207,56" fill="#137333"/>
+  <rect x="216" y="24" width="58" height="58" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
+  <text x="245" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#137333">P4</text>
+  <text x="245" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Code</text>
+</svg>
+<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Design &rarr; Data Form &rarr; APPROVE Gate!</strong> AI dilarang membuat/mengubah file sebelum kamu ketik <code>APPROVE</code>.</div></div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>36 / 52</span></div>
@@ -2153,8 +2992,42 @@
         </div>
         <div id="quiz3-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-blue"></div>
-          <div class="vis-q" style="width:100%;"><div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.8px; padding:13px;">portfolio/<br/>├── index.html<br/>├── style.css<br/>└── script.js</div></div>
-          <div class="vis-a" style="width:100%;"><div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Pure HTML5 + CSS3 + Vanilla JS!</strong> Nol ribet build system, cepat, &amp; 100% static.</div></div>
+          <div class="vis-q" style="width:100%;">
+<svg viewBox="0 0 280 112" style="width:100%; height:auto; max-height:175px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi 3 file pure static website">
+  <rect x="14" y="12" width="76" height="66" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.6"/>
+  <text x="52" y="44" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#174EA6">index.html</text>
+  <text x="52" y="62" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#5F6368">Structure</text>
+
+  <rect x="102" y="12" width="76" height="66" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.6"/>
+  <text x="140" y="44" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#C5221F">style.css</text>
+  <text x="140" y="62" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#5F6368">Styling</text>
+
+  <rect x="190" y="12" width="76" height="66" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>
+  <text x="228" y="44" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#B06000">script.js</text>
+  <text x="228" y="62" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#5F6368">Actions</text>
+
+  <rect x="38" y="86" width="204" height="20" rx="10" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="140" y="99.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">0 Framework &middot; 0 npm &middot; 0 Database</text>
+</svg>
+<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.2px; padding:10px;">portfolio/ &rarr; index.html &middot; style.css &middot; script.js</div></div>
+          <div class="vis-a" style="width:100%;">
+<svg viewBox="0 0 280 112" style="width:100%; height:auto; max-height:175px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi 3 file pure static website">
+  <rect x="14" y="12" width="76" height="66" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.6"/>
+  <text x="52" y="44" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#174EA6">index.html</text>
+  <text x="52" y="62" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#5F6368">Structure</text>
+
+  <rect x="102" y="12" width="76" height="66" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.6"/>
+  <text x="140" y="44" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#C5221F">style.css</text>
+  <text x="140" y="62" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#5F6368">Styling</text>
+
+  <rect x="190" y="12" width="76" height="66" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>
+  <text x="228" y="44" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#B06000">script.js</text>
+  <text x="228" y="62" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" fill="#5F6368">Actions</text>
+
+  <rect x="38" y="86" width="204" height="20" rx="10" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="140" y="99.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">0 Framework &middot; 0 npm &middot; 0 Database</text>
+</svg>
+<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Pure HTML5 + CSS3 + Vanilla JS!</strong> Nol ribet build system, cepat, &amp; 100% static.</div></div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>37 / 52</span></div>
@@ -2174,8 +3047,44 @@
         </div>
         <div id="quiz4-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-green"></div>
-          <div class="vis-q" style="width:100%;"><div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.2px; padding:13px;">Phase 5 QA: Cek HP <code>375px</code> + <code>0 JS errors</code> di laptop?</div></div>
-          <div class="vis-a" style="width:100%;"><div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; F12 &rarr; Device Mode + Console!</strong> Pastikan 0 overflow sebelum lanjut Phase 6 GitHub.</div></div>
+          <div class="vis-q" style="width:100%;">
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi pengujian layar HP 375px di DevTools">
+  <!-- Phone -->
+  <rect x="28" y="8" width="78" height="104" rx="12" fill="#202124"/>
+  <rect x="34" y="18" width="66" height="84" rx="6" fill="#FFFFFF"/>
+  <text x="67" y="30" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" font-weight="700" fill="#137333">375px OK</text>
+  <rect x="40" y="36" width="54" height="16" rx="4" fill="#E8F0FE"/>
+  <rect x="40" y="57" width="54" height="16" rx="4" fill="#E6F4EA"/>
+  <rect x="40" y="78" width="54" height="16" rx="4" fill="#FEF7E0"/>
+
+  <!-- DevTools panel -->
+  <rect x="122" y="16" width="144" height="88" rx="9" fill="#202124" stroke="#34A853" stroke-width="1.5"/>
+  <text x="134" y="34" font-family="Roboto Mono, monospace" font-size="8.4" font-weight="700" fill="#8AB4F8">DevTools (F12)</text>
+  <rect x="134" y="44" width="120" height="20" rx="5" fill="#2D2E31"/>
+  <text x="142" y="57" font-family="Roboto Mono, monospace" font-size="7.8" fill="#81C995">&#10003; 0 Horizontal Scroll</text>
+  <rect x="134" y="70" width="120" height="20" rx="5" fill="#2D2E31"/>
+  <text x="142" y="83" font-family="Roboto Mono, monospace" font-size="7.8" fill="#81C995">&#10003; Console: 0 Errors</text>
+</svg>
+<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.6px; padding:10px;">Phase 5 QA: Cek HP <code>375px</code> + <code>0 JS errors</code> di laptop?</div></div>
+          <div class="vis-a" style="width:100%;">
+<svg viewBox="0 0 280 120" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi pengujian layar HP 375px di DevTools">
+  <!-- Phone -->
+  <rect x="28" y="8" width="78" height="104" rx="12" fill="#202124"/>
+  <rect x="34" y="18" width="66" height="84" rx="6" fill="#FFFFFF"/>
+  <text x="67" y="30" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" font-weight="700" fill="#137333">375px OK</text>
+  <rect x="40" y="36" width="54" height="16" rx="4" fill="#E8F0FE"/>
+  <rect x="40" y="57" width="54" height="16" rx="4" fill="#E6F4EA"/>
+  <rect x="40" y="78" width="54" height="16" rx="4" fill="#FEF7E0"/>
+
+  <!-- DevTools panel -->
+  <rect x="122" y="16" width="144" height="88" rx="9" fill="#202124" stroke="#34A853" stroke-width="1.5"/>
+  <text x="134" y="34" font-family="Roboto Mono, monospace" font-size="8.4" font-weight="700" fill="#8AB4F8">DevTools (F12)</text>
+  <rect x="134" y="44" width="120" height="20" rx="5" fill="#2D2E31"/>
+  <text x="142" y="57" font-family="Roboto Mono, monospace" font-size="7.8" fill="#81C995">&#10003; 0 Horizontal Scroll</text>
+  <rect x="134" y="70" width="120" height="20" rx="5" fill="#2D2E31"/>
+  <text x="142" y="83" font-family="Roboto Mono, monospace" font-size="7.8" fill="#81C995">&#10003; Console: 0 Errors</text>
+</svg>
+<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; F12 &rarr; Device Mode + Console!</strong> Pastikan 0 overflow sebelum lanjut Phase 6 GitHub.</div></div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>38 / 52</span></div>
@@ -2195,8 +3104,46 @@
         </div>
         <div id="quiz5-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
           <div class="card-top-bar bar-yellow"></div>
-          <div class="vis-q" style="width:100%;"><div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:11.5px; padding:13px;">Vercel Import Repo:<br/>Preset = ? | Build Cmd = ? | Root = ?</div></div>
-          <div class="vis-a" style="width:100%;"><div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Preset: Other &middot; Build: empty &middot; Root: index.html!</strong> 30 detik langsung Live HTTPS!</div></div>
+          <div class="vis-q" style="width:100%;">
+<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi konfigurasi Vercel Static Deploy">
+  <rect x="12" y="8" width="256" height="102" rx="10" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.6"/>
+  <rect x="12" y="8" width="256" height="22" rx="10" fill="#202124"/><rect x="12" y="22" width="256" height="8" fill="#202124"/>
+  <polygon points="24,23 29,14 34,23" fill="#FFFFFF"/>
+  <text x="42" y="22" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF">Vercel Static Import</text>
+
+  <text x="24" y="48" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Preset :</text>
+  <rect x="92" y="37" width="162" height="16" rx="4" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="173" y="48.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#B06000">? (Static Website)</text>
+
+  <text x="24" y="70" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Build  :</text>
+  <rect x="92" y="59" width="162" height="16" rx="4" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="173" y="70.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" fill="#5F6368">?</text>
+
+  <text x="24" y="92" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Output :</text>
+  <rect x="92" y="81" width="162" height="16" rx="4" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="173" y="92.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#137333">root (index.html)</text>
+</svg>
+<div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:11px; padding:10px;">Vercel Import: Preset = ? | Build = ? | Root = ?</div></div>
+          <div class="vis-a" style="width:100%;">
+<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi konfigurasi Vercel Static Deploy">
+  <rect x="12" y="8" width="256" height="102" rx="10" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.6"/>
+  <rect x="12" y="8" width="256" height="22" rx="10" fill="#202124"/><rect x="12" y="22" width="256" height="8" fill="#202124"/>
+  <polygon points="24,23 29,14 34,23" fill="#FFFFFF"/>
+  <text x="42" y="22" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF">Vercel Static Import</text>
+
+  <text x="24" y="48" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Preset :</text>
+  <rect x="92" y="37" width="162" height="16" rx="4" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="173" y="48.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#B06000">? (Static Website)</text>
+
+  <text x="24" y="70" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Build  :</text>
+  <rect x="92" y="59" width="162" height="16" rx="4" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="173" y="70.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" fill="#5F6368">?</text>
+
+  <text x="24" y="92" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Output :</text>
+  <rect x="92" y="81" width="162" height="16" rx="4" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="173" y="92.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#137333">root (index.html)</text>
+</svg>
+<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Preset: Other &middot; Build: empty &middot; Root: index.html!</strong> 30 detik langsung Live HTTPS!</div></div>
         </div>
       </div>
       <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>39 / 52</span></div>
@@ -2739,7 +3686,7 @@ git branch -M main &amp;&amp; git push -u origin main</code></pre>
       <div class="kicker" style="position:relative; z-index:1;">WORKSHOP RECAP &middot; BUILDING WEBSITE PORTFOLIO WITH AI</div>
       <h2 style="position:relative; z-index:1;">3 Key Takeaways <span class="hl-green">Today</span></h2>
       <div class="finale-grid" style="position:relative; z-index:1;">
-        <div class="finale-card"><div class="card-top-bar bar-blue"></div><div class="finale-top"><div class="big-num" style="color:#1A73E8; font-size:32px;">01</div><span class="pill blue" style="font-size:9.6px; padding:2px 8px;">PHASE 1–3 · DESIGN &amp; DATA</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">Wizard First, Code Later</div><ul class="finale-pts"><li>Pilih <strong>10 dimensi desain (A–J)</strong> &amp; isi <strong>Formulir Data Asli</strong> sebelum coding.</li><li>Kunci CSS tokens lewat Hard Gate <strong><code>APPROVE / REVISE / RESET</code></strong>.</li><li>Menangkan <strong>6 detik pertama</strong> &amp; tulis proyek dengan rumus <strong>P-A-R</strong>.</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (A–J) &rarr; Phase 2 (Form) &rarr; Phase 3 (APPROVE)</span></div><div class="finale-pill blue"><strong>Key:</strong> Kamu menentukan arah desain; data aslimu menjadi satu-satunya acuan konten.</div></div><div class="finale-card"><div class="card-top-bar bar-red"></div><div class="finale-top"><div class="big-num" style="color:#E37400; font-size:32px;">02</div><span class="pill red" style="font-size:9.6px; padding:2px 8px;">PHASE 4–5 · STATIC &amp; QA</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">Pure Static + 10-Point QA</div><ul class="finale-pts"><li>Bangun <strong>HTML5 + CSS3 + Vanilla JS</strong> murni (tanpa React/npm/database).</li><li>Iterasi presisi <strong>1 Prompt = 1 Focus</strong> + screenshot + uji HP <strong>375px</strong> (<code>F12</code>).</li><li>Jaga <strong>privasi &amp; NDA</strong>: 0 credentials, 0 angka palsu, pakai dummy data jika kantor.</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#C5221F;">HTML/CSS/JS &rarr; F12 375px &rarr; WCAG &rarr; Reduced Motion</span></div><div class="finale-pill yellow"><strong>Key:</strong> Selalu verifikasi langsung di browser — jangan percaya klaim tanpa tes!</div></div><div class="finale-card"><div class="card-top-bar bar-green"></div><div class="finale-top"><div class="big-num" style="color:#137333; font-size:32px;">03</div><span class="pill green" style="font-size:9.6px; padding:2px 8px;">PHASE 6–7 · DEPLOY LIVE</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">GitHub &rarr; Vercel HTTPS Live</div><ul class="finale-pts"><li>Push aman ke <strong>GitHub</strong> (<code>.gitignore</code> bersih, commit deskriptif, 0 force-push).</li><li>Deploy gratis di <strong>Vercel</strong>: Preset <code>Other</code>, Build Command kosong, <code>index.html</code> di root.</li><li>Lulus <strong>10-Point Launch Checklist</strong> &amp; simpan Final Report sebelum taruh di CV/LinkedIn!</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#137333;">GitHub Push &rarr; Vercel (Other) &rarr; HTTPS Live 24/7!</span></div><div class="finale-pill green"><strong>Take-Home:</strong> <code>Prompt_Playbook_Portfolio_AI.pdf</code> + <code>Formulir_Data_Portofolio.md</code>!</div></div>
+        <div class="finale-card"><div class="card-top-bar bar-blue"></div><div class="finale-top"><div class="big-num" style="color:#1A73E8; font-size:32px;">01</div><span class="pill blue" style="font-size:9.6px; padding:2px 8px;">PHASE 1–3 · DESIGN &amp; DATA</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">Wizard First, Code Later</div><ul class="finale-pts"><li>Pilih <strong>10 dimensi desain (A–J)</strong> &amp; isi <strong>Formulir Data Asli</strong> sebelum coding.</li><li>Kunci CSS tokens lewat Confirmation Gate <strong><code>APPROVE / REVISE / RESET</code></strong>.</li><li>Menangkan <strong>6 detik pertama</strong> &amp; tulis proyek dengan rumus <strong>P-A-R</strong>.</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (A–J) &rarr; Phase 2 (Form) &rarr; Phase 3 (APPROVE)</span></div><div class="finale-pill blue"><strong>Key:</strong> Kamu menentukan arah desain; data aslimu menjadi satu-satunya acuan konten.</div></div><div class="finale-card"><div class="card-top-bar bar-red"></div><div class="finale-top"><div class="big-num" style="color:#E37400; font-size:32px;">02</div><span class="pill red" style="font-size:9.6px; padding:2px 8px;">PHASE 4–5 · STATIC &amp; QA</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">Pure Static + 10-Point QA</div><ul class="finale-pts"><li>Bangun <strong>HTML5 + CSS3 + Vanilla JS</strong> murni (tanpa React/npm/database).</li><li>Iterasi presisi <strong>1 Prompt = 1 Focus</strong> + screenshot + uji HP <strong>375px</strong> (<code>F12</code>).</li><li>Jaga <strong>privasi &amp; NDA</strong>: 0 credentials, 0 angka palsu, pakai dummy data jika kantor.</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#C5221F;">HTML/CSS/JS &rarr; F12 375px &rarr; WCAG &rarr; Reduced Motion</span></div><div class="finale-pill yellow"><strong>Key:</strong> Selalu verifikasi langsung di browser — jangan percaya klaim tanpa tes!</div></div><div class="finale-card"><div class="card-top-bar bar-green"></div><div class="finale-top"><div class="big-num" style="color:#137333; font-size:32px;">03</div><span class="pill green" style="font-size:9.6px; padding:2px 8px;">PHASE 6–7 · DEPLOY LIVE</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">GitHub &rarr; Vercel HTTPS Live</div><ul class="finale-pts"><li>Push aman ke <strong>GitHub</strong> (<code>.gitignore</code> bersih, commit deskriptif, 0 force-push).</li><li>Deploy gratis di <strong>Vercel</strong>: Preset <code>Other</code>, Build Command kosong, <code>index.html</code> di root.</li><li>Lulus <strong>10-Point Launch Checklist</strong> &amp; simpan Final Report sebelum taruh di CV/LinkedIn!</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#137333;">GitHub Push &rarr; Vercel (Other) &rarr; HTTPS Live 24/7!</span></div><div class="finale-pill green"><strong>Take-Home:</strong> <code>Prompt_Playbook_Portfolio_AI.pdf</code> + <code>Formulir_Data_Portofolio.md</code>!</div></div>
       </div>
       <div class="finale-banner" style="position:relative; z-index:1;">
         <div style="font-size:12.2px; color:#202124;"><strong>Quick Reference:</strong> Tech Glossary (<strong>Slide 40</strong>) &middot; Benchmark <code>muhammadhaerul.tech</code> &amp; Tools (<strong>Slide 41–42</strong>).</div>
@@ -3767,6 +4714,95 @@ function toggleStudioPlay() {
 }
 
 // ============================================================================
+// MICRO-INTERACTIONS FOR UPGRADED CONTENT SLIDES (S03, S16, S19, S26, S32)
+// ============================================================================
+const INTRO_PHASE_TIPS = [
+  '<strong>Phase 1 — Design Selection:</strong> AI menuntunmu memilih 10 dimensi desain (A–J) bertahap sebelum menulis kode.',
+  '<strong>Phase 2 — Data Collection:</strong> Isi Formulir Data Portofolio (A–C) dengan biodata &amp; proyek asli — 0 Lorem Ipsum!',
+  '<strong>Phase 3 — APPROVE Gate:</strong> Review Design Spec + 7 CSS Color Tokens. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!',
+  '<strong>Phase 4 — Static Dev:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa React/npm/database.',
+  '<strong>Phase 5 — QA &amp; Mobile:</strong> Uji layar HP <code>375px</code> + Console 0 error + WCAG contrast &amp; perbaiki 1 fokus per prompt.',
+  '<strong>Phase 6 — GitHub Push:</strong> Cek <code>.gitignore</code> (0 secrets), buat commit deskriptif, &amp; push aman ke repositori GitHub.',
+  '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset: <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24/7 + Final Report!',
+];
+
+function selectIntroPhase(idx) {
+  const tip = document.getElementById('s03-phase-tip');
+  if (tip && INTRO_PHASE_TIPS[idx]) tip.innerHTML = INTRO_PHASE_TIPS[idx];
+  for (let i = 0; i < 7; i++) {
+    const c = document.getElementById('s03-p' + i);
+    if (c) c.classList.toggle('is-active', i === idx);
+  }
+}
+
+function selectDimCard(letter) {
+  const letters = ['A','B','C','D','E','F','G','H','I','J'];
+  letters.forEach((L) => {
+    const el = document.getElementById('dim-' + L);
+    if (el) el.classList.toggle('is-active', L === letter);
+  });
+}
+
+const GATE_SIM_STATES = {
+  approve: {
+    cls: 'callout green',
+    html: '<strong>&#10003; APPROVE Dipilih:</strong> Design Spec &amp; 7 CSS Tokens terkunci! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.',
+  },
+  revise: {
+    cls: 'callout yellow',
+    html: '<strong>&#9998; REVISE Dipilih:</strong> AI <em>tidak</em> menulis kode dulu &mdash; hanya memperbarui bagian yang kamu minta (mis. ganti <code>--color-primary</code> ke Forest Green), lalu menampilkan ulang Design Spec!',
+  },
+  reset: {
+    cls: 'callout red',
+    html: '<strong>&#8634; RESET Dipilih:</strong> Semua pilihan desain Phase 1 diulang bersih dari <em>A. Website Style</em>. <strong>0 file proyek diubah</strong> sampai kamu mengetik <code>APPROVE</code>!',
+  },
+};
+
+function setGateSim(mode) {
+  const out = document.getElementById('gate-sim-out');
+  if (!out || !GATE_SIM_STATES[mode]) return;
+  out.className = GATE_SIM_STATES[mode].cls;
+  out.innerHTML = GATE_SIM_STATES[mode].html;
+  ['approve', 'revise', 'reset'].forEach((k) => {
+    const b = document.getElementById('gate-btn-' + k);
+    if (b) b.classList.toggle('is-active', k === mode);
+  });
+}
+
+const qa5Checked = [true, true, true, true, true, true, true, true, true, true];
+function renderQa5() {
+  let count = 0;
+  for (let i = 0; i < 10; i++) {
+    const row = document.getElementById('qa5-r' + i);
+    if (row) row.classList.toggle('checked', qa5Checked[i]);
+    if (qa5Checked[i]) count++;
+  }
+  const score = document.getElementById('qa5-score');
+  const bar = document.getElementById('qa5-bar');
+  if (score) score.textContent = `QA Score: ${count} / 10 ${count === 10 ? '— READY FOR GITHUB!' : 'Passed'}`;
+  if (bar) bar.style.width = `${count * 10}%`;
+}
+function toggleQa5(i) { qa5Checked[i] = !qa5Checked[i]; renderQa5(); }
+function setAllQa5(val) { for (let i = 0; i < 10; i++) qa5Checked[i] = val; renderQa5(); }
+
+const launchChecked = [true, true, true, true, true, true, true, true, true, true];
+function renderLaunchChk() {
+  let count = 0;
+  for (let i = 0; i < 10; i++) {
+    const row = document.getElementById('lchk-r' + i);
+    if (row) row.classList.toggle('checked', launchChecked[i]);
+    if (launchChecked[i]) count++;
+  }
+  const pct = count * 10;
+  const lbl = document.getElementById('lchk-score');
+  const bar = document.getElementById('lchk-bar');
+  if (lbl) lbl.textContent = `Launch Readiness: ${pct}% (${count}/10)${count === 10 ? ' — READY FOR CV & LINKEDIN!' : ''}`;
+  if (bar) bar.style.width = `${pct}%`;
+}
+function toggleLaunchChk(i) { launchChecked[i] = !launchChecked[i]; renderLaunchChk(); }
+function setAllLaunchChk(val) { for (let i = 0; i < 10; i++) launchChecked[i] = val; renderLaunchChk(); }
+
+// ============================================================================
 // INIT ALL 8 SIMULATORS (RESTING STATE: ALL LEFT CARDS 100% BRIGHT)
 // ============================================================================
 window.addEventListener('DOMContentLoaded', () => {
@@ -3778,6 +4814,10 @@ window.addEventListener('DOMContentLoaded', () => {
   setRespMode('desk');
   renderDep();
   renderStudio();
+  selectIntroPhase(0);
+  setGateSim('approve');
+  renderQa5();
+  renderLaunchChk();
 });
 
 // ============================================================================

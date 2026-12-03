@@ -8,6 +8,13 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
+from _svg_illustrations import (  # noqa: E402
+    SVG_QUIZ1_JS,
+    SVG_QUIZ2_ORDER,
+    SVG_QUIZ3_STATIC,
+    SVG_QUIZ4_MOBILE,
+    SVG_QUIZ5_VERCEL,
+)
 from core.html_shell import (  # noqa: E402
     make_closing_slide,
     make_cover_roadmap_slide,
@@ -58,8 +65,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 "D. assets/foto.jpg (aset gambar profil)",
             ],
             "ans": "<strong>Jawaban: C (<code>script.js</code>).</strong> HTML menyiapkan tombolnya, CSS mengatur warnanya, sedangkan <strong>Vanilla JavaScript</strong> menjalankan aksi clipboard &amp; notifikasi saat tombol diklik!",
-            "vq": '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.2px; padding:13px;">Klik <code>Salin Email</code> &rarr; notif <strong>&ldquo;Email Disalin!&rdquo;</strong><br/><span style="color:#5F6368; font-size:11px;">HTML, CSS, JS, atau assets?</span></div>',
-            "va": '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Vanilla JS (script.js)!</strong> Menangani semua aksi klik: Dark Mode, Salin Email, &amp; filter proyek.</div>',
+            "vq": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:10px;">Klik <code>Salin Email</code> &rarr; notif <strong>&ldquo;Email Disalin!&rdquo;</strong><br/><span style="color:#5F6368; font-size:10.6px;">HTML, CSS, JS, atau assets?</span></div>',
+            "va": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Vanilla JS (script.js)!</strong> Menangani semua aksi klik: Dark Mode, Salin Email, &amp; filter proyek.</div>',
             "dt": "Quiz 1/5 — HTML5, CSS3 &amp; Vanilla JS",
         },
         {
@@ -74,8 +81,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 "D. Push ke GitHub kosong &rarr; lalu minta AI mengarang proyek fiktif",
             ],
             "ans": "<strong>Jawaban: B!</strong> Memilih 10 dimensi desain (Phase 1), mengisi data asli (Phase 2), dan mengetik <code>APPROVE</code> atas CSS tokens (Phase 3) mencegah hasil generik &amp; data karangan!",
-            "vq": '<div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-family:var(--font-code); font-size:12.5px; font-weight:700; padding:13px;">Phase 1 &rarr; Phase 2 &rarr; Phase 3 &rarr; Phase 4</div>',
-            "va": '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Design &rarr; Data Form &rarr; APPROVE Gate!</strong> AI dilarang membuat/mengubah file sebelum kamu ketik <code>APPROVE</code>.</div>',
+            "vq": SVG_QUIZ2_ORDER + '<div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-family:var(--font-code); font-size:11.6px; font-weight:700; padding:10px;">Phase 1 &rarr; Phase 2 &rarr; Phase 3 &rarr; Phase 4</div>',
+            "va": SVG_QUIZ2_ORDER + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Design &rarr; Data Form &rarr; APPROVE Gate!</strong> AI dilarang membuat/mengubah file sebelum kamu ketik <code>APPROVE</code>.</div>',
             "dt": "Quiz 2/5 — Urutan Phase 1 sampai Phase 4",
         },
         {
@@ -90,8 +97,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 "D. Pure static HTML5 + CSS3 native + Vanilla JavaScript (0 framework / 0 build system)",
             ],
             "ans": "<strong>Jawaban: D!</strong> Pure static <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> langsung berjalan di browser tanpa install npm/database dan siap deploy ke Vercel dalam 30 detik!",
-            "vq": '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.8px; padding:13px;">portfolio/<br/>├── index.html<br/>├── style.css<br/>└── script.js</div>',
-            "va": '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Pure HTML5 + CSS3 + Vanilla JS!</strong> Nol ribet build system, cepat, &amp; 100% static.</div>',
+            "vq": SVG_QUIZ3_STATIC + '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-family:var(--font-code); font-size:11.2px; padding:10px;">portfolio/ &rarr; index.html &middot; style.css &middot; script.js</div>',
+            "va": SVG_QUIZ3_STATIC + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Pure HTML5 + CSS3 + Vanilla JS!</strong> Nol ribet build system, cepat, &amp; 100% static.</div>',
             "dt": "Quiz 3/5 — Pure Static Website Stack",
         },
         {
@@ -106,8 +113,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 "D. Langsung deploy saja tanpa cek mobile karena semua HR pakai desktop",
             ],
             "ans": "<strong>Jawaban: B (DevTools <code>F12</code>).</strong> Dalam 3 detik kita langsung tahu apakah ada horizontal overflow di <code>375px</code> maupun error JavaScript di tab Console!",
-            "vq": '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.2px; padding:13px;">Phase 5 QA: Cek HP <code>375px</code> + <code>0 JS errors</code> di laptop?</div>',
-            "va": '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; F12 &rarr; Device Mode + Console!</strong> Pastikan 0 overflow sebelum lanjut Phase 6 GitHub.</div>',
+            "vq": SVG_QUIZ4_MOBILE + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.6px; padding:10px;">Phase 5 QA: Cek HP <code>375px</code> + <code>0 JS errors</code> di laptop?</div>',
+            "va": SVG_QUIZ4_MOBILE + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; F12 &rarr; Device Mode + Console!</strong> Pastikan 0 overflow sebelum lanjut Phase 6 GitHub.</div>',
             "dt": "Quiz 4/5 — Phase 5 QA &amp; Mobile DevTools",
         },
         {
@@ -122,8 +129,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 "D. Simpan API key &amp; password GitHub di dalam index.html lalu force-push",
             ],
             "ans": "<strong>Jawaban: A!</strong> Untuk static website HTML/CSS/JS di Vercel: pilih preset <code>Other</code>, kosongkan Build Command, pastikan <code>index.html</code> di root, &amp; pakai path relatif huruf kecil!",
-            "vq": '<div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:11.5px; padding:13px;">Vercel Import Repo:<br/>Preset = ? | Build Cmd = ? | Root = ?</div>',
-            "va": '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:12px;"><strong>&#10003; Preset: Other &middot; Build: empty &middot; Root: index.html!</strong> 30 detik langsung Live HTTPS!</div>',
+            "vq": SVG_QUIZ5_VERCEL + '<div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-family:var(--font-code); font-size:11px; padding:10px;">Vercel Import: Preset = ? | Build = ? | Root = ?</div>',
+            "va": SVG_QUIZ5_VERCEL + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Preset: Other &middot; Build: empty &middot; Root: index.html!</strong> 30 detik langsung Live HTTPS!</div>',
             "dt": "Quiz 5/5 — Vercel Static Deployment Settings",
         },
     ]
@@ -544,7 +551,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "title": "Wizard First, Code Later",
                     "bullets": [
                         "Pilih <strong>10 dimensi desain (A–J)</strong> &amp; isi <strong>Formulir Data Asli</strong> sebelum coding.",
-                        "Kunci CSS tokens lewat Hard Gate <strong><code>APPROVE / REVISE / RESET</code></strong>.",
+                        "Kunci CSS tokens lewat Confirmation Gate <strong><code>APPROVE / REVISE / RESET</code></strong>.",
                         "Menangkan <strong>6 detik pertama</strong> &amp; tulis proyek dengan rumus <strong>P-A-R</strong>.",
                     ],
                     "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (A–J) &rarr; Phase 2 (Form) &rarr; Phase 3 (APPROVE)</span>',
