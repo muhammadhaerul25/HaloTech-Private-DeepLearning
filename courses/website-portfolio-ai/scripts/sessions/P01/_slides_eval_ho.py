@@ -153,39 +153,39 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "col": "left", "grow": True,
                     "items": [
                         ("HTML5 / CSS3 / JS", "3 lapisan pure static web: struktur (HTML), visual (CSS), &amp; aksi klik (JS).", 6, "html css javascript static"),
-                        ("Above the Fold", "Area layar pertama (6 detik awal) yang langsung terlihat sebelum scroll.", 8, "above the fold hero 6 second"),
-                        ("CTA (Call to Action)", "Tombol ajakan utama seperti 'View my work' atau 'Let's talk'.", 8, "cta button action"),
-                        ("Rumus P-A-R", "Project storytelling: Problem (masalah) &rarr; Action (solusi) &rarr; Result (dampak).", 10, "par problem action result"),
+                        ("Static Architecture", "Alur Source Layer (4 file) &rarr; Browser DOM/CSSOM &rarr; GitHub &rarr; Vercel CDN.", 7, "architecture dom cssom cdn"),
+                        ("Above the Fold", "Area layar pertama (6 detik awal) yang langsung terlihat sebelum scroll.", 9, "above the fold hero 6 second"),
+                        ("Rumus P-A-R", "Project storytelling: Problem (masalah) &rarr; Action (solusi) &rarr; Result (dampak).", 11, "par problem action result"),
                     ],
                 },
                 {
-                    "ch": "b2", "color": "b2", "label": "Part 2", "heading": "Part 2 &middot; 7-Phase Design Wizard",
+                    "ch": "b2", "color": "b2", "label": "Part 2", "heading": "Part 2 &middot; Design Thinking &amp; Wizard",
                     "col": "left", "grow": True,
                     "items": [
-                        ("Design Wizard", "Prompt interaktif 7-Phase: AI memandu desain &amp; data dulu sebelum coding.", 13, "wizard interactive prompt"),
-                        ("CSS Tokens", "Variabel warna eksplisit (--color-primary, --color-surface) agar desain konsisten.", 17, "css tokens variables hex"),
-                        ("Approval Gate", "Aturan wajib ketik APPROVE / REVISE / RESET di Phase 3 sebelum AI menulis file.", 17, "approve revise reset gate"),
-                        ("Single Source", "Data Formulir Phase 2 = satu-satunya sumber fakta (0 proyek/angka palsu).", 18, "single source truth dummy"),
+                        ("Design Thinking", "5 tahap (Empathize&rarr;Define&rarr;Ideate&rarr;Prototype&rarr;Test) dipetakan ke 7 Phase Wizard.", 15, "design thinking prompt architecture"),
+                        ("CSS Tokens", "Variabel warna eksplisit (--color-primary, --color-surface) agar desain konsisten.", 19, "css tokens variables hex"),
+                        ("Approval Gate", "Aturan wajib ketik APPROVE / REVISE / RESET di Phase 3 sebelum AI menulis file.", 19, "approve revise reset gate"),
+                        ("Single Source", "Data Formulir Phase 2 = satu-satunya sumber fakta (0 proyek/angka palsu).", 20, "single source truth dummy"),
                     ],
                 },
                 {
                     "ch": "b3", "color": "b3", "label": "Part 3", "heading": "Part 3 &middot; Phase 5 QA &amp; Mobile",
                     "col": "right", "grow": True,
                     "items": [
-                        ("Responsive Design", "Layout otomatis menyesuaikan layar Desktop (1280px), Tablet (768px), &amp; HP (375px).", 23, "responsive mobile hp"),
-                        ("DevTools (F12)", "Alat bawaan browser untuk Device Mode 375px &amp; cek 0 JS Console errors.", 23, "devtools inspect f12 console"),
-                        ("Reduced Motion", "Aturan prefers-reduced-motion agar animasi ringan ramah aksesibilitas.", 24, "prefers reduced motion animation"),
-                        ("NDA &amp; Dummy Data", "Pakai data sintetis/agregat untuk demo proyek kantor yang bersifat rahasia.", 25, "nda privacy dummy data"),
+                        ("Responsive Design", "Layout otomatis menyesuaikan layar Desktop (1280px), Tablet (768px), &amp; HP (375px).", 25, "responsive mobile hp"),
+                        ("DevTools (F12)", "Alat bawaan browser untuk Device Mode 375px &amp; cek 0 JS Console errors.", 25, "devtools inspect f12 console"),
+                        ("Reduced Motion", "Aturan prefers-reduced-motion agar animasi ringan ramah aksesibilitas.", 26, "prefers reduced motion animation"),
+                        ("NDA &amp; Dummy Data", "Pakai data sintetis/agregat untuk demo proyek kantor yang bersifat rahasia.", 27, "nda privacy dummy data"),
                     ],
                 },
                 {
                     "ch": "b4", "color": "b4", "label": "Part 4", "heading": "Part 4 &middot; GitHub &amp; Vercel",
                     "col": "right", "grow": True,
                     "items": [
-                        (".gitignore", "Daftar file lokal yang tidak boleh ikut ter-push ke repositori GitHub.", 28, "gitignore github commit"),
-                        ("Preset: Other", "Pilihan Framework Preset di Vercel untuk static website HTML/CSS/JS murni.", 28, "vercel preset other static"),
-                        ("Case-Sensitive", "Server Linux (Vercel/GitHub) membedakan Foto.JPG vs foto.jpg — pakai huruf kecil!", 29, "case sensitive path relatif"),
-                        ("Open Graph (OG)", "Meta tag di &lt;head&gt; agar preview link rapi saat dibagikan ke WA/LinkedIn.", 24, "open graph seo meta"),
+                        (".gitignore", "Daftar file lokal yang tidak boleh ikut ter-push ke repositori GitHub.", 30, "gitignore github commit"),
+                        ("Preset: Other", "Pilihan Framework Preset di Vercel untuk static website HTML/CSS/JS murni.", 30, "vercel preset other static"),
+                        ("Case-Sensitive", "Server Linux (Vercel/GitHub) membedakan Foto.JPG vs foto.jpg — pakai huruf kecil!", 31, "case sensitive path relatif"),
+                        ("Open Graph (OG)", "Meta tag di &lt;head&gt; agar preview link rapi saat dibagikan ke WA/LinkedIn.", 26, "open graph seo meta"),
                     ],
                 },
             ],
@@ -208,42 +208,42 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://www.muhammadhaerul.tech/",
                     "tag": "Standar Utama ★", "tag_cls": "must", "featured": True,
                     "desc": "Referensi live standar industri: Hero 6 detik + metrik nyata, filter Skills, Dark Mode, EN/ID &amp; SEO Open Graph.",
-                    "ctx": "S01, S08, S16", "accent": "acc-blue",
+                    "ctx": "S01, S09, S18", "accent": "acc-blue",
                 },
                 {
                     "num": "2", "title": "Google Fonts — Tipografi Web Gratis",
                     "url": "https://fonts.google.com/",
                     "tag": "Tipografi", "tag_cls": "doc",
                     "desc": "Pasangan font modern gratis (Sora + Inter, Manrope, atau Poppins) siap dipakai di Phase 1C.",
-                    "ctx": "Phase 1C (S14)", "accent": "acc-yellow",
+                    "ctx": "Phase 1C (S16)", "accent": "acc-yellow",
                 },
                 {
                     "num": "3", "title": "Lucide Icons — Ikon SVG Ringan",
                     "url": "https://lucide.dev/",
                     "tag": "Aset Ikon", "tag_cls": "code",
                     "desc": "Ikon minimalis gratis (LinkedIn, Email, GitHub, Sun/Moon) untuk Phase 1F Component Style.",
-                    "ctx": "Phase 1F (S14)", "accent": "acc-green",
+                    "ctx": "Phase 1F (S16)", "accent": "acc-green",
                 },
                 {
                     "num": "4", "title": "WebAIM Contrast Checker",
                     "url": "https://webaim.org/resources/contrastchecker/",
                     "tag": "Phase 5 QA", "tag_cls": "doc",
                     "desc": "Cek cepat apakah rasio kontras teks &amp; background memenuhi standar WCAG AA.",
-                    "ctx": "Phase 5 (S24)", "accent": "acc-red",
+                    "ctx": "Phase 5 (S26)", "accent": "acc-red",
                 },
                 {
                     "num": "5", "title": "Unsplash — Foto Bebas Royalti",
                     "url": "https://unsplash.com/",
                     "tag": "Foto Gratis", "tag_cls": "code",
                     "desc": "Sumber foto latar &amp; visual proyek berkualitas tinggi bebas watermark.",
-                    "ctx": "Phase 2 &amp; S25", "accent": "acc-blue",
+                    "ctx": "Phase 2 &amp; S27", "accent": "acc-blue",
                 },
                 {
                     "num": "6", "title": "Chrome DevTools — Device Mode Guide",
                     "url": "https://developer.chrome.com/docs/devtools/device-mode",
                     "tag": "Uji Mobile", "tag_cls": "doc",
                     "desc": "Panduan resmi menguji tampilan responsif HP 375px langsung di Chrome/Edge.",
-                    "ctx": "Phase 5 (S23)", "accent": "acc-green",
+                    "ctx": "Phase 5 (S25)", "accent": "acc-green",
                 },
             ],
             route_title="&#127912; Quick Design Asset Route Sebelum Hands-On",
@@ -268,7 +268,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://vercel.com/docs/deployments/overview",
                     "tag": "Phase 7 Utama ★", "tag_cls": "must", "featured": True,
                     "desc": "Import repo GitHub &rarr; Preset Other, Build Command kosong &rarr; live HTTPS dalam ~30 detik!",
-                    "ctx": "Phase 7 (S28, S48)", "accent": "acc-green",
+                    "ctx": "Phase 7 (S30, S50)", "accent": "acc-green",
                 },
                 {
                     "num": "8", "title": "GitHub Pages — Quickstart",
@@ -359,7 +359,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Paste</span><span>Copy seluruh <strong>Interactive Design Wizard Prompt</strong> dari Playbook (bagian 1) dan kirim ke AI Agent.</span></li>'
                 '<li><span class="ho-sub-tag">Pilih A–J</span><span>Jawab pertanyaan AI satu per satu: Style, Palette, Font, Layout, Personality, Card/Button, Animasi, Foto, Proyek, &amp; Mode.</span></li>'
             ),
-            "theory": "Sesuai Part 2 (Slide 14 &amp; 16): 10 Dimensi Design Selection (A–J)",
+            "theory": "Sesuai Part 2 (Slide 15–16 &amp; 18): Design Thinking &times; Prompt &amp; 10 Dimensi A–J",
             "check": "AI merespons secara interaktif (belum menulis file kode!) &middot; 10 dimensi desain A–J selesai dipilih.",
             "callout": "<strong>Bingung pilih?</strong> Pakai preset benchmark <code>muhammadhaerul.tech</code>: <em>Clean Minimal + Clean Pro / Ocean Blue + Modern Sans + Split Hero</em>!",
             "code": (
@@ -381,7 +381,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag red">Isi Form</span><span>Buka <code>Formulir_Data_Portofolio.md</code>, isi <strong>A. Personal</strong>, <strong>B. Min 2–3 Proyek (P-A-R)</strong>, &amp; <strong>C. Target</strong>.</span></li>'
                 '<li><span class="ho-sub-tag red">Cek Aman</span><span>Pastikan 0 password/API key &amp; pakai data dummy untuk proyek kantor yang ber-NDA, lalu kirim ke AI!</span></li>'
             ),
-            "theory": "Sesuai Part 1–2 (Slide 10 &amp; 17): Rumus P-A-R &amp; Formulir Data Portofolio",
+            "theory": "Sesuai Part 1–2 (Slide 11 &amp; 19): Rumus P-A-R &amp; Formulir Data Portofolio",
             "check": "Seluruh data A–C terkirim jujur &middot; 0 field sensitif/credential &middot; Foto (jika ada) rapi di <code>assets/</code>.",
             "callout": "<strong>Ada contoh lengkap!</strong> Cek contoh terisi (<em>Data Analyst &amp; Automation</em>) di <code>Prompt_Playbook_Portfolio_AI.md</code> sebagai panduan detail.",
             "code": (
@@ -404,7 +404,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag yellow">Cek Seksi</span><span>Pastikan struktur section, alasan kecocokan dengan profesimu, dan fitur interaktif sudah pas.</span></li>'
                 '<li><span class="ho-sub-tag yellow">Putuskan</span><span>Jika ada 1 detail kurang cocok ketik <code>REVISE: ...</code>; jika semua pas ketik <strong><code>APPROVE</code></strong>!</span></li>'
             ),
-            "theory": "Sesuai Part 2 (Slide 17): Phase 3 Design Summary &amp; Approval Gate",
+            "theory": "Sesuai Part 2 (Slide 19): Phase 3 Design Summary &amp; Approval Gate",
             "check": "Ringkasan Design Specification lengkap tampil &middot; Kamu sudah mengetik <code>APPROVE</code> untuk membuka Phase 4!",
             "callout": "<strong>Kenapa Gate ini penting?</strong> Mengubah warna atau layout di Phase 3 cuma butuh 10 detik &mdash; jauh lebih cepat daripada rombak kode nanti!",
             "code": (
@@ -427,7 +427,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Cek Stack</span><span>Pastikan hanya <strong>HTML5 + CSS3 + Vanilla JS</strong> (0 <code>package.json</code>, 0 React/Tailwind/npm!).</span></li>'
                 '<li><span class="ho-sub-tag">Preview</span><span>Klik-ganda <code>index.html</code> di browser &mdash; pastikan semua data aslimu muncul &amp; 0 <em>Lorem Ipsum</em>!</span></li>'
             ),
-            "theory": "Sesuai Part 2 (Slide 18): Phase 4 Implementation Rules &amp; Forbidden Stack",
+            "theory": "Sesuai Part 1–2 (Slide 07 &amp; 20): Static Architecture &amp; Phase 4 Rules",
             "check": "File <code>index.html</code>, <code>style.css</code>, <code>script.js</code> terbentuk &middot; Website v1 terbuka normal di browser.",
             "callout": "<strong>Aha Moment:</strong> Dalam hitungan menit, website portfolio dengan token desain pilihanmu &amp; konten aslimu sudah berdiri!",
             "code": (
@@ -450,7 +450,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag green">Polish</span><span>Cek foto (<code>object-fit: cover</code>), kontras teks terang/gelap, <code>prefers-reduced-motion</code>, &amp; tombol JS.</span></li>'
                 '<li><span class="ho-sub-tag green">Revisi 1-1</span><span>Jika ada bug, ambil <strong>screenshot</strong> &rarr; kirim fix prompt 1 fokus + kunci bagian yang sudah rapi!</span></li>'
             ),
-            "theory": "Sesuai Part 3 (Slide 21–24): Golden Rule, Debugging Lab &amp; Phase 5 QA Audit",
+            "theory": "Sesuai Part 3 (Slide 23–26): Golden Rule, Debugging Lab &amp; Phase 5 QA Audit",
             "check": "Desktop &amp; HP 375px mulus (0 overflow) &middot; 0 Console error &middot; Semua tombol &amp; link berfungsi normal.",
             "callout": "<strong>Tips Cepat:</strong> Gunakan 6 Debugging Prompts siap copy di <code>Prompt_Playbook_Portfolio_AI.pdf</code> halaman 2!",
             "code": (
@@ -473,7 +473,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Buat Repo</span><span>Buat repo publik baru di <code>github.com</code> (mis. <code>my-portfolio</code>), atau minta AI pandu via GitHub CLI/Web Upload.</span></li>'
                 '<li><span class="ho-sub-tag">Push</span><span>Buat commit deskriptif &rarr; <code>git push -u origin main</code> (tanpa force-push!) &rarr; cek file muncul di GitHub.</span></li>'
             ),
-            "theory": "Sesuai Part 4 (Slide 28–29): Phase 6 GitHub Workflow &amp; Keamanan Repo",
+            "theory": "Sesuai Part 4 (Slide 30–31): Phase 6 GitHub Workflow &amp; Keamanan Repo",
             "check": "Repo GitHub publik terbentuk &middot; <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terlihat di root repo.",
             "callout": "<strong>Belum install Git di laptop?</strong> Alternatif 1 menit: buka repo baru di <code>github.com</code> &rarr; klik <em>uploading an existing file</em> &rarr; drag folder &rarr; Commit!",
             "code": (
@@ -496,7 +496,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag green">Setting</span><span>Pilih Preset <strong><code>Other</code></strong>, kosongkan <strong>Build Command</strong>, pastikan <strong>Output Directory</strong> = root (<code>index.html</code>) &rarr; <strong>Deploy</strong>!</span></li>'
                 '<li><span class="ho-sub-tag green">Verify</span><span>Buka URL <code>https://...vercel.app</code> di HP sendiri (Incognito) &rarr; centang 10-Point Checklist &rarr; share di chat kelas!</span></li>'
             ),
-            "theory": "Sesuai Part 4 (Slide 28–30): Phase 7 Vercel Settings &amp; 10-Point Launch Checklist",
+            "theory": "Sesuai Part 4 (Slide 30–32): Phase 7 Vercel Settings &amp; 10-Point Launch Checklist",
             "check": "URL publik <code>https://...vercel.app</code> terverifikasi 200 OK di HP &middot; 10/10 Checklist lulus &middot; Siap taruh di CV/LinkedIn!",
             "callout": "<strong>Congrats!</strong> Minta AI membuat <strong>Final Report</strong> (Design Spec, URL GitHub, &amp; URL Vercel Live) untuk dokumentasi pribadimu!",
             "code": (
@@ -576,7 +576,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "foot_html": "<strong>Take-Home:</strong> <code>Prompt_Playbook_Portfolio_AI.pdf</code> + <code>Formulir_Data_Portofolio.md</code>!",
                 },
             ],
-            banner_left_html="<strong>Quick Reference:</strong> Tech Glossary (<strong>Slide 38</strong>) &middot; Benchmark <code>muhammadhaerul.tech</code> &amp; Tools (<strong>Slide 39–40</strong>).",
+            banner_left_html="<strong>Quick Reference:</strong> Tech Glossary (<strong>Slide 40</strong>) &middot; Benchmark <code>muhammadhaerul.tech</code> &amp; Tools (<strong>Slide 41–42</strong>).",
             banner_quote="&ldquo;Portfoliomu yang live hari ini lebih berharga daripada ide sempurna yang tak pernah rilis.&rdquo;",
             footer_label=footer,
             notes="Alokasi waktu: 2.0 menit. Rangkum 3 pilar 7-Phase End-to-End dan pastikan peserta sudah menyimpan Prompt Playbook PDF, Formulir Data, serta link live masing-masing.",

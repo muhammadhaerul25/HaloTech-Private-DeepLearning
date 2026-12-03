@@ -76,13 +76,13 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_agenda_goals_slide(
             footer_label=footer,
-            notes="Alokasi waktu: 1.5 menit. Paparkan peta 120 menit (1 session tunggal): 45 menit pertama konsep end-to-end 7-Phase Wizard + simulator + kuis cepat 4 opsi; 75 menit kedua full live hands-on dari Phase 1 sampai Phase 7 live HTTPS!",
+            notes="Alokasi waktu: 1.0 menit. Paparkan peta 120 menit (1 session tunggal): 45 menit pertama konsep end-to-end 7-Phase Wizard + 2 Architecture Blueprints + 8 simulator + kuis cepat 4 opsi; 75 menit kedua full live hands-on dari Phase 1 sampai Phase 7 live HTTPS!",
             steps=[
-                ("0", "blue", "Intro & 7-Phase End-to-End Map", "4.5m", "Shift mindset Creative Director & gambaran utuh Phase 1 sampai Phase 7."),
-                ("1", "blue", "Part 1: Web Basics & 6 Sections", "9.0m", "HTML/CSS/JS tanpa coding, bedah muhammadhaerul.tech, & rumus P-A-R."),
-                ("2", "red", "Part 2: Interactive Design Wizard", "10.5m", "Phase 1 (10 dimensi) -> Phase 2 (Formulir) -> Phase 3 (APPROVE) -> Phase 4 (Static)."),
-                ("3", "green", "Part 3: Phase 5 QA, Mobile & Debug", "8.5m", "Fix bug HP 375px tanpa coding, 10-point QA audit, & privacy/NDA."),
-                ("4", "yellow", "Part 4: GitHub, Vercel & Quick Quiz", "12.5m", "Phase 6 GitHub -> Phase 7 Vercel -> 7-Phase Studio Sim -> Quiz 4 Opsi."),
+                ("0", "blue", "Intro & 7-Phase End-to-End Map", "4.0m", "Shift mindset Creative Director & gambaran utuh Phase 1 sampai Phase 7."),
+                ("1", "blue", "Part 1: Web Architecture & 6 Sections", "9.5m", "Arsitektur HTML/CSS/JS -> Vercel, bedah muhammadhaerul.tech, & rumus P-A-R."),
+                ("2", "red", "Part 2: Design Thinking & Wizard", "11.5m", "Arsitektur Design Thinking x Prompt + Phase 1–4 (10 Dimensi, Form, APPROVE)."),
+                ("3", "green", "Part 3: Phase 5 QA, Mobile & Debug", "8.0m", "Fix bug HP 375px tanpa coding, 10-point QA audit, & privacy/NDA."),
+                ("4", "yellow", "Part 4: GitHub, Vercel & Quick Quiz", "12.0m", "Phase 6 GitHub -> Phase 7 Vercel -> 7-Phase Studio Sim -> Quiz 4 Opsi."),
                 ("5", "green", "Live Hands-On 7 Phases & Wrap-Up", "75.0m", "72m build & deploy your own live portfolio + 3m closing!"),
             ],
             goals=[
@@ -208,7 +208,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Paham peran HTML, CSS, dan JavaScript tanpa hafal syntax, plus bedah apa yang dilihat recruiter dalam 6 detik pertama.",
             footer_label=footer,
             data_title="Part 1 — Web Basics &amp; Portfolio Anatomy",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 1 (9.0 menit): bekal bahasa yang tepat supaya arahan kita ke AI tajam dan akurat.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 1 (9.5 menit): pahami 3 lapisan web, arsitektur utuh static portfolio, dan anatomi 6 seksi pemikat HR.",
         )
     )
 
@@ -216,7 +216,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S06 · 3 CORE LAYERS OF A WEBSITE (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.1 3 Core Layers of a Website (HTML5, CSS3, Vanilla JS)" data-notes="Alokasi waktu: 1.5 menit. Jelaskan analogi rumah untuk HTML5, CSS3, dan Vanilla JS, serta kenapa pemula wajib pakai static web murni tanpa React/npm.">
+    <section class="slide" data-title="1.1 3 Core Layers of a Website (HTML5, CSS3, Vanilla JS)" data-notes="Alokasi waktu: 1.0 menit. Jelaskan analogi rumah untuk HTML5, CSS3, dan Vanilla JS, serta kenapa pemula wajib pakai static web murni tanpa React/npm.">
       <div class="kicker">PART 1 &middot; 1.1 &middot; WEB BASICS FOR NON-IT</div>
       <h2>3 Core Layers of a Website: <span class="hl-blue">HTML5</span>, <span class="hl-red">CSS3</span>, &amp; <span class="hl-yellow">Vanilla JS</span></h2>
       <p class="subtitle">Kamu nggak harus nulis kodenya &mdash; cukup tahu tugas masing-masing supaya tahu bagian mana yang harus diminta AI fix!</p>
@@ -266,7 +266,155 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S07 · SIM #1 LIVE TOGGLE HTML / CSS / JS (1.5m)
+    # S07 · SYSTEM ARCHITECTURE OF A PURE STATIC WEB PORTFOLIO (1.5m) ★ NEW!
+    # =========================================================================
+    slides.append(f"""
+    <section class="slide" data-title="1.2 System Architecture — Pure Static Web Portfolio (HTML/CSS/JS to Vercel)" data-notes="Alokasi waktu: 1.5 menit. Bedah arsitektur lengkap static web portfolio dari kiri ke kanan: Source Layer (index.html, style.css, script.js, assets/) -> Browser Rendering Engine (DOM + CSSOM + JS Events) -> Cloud Delivery Pipeline (GitHub -> Vercel Edge CDN -> Visitor HTTPS).">
+      <div class="kicker">PART 1 &middot; 1.2 &middot; TECHNICAL ARCHITECTURE BLUEPRINT</div>
+      <h2>System Architecture: <span class="hl-blue">HTML / CSS / JS</span> &rarr; <span class="hl-green">Live Cloud Delivery</span></h2>
+      <p class="subtitle">Bagaimana 4 file sederhana di laptopmu bekerja di dalam browser dan terkirim cepat via HTTPS ke seluruh dunia &mdash; <strong>tanpa server rumit &amp; tanpa database!</strong></p>
+
+      <div class="card surface" style="padding:11px 14px; flex:1; min-height:0; justify-content:center; background:#FFFFFF;">
+        <svg viewBox="0 0 1060 325" style="width:100%; height:100%; max-height:315px; display:block;" role="img" aria-label="Arsitektur Pure Static Web Portfolio dari Source Files ke Browser hingga Vercel Cloud">
+          <defs>
+            <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A73E8"/>
+            </marker>
+            <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#137333"/>
+            </marker>
+            <marker id="arr-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5F6368"/>
+            </marker>
+          </defs>
+
+          <!-- ZONE 1: SOURCE LAYER -->
+          <rect x="8" y="8" width="290" height="309" rx="14" fill="#F8FAFF" stroke="#C6DAFC" stroke-width="1.6"/>
+          <rect x="8" y="8" width="290" height="32" rx="14" fill="#E8F0FE"/>
+          <rect x="8" y="26" width="290" height="14" fill="#E8F0FE"/>
+          <text x="153" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#174EA6">1. SOURCE LAYER (portfolio/)</text>
+
+          <!-- index.html -->
+          <rect x="22" y="50" width="262" height="58" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/>
+          <rect x="22" y="50" width="6" height="58" rx="3" fill="#4285F4"/>
+          <text x="38" y="70" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#1A73E8">index.html</text>
+          <text x="272" y="70" text-anchor="end" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#174EA6">ENTRY POINT</text>
+          <text x="38" y="86" font-family="Roboto, sans-serif" font-size="10" fill="#3C4043">Semantic DOM: &lt;header&gt;, &lt;main&gt;, &lt;section&gt;</text>
+          <text x="38" y="100" font-family="Roboto, sans-serif" font-size="9.6" fill="#5F6368">SEO &lt;title&gt;, Open Graph meta, real data SSOT</text>
+
+          <!-- style.css -->
+          <rect x="22" y="117" width="262" height="58" rx="10" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.8"/>
+          <rect x="22" y="117" width="6" height="58" rx="3" fill="#EA4335"/>
+          <text x="38" y="137" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#C5221F">style.css</text>
+          <text x="272" y="137" text-anchor="end" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#C5221F">DESIGN TOKENS</text>
+          <text x="38" y="153" font-family="Roboto, sans-serif" font-size="10" fill="#3C4043">:root (--color-*, fonts), Flexbox &amp; CSS Grid</text>
+          <text x="38" y="167" font-family="Roboto, sans-serif" font-size="9.6" fill="#5F6368">@media (max-width: 768px) + reduced-motion</text>
+
+          <!-- script.js -->
+          <rect x="22" y="184" width="262" height="58" rx="10" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.8"/>
+          <rect x="22" y="184" width="6" height="58" rx="3" fill="#FBBC04"/>
+          <text x="38" y="204" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#B06000">script.js</text>
+          <text x="272" y="204" text-anchor="end" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#B06000">INTERACTIVITY</text>
+          <text x="38" y="220" font-family="Roboto, sans-serif" font-size="10" fill="#3C4043">Vanilla JS: Dark Mode + localStorage state</text>
+          <text x="38" y="234" font-family="Roboto, sans-serif" font-size="9.6" fill="#5F6368">Copy Email API, Project Filter, Mobile Nav</text>
+
+          <!-- assets/ -->
+          <rect x="22" y="251" width="262" height="54" rx="10" fill="#FFFFFF" stroke="#34A853" stroke-width="1.8"/>
+          <rect x="22" y="251" width="6" height="54" rx="3" fill="#34A853"/>
+          <text x="38" y="271" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#137333">assets/</text>
+          <text x="272" y="271" text-anchor="end" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#137333">STATIC MEDIA</text>
+          <text x="38" y="287" font-family="Roboto, sans-serif" font-size="10" fill="#3C4043">Lowercase relative paths: foto.jpg, proyek.png</text>
+          <text x="38" y="299" font-family="Roboto, sans-serif" font-size="9.5" fill="#5F6368">object-fit: cover + Initial Avatar fallback</text>
+
+          <!-- ARROWS ZONE 1 -> ZONE 2 -->
+          <path d="M 284 79 C 312 79, 314 108, 342 108" fill="none" stroke="#1A73E8" stroke-width="2" marker-end="url(#arr-b)"/>
+          <path d="M 284 146 C 312 146, 314 134, 342 134" fill="none" stroke="#EA4335" stroke-width="2" marker-end="url(#arr-d)"/>
+          <path d="M 284 213 C 312 213, 314 185, 342 185" fill="none" stroke="#B06000" stroke-width="2" marker-end="url(#arr-d)"/>
+          <path d="M 284 278 C 312 278, 314 245, 342 245" fill="none" stroke="#137333" stroke-width="2" marker-end="url(#arr-g)"/>
+
+          <!-- ZONE 2: BROWSER RENDERING ENGINE -->
+          <rect x="344" y="8" width="332" height="309" rx="14" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.6"/>
+          <rect x="344" y="8" width="332" height="32" rx="14" fill="#202124"/>
+          <rect x="344" y="26" width="332" height="14" fill="#202124"/>
+          <text x="510" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">2. BROWSER RUNTIME (ZERO SERVER!)</text>
+
+          <!-- Parse & Combine Box -->
+          <rect x="360" y="52" width="300" height="96" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.5"/>
+          <text x="374" y="72" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#202124">Render Tree (DOM + CSSOM)</text>
+          <rect x="374" y="81" width="128" height="26" rx="6" fill="#E8F0FE" stroke="#C6DAFC"/>
+          <text x="438" y="98" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#174EA6">HTML DOM Tree</text>
+          <text x="510" y="98" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#5F6368">+</text>
+          <rect x="520" y="81" width="128" height="26" rx="6" fill="#FCE8E6" stroke="#F6AEA9"/>
+          <text x="584" y="98" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#C5221F">CSS Style Rules</text>
+          <text x="510" y="132" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.8" fill="#3C4043">Langsung di-render browser tanpa build / npm!</text>
+
+          <!-- JS Event Loop -->
+          <rect x="360" y="159" width="300" height="58" rx="10" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.5"/>
+          <text x="374" y="179" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#B06000">Client-Side Event Engine (script.js)</text>
+          <text x="374" y="196" font-family="Roboto, sans-serif" font-size="9.8" fill="#3C4043">Click Events &rarr; Update DOM / Toggle Theme / Copy Email</text>
+          <text x="374" y="209" font-family="Roboto Mono, monospace" font-size="9.2" fill="#5F6368">Zero DB &middot; Zero API Key Exposure &middot; Instant Response</text>
+
+          <!-- Adaptive Viewports -->
+          <rect x="360" y="228" width="300" height="77" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
+          <text x="374" y="248" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#137333">Adaptive Output (Responsive Viewports)</text>
+          <rect x="374" y="257" width="84" height="38" rx="6" fill="#FFFFFF" stroke="#A8DAB5"/>
+          <text x="416" y="274" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Desktop</text>
+          <text x="416" y="287" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" fill="#1A73E8">1280px (3-Col)</text>
+          <rect x="468" y="257" width="84" height="38" rx="6" fill="#FFFFFF" stroke="#A8DAB5"/>
+          <text x="510" y="274" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#202124">Tablet</text>
+          <text x="510" y="287" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" fill="#B06000">768px (2-Col)</text>
+          <rect x="562" y="257" width="86" height="38" rx="6" fill="#FFFFFF" stroke="#34A853" stroke-width="1.4"/>
+          <text x="605" y="274" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#137333">Mobile ★</text>
+          <text x="605" y="287" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" fill="#137333">375px (1-Col)</text>
+
+          <!-- ARROW ZONE 2 -> ZONE 3 -->
+          <line x1="676" y1="162" x2="722" y2="162" stroke="#137333" stroke-width="2.4" marker-end="url(#arr-g)"/>
+          <text x="699" y="152" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#137333">SHIP</text>
+
+          <!-- ZONE 3: CLOUD CI/CD DELIVERY -->
+          <rect x="726" y="8" width="326" height="309" rx="14" fill="#F4FBF6" stroke="#A8DAB5" stroke-width="1.6"/>
+          <rect x="726" y="8" width="326" height="32" rx="14" fill="#E6F4EA"/>
+          <rect x="726" y="26" width="326" height="14" fill="#E6F4EA"/>
+          <text x="889" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#137333">3. CLOUD DELIVERY (PHASE 6 &rarr; 7)</text>
+
+          <!-- GitHub -->
+          <rect x="744" y="52" width="290" height="66" rx="10" fill="#FFFFFF" stroke="#202124" stroke-width="1.6"/>
+          <text x="758" y="72" font-family="Poppins, sans-serif" font-size="11.2" font-weight="700" fill="#202124">Phase 6: GitHub Repository</text>
+          <text x="758" y="89" font-family="Roboto Mono, monospace" font-size="9.6" fill="#1A73E8">git commit &rarr; git push origin main</text>
+          <text x="758" y="105" font-family="Roboto, sans-serif" font-size="9.5" fill="#5F6368">Version control + .gitignore (0 secrets!)</text>
+
+          <!-- Down arrow -->
+          <line x1="889" y1="118" x2="889" y2="142" stroke="#1A73E8" stroke-width="2.2" marker-end="url(#arr-b)"/>
+          <text x="900" y="134" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#1A73E8">Auto-Deploy Hook</text>
+
+          <!-- Vercel Edge -->
+          <rect x="744" y="146" width="290" height="72" rx="10" fill="#FFFFFF" stroke="#1A73E8" stroke-width="1.8"/>
+          <text x="758" y="166" font-family="Poppins, sans-serif" font-size="11.2" font-weight="700" fill="#1A73E8">Phase 7: Vercel Global Edge CDN</text>
+          <text x="758" y="183" font-family="Roboto Mono, monospace" font-size="9.5" fill="#137333">Preset: Other &middot; Build: empty &middot; Root: ./</text>
+          <text x="758" y="199" font-family="Roboto, sans-serif" font-size="9.5" fill="#5F6368">Free SSL HTTPS + Global fast caching (~30s)</text>
+
+          <!-- Down arrow -->
+          <line x1="889" y1="218" x2="889" y2="240" stroke="#137333" stroke-width="2.2" marker-end="url(#arr-g)"/>
+
+          <!-- Visitor / HR -->
+          <rect x="744" y="244" width="290" height="61" rx="10" fill="#137333" stroke="#0D652D" stroke-width="1.5"/>
+          <text x="889" y="266" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">&#128274; https://namamu.vercel.app</text>
+          <text x="889" y="284" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.8" fill="#E6F4EA">Recruiter / Client buka 24/7 di HP &amp; Laptop!</text>
+          <text x="889" y="297" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" fill="#A8DAB5">200 OK &middot; Fast Load &middot; Zero Hosting Cost</text>
+        </svg>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:9px;">
+        <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.3px; padding:7px 10px;"><strong>Separation of Concerns:</strong> HTML (isi), CSS (tampilan), JS (aksi) terpisah &rarr; gampang direvisi AI!</div>
+        <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.3px; padding:7px 10px;"><strong>Zero-Server Safety:</strong> Tidak ada backend/DB yang bisa jebol atau bayar server bulanan.</div>
+        <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.3px; padding:7px 10px;"><strong>Auto-Update Loop:</strong> Edit lokal &rarr; <code>git push</code> &rarr; Vercel otomatis perbarui URL live dalam detik!</div>
+      </div>
+      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
+    </section>
+""")
+
+    # =========================================================================
+    # S08 · SIM #1 LIVE TOGGLE HTML / CSS / JS (1.5m)
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-web-slide" data-title="1.2 Simulator #1 — Live Toggle HTML / CSS / JS" data-notes="Alokasi waktu: 1.5 menit. Simulator #1: mainkan sakelar HTML, CSS, dan JS secara live. Klik Coba Dark Mode & Salin Email di mode JS lengkap.">
@@ -349,7 +497,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S09 · SIM #2 BREAKDOWN 6 ESSENTIAL SECTIONS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-sec-slide" data-title="1.4 Simulator #2 — Breakdown 6 Essential Sections" data-notes="Alokasi waktu: 2.0 menit. Simulator #2: klik tiap blok wireframe portfolio (Hero, About, Skills, Projects, Awards/Certs, Contact CTA) untuk membedah isi ideal dan referensinya di muhammadhaerul.tech.">
+    <section class="slide" id="sim-sec-slide" data-title="1.5 Simulator #2 — Breakdown 6 Essential Sections" data-notes="Alokasi waktu: 1.5 menit. Simulator #2: klik tiap blok wireframe portfolio (Hero, About, Skills, Projects, Awards/Certs, Contact CTA) untuk membedah isi ideal dan referensinya di muhammadhaerul.tech.">
       <div class="kicker">PART 1 &middot; 1.4 &middot; INTERACTIVE SIMULATOR #2</div>
       <h2>Breakdown <span class="hl-blue">6 Essential Sections</span> in 1 Portfolio Page</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -471,7 +619,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Mengubah AI dari code generator sekali jalan menjadi Interactive Design Wizard yang menuntunmu memilih desain, mengisi formulir data, lalu menyetujui spesifikasi sebelum 1 baris kode pun ditulis!",
             footer_label=footer,
             data_title="Part 2 — 7-Phase Interactive Design Wizard",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 2 (10.5 menit): inti metodologi AI Portfolio Builder Interactive Design Wizard yang akan dipakai penuh di sesi Hands-On.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 2 (11.5 menit): pahami arsitektur Design Thinking x Prompt Engineering lalu jalankan 7-Phase Interactive Design Wizard.",
         )
     )
 
@@ -479,7 +627,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S13 · ONE-SHOT GENERIC PROMPT VS 7-PHASE DESIGN WIZARD (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="2.1 One-Shot Prompt vs 7-Phase Interactive Design Wizard" data-notes="Alokasi waktu: 1.5 menit. Bandingkan hasil one-shot prompt 1 kalimat vs metode Interactive Design Wizard yang memaksa AI bertanya bertahap, mengunci token desain, dan menunggu APPROVE.">
+    <section class="slide" data-title="2.1 One-Shot Prompt vs 7-Phase Interactive Design Wizard" data-notes="Alokasi waktu: 1.0 menit. Bandingkan hasil one-shot prompt 1 kalimat vs metode Interactive Design Wizard yang memaksa AI bertanya bertahap, mengunci token desain, dan menunggu APPROVE.">
       <div class="kicker">PART 2 &middot; 2.1 &middot; WHY INTERACTIVE WIZARD WINS</div>
       <h2>One-Shot Prompt vs <span class="hl-green">Interactive Design Wizard</span></h2>
       <p class="subtitle">Jangan perlakukan AI sebagai generator sekali klik! Jadikan AI sebagai <strong>Design Consultant</strong> yang mewawancaraimu dulu sebelum mulai coding.</p>
@@ -514,7 +662,148 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S14 · PHASE 1 DETAIL: 10 DIMENSI DESIGN SELECTION A-J (1.5m)
+    # S15 · DESIGN THINKING × PROMPT ARCHITECTURE (1.5m) ★ NEW!
+    # =========================================================================
+    slides.append(f"""
+    <section class="slide" data-title="2.2 Architecture — Design Thinking &times; Prompt Engineering Engine" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan arsitektur dua lapis: (Atas) 5 tahap Design Thinking (Empathize, Define, Ideate, Prototype, Test) yang dipetakan 1-ke-1 ke 7 Phase Wizard, dan (Bawah) 5 lapis arsitektur Prompt Engineering (Role -> Guardrails/State Machine -> Design Tokens -> Context SSOT -> QA & Deploy Spec) yang bikin output AI konsisten.">
+      <div class="kicker">PART 2 &middot; 2.2 &middot; DESIGN THINKING &times; PROMPT ARCHITECTURE</div>
+      <h2>Architecture: <span class="hl-red">Design Thinking</span> &times; <span class="hl-blue">Prompt Engineering Stack</span></h2>
+      <p class="subtitle">Kenapa 7-Phase Wizard kita sangat rapi? Karena ia menggabungkan <strong>alur Design Thinking manusia</strong> di atas dengan <strong>arsitektur Prompt 5 lapis</strong> di bawah!</p>
+
+      <div class="card surface" style="padding:10px 14px; flex:1; min-height:0; justify-content:center; background:#FFFFFF;">
+        <svg viewBox="0 0 1060 328" style="width:100%; height:100%; max-height:318px; display:block;" role="img" aria-label="Arsitektur Design Thinking dipetakan ke 7 Phase Wizard dan 5 Lapis Prompt Engineering">
+          <defs>
+            <marker id="dt-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5F6368"/>
+            </marker>
+            <marker id="dt-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#137333"/>
+            </marker>
+            <marker id="dt-arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#EA4335"/>
+            </marker>
+          </defs>
+
+          <!-- TOP BAND: DESIGN THINKING PIPELINE -->
+          <rect x="8" y="6" width="1044" height="148" rx="13" fill="#F8FAFF" stroke="#C6DAFC" stroke-width="1.5"/>
+          <text x="24" y="25" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#174EA6">LAYER A &middot; DESIGN THINKING LOOP (HUMAN-CENTERED WORKFLOW &harr; 7-PHASE WIZARD)</text>
+
+          <!-- 5 Design Thinking Nodes -->
+          <!-- 1. Empathize -->
+          <rect x="24" y="36" width="184" height="82" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/>
+          <rect x="24" y="36" width="184" height="22" rx="10" fill="#E8F0FE"/>
+          <text x="116" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#174EA6">1. EMPATHIZE</text>
+          <text x="116" y="72" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.6" font-weight="700" fill="#202124">Target HR &amp; 6-Sec Scan</text>
+          <text x="116" y="87" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.2" fill="#5F6368">Pahami kebutuhan audiens</text>
+          <text x="116" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#1A73E8">&rarr; Phase 2: Data Form</text>
+
+          <line x1="208" y1="77" x2="229" y2="77" stroke="#5F6368" stroke-width="1.8" marker-end="url(#dt-arr)"/>
+
+          <!-- 2. Define -->
+          <rect x="232" y="36" width="184" height="82" rx="10" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.8"/>
+          <rect x="232" y="36" width="184" height="22" rx="10" fill="#FCE8E6"/>
+          <text x="324" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#C5221F">2. DEFINE</text>
+          <text x="324" y="72" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.6" font-weight="700" fill="#202124">Style, Palette &amp; Tokens</text>
+          <text x="324" y="87" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.2" fill="#5F6368">Kunci 10 dimensi A–J</text>
+          <text x="324" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#C5221F">&rarr; Phase 1: Design A–J</text>
+
+          <line x1="416" y1="77" x2="437" y2="77" stroke="#5F6368" stroke-width="1.8" marker-end="url(#dt-arr)"/>
+
+          <!-- 3. Ideate -->
+          <rect x="440" y="36" width="184" height="82" rx="10" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.8"/>
+          <rect x="440" y="36" width="184" height="22" rx="10" fill="#FEF7E0"/>
+          <text x="532" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#B06000">3. IDEATE &amp; ALIGN</text>
+          <text x="532" y="72" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.6" font-weight="700" fill="#202124">Spec &amp; REVISE Loop</text>
+          <text x="532" y="87" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.2" fill="#5F6368">Cek 7 CSS tokens + layout</text>
+          <text x="532" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#B06000">&rarr; Phase 3: APPROVE Gate</text>
+
+          <line x1="624" y1="77" x2="645" y2="77" stroke="#5F6368" stroke-width="1.8" marker-end="url(#dt-arr)"/>
+
+          <!-- 4. Prototype -->
+          <rect x="648" y="36" width="184" height="82" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/>
+          <rect x="648" y="36" width="184" height="22" rx="10" fill="#E8F0FE"/>
+          <text x="740" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#174EA6">4. PROTOTYPE</text>
+          <text x="740" y="72" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.6" font-weight="700" fill="#202124">Pure Static Build v1</text>
+          <text x="740" y="87" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.2" fill="#5F6368">HTML5 + CSS3 + Vanilla JS</text>
+          <text x="740" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#1A73E8">&rarr; Phase 4: Static Dev</text>
+
+          <line x1="832" y1="77" x2="853" y2="77" stroke="#137333" stroke-width="1.8" marker-end="url(#dt-arr-g)"/>
+
+          <!-- 5. Test & Ship -->
+          <rect x="856" y="36" width="180" height="82" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="2"/>
+          <rect x="856" y="36" width="180" height="22" rx="10" fill="#34A853"/>
+          <text x="946" y="51" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">5. TEST &amp; SHIP</text>
+          <text x="946" y="72" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.6" font-weight="700" fill="#137333">QA 375px &rarr; Live HTTPS</text>
+          <text x="946" y="87" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.2" fill="#202124">WCAG, Console, Deploy</text>
+          <text x="946" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#137333">&rarr; Phase 5, 6 &amp; 7 Live!</text>
+
+          <!-- Feedback Iteration Loop Arrow -->
+          <path d="M 946 118 L 946 139 L 532 139 L 532 121" fill="none" stroke="#EA4335" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#dt-arr-r)"/>
+          <rect x="652" y="129" width="210" height="17" rx="8" fill="#FCE8E6" stroke="#F6AEA9"/>
+          <text x="757" y="141" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.8" font-weight="700" fill="#C5221F">Iteration Loop: 1 Prompt = 1 Focus</text>
+
+          <!-- BOTTOM BAND: 5-LAYER PROMPT ARCHITECTURE -->
+          <rect x="8" y="164" width="1044" height="158" rx="13" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.5"/>
+          <text x="24" y="183" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#202124">LAYER B &middot; 5-LAYER PROMPT ENGINEERING ARCHITECTURE (INSIDE THE INTERACTIVE DESIGN WIZARD)</text>
+
+          <!-- 5 Stacked/Horizontal Prompt Layers feeding AI Agent -->
+          <rect x="24" y="194" width="142" height="114" rx="10" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.6"/>
+          <text x="95" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#174EA6">1. SYSTEM ROLE</text>
+          <text x="95" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">AI Web Designer,</text>
+          <text x="95" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">UI/UX Specialist,</text>
+          <text x="95" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">&amp; Frontend Dev</text>
+          <text x="95" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#1A73E8">Sets Expert Tone</text>
+
+          <rect x="176" y="194" width="154" height="114" rx="10" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.6"/>
+          <text x="253" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#C5221F">2. STATE MACHINE</text>
+          <text x="253" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Strict Order P1&rarr;P7,</text>
+          <text x="253" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Hard Gate APPROVE,</text>
+          <text x="253" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">No React/npm/DB,</text>
+          <text x="253" y="274" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">0 Fake Statistics</text>
+          <text x="253" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#C5221F">Prevents Chaos</text>
+
+          <rect x="340" y="194" width="154" height="114" rx="10" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>
+          <text x="417" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#B06000">3. DESIGN CONTRACT</text>
+          <text x="417" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">10 Dimensions A–J,</text>
+          <text x="417" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">7 Explicit --color-*</text>
+          <text x="417" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">HEX Tokens, Font</text>
+          <text x="417" y="274" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Scale &amp; Motion Rules</text>
+          <text x="417" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#B06000">Locks Visual UI</text>
+
+          <rect x="504" y="194" width="154" height="114" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+          <text x="581" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#137333">4. CONTEXT (SSOT)</text>
+          <text x="581" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Formulir Data A–C:</text>
+          <text x="581" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Real Bio, P-A-R</text>
+          <text x="581" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Projects, NDA Dummy,</text>
+          <text x="581" y="274" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">&amp; 0 Credentials</text>
+          <text x="581" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#137333">100% Authentic</text>
+
+          <rect x="668" y="194" width="154" height="114" rx="10" fill="#FFFFFF" stroke="#202124" stroke-width="1.6"/>
+          <text x="745" y="213" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#202124">5. QA &amp; SHIP SPEC</text>
+          <text x="745" y="232" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">10-Point QA Audit,</text>
+          <text x="745" y="246" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">GitHub Safe Push,</text>
+          <text x="745" y="260" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">Vercel Preset Other,</text>
+          <text x="745" y="274" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.3" fill="#202124">&amp; Final Report</text>
+          <text x="745" y="294" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" fill="#5F6368">Verified Output</text>
+
+          <!-- Arrow -> AI Coding Agent Output -->
+          <line x1="822" y1="251" x2="848" y2="251" stroke="#137333" stroke-width="2.4" marker-end="url(#dt-arr-g)"/>
+
+          <rect x="854" y="194" width="182" height="114" rx="12" fill="#202124" stroke="#34A853" stroke-width="2"/>
+          <text x="945" y="218" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.8" font-weight="700" fill="#81C995">AI CODING AGENT</text>
+          <text x="945" y="238" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.5" fill="#E8EAED">Deterministic &amp; Clean</text>
+          <text x="945" y="254" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.3" fill="#FDD663">index.html + style.css</text>
+          <text x="945" y="269" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.3" fill="#8AB4F8">+ script.js + assets/</text>
+          <rect x="874" y="280" width="142" height="20" rx="10" fill="#137333"/>
+          <text x="945" y="293.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.2" font-weight="700" fill="#FFFFFF">&#10003; Production Ready!</text>
+        </svg>
+      </div>
+      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
+    </section>
+""")
+
+    # =========================================================================
+    # S16 · PHASE 1 DETAIL: 10 DIMENSI DESIGN SELECTION A-J (1.5m)
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="2.2 Phase 1 Detail — 10 Dimensi Design Selection (A–J)" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan 10 dimensi pilihan desain (A sampai J) yang ditanyakan AI Wizard di Phase 1 secara berurutan agar peserta paham keputusan apa saja yang akan mereka pilih nanti di Hands-On Step 1.">
@@ -810,7 +1099,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Menguji hasil Phase 4 dengan 10-Point QA Audit, mengecek layar HP 375px, memperbaiki bug tanpa coding, serta menjaga privasi &amp; NDA proyek kantor.",
             footer_label=footer,
             data_title="Part 3 — Phase 5 QA, Mobile &amp; Debugging",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 3 (8.5 menit): fase Quality Assurance (Phase 5) sebelum kita push ke GitHub dan deploy ke Vercel.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 3 (8.0 menit): fase Quality Assurance (Phase 5) sebelum kita push ke GitHub dan deploy ke Vercel.",
         )
     )
 
@@ -856,7 +1145,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S22 · SIM #5 ZERO-CODING DEBUGGING LAB (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-dbg-slide" data-title="3.2 Simulator #5 — Zero-Coding Debugging Lab (4 Cases)" data-notes="Alokasi waktu: 2.0 menit. Simulator #5: klik 4 masalah paling sering ditemui di Phase 5 QA (HP nabrak, foto gepeng/404, kontras pudar, tambah Dark Mode + Salin Email) lengkap dengan fix prompt siap salin.">
+    <section class="slide" id="sim-dbg-slide" data-title="3.2 Simulator #5 — Zero-Coding Debugging Lab (4 Cases)" data-notes="Alokasi waktu: 1.5 menit. Simulator #5: klik 4 masalah paling sering ditemui di Phase 5 QA (HP nabrak, foto gepeng/404, kontras pudar, tambah Dark Mode + Salin Email) lengkap dengan fix prompt siap salin.">
       <div class="kicker">PART 3 &middot; 3.2 &middot; INTERACTIVE SIMULATOR #5</div>
       <h2>Zero-Coding Debugging Lab: <span class="hl-green">4 Most Common Cases</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -1103,7 +1392,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Menyimpan proyek aman ke GitHub (Phase 6), men-deploy static website gratis ke Vercel dengan setting tepat (Phase 7), &amp; simulasi lengkap 7-Phase End-to-End!",
             footer_label=footer,
             data_title="Part 4 — Phase 6 GitHub &amp; Phase 7 Vercel",
-            notes="Alokasi waktu: 0.5 menit. Masuk Part 4 (7.5 menit): dua fase terakhir yang mengubah folder lokal menjadi URL publik HTTPS.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Part 4 (7.0 menit): dua fase terakhir yang mengubah folder lokal menjadi URL publik HTTPS.",
         )
     )
 
@@ -1149,7 +1438,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S29 · SIM #7 FREE DEPLOY SIMULATOR (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-dep-slide" data-title="4.2 Simulator #7 — Free Deploy Simulator (GitHub &rarr; Vercel)" data-notes="Alokasi waktu: 2.0 menit. Simulator #7: putar alur 4 langkah deploy dari cek index.html -> case-sensitive assets/ -> Phase 6 GitHub Push -> Phase 7 Vercel Live HTTPS.">
+    <section class="slide" id="sim-dep-slide" data-title="4.2 Simulator #7 — Free Deploy Simulator (GitHub &rarr; Vercel)" data-notes="Alokasi waktu: 1.5 menit. Simulator #7: putar alur 4 langkah deploy dari cek index.html -> case-sensitive assets/ -> Phase 6 GitHub Push -> Phase 7 Vercel Live HTTPS.">
       <div class="kicker">PART 4 &middot; 4.2 &middot; INTERACTIVE SIMULATOR #7</div>
       <h2>Free Deploy Simulator: <span class="hl-green">Local &rarr; GitHub &rarr; Vercel HTTPS</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">

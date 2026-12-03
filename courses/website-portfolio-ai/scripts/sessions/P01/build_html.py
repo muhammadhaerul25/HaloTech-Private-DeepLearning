@@ -1,14 +1,14 @@
-"""Generate 50-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
+"""Generate 52-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
 
-Structure (1 session · exact 120.0 minutes = 45.0m Theory & Eval + 75.0m 7-Phase Live Hands-On & Closing · 50 slides):
-- Intro (S01–S04 · 4.5m): Cover (muhammadhaerul.tech), Agenda+Goals, 7-Phase End-to-End Map, Q&A #1 (4 opts)
-- Part 1 (S05–S11 · 9.0m): 3 Core Layers, Sim #1 Live Toggle, 6-Second Rule, Sim #2 6 Sections, P-A-R + NDA, Q&A #2 (4 opts)
-- Part 2 (S12–S19 · 10.5m): 7-Phase Design Wizard, Phase 1 (10 Dim A–J), Sim #3 Prompt Lab, Sim #4 Spec Builder, Phase 2–3 Form+APPROVE, Phase 4 Pure Static, Q&A #3 (4 opts)
-- Part 3 (S20–S26 · 8.5m): Golden Rule 1 Focus, Sim #5 Debug Lab, Sim #6 Mobile 375px, Phase 5 QA Audit, Privacy/NDA, Q&A #4 (4 opts)
-- Part 4 (S27–S31 · 7.5m): GitHub & Vercel Static Settings, Sim #7 Deploy, 10-Point Launch Checklist, Ultimate Sim 7-Phase Studio
-- Eval (S32–S40 · 5.0m): Cover Eval, Quick Quiz 1–5 (4 options each), 16-Term Glossary, 12 Free Tools (0.0m)
-- Hands-On (S41–S48 · 72.0m): Cover (1m) + 7 Steps matching exact Phase 1–Phase 7 (10+10+8+14+12+9+8m)
-- Closing (S49–S50 · 3.0m): 3 Key Takeaways (2m) + Closing (1m)
+Structure (1 session · exact 120.0 minutes = 45.0m Theory & Eval + 75.0m 7-Phase Live Hands-On & Closing · 52 slides):
+- Intro (S01–S04 · 4.0m): Cover (muhammadhaerul.tech), Agenda+Goals, 7-Phase End-to-End Map, Q&A #1 (4 opts)
+- Part 1 (S05–S12 · 9.5m): 3 Core Layers, ★ Web Portfolio System Architecture, Sim #1, 6-Second Rule, Sim #2, P-A-R + NDA, Q&A #2 (4 opts)
+- Part 2 (S13–S21 · 11.5m): One-Shot vs Wizard, ★ Design Thinking × Prompt Architecture, Phase 1 (10 Dim A–J), Sim #3, Sim #4, Phase 2–3 Form+APPROVE, Phase 4 Static, Q&A #3 (4 opts)
+- Part 3 (S22–S28 · 8.0m): Golden Rule 1 Focus, Sim #5 Debug Lab, Sim #6 Mobile 375px, Phase 5 QA Audit, Privacy/NDA, Q&A #4 (4 opts)
+- Part 4 (S29–S33 · 7.0m): GitHub & Vercel Static Settings, Sim #7 Deploy, 10-Point Launch Checklist, Ultimate Sim 7-Phase Studio
+- Eval (S34–S42 · 5.0m): Cover Eval, Quick Quiz 1–5 (4 options each), 16-Term Glossary, 12 Free Tools (0.0m)
+- Hands-On (S43–S50 · 72.0m): Cover (1m) + 7 Steps matching exact Phase 1–Phase 7 (10+10+8+14+12+9+8m)
+- Closing (S51–S52 · 3.0m): 3 Key Takeaways (2m) + Closing (1m)
 """
 
 from __future__ import annotations
