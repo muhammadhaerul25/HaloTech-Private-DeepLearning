@@ -1,4 +1,4 @@
-"""Interactive JavaScript for 6 high-impact simulators + slide micro-interactions + PDF/PPTX expanders."""
+"""Interactive JavaScript for 5 focused simulators + slide micro-interactions + PDF/PPTX expanders."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ function _syncCards(ids, activeId, colorCls) {
     const el = document.getElementById(id);
     if (!el) return;
     el.classList.remove('sync-on', 'sync-dim', 'sync-blue', 'sync-yellow', 'sync-green', 'sync-red');
-    if (!activeId) return; // Resting state: all left cards 100% bright
+    if (!activeId) return;
     if (id === activeId) el.classList.add('sync-on', colorCls || 'sync-blue');
     else el.classList.add('sync-dim');
   });
@@ -100,7 +100,7 @@ function renderWebMode(highlight) {
     pill.className = 'pill blue';
     pill.textContent = 'Active: HTML Only';
     note.className = 'callout';
-    note.innerHTML = '<strong>HTML Only:</strong> Semua text, list, dan button sudah ada di halaman, tapi tampilannya masih raw hitam-putih tanpa styling.';
+    note.innerHTML = '<strong>HTML Only:</strong> Semua teks, daftar, dan tombol sudah ada, tapi tampilannya masih hitam-putih polos tanpa styling.';
     _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-html' : null, 'sync-blue');
   } else if (webMode === 'css') {
     pv.style.background = '#F8FAFF';
@@ -128,7 +128,7 @@ function renderWebMode(highlight) {
     pill.className = 'pill red';
     pill.textContent = 'Active: HTML + CSS';
     note.className = 'callout red';
-    note.innerHTML = '<strong>HTML + CSS:</strong> Langsung berubah jadi modern card dengan font rapi, spacing lega, dan warna clean — tapi button-nya belum bisa diklik!';
+    note.innerHTML = '<strong>HTML + CSS:</strong> Langsung jadi kartu modern dengan font rapi, spasi lega, dan warna clean — tapi tombolnya belum bisa diklik!';
     _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-css' : null, 'sync-red');
   } else {
     const bgOuter = webDark ? '#202124' : '#F8FAFF';
@@ -169,7 +169,7 @@ function renderWebMode(highlight) {
     pill.className = 'pill green';
     pill.textContent = 'Active: HTML + CSS + JS';
     note.className = 'callout green';
-    note.innerHTML = '<strong>HTML + CSS + JS Complete:</strong> Coba klik <strong>Try Dark Mode</strong> atau <strong>Salin Email</strong> di atas — Vanilla JS bikin halaman langsung interactive!';
+    note.innerHTML = '<strong>HTML + CSS + JS Lengkap:</strong> Coba klik <strong>Try Dark Mode</strong> atau <strong>Salin Email</strong> di atas — JavaScript bikin halaman langsung interaktif!';
     _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-js' : null, 'sync-green');
   }
 }
@@ -179,52 +179,52 @@ function renderWebMode(highlight) {
 // ============================================================================
 const SEC_DATA = [
   {
-    title: '1. Hero Section (Above the Fold)',
-    pill: 'Section 1 / 6 · First 6 Seconds',
-    why: '<strong>Why it matters:</strong> Yang pertama dilihat HR/client dalam 6 detik awal. Jika kurang jelas, mereka langsung close tab.',
-    doTxt: '<strong>Must have:</strong> Nama lengkap, peran spesifik, tagline nilai jual, foto/initial avatar, &amp; primary CTA (<em>View Projects</em>).',
-    avoid: '<strong>Avoid:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my website"</em>.',
-    ex: '<strong>Benchmark (<code>muhammadhaerul.tech</code>):</strong> <em>"AI Full-Stack Specialist — I build, research and teach AI solutions"</em> + <code>View my work</code> + real metrics!',
+    title: '1. Hero Section (Layar Pembuka)',
+    pill: 'Section 1 / 6 · 6 Detik Pertama',
+    why: '<strong>Kenapa penting:</strong> Bagian pertama yang dilihat HR dalam 6 detik awal. Jika kurang jelas, mereka langsung tutup tab.',
+    doTxt: '<strong>Wajib ada:</strong> Nama lengkap, peran/target karier, tagline singkat, foto/initial avatar, &amp; tombol <em>View Projects</em>.',
+    avoid: '<strong>Hindari:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my website"</em>.',
+    ex: '<strong>Contoh (<code>muhammadhaerul.tech</code>):</strong> <em>"AI Full-Stack Specialist — I build, research and teach AI solutions"</em> + <code>View my work</code>!',
   },
   {
     title: '2. About / Profile Summary',
-    pill: 'Section 2 / 6 · Concise',
-    why: '<strong>Why it matters:</strong> Memberi konteks latar belakang pendidikan, spesialisasi, dan positioning profesionalmu.',
-    doTxt: '<strong>Must have:</strong> 3–4 kalimat padat: keahlian inti, domain pengalaman, dan peluang karier/kolaborasi yang dituju.',
-    avoid: '<strong>Avoid:</strong> Biografi dari SD sampai sekarang atau menempel CV mentah penuh bullet panjang.',
-    ex: '<strong>Example:</strong> <em>"Data Analytics &amp; Workflow Automation Specialist — mengolah SQL, Python &amp; REST API jadi KPI dashboard &amp; automasi bisnis."</em>',
+    pill: 'Section 2 / 6 · Singkat & Padat',
+    why: '<strong>Kenapa penting:</strong> Memberi gambaran singkat latar belakang pendidikan, spesialisasi, dan tujuan kariermu.',
+    doTxt: '<strong>Wajib ada:</strong> 3–4 kalimat padat: keahlian inti, pengalaman utama, dan peluang yang sedang dicari.',
+    avoid: '<strong>Hindari:</strong> Cerita panjang dari SD sampai sekarang atau menempel seluruh teks CV mentah.',
+    ex: '<strong>Contoh:</strong> <em>"Data Analyst &amp; Automation Specialist — mengolah SQL, Python &amp; API menjadi dashboard KPI bisnis."</em>',
   },
   {
     title: '3. Core Skills & Tools',
-    pill: 'Section 3 / 6 · Categorized',
-    why: '<strong>Why it matters:</strong> Recruiter scanning cepat kata kunci tools &amp; tech stack yang cocok dengan job description.',
-    doTxt: '<strong>Must have:</strong> Dikelompokkan per kategori (Data Analytics, SQL, Programming, Automation, BI Tools) dalam bentuk clean badge/cards.',
-    avoid: '<strong>Avoid:</strong> Fake progress bar seperti <em>"SQL 95%"</em> atau <em>"Python 82%"</em> — angka subjektif tanpa tolok ukur!',
-    ex: '<strong>Benchmark (<code>muhammadhaerul.tech</code>):</strong> Seksi <code>04 — CORE SKILLS</code> pakai kartu kategori bertopi warna + tab filter tanpa persen palsu!',
+    pill: 'Section 3 / 6 · Per Kategori',
+    why: '<strong>Kenapa penting:</strong> HR melakukan scan cepat kata kunci tools yang cocok dengan lowongan.',
+    doTxt: '<strong>Wajib ada:</strong> Dikelompokkan rapi per kategori (Data, Tools, Bahasa) dalam bentuk kartu/badge bersih.',
+    avoid: '<strong>Hindari:</strong> Bar persentase subjektif seperti <em>"SQL 95%"</em> atau <em>"Python 82%"</em> tanpa tolok ukur!',
+    ex: '<strong>Contoh (<code>muhammadhaerul.tech</code>):</strong> Kartu kategori bertopi warna + tab filter tanpa persen palsu!',
   },
   {
-    title: '4. Featured Projects (★ Core Proof)',
-    pill: 'Section 4 / 6 · Highest Impact',
-    why: '<strong>Why it matters:</strong> Bukti paling kuat bahwa kamu benar-benar bisa mengeksekusi solusi, bukan cuma teori.',
-    doTxt: '<strong>Must have:</strong> Minimal 2–3 proyek terbaik: Masalah &rarr; Solusi &rarr; Tools &rarr; Hasil nyata &rarr; Link demo/repo (atau dummy demo jika NDA).',
-    avoid: '<strong>Avoid:</strong> Mengarang angka dampak palsu atau membocorkan data rahasia klien/perusahaan.',
-    ex: '<strong>Example:</strong> <em>"Automated OCR Pipeline (n8n, JS, PostgreSQL, LLM) — mengurangi input manual &amp; menstandarkan format dokumen otomatis."</em>',
+    title: '4. Featured Projects (★ Bukti Utama)',
+    pill: 'Section 4 / 6 · Paling Berdampak',
+    why: '<strong>Kenapa penting:</strong> Bukti paling kuat bahwa kamu benar-benar bisa mengeksekusi solusi, bukan cuma teori.',
+    doTxt: '<strong>Wajib ada:</strong> Min. 2–3 proyek terbaik: Masalah &rarr; Solusi &rarr; Tools &rarr; Hasil nyata &rarr; Link demo/repo.',
+    avoid: '<strong>Hindari:</strong> Mengarang angka palsu atau membocorkan data rahasia klien/perusahaan.',
+    ex: '<strong>Contoh:</strong> <em>"Automated OCR Pipeline (n8n, JS, PostgreSQL, LLM) — menstandarkan input dokumen otomatis."</em>',
   },
   {
     title: '5. Experience, Education & Certifications',
-    pill: 'Section 5 / 6 · Credibility',
-    why: '<strong>Why it matters:</strong> Menunjukkan rekam jejak nyata baik dari kantor, magang, organisasi kampus, maupun sertifikasi.',
-    doTxt: '<strong>Must have:</strong> Peran, organisasi/perusahaan, periode, tanggung jawab utama, dan pencapaian terverifikasi.',
-    avoid: '<strong>Avoid:</strong> Memajang 20 gambar sertifikat webinar sekaligus yang bikin halaman lambat &amp; berantakan.',
-    ex: '<strong>Example:</strong> <em>"Senior Data Analyst (BI &amp; Automation) · S1 Geofisika Universitas Indonesia · Verified Certifications."</em>',
+    pill: 'Section 5 / 6 · Kredibilitas',
+    why: '<strong>Kenapa penting:</strong> Menunjukkan rekam jejak nyata dari kantor, magang, organisasi kampus, maupun sertifikasi.',
+    doTxt: '<strong>Wajib ada:</strong> Peran, organisasi/perusahaan, periode, tanggung jawab utama, dan pencapaian terverifikasi.',
+    avoid: '<strong>Hindari:</strong> Memajang 20 gambar sertifikat webinar sekaligus yang bikin halaman lambat.',
+    ex: '<strong>Contoh:</strong> <em>"Senior Data Analyst (BI &amp; Automation) · S1 Geofisika UI · Verified Certifications."</em>',
   },
   {
     title: '6. Contact & Closing CTA',
-    pill: 'Section 6 / 6 · Conversion',
-    why: '<strong>Why it matters:</strong> Memudahkan recruiter/client menghubungimu dalam 1 klik begitu mereka terkesan dengan karyamu.',
-    doTxt: '<strong>Must have:</strong> Ajakan ramah (<em>Let\'s talk</em>), tombol <strong>Salin Email</strong>, LinkedIn, GitHub, Medium, &amp; footer ringkas.',
-    avoid: '<strong>Avoid:</strong> Alamat rumah lengkap, NIK/KTM, password, atau nomor pribadi yang rawan spam.',
-    ex: '<strong>Example:</strong> <em>"Open for collaboration &amp; opportunities — klik Salin Email atau connect via LinkedIn &amp; GitHub!"</em>',
+    pill: 'Section 6 / 6 · Konversi',
+    why: '<strong>Kenapa penting:</strong> Memudahkan HR/klien menghubungimu dalam 1 klik begitu mereka tertarik.',
+    doTxt: '<strong>Wajib ada:</strong> Ajakan ramah (<em>Let\'s talk</em>), tombol <strong>Salin Email</strong>, LinkedIn, GitHub, &amp; footer ringkas.',
+    avoid: '<strong>Hindari:</strong> Alamat rumah lengkap, NIK/KTM, password, atau nomor pribadi yang rawan spam.',
+    ex: '<strong>Contoh:</strong> <em>"Open for collaboration &amp; opportunities — klik Salin Email atau connect via LinkedIn!"</em>',
   },
 ];
 let secIdx = 0;
@@ -259,7 +259,7 @@ function toggleSecPlay() {
 }
 
 // ============================================================================
-// SIM #3 (S15): PROMPT LAB — WEAK VS 7-PHASE WIZARD
+// SIM #3 (S12): PROMPT LAB — WEAK VS 7-PHASE WIZARD
 // ============================================================================
 function setPromptLab(mode, highlight = true) {
   const pv = document.getElementById('pl-preview');
@@ -279,14 +279,14 @@ function setPromptLab(mode, highlight = true) {
     pv.innerHTML = `
       <div style="background:#3B0764; color:#F5D0FE; border-radius:9px; padding:10px 13px; text-align:center;">
         <div style="font-size:14px; font-weight:700;">WELCOME TO JOHN DOE PORTFOLIO!!</div>
-        <div style="font-size:10.5px; opacity:0.85;">Lorem ipsum dolor sit amet &middot; 999+ Happy Clients (Fake!)</div>
+        <div style="font-size:10.5px; opacity:0.85;">Lorem ipsum dolor sit amet &middot; 999+ Happy Clients (Palsu!)</div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <div style="background:#FFF; border:1px dashed #EA4335; border-radius:8px; padding:8px; font-size:10.5px; color:#5F6368;">
-          <strong style="color:#C5221F;">No Approval Gate</strong><br/>AI langsung generate React/Tailwind + teks palsu tanpa tanya desain!
+          <strong style="color:#C5221F;">Tanpa Persetujuan</strong><br/>AI langsung menebak warna &amp; menulis teks palsu!
         </div>
         <div style="background:#FFF; border:1px dashed #EA4335; border-radius:8px; padding:8px; font-size:10.5px; color:#5F6368;">
-          <strong style="color:#C5221F;">Hard to Deploy</strong><br/>Pemula bingung error npm build &amp; layout HP pecah!
+          <strong style="color:#C5221F;">Sulit Online</strong><br/>Sering install React/npm sehingga pemula bingung deploy!
         </div>
       </div>
       <div style="font-size:11.3px; color:#C5221F; font-weight:600;">&#10005; Banyak buang waktu rombak ulang karena skip Phase 1–3!</div>`;
@@ -302,13 +302,13 @@ function setPromptLab(mode, highlight = true) {
     pv.style.background = '#FFFFFF';
     pv.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E8EAED; padding-bottom:6px;">
-        <strong style="font-family:var(--font-title); font-size:12px; color:#1A73E8;">Design Spec APPROVED &#10003;</strong>
+        <strong style="font-family:var(--font-title); font-size:12px; color:#1A73E8;">Desain Disetujui (APPROVE) &#10003;</strong>
         <span style="font-size:10px; color:#5F6368;">Profile &middot; Skills &middot; Projects &middot; Contact</span>
       </div>
       <div style="background:#E8F0FE; border-radius:9px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
         <div>
           <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124;">Data Analyst &amp; Automation Specialist</div>
-          <div style="font-size:10.5px; color:#3C4043;">SQL, Python, BI Dashboard &amp; Workflow Automation (100% Real Data!)</div>
+          <div style="font-size:10.5px; color:#3C4043;">SQL, Python, BI Dashboard &amp; Workflow Automation (100% Data Asli!)</div>
         </div>
         <span style="background:#202124; color:#FFF; font-size:9.5px; font-weight:700; padding:5px 9px; border-radius:999px; white-space:nowrap;">View Projects</span>
       </div>
@@ -317,7 +317,7 @@ function setPromptLab(mode, highlight = true) {
         <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:7px; font-size:9.8px;"><strong>OCR Pipeline</strong><br/>n8n + LLM + API</div>
         <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:7px; font-size:9.8px;"><strong>Ads Analytics</strong><br/>Multi-Platform API</div>
       </div>
-      <div style="font-size:11.3px; color:#137333; font-weight:600;">&#10003; Pure HTML5/CSS3/JS, CSS Tokens konsisten, 0 Lorem Ipsum, &amp; siap deploy Vercel!</div>`;
+      <div style="font-size:11.3px; color:#137333; font-weight:600;">&#10003; Pure HTML/CSS/JS, 0 Lorem Ipsum, &amp; langsung siap deploy Vercel!</div>`;
     ['98%', '95%', '96%', '95%'].forEach((v, i) => {
       const k = document.getElementById('pl-k' + (i + 1));
       if (k) { k.textContent = v; k.style.color = '#137333'; }
@@ -327,114 +327,40 @@ function setPromptLab(mode, highlight = true) {
 }
 
 // ============================================================================
-// SIM #4 (S16): INTERACTIVE DESIGN SPEC & CSS TOKEN BUILDER
-// ============================================================================
-const PB_STATE = { role: 'data', style: 'haerul', feat: 'copy' };
-const PB_ROLES = {
-  data: { style: 'Clean Minimal (Data-Inspired)', font: 'Sora / Inter + JetBrains Mono (Technical)', vibe: 'Analitis, rapi, cocok untuk Data Analyst / BI / Automation' },
-  student: { style: 'Soft & Friendly', font: 'Poppins + Inter (Playful Rounded)', vibe: 'Ramah, modern, cocok untuk Mahasiswa / Fresh Graduate' },
-  design: { style: 'Modern Editorial', font: 'Playfair Display + Inter (Editorial)', vibe: 'Ekspresif seperti majalah, cocok untuk UI/UX & Creative' },
-  tech: { style: 'Dark Cinematic', font: 'Manrope + Roboto Mono (Geometric Tech)', vibe: 'Kontras tinggi futuristik, cocok untuk AI / Software Engineer' },
-};
-const PB_PALETTES = {
-  haerul: {
-    name: 'Clean Pro ★ (Benchmark muhammadhaerul.tech)',
-    bg: '#F8F9FA', surf: '#FFFFFF', pri: '#1A73E8', acc: '#34A853', txt: '#202124', mut: '#5F6368', bd: '#DADCE0',
-  },
-  ocean: {
-    name: 'Ocean Blue (Phase 1B)',
-    bg: '#F0F9FF', surf: '#FFFFFF', pri: '#123B5D', acc: '#38BDF8', txt: '#0F172A', mut: '#475569', bd: '#BAE6FD',
-  },
-  forest: {
-    name: 'Forest Green (Phase 1B)',
-    bg: '#F5F3EA', surf: '#FFFFFF', pri: '#173D32', acc: '#8BAA91', txt: '#1C2B26', mut: '#4B5E57', bd: '#D6DEC9',
-  },
-};
-const PB_FEATS = {
-  copy: { layout: 'Split Hero + Grid Cards (Radius 16px, Soft Shadow)', js: 'Light/Dark Mode Toggle + Copy Email Button + Smooth Scroll' },
-  bento: { layout: 'Bento Grid Modular + Sticky Navbar (Radius 12px, Border)', js: 'Interactive Project & Skills Category Filter + Mobile Drawer' },
-};
-
-function renderBuilderPrompt() {
-  const pre = document.getElementById('pb-output');
-  if (!pre) return;
-  const r = PB_ROLES[PB_STATE.role];
-  const p = PB_PALETTES[PB_STATE.style];
-  const f = PB_FEATS[PB_STATE.feat];
-  pre.textContent =
-`=== PHASE 3 — DESIGN SPECIFICATION (READY TO APPROVE) ===
-Website Style    : ${r.style}
-Color Palette    : ${p.name}
-Typography       : ${r.font} (fallback: system-ui, sans-serif)
-Layout & Cards   : ${f.layout}
-Personality Fit  : ${r.vibe}
-Animation        : Subtle hover + prefers-reduced-motion (0 external lib)
-Interactive JS   : ${f.js}
-
-/* EXPLICIT CSS COLOR TOKENS (style.css :root) */
---color-background : ${p.bg};
---color-surface    : ${p.surf};
---color-primary    : ${p.pri};
---color-accent     : ${p.acc};
---color-text       : ${p.txt};
---color-muted      : ${p.mut};
---color-border     : ${p.bd};
-
-/* PHASE 4 CONSTRAINTS */
-- Pure Static HTML5 / CSS3 / Vanilla JS (NO React, Next.js, Tailwind, npm, DB)
-- Data Source: Formulir Data Portofolio Phase 2 (0 Lorem Ipsum, 0 fake stats)
---> Ketik APPROVE untuk mulai membangun portfolio/index.html!`;
-}
-
-function setBuilderOpt(group, val, btn) {
-  PB_STATE[group] = val;
-  document.querySelectorAll(`.pb-opt[data-group="${group}"]`).forEach((el) => {
-    el.classList.toggle('active', el === btn || el.dataset.val === val);
-  });
-  renderBuilderPrompt();
-}
-
-function copyBuilderPrompt(btn) {
-  const pre = document.getElementById('pb-output');
-  if (!pre) return;
-  _copyString(pre.textContent || '', btn);
-}
-
-// ============================================================================
-// SIM #5 (S22): ZERO-CODING DEBUGGING LAB
+// SIM #4 (S16): ZERO-CODING DEBUGGING LAB
 // ============================================================================
 const DBG_CASES = [
   {
-    title: 'Case 1: Cards & Navbar Overflow on Mobile (375px)',
+    title: 'Case 1: Tampilan HP Kepotong / Geser Samping (375px)',
     col: 'sync-red',
-    before: 'Grid 3 kolom dipaksa muat di layar sempit HP &rarr; teks terpotong &amp; layar harus digeser ke samping (horizontal scroll).',
-    after: 'Pada lebar &le; 768px semua grid otomatis jadi 1 kolom lega dengan <code>overflow-x: hidden</code>.',
-    prompt: 'Di layar HP 375px, kartu proyek & navbar masih bergeser ke samping.\nPerbaiki style.css agar pada @media (max-width: 768px) semua grid\nmenjadi 1 kolom, padding 16px, dan 0 horizontal overflow.\nJangan ubah CSS tokens & teks Hero yang sudah disetujui.',
-    tip: '<strong>Pro Tip:</strong> Ambil screenshot mode <code>F12 &rarr; 375px</code> lalu tempel langsung bersama prompt di atas!',
+    before: 'Grid 3 kolom dipaksa muat di layar sempit HP &rarr; teks terpotong &amp; layar harus digeser ke samping.',
+    after: 'Pada layar HP semua kartu otomatis menumpuk rapi 1 kolom tanpa geser samping.',
+    prompt: 'Di layar HP 375px, kartu proyek & navbar masih bergeser ke samping.\nPerbaiki style.css agar pada layar HP semua grid menjadi 1 kolom,\npadding 16px, dan 0 geser samping.\nJangan ubah warna & teks Hero yang sudah disetujui.',
+    tip: '<strong>Tips:</strong> Ambil screenshot mode <code>F12 &rarr; 375px</code> lalu tempel langsung bersama prompt di atas!',
   },
   {
-    title: 'Case 2: Broken / Stretched Profile Photo',
+    title: 'Case 2: Foto Profil Tidak Muncul / Gepeng',
     col: 'sync-yellow',
-    before: 'HTML masih memakai path <code>C:\\Users\\...</code> atau gambar ditarik paksa tanpa rasio sehingga wajah terlihat gepeng.',
-    after: 'Memakai path relatif <code>assets/foto.jpg</code> dengan <code>object-fit: cover</code> &amp; fallback initial avatar jika gagal load.',
-    prompt: 'Foto profil terlihat gepeng / tidak muncul saat dibuka.\nGanti src menjadi path relatif "assets/foto.jpg" (huruf kecil semua),\nset ukuran 220x220px bulat dengan object-fit: cover & object-position: top,\ndan tambahkan fallback initial avatar jika gambar gagal dimuat.',
-    tip: '<strong>Folder Check:</strong> Pastikan file di <code>portfolio/assets/</code> tepat bernama <code>foto.jpg</code> (bukan <code>Foto.JPG</code>).',
+    before: 'HTML memakai path lokal <code>C:\\Users\\...</code> atau gambar ditarik paksa sehingga wajah terlihat gepeng.',
+    after: 'Memakai path relatif <code>assets/foto.jpg</code> dengan <code>object-fit: cover</code> &amp; fallback initial avatar.',
+    prompt: 'Foto profil terlihat gepeng / tidak muncul saat dibuka.\nGanti src menjadi path relatif "assets/foto.jpg" (huruf kecil semua),\nset bulat dengan object-fit: cover & object-position: top,\ndan tambahkan fallback initial avatar jika foto gagal dimuat.',
+    tip: '<strong>Cek Folder:</strong> Pastikan file di <code>portfolio/assets/</code> tepat bernama <code>foto.jpg</code> (bukan <code>Foto.JPG</code>).',
   },
   {
-    title: 'Case 3: Low Contrast / Faded Text',
+    title: 'Case 3: Teks Terlalu Pudar / Kurang Kontras',
     col: 'sync-blue',
-    before: 'Teks abu-abu muda (<code>#AAAAAA</code>) di atas latar terang menyakiti mata pembaca di layar HP.',
-    after: 'Token <code>--color-text</code> (#202124) &amp; <code>--color-muted</code> (#4B5563) lolos standar kontras WCAG AA.',
-    prompt: 'Beberapa teks deskripsi dan tombol terasa terlalu pudar.\nPerbaiki token --color-text dan --color-muted di style.css agar lolos\nkontras WCAG AA (minimal 4.5:1) di mode terang maupun gelap.\nJangan ubah struktur HTML dan urutan section.',
-    tip: '<strong>Audit Tool:</strong> Cek rasio warna cepat di <strong>WebAIM Contrast Checker</strong> (Slide 32)!',
+    before: 'Teks abu-abu muda (<code>#AAAAAA</code>) di atas latar terang menyulitkan mata pembaca di layar HP.',
+    after: 'Warna teks utama gelap tajam (#202124) &amp; teks sekunder nyaman dibaca di terang maupun gelap.',
+    prompt: 'Beberapa teks deskripsi dan tombol terasa terlalu pudar.\nPerbaiki warna teks di style.css agar kontrasnya tajam dan nyaman dibaca\ndi mode terang maupun gelap.\nJangan ubah struktur HTML dan urutan seksi.',
+    tip: '<strong>Tips Cepat:</strong> Pastikan semua teks langsung terbaca jelas tanpa harus menyipitkan mata di layar HP!',
   },
   {
-    title: 'Case 4: Add Dark Mode & Copy Email (Vanilla JS)',
+    title: 'Case 4: Tambah Dark Mode & Tombol Salin Email',
     col: 'sync-green',
-    before: 'Website masih 100% statis — tombol kontak hanya memanggil mailto bawaan tanpa konfirmasi salin alamat email.',
-    after: 'Tersedia tombol <strong>Dark/Light Mode</strong> (tersimpan di localStorage) &amp; tombol <strong>Salin Email</strong> ber-notifikasi!',
-    prompt: 'Tambahkan 2 fitur Vanilla JS di script.js tanpa mengubah layout:\n1) Toggle Dark/Light Mode di Navbar memakai CSS variables + localStorage.\n2) Tombol "Salin Email" di seksi Kontak yang menyalin email ke clipboard\n   lalu menampilkan label "Email Disalin!" selama 2 detik.',
-    tip: '<strong>Golden Rule:</strong> Tambahkan fitur ekstra setelah layout &amp; tampilan mobile 375px sudah 100% beres!',
+    before: 'Website masih 100% statis — belum ada tombol ganti tema maupun konfirmasi salin alamat email.',
+    after: 'Tersedia tombol <strong>Dark/Light Mode</strong> &amp; tombol <strong>Salin Email</strong> ber-notifikasi 2 detik!',
+    prompt: 'Tambahkan 2 fitur JavaScript di script.js tanpa mengubah layout:\n1) Tombol Dark/Light Mode di Navbar.\n2) Tombol "Salin Email" di seksi Kontak yang menyalin email ke clipboard\n   lalu menampilkan label "Email Disalin!" selama 2 detik.',
+    tip: '<strong>Aturan Emas:</strong> Tambahkan fitur ekstra setelah layout &amp; tampilan HP 375px sudah 100% beres!',
   },
 ];
 
@@ -451,7 +377,7 @@ function setDbgCase(idx, highlight = true) {
 }
 
 // ============================================================================
-// SIM #6 (S23): RESPONSIVE DESIGN SIMULATOR
+// SIM #5 (S17): RESPONSIVE DESIGN SIMULATOR
 // ============================================================================
 function setRespMode(mode) {
   const frame = document.getElementById('rp-frame');
@@ -494,16 +420,16 @@ function setRespMode(mode) {
 }
 
 // ============================================================================
-// MICRO-INTERACTIONS FOR UPGRADED CONTENT SLIDES (S03, S15, S16, S26)
+// MICRO-INTERACTIONS (S04 7-Phase Map, S14 APPROVE Gate, S20 6-Point Checklist)
 // ============================================================================
 const INTRO_PHASE_TIPS = [
-  '<strong>Phase 1 — Design Selection:</strong> AI menuntunmu memilih 10 dimensi desain (A–J) bertahap sebelum menulis kode.',
-  '<strong>Phase 2 — Data Collection:</strong> Isi Formulir Data Portofolio (A–C) dengan biodata &amp; proyek asli — 0 Lorem Ipsum!',
-  '<strong>Phase 3 — APPROVE Gate:</strong> Review Design Spec + 7 CSS Color Tokens. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!',
-  '<strong>Phase 4 — Static Dev:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa React/npm/database.',
-  '<strong>Phase 5 — QA &amp; Mobile:</strong> Uji layar HP <code>375px</code> + Console 0 error + WCAG contrast &amp; perbaiki 1 fokus per prompt.',
-  '<strong>Phase 6 — GitHub Push:</strong> Cek <code>.gitignore</code> (0 secrets), buat commit deskriptif, &amp; push aman ke repositori GitHub.',
-  '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset: <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24/7 + Final Report!',
+  '<strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.',
+  '<strong>Phase 2 — Isi Data Asli:</strong> Isi Formulir Data Portofolio dengan biodata &amp; proyek asli — 0 Lorem Ipsum!',
+  '<strong>Phase 3 — APPROVE Gate:</strong> Cek ringkasan rancangan AI. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!',
+  '<strong>Phase 4 — AI Build:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa framework rumit.',
+  '<strong>Phase 5 — Cek &amp; Rapikan:</strong> Uji layar HP <code>375px</code> + Console 0 error &amp; perbaiki 1 fokus per prompt.',
+  '<strong>Phase 6 — Simpan GitHub:</strong> Pastikan 0 data rahasia, lalu upload file proyek aman ke repositori GitHub.',
+  '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset: <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24/7!',
 ];
 
 function selectIntroPhase(idx) {
@@ -515,26 +441,18 @@ function selectIntroPhase(idx) {
   }
 }
 
-function selectDimCard(letter) {
-  const letters = ['A','B','C','D','E','F','G','H','I','J'];
-  letters.forEach((L) => {
-    const el = document.getElementById('dim-' + L);
-    if (el) el.classList.toggle('is-active', L === letter);
-  });
-}
-
 const GATE_SIM_STATES = {
   approve: {
     cls: 'callout green',
-    html: '<strong>&#10003; APPROVE Dipilih:</strong> Design Spec &amp; 7 CSS Tokens terkunci! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.',
+    html: '<strong>&#10003; APPROVE Dipilih:</strong> Rancangan disetujui! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.',
   },
   revise: {
     cls: 'callout yellow',
-    html: '<strong>&#9998; REVISE Dipilih:</strong> AI <em>tidak</em> menulis kode dulu &mdash; hanya memperbarui bagian yang kamu minta (mis. ganti <code>--color-primary</code> ke Forest Green), lalu menampilkan ulang Design Spec!',
+    html: '<strong>&#9998; REVISE Dipilih:</strong> AI <em>tidak</em> menulis kode dulu &mdash; hanya memperbarui 1 poin yang kamu minta (mis. ganti warna utama ke hijau hutan), lalu menampilkan ulang ringkasan!',
   },
   reset: {
     cls: 'callout red',
-    html: '<strong>&#8634; RESET Dipilih:</strong> Semua pilihan desain Phase 1 diulang bersih dari <em>A. Website Style</em>. <strong>0 file proyek diubah</strong> sampai kamu mengetik <code>APPROVE</code>!',
+    html: '<strong>&#8634; RESET Dipilih:</strong> Semua pilihan desain Phase 1 diulang bersih dari awal. <strong>0 file proyek diubah</strong> sampai kamu mengetik <code>APPROVE</code>!',
   },
 };
 
@@ -549,31 +467,30 @@ function setGateSim(mode) {
   });
 }
 
-const launchChecked = [true, true, true, true, true, true, true, true, true, true];
+const launchChecked = [true, true, true, true, true, true];
 function renderLaunchChk() {
   let count = 0;
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 6; i++) {
     const row = document.getElementById('lchk-r' + i);
     if (row) row.classList.toggle('checked', launchChecked[i]);
     if (launchChecked[i]) count++;
   }
-  const pct = count * 10;
+  const pct = Math.round((count / 6) * 100);
   const lbl = document.getElementById('lchk-score');
   const bar = document.getElementById('lchk-bar');
-  if (lbl) lbl.textContent = `Launch Readiness: ${pct}% (${count}/10)${count === 10 ? ' — READY FOR CV & LINKEDIN!' : ''}`;
+  if (lbl) lbl.textContent = `Siap Rilis: ${pct}% (${count}/6)${count === 6 ? ' — READY FOR CV & LINKEDIN!' : ''}`;
   if (bar) bar.style.width = `${pct}%`;
 }
 function toggleLaunchChk(i) { launchChecked[i] = !launchChecked[i]; renderLaunchChk(); }
-function setAllLaunchChk(val) { for (let i = 0; i < 10; i++) launchChecked[i] = val; renderLaunchChk(); }
+function setAllLaunchChk(val) { for (let i = 0; i < 6; i++) launchChecked[i] = val; renderLaunchChk(); }
 
 // ============================================================================
-// INIT ALL 6 SIMULATORS + SLIDE MICRO-INTERACTIONS
+// INIT ALL 5 SIMULATORS + MICRO-INTERACTIONS
 // ============================================================================
 window.addEventListener('DOMContentLoaded', () => {
   renderWebMode(false);
   setSecIdx(0);
   setPromptLab('strong', false);
-  renderBuilderPrompt();
   setDbgCase(0, false);
   setRespMode('desk');
   selectIntroPhase(0);

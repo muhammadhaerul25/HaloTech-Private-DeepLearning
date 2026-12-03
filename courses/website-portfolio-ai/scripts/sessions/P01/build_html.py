@@ -1,14 +1,12 @@
-"""Generate 43-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
+"""Generate 34-slide ultra-clear, low-complexity HTML5 deck (SSOT) for Building Website Portfolio with AI.
 
-Structure (1 session · exact 120.0 minutes = 45.0m Chronological Theory & Quiz + 75.0m 7-Phase Live Hands-On & Closing · 43 slides):
-- Intro (S01–S04 · 5.0m): Cover (muhammadhaerul.tech), Agenda+Goals, 7-Phase Map (2m), Warm-Up WHY (4 opts · 1m)
-- Part 1 (S05–S11 · 12.0m): 3 Core Layers, ★ Web Portfolio System Architecture (2.5m), Sim #1 (2m), 6-Second Rule, Sim #2 (2m), P-A-R + NDA (2m)
-- Part 2 (S12–S18 · 12.5m): ★ Design Thinking × Prompt Architecture (2.5m), Sim #3 Weak vs Wizard, Phase 1 (10 Dim A–J), Phase 2–3 Form+APPROVE (2.5m), Sim #4 Live Spec Builder (2.5m), Phase 4 Static Build
-- Part 3 (S19–S23 · 7.5m): Golden Rule 1 Focus, Sim #5 Debug Lab (2m), Sim #6 Mobile 375px + F12 Console (2m), Privacy/NDA
-- Part 4 (S24–S26 · 4.0m): Phase 6 GitHub → Phase 7 Vercel UI + Linux Lowercase Rule (2m), 10-Point Launch Checklist & Readiness Meter
-- Quiz & Ref (S27–S33 · 4.0m active + 0.0m ref): Quick Quiz 1–4 (4 options · 1.0m each), Self-Study 16-Term Glossary (0m), 12 Free Tools (0m)
-- Hands-On (S34–S41 · 72.0m): Cover (1m) + 7 Steps matching exact Phase 1–Phase 7 (10+10+8+14+12+9+8m)
-- Closing (S42–S43 · 3.0m): 3 Key Takeaways (2m) + Closing (1m)
+Structure (1 session · exact 120.0 minutes = 45.0m Clear Linear Theory & Quiz + 75.0m 7-Phase Live Hands-On & Closing · 34 slides):
+- Tahap 1 (S01–S04 · 5.5m): Cover (muhammadhaerul.tech), Agenda, Warm-Up WHY (4 opts), Peta Besar 7 Langkah
+- Tahap 2 (S05–S10 · 13.0m): 3 Komponen (HTML/CSS/JS), ★ Arsitektur Web (4 kotak simpel), Demo #1 Toggle, 6-Second Rule, Demo #2 6 Seksi, Rumus P-A-R + NDA
+- Tahap 3 (S11–S15 · 11.0m): ★ Arsitektur Design Thinking × 4 Blok Prompt, Demo #3 Prompt Asal vs Wizard, Phase 1 (3 Kelompok Simpel), Phase 2–3 Form+APPROVE, Phase 4 Static Build
+- Tahap 4 (S16–S20 · 11.0m): Phase 5 Revisi 1 Fokus + Demo #4 Debugging Lab, Demo #5 HP 375px (F12), Privasi/NDA/Aset, Phase 6 GitHub → Phase 7 Vercel + Anti-404, 6 Poin Wajib Cek
+- Quiz & Ref (S21–S24 · 4.5m active + 0.0m ref): 3 Quick Quiz (4 opsi · 1.5m each), 6 Tools Gratis Hari Ini (0.0m)
+- Hands-On & Closing (S25–S34 · 75.0m): Cover (1m) + 7 Steps (10+10+8+14+12+9+8m) + 3 Poin Utama (2m) + Closing (1m)
 """
 
 from __future__ import annotations
