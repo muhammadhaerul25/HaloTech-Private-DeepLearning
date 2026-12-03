@@ -35,14 +35,14 @@ def build_teori_slides(footer: str) -> list[str]:
           </h1>
           <div style="height:4px; width:190px; border-radius:999px; background:linear-gradient(90deg,#4285F4 0%,#EA4335 35%,#FBBC04 70%,#34A853 100%);"></div>
           <p style="font-size:14.2px; color:#3C4043; line-height:1.52; margin:0; max-width:540px;">
-            Panduan praktis bagi pemula &amp; non-IT membangun <strong>website portfolio profesional</strong> memakai <strong>AI Coding Agent</strong> (Antigravity / Cursor / Gemini / Claude) hingga <strong>publish gratis HTTPS</strong> di Vercel atau GitHub Pages!
+            Practical workshop untuk pemula &amp; non-IT membangun <strong>professional portfolio website</strong> pakai <strong>AI Coding Agent</strong> (Antigravity / Cursor / Gemini / Claude) sampai <strong>free deploy HTTPS live</strong> di Vercel atau GitHub Pages!
           </p>
           <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
             <div style="display:inline-flex; align-items:center; gap:9px; background:#F8F9FA; border:1.4px solid #DADCE0; border-radius:999px; padding:5px 14px 5px 6px;">
               <span style="width:26px; height:26px; border-radius:50%; background:#137333; color:#FFF; font-family:var(--font-title); font-size:11px; font-weight:700; display:grid; place-items:center;">MH</span>
               <span style="font-size:12px; font-weight:600; color:#202124;">Presented by <strong>Muhammad Haerul</strong></span>
             </div>
-            <span class="pill blue" style="font-size:10.5px;">8 Simulator Interaktif</span>
+            <span class="pill blue" style="font-size:10.5px;">8 Interactive Simulators</span>
             <span class="pill green" style="font-size:10.5px;">+ Prompt Playbook PDF</span>
           </div>
         </div>
@@ -78,19 +78,19 @@ def build_teori_slides(footer: str) -> list[str]:
             footer_label=footer,
             notes="Alokasi waktu: 1.5 menit. Paparkan peta 120 menit (1 pertemuan tunggal): 45 menit pertama materi visual + simulator + kuis cepat; 75 menit kedua full praktik Hands-On live membangun & mempublikasikan website portfolio masing-masing.",
             steps=[
-                ("0", "blue", "Pembuka & Mindset AI", "4.5m", "Peran baru: dari pengetik kode menjadi Creative Director untuk AI."),
-                ("1", "blue", "Bab 1: Fondasi Web & 6 Seksi Portfolio", "9.0m", "HTML/CSS/JS tanpa coding, bedah muhammadhaerul.tech, & rumus P-A-R."),
-                ("2", "red", "Bab 2: Formula Prompt R-C-S-D-C", "9.5m", "Prompt Lab + Prompt Builder Clean Pro siap salin ke AI Coding Agent."),
-                ("3", "green", "Bab 3: Iterasi, Responsif & Debugging", "9.5m", "Memperbaiki bug tampilan HP tanpa coding + etika privasi konten."),
-                ("4", "yellow", "Bab 4: Publish Gratis + Kuis Cepat", "12.5m", "Deploy HTTPS Vercel/GitHub Pages, Ultimate Studio, Kuis & Kamus."),
-                ("5", "green", "Hands-On Live 6 Langkah & Penutup", "75.0m", "72m praktik bangun & deploy portfoliomu sendiri + 3m penutup!"),
+                ("0", "blue", "Intro & AI-First Mindset", "4.5m", "Shift mindset: dari code typist menjadi Creative Director untuk AI."),
+                ("1", "blue", "Part 1: Web Basics & 6 Sections", "9.0m", "HTML/CSS/JS tanpa coding, bedah muhammadhaerul.tech, & rumus P-A-R."),
+                ("2", "red", "Part 2: Master Prompt R-C-S-D-C", "9.5m", "Prompt Lab + Prompt Builder Clean Pro siap copy ke AI Coding Agent."),
+                ("3", "green", "Part 3: Iterate, Mobile & Debug", "9.5m", "Fix layout HP tanpa coding + micro-polish & digital privacy rules."),
+                ("4", "yellow", "Part 4: Free Deploy & Quick Quiz", "12.5m", "Ship HTTPS ke Vercel/GitHub Pages, Studio Sim, Quiz & Glossary."),
+                ("5", "green", "Live Hands-On 6 Steps & Wrap-Up", "75.0m", "72m build & deploy your own live portfolio + 3m closing!"),
             ],
             goals=[
-                ("Anatomi Website & Portfolio", "Memahami peran HTML/CSS/JS dan 6 seksi pemikat HR/klien tanpa hafal sintaks."),
-                ("Prompting R-C-S-D-C & Iterasi", "Mengarahkan AI Coding Agent menghasilkan desain modern, bersih, dan responsif HP."),
-                ("Publish Gratis ke Internet", "Men-deploy website ke URL HTTPS publik dan mengauditnya dengan Checklist 10 Poin."),
+                ("Web Anatomy & Portfolio Structure", "Paham fungsi HTML/CSS/JS dan 6 core sections yang bikin HR/client tertarik."),
+                ("R-C-S-D-C Prompting & Iteration", "Direct AI Coding Agent menghasilkan UI yang clean, authentic, dan mobile-friendly."),
+                ("Free Deploy to Live HTTPS", "Publish portfolio ke URL HTTPS publik dan audit pakai 10-Point Launch Checklist."),
             ],
-            rhythm_callout="<strong>Ritme 1 Pertemuan (120 Menit):</strong> <strong>45 menit</strong> materi visual + simulator + kuis &rarr; <strong>75 menit</strong> praktik Hands-On live sampai pulang bawa <strong>link portfolio aktif</strong>!",
+            rhythm_callout="<strong>Workshop Flow (1 Session · 120m):</strong> <strong>45 mins</strong> core concepts + simulators + quick quiz &rarr; <strong>75 mins</strong> full live hands-on sampai pulang bawa <strong>live portfolio link</strong>!",
         )
     )
 
@@ -99,9 +99,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="Pembuka — Kenapa Portfolio Website &amp; Peran Baru dengan AI" data-notes="Alokasi waktu: 1.5 menit. Bandingkan CV PDF statis vs Website Portfolio interaktif, lalu luruskan mindset: dengan AI kita bukan lagi pengetik kode, melainkan Creative Director / Product Manager.">
-      <div class="kicker">PEMBUKA &middot; MINDSET BARU ERA AI</div>
-      <h2>Kamu Bukan Pengetik Kode &mdash; Kamu <span class="hl-green">Creative Director</span></h2>
-      <p class="subtitle">Dulu membuat website butuh berbulan-bulan belajar coding. Kini AI menulis kodenya; tugas kita adalah memberi <strong>arah, isi asli, dan standar kualitas</strong>.</p>
+      <div class="kicker">INTRO &middot; AI-FIRST MINDSET</div>
+      <h2>Stop Jadi Code Typist &mdash; Jadilah <span class="hl-green">Creative Director</span></h2>
+      <p class="subtitle">Dulu bikin website butuh berbulan-bulan belajar coding. Sekarang AI yang tulis kodenya; tugas kita kasih <strong>clear direction, real content, &amp; quality bar</strong>.</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card surface">
           <div class="card-top-bar bar-red"></div>
@@ -138,7 +138,7 @@ def build_teori_slides(footer: str) -> list[str]:
         </div>
       </div>
       <div class="callout" style="margin-top:12px;">
-        <strong>Kabar Baik untuk Non-IT:</strong> Kamu tidak perlu menghafal satu baris kode pun hari ini &mdash; cukup pahami <em>apa yang harus diminta</em> dan <em>bagaimana mengecek hasilnya</em>.
+        <strong>Good News buat Non-IT:</strong> Kamu nggak perlu hafal satu baris kode pun hari ini &mdash; cukup paham <em>what to ask</em> dan <em>how to review the output</em>.
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
     </section>
@@ -188,9 +188,9 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_divider_slide(
             bg_class="bg-blue",
-            kicker="BAB 1 &middot; FONDASI WEBSITE &amp; ANATOMI PORTFOLIO",
-            title="Kenali 3 Lapisan Web &amp; 6 Seksi Portfolio",
-            description="Memahami peran HTML, CSS, dan JavaScript tanpa perlu menghafal kode, plus membedah apa yang dicari perekrut dalam 6 detik pertama.",
+            kicker="PART 1 &middot; WEB BASICS &amp; PORTFOLIO ANATOMY",
+            title="3 Core Layers of Web &amp; 6 Essential Sections",
+            description="Paham peran HTML, CSS, dan JavaScript tanpa perlu hafal syntax, plus bedah apa yang dilihat recruiter dalam 6 detik pertama.",
             footer_label=footer,
             data_title="Bab 1 — Fondasi Website &amp; Anatomi Portfolio",
             notes="Alokasi waktu: 0.5 menit. Masuk Bab 1 (9.0 menit): bekal bahasa yang tepat supaya kita bisa memberi instruksi jitu kepada AI.",
@@ -202,9 +202,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="1.1 3 Bahan Pembentuk Website (HTML, CSS, JS)" data-notes="Alokasi waktu: 1.5 menit. Jelaskan analogi rumah sederhana untuk HTML (kerangka & isi), CSS (cat, warna, tata letak), dan JavaScript (sakelar interaktif).">
-      <div class="kicker">BAB 1 &middot; TAHAP 1.1 &middot; BAHASA DASAR WEB UNTUK NON-IT</div>
-      <h2>Tiga Bahan Pembentuk Website: <span class="hl-blue">HTML</span>, <span class="hl-red">CSS</span>, &amp; <span class="hl-yellow">JavaScript</span></h2>
-      <p class="subtitle">Kamu tidak harus menulis kodenya &mdash; cukup tahu tugas masing-masing agar tahu bagian mana yang harus diminta AI perbaiki!</p>
+      <div class="kicker">PART 1 &middot; 1.1 &middot; WEB BASICS FOR NON-IT</div>
+      <h2>3 Core Layers of a Website: <span class="hl-blue">HTML</span>, <span class="hl-red">CSS</span>, &amp; <span class="hl-yellow">JavaScript</span></h2>
+      <p class="subtitle">Kamu nggak harus nulis kodenya &mdash; cukup tahu tugas masing-masing supaya tahu bagian mana yang harus diminta AI fix!</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card tint-blue">
           <div class="card-top-bar bar-blue"></div>
@@ -255,8 +255,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-web-slide" data-title="1.2 Simulator #1 — Sakelar Live HTML / CSS / JS" data-notes="Alokasi waktu: 1.5 menit. Simulator #1: mainkan sakelar HTML, CSS, dan JS secara live pada kartu portfolio di kanan. Tunjukkan bedanya HTML polos (hitam putih mentah) -> +CSS (modern rapi) -> +JS (tombol Dark Mode & Salin Email aktif!).">
-      <div class="kicker">BAB 1 &middot; TAHAP 1.2 &middot; SIMULATOR #1 INTERAKTIF</div>
-      <h2>Lihat Sendiri Efek <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></h2>
+      <div class="kicker">PART 1 &middot; 1.2 &middot; INTERACTIVE SIMULATOR #1</div>
+      <h2>Live Toggle: Efek <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:8px;">
           <div class="card surface sync-card" id="sc-w-html" onclick="setWebMode('html')" style="padding:10px 13px; gap:3px; cursor:pointer;">
@@ -298,9 +298,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="1.3 Aturan 6 Detik Perekrut (Above the Fold)" data-notes="Alokasi waktu: 1.5 menit. Jelaskan konsep Above the Fold (layar pertama sebelum scroll): perekrut/klien hanya memindai beberapa detik, jadi 4 elemen wajib langsung terlihat jelas.">
-      <div class="kicker">BAB 1 &middot; TAHAP 1.3 &middot; PSIKOLOGI PEMBACA PORTFOLIO</div>
-      <h2>Aturan <span class="hl-blue">6 Detik Pertama</span> (<em>Above the Fold</em>)</h2>
-      <p class="subtitle">Pengunjung memutuskan lanjut scroll atau menutup tab dalam beberapa detik pertama. Pastikan <strong>4 hal ini</strong> langsung terbaca di layar pertama!</p>
+      <div class="kicker">PART 1 &middot; 1.3 &middot; RECRUITER FIRST IMPRESSION</div>
+      <h2>The <span class="hl-blue">6-Second Rule</span> (<em>Above the Fold</em>)</h2>
+      <p class="subtitle">Visitor memutuskan lanjut scroll atau close tab dalam beberapa detik awal. Pastikan <strong>4 core elements</strong> ini langsung kebaca di layar pertama!</p>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="card surface" style="padding:13px 16px; gap:9px; justify-content:space-between;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -335,8 +335,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-sec-slide" data-title="1.4 Simulator #2 — Bedah 6 Seksi Portfolio Ideal" data-notes="Alokasi waktu: 2.0 menit. Simulator #2: klik tiap blok pada peta wireframe portfolio (1. Hero, 2. About, 3. Skills, 4. Projects, 5. Prestasi/Sertifikat, 6. Contact CTA) untuk melihat tips isi dan contoh konkretnya.">
-      <div class="kicker">BAB 1 &middot; TAHAP 1.4 &middot; SIMULATOR #2 INTERAKTIF</div>
-      <h2>Bedah <span class="hl-blue">6 Seksi Wajib</span> dalam 1 Halaman Portfolio</h2>
+      <div class="kicker">PART 1 &middot; 1.4 &middot; INTERACTIVE SIMULATOR #2</div>
+      <h2>Breakdown <span class="hl-blue">6 Essential Sections</span> in 1 Portfolio Page</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:11px 13px; gap:6px; justify-content:space-between;">
           <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#5F6368;">KLIK SEKSI DI WIREFRAME UNTUK MEMBEDAH:</div>
@@ -373,9 +373,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="1.5 Menulis Kartu Proyek dengan Rumus P-A-R" data-notes="Alokasi waktu: 1.5 menit. Ajarkan rumus Problem -> Action -> Result agar proyek kuliah, organisasi, atau tugas pribadi terdengar bernilai di mata HR/klien.">
-      <div class="kicker">BAB 1 &middot; TAHAP 1.5 &middot; COPYWRITING PROYEK</div>
-      <h2>Cara Menulis Proyek yang Menjual: Rumus <span class="hl-green">P &rarr; A &rarr; R</span></h2>
-      <p class="subtitle">Jangan cuma menulis judul proyek! Gunakan 3 kalimat pendek: <strong>Problem</strong> (masalah), <strong>Action</strong> (tindakanmu), &amp; <strong>Result</strong> (hasil nyata).</p>
+      <div class="kicker">PART 1 &middot; 1.5 &middot; PROJECT STORYTELLING</div>
+      <h2>Project Copywriting Formula: <span class="hl-green">P &rarr; A &rarr; R</span></h2>
+      <p class="subtitle">Jangan cuma taruh judul proyek! Pakai 3 kalimat ringkas: <strong>Problem</strong> (masalah), <strong>Action</strong> (yang kamu lakukan), &amp; <strong>Result</strong> (impact nyata).</p>
       <div class="grid-2" style="align-items:stretch;">
         <div class="card tint-red" style="padding:15px 18px; justify-content:space-between;">
           <div class="card-top-bar bar-red"></div>
@@ -452,9 +452,9 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_divider_slide(
             bg_class="bg-red",
-            kicker="BAB 2 &middot; SENI PROMPTING UNTUK WEBSITE",
-            title="Formula Prompt R-C-S-D-C",
-            description="Mengubah perintah generik 1 kalimat menjadi spesifikasi produk yang membuat AI Coding Agent menghasilkan website bersih, asli, dan siap pakai.",
+            kicker="PART 2 &middot; THE ART OF WEBSITE PROMPTING",
+            title="Master Prompt Framework: R-C-S-D-C",
+            description="Mengubah vague 1-line prompt jadi clear product spec supaya AI Coding Agent menghasilkan website yang clean, authentic, dan ready to ship.",
             footer_label=footer,
             data_title="Bab 2 — Formula Prompt R-C-S-D-C",
             notes="Alokasi waktu: 0.5 menit. Masuk Bab 2 (9.5 menit): inti seni mengarahkan AI agar hasilnya tidak terlihat pasaran.",
@@ -466,9 +466,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="2.1 Kenapa Website Buatan AI Sering Terlihat Generik?" data-notes="Alokasi waktu: 1.0 menit. Bedah 3 jebakan prompting pemula yang membuat website AI langsung ketahuan 'buatan AI mentah' (prompt terlalu pendek, teks Lorem Ipsum, dan tidak ada batasan teknis).">
-      <div class="kicker">BAB 2 &middot; TAHAP 2.1 &middot; DIAGNOSIS MASALAH</div>
-      <h2>Kenapa Website AI Sering Terlihat <span class="hl-red">&ldquo;Generik&rdquo;</span>?</h2>
-      <p class="subtitle">AI sebenarnya mampu membuat desain sangat rapi &mdash; tetapi jika perintah kita kabur, AI akan menebak semuanya secara rata-rata!</p>
+      <div class="kicker">PART 2 &middot; 2.1 &middot; COMMON PITFALLS</div>
+      <h2>Kenapa Website AI Sering Terlihat <span class="hl-red">&ldquo;Generic&rdquo;</span>?</h2>
+      <p class="subtitle">AI sebenarnya bisa bikin desain super rapi &mdash; tapi kalau brief kita vague, AI bakal menebak semuanya serba standar!</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card tint-red">
           <div class="card-top-bar bar-red"></div>
@@ -504,9 +504,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="2.2 Formula Prompt Master: R-C-S-D-C" data-notes="Alokasi waktu: 1.5 menit. Perkenalkan Formula R-C-S-D-C (Role, Context, Structure, Design, Constraints) sebagai kerangka wajib setiap kali meminta AI membangun halaman web.">
-      <div class="kicker">BAB 2 &middot; TAHAP 2.2 &middot; KERANGKA PROMPT MASTER</div>
-      <h2>Formula Prompt Master: <span class="hl-red">R &middot; C &middot; S &middot; D &middot; C</span></h2>
-      <p class="subtitle">Cukup isi 5 blok ini satu kali (sudah tersedia di <em>Prompt Playbook PDF</em>), dan AI akan bekerja seperti tim desainer + programmer profesional.</p>
+      <div class="kicker">PART 2 &middot; 2.2 &middot; MASTER PROMPT FRAMEWORK</div>
+      <h2>Master Prompt Formula: <span class="hl-red">R &middot; C &middot; S &middot; D &middot; C</span></h2>
+      <p class="subtitle">Isi 5 blok ini sekali saja (template siap copy ada di <em>Prompt Playbook PDF</em>), dan AI akan kerja layaknya tim UI/UX designer + frontend dev.</p>
       <div style="display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; flex:1; min-height:0;">
         <div class="card tint-blue" style="padding:13px 12px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
@@ -548,8 +548,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-prompt-slide" data-title="2.3 Simulator #3 — Prompt Lemah vs Prompt R-C-S-D-C" data-notes="Alokasi waktu: 2.0 menit. Simulator #3: bandingkan langsung output AI dari prompt 1 kalimat vs Prompt R-C-S-D-C pada pratinjau visual dan skor 4 indikator kualitas.">
-      <div class="kicker">BAB 2 &middot; TAHAP 2.3 &middot; SIMULATOR #3 INTERAKTIF</div>
-      <h2>Lab Prompting: <span class="hl-red">Prompt Lemah</span> vs <span class="hl-green">Prompt R-C-S-D-C</span></h2>
+      <div class="kicker">PART 2 &middot; 2.3 &middot; INTERACTIVE SIMULATOR #3</div>
+      <h2>Prompt Lab: <span class="hl-red">Weak Prompt</span> vs <span class="hl-green">Structured R-C-S-D-C</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:9px;">
           <div class="card tint-red sync-card" id="sc-pr-weak" onclick="setPromptLab('weak')" style="padding:11px 14px; gap:5px; cursor:pointer;">
@@ -591,7 +591,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-builder-slide" data-title="2.4 Simulator #4 — Interactive Prompt Builder Siap Salin" data-notes="Alokasi waktu: 2.0 menit. Simulator #4: ajak peserta memilih profil jurusan, gaya visual Clean Pro (muhammadhaerul.tech), dan fitur JS secara live untuk menghasilkan Prompt Master R-C-S-D-C lengkap yang bisa langsung disalin!">
-      <div class="kicker">BAB 2 &middot; TAHAP 2.4 &middot; SIMULATOR #4 INTERAKTIF (SIAP SALIN!)</div>
+      <div class="kicker">PART 2 &middot; 2.4 &middot; INTERACTIVE SIMULATOR #4 (READY TO COPY!)</div>
       <h2>Interactive <span class="hl-blue">Prompt Builder</span> untuk Portfoliomu</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:13px 15px; gap:11px; justify-content:space-between;">
@@ -643,8 +643,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="2.5 AI Coding Agent vs Chat Biasa &amp; Struktur Folder" data-notes="Alokasi waktu: 2.0 menit. Jelaskan beda AI Coding Agent (Antigravity, Cursor, Claude Code) yang langsung menulis file di folder lokal vs copy-paste manual dari chat biasa, serta struktur folder standar 4 file.">
-      <div class="kicker">BAB 2 &middot; TAHAP 2.5 &middot; ALAT KERJA &amp; FOLDER PROYEK</div>
-      <h2>AI Coding Agent vs Chat Biasa &amp; <span class="hl-blue">Struktur Folder Rapi</span></h2>
+      <div class="kicker">PART 2 &middot; 2.5 &middot; WORKSPACE &amp; FOLDER STRUCTURE</div>
+      <h2>AI Coding Agent vs Regular Chat &amp; <span class="hl-blue">Clean Folder Structure</span></h2>
       <div class="split-60-40" style="align-items:stretch;">
         <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
           <div class="card surface" style="padding:13px 16px; gap:6px; flex:1; justify-content:center;">
@@ -721,9 +721,9 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_divider_slide(
             bg_class="bg-green",
-            kicker="BAB 3 &middot; ITERASI, RESPONSIF &amp; DEBUGGING AI",
-            title="Memoles Hasil AI Tanpa Coding",
-            description="Rahasia website yang terlihat profesional bukan prompt pertama yang ajaib — melainkan 3–5 putaran revisi presisi, cek tampilan HP, & disiplin privasi.",
+            kicker="PART 3 &middot; ITERATION, MOBILE RESPONSIVE &amp; DEBUGGING",
+            title="Polishing AI Output Without Coding",
+            description="Rahasia website yang kelihatan pro bukan one-shot magic prompt — tapi 3–5 round iterasi presisi, cek mobile 375px, & jaga privacy.",
             footer_label=footer,
             data_title="Bab 3 — Iterasi, Responsif &amp; Debugging AI",
             notes="Alokasi waktu: 0.5 menit. Masuk Bab 3 (9.5 menit): cara memperbaiki bug tampilan dan memoles hasil AI seperti seorang desainer.",
@@ -735,9 +735,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="3.1 Pola Kerja Iteratif: 1 Prompt = 1 Fokus" data-notes="Alokasi waktu: 1.5 menit. Ajarkan aturan emas revisi dengan AI: jangan minta 10 perubahan sekaligus atau minta 'buat ulang dari nol', melainkan 1 prompt = 1 fokus spesifik.">
-      <div class="kicker">BAB 3 &middot; TAHAP 3.1 &middot; ATURAN EMAS REVISI AI</div>
-      <h2>Aturan Emas Iterasi: <span class="hl-green">1 Prompt = 1 Fokus Perbaikan</span></h2>
-      <p class="subtitle">Jika ada 1 bagian kurang pas, jangan suruh AI membuat ulang seluruh website! Tunjuk bagian spesifiknya seperti memberi catatan ke desainer.</p>
+      <div class="kicker">PART 3 &middot; 3.1 &middot; GOLDEN RULE OF ITERATION</div>
+      <h2>Golden Rule of Iteration: <span class="hl-green">1 Prompt = 1 Focus</span></h2>
+      <p class="subtitle">Kalau ada 1 bagian kurang pas, jangan suruh AI rebuild dari nol! Point langsung ke bagian spesifiknya seperti kasih review ke designer.</p>
       <div style="display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:11px; flex:1; min-height:0;">
         <div class="card tint-blue" style="padding:14px 13px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
@@ -773,8 +773,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-dbg-slide" data-title="3.2 Simulator #5 — Lab Debugging 4 Kasus Nyata" data-notes="Alokasi waktu: 2.0 menit. Simulator #5: klik 4 masalah paling sering muncul saat bikin portfolio dengan AI (layout HP pecah, foto tidak muncul, kontras pudar, tambah Dark Mode) untuk melihat Prompt Perbaikan Presisi + hasil Before vs After.">
-      <div class="kicker">BAB 3 &middot; TAHAP 3.2 &middot; SIMULATOR #5 INTERAKTIF</div>
-      <h2>Lab Debugging Tanpa Coding: <span class="hl-green">4 Kasus Paling Sering</span></h2>
+      <div class="kicker">PART 3 &middot; 3.2 &middot; INTERACTIVE SIMULATOR #5</div>
+      <h2>Zero-Coding Debugging Lab: <span class="hl-green">4 Most Common Cases</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:7px;">
           <div class="card surface sync-card" id="sc-db-0" onclick="setDbgCase(0)" style="padding:9px 12px; gap:2px; cursor:pointer;">
@@ -832,8 +832,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-resp-slide" data-title="3.3 Simulator #6 — Uji Responsif Desktop, Tablet &amp; HP" data-notes="Alokasi waktu: 2.0 menit. Simulator #6: klik Desktop (1280px), Tablet (768px), dan HP (375px) untuk memperlihatkan bagaimana grid 3 kolom otomatis menyusun ulang jadi 2 dan 1 kolom tanpa horizontal scroll.">
-      <div class="kicker">BAB 3 &middot; TAHAP 3.3 &middot; SIMULATOR #6 INTERAKTIF</div>
-      <h2>Wajib Cek di HP: <span class="hl-blue">Responsive Design</span> (Desktop &rarr; Mobile)</h2>
+      <div class="kicker">PART 3 &middot; 3.3 &middot; INTERACTIVE SIMULATOR #6</div>
+      <h2>Mobile-First Check: <span class="hl-blue">Responsive Design</span> (Desktop &rarr; Mobile)</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:9px;">
           <div class="card tint-blue" style="padding:12px 15px; gap:5px; flex:1; justify-content:center;">
@@ -890,9 +890,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="3.4 5 Sentuhan Kecil yang Membuat Web Terlihat Mahal" data-notes="Alokasi waktu: 1.5 menit. Berikan 5 rahasia micro-polish yang bisa diminta ke AI dalam 1-2 menit: whitespace lega, maksimal 2 font, kontras teks, proporsi foto object-fit: cover, dan favicon + title tab.">
-      <div class="kicker">BAB 3 &middot; TAHAP 3.4 &middot; SENTUHAN DESAIN PROFESIONAL</div>
-      <h2>5 Sentuhan Kecil yang Membuat Website Terlihat <span class="hl-green">Profesional</span></h2>
-      <p class="subtitle">Desain bagus bukan yang paling ramai warna &mdash; melainkan yang paling rapi, lega, dan nyaman dibaca.</p>
+      <div class="kicker">PART 3 &middot; 3.4 &middot; VISUAL POLISH SECRETS</div>
+      <h2>5 Micro-Polish Details yang Bikin Web Terlihat <span class="hl-green">Pro</span></h2>
+      <p class="subtitle">Great design bukan yang paling ramai warna &mdash; tapi yang paling clean, punya ruang napas, dan nyaman dibaca.</p>
       <div style="display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; flex:1; min-height:0;">
         <div class="card surface" style="padding:13px 12px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
@@ -934,9 +934,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="3.5 Etika, Privasi &amp; Keaslian Konten Portfolio" data-notes="Alokasi waktu: 1.5 menit. Ingatkan 3 aturan etika & keamanan penting sebelum mempublikasikan website ke internet publik: privasi data diri, kejujuran isi (jangan klaim proyek palsu), dan hak cipta aset gambar.">
-      <div class="kicker">BAB 3 &middot; TAHAP 3.5 &middot; KEAMANAN &amp; ETIKA DIGITAL</div>
-      <h2>Sebelum Online: Jaga <span class="hl-red">Privasi</span> &amp; <span class="hl-green">Keaslian</span></h2>
-      <p class="subtitle">Website portfolio bersifat <strong>publik</strong> &mdash; siapa saja di internet bisa membukanya. Pastikan 3 hal ini aman!</p>
+      <div class="kicker">PART 3 &middot; 3.5 &middot; DIGITAL SAFETY &amp; ETHICS</div>
+      <h2>Before You Go Live: <span class="hl-red">Privacy</span> &amp; <span class="hl-green">Authenticity</span></h2>
+      <p class="subtitle">Portfolio website sifatnya <strong>public</strong> &mdash; siapa saja di internet bisa akses. Pastikan 3 hal ini aman!</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card tint-red">
           <div class="card-top-bar bar-red"></div>
@@ -1018,9 +1018,9 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_divider_slide(
             bg_class="bg-yellow",
-            kicker="BAB 4 &middot; PUBLISH GRATIS KE INTERNET",
-            title="Dari Folder Lokal Menjadi Link HTTPS!",
-            description="Mengenal Hosting, Domain &amp; HTTPS dengan bahasa sederhana, alur deploy gratis ke Vercel &amp; GitHub Pages, serta simulasi lengkap End-to-End.",
+            kicker="PART 4 &middot; FREE DEPLOY TO LIVE HTTPS",
+            title="From Local Folder to Live HTTPS Link!",
+            description="Kenal Hosting, Domain &amp; HTTPS dengan bahasa santai, alur free deploy ke Vercel &amp; GitHub Pages, plus End-to-End Studio Simulator.",
             footer_label=footer,
             data_title="Bab 4 — Publish Gratis ke Internet",
             notes="Alokasi waktu: 0.5 menit. Masuk Bab 4 (7.5 menit): langkah terakhir yang mengubah file di laptop menjadi website hidup yang bisa dibuka siapa saja.",
@@ -1032,9 +1032,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="4.1 Mengenal Hosting, Domain &amp; HTTPS" data-notes="Alokasi waktu: 1.5 menit. Jelaskan Hosting (server tempat menaruh file), Domain (alamat URL), dan HTTPS (gembok keamanan gratis otomatis di Vercel/GitHub Pages).">
-      <div class="kicker">BAB 4 &middot; TAHAP 4.1 &middot; CARA WEBSITE ONLINE</div>
-      <h2>Hosting, Domain &amp; <span class="hl-green">HTTPS</span> dalam 1 Menit</h2>
-      <p class="subtitle">Selama file <code>index.html</code> masih di laptopmu, hanya kamu yang bisa membukanya. Agar bisa dibuka orang lain, kita perlu 3 hal ini &mdash; semuanya <strong>GRATIS</strong>!</p>
+      <div class="kicker">PART 4 &middot; 4.1 &middot; HOW WEBSITES GO ONLINE</div>
+      <h2>Hosting, Domain &amp; <span class="hl-green">Free HTTPS</span> in 1 Minute</h2>
+      <p class="subtitle">Selama file <code>index.html</code> masih di laptop, cuma kamu yang bisa buka. Biar bisa diakses semua orang, kita butuh 3 hal ini &mdash; semuanya <strong>100% FREE</strong>!</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card tint-blue">
           <div class="card-top-bar bar-blue"></div>
@@ -1064,8 +1064,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" id="sim-dep-slide" data-title="4.2 Simulator #7 — Alur Deploy Gratis (Vercel &amp; GitHub Pages)" data-notes="Alokasi waktu: 2.0 menit. Simulator #7: putar alur 4 langkah deploy dari folder lokal sampai URL HTTPS aktif, plus sorot 2 jebakan fatal (nama file wajib index.html & huruf besar-kecil nama gambar di server Linux!).">
-      <div class="kicker">BAB 4 &middot; TAHAP 4.2 &middot; SIMULATOR #7 INTERAKTIF</div>
-      <h2>Simulator Deploy Gratis: <span class="hl-green">Lokal &rarr; Vercel / GitHub Pages</span></h2>
+      <div class="kicker">PART 4 &middot; 4.2 &middot; INTERACTIVE SIMULATOR #7</div>
+      <h2>Free Deploy Simulator: <span class="hl-green">Local &rarr; Vercel / GitHub Pages</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:7px;">
           <div class="card surface sync-card" id="sc-dp-0" onclick="setDepStep(0)" style="padding:8.5px 12px; gap:2px; cursor:pointer;">
@@ -1119,9 +1119,9 @@ def build_teori_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(f"""
     <section class="slide" data-title="4.3 Checklist 10 Poin Sebelum Membagikan Link" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan 10 poin audit cepat sebelum link portfolio ditaruh di CV dan LinkedIn (file lengkap tersedia di Checklist_Portfolio_10_Poin.md).">
-      <div class="kicker">BAB 4 &middot; TAHAP 4.3 &middot; QUALITY CONTROL</div>
-      <h2>Checklist <span class="hl-green">10 Poin</span> Sebelum Taruh di CV &amp; LinkedIn</h2>
-      <p class="subtitle">Luangkan 3 menit mengecek daftar ini (tersedia juga di <code>Checklist_Portfolio_10_Poin.md</code>) agar kesan pertamamu sempurna!</p>
+      <div class="kicker">PART 4 &middot; 4.3 &middot; PRE-LAUNCH QUALITY CONTROL</div>
+      <h2><span class="hl-green">10-Point Launch Checklist</span> Before Sharing on CV &amp; LinkedIn</h2>
+      <p class="subtitle">Luangkan 3 menit buat audit cepat pakai daftar ini (juga ada di <code>Checklist_Portfolio_10_Poin.md</code>) supaya first impression-mu solid!</p>
       <div class="grid-2" style="align-items:stretch;">
         <div class="card surface" style="padding:14px 18px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>

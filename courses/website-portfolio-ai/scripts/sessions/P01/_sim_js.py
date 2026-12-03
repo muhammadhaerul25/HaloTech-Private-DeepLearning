@@ -98,9 +98,9 @@ function renderWebMode(highlight) {
         <div style="margin-top:8px; font-size:11.5px; color:#555;">(Klik tombol di atas — belum terjadi apa-apa karena belum ada JavaScript!)</div>
       </div>`;
     pill.className = 'pill blue';
-    pill.textContent = 'Aktif: HTML Saja';
+    pill.textContent = 'Active: HTML Only';
     note.className = 'callout';
-    note.innerHTML = '<strong>HTML Saja:</strong> Semua teks, daftar, dan tombol sudah ada di halaman, tetapi tampilan masih mentah hitam-putih seperti dokumen ketikan lama.';
+    note.innerHTML = '<strong>HTML Only:</strong> Semua text, list, dan button sudah ada di halaman, tapi tampilannya masih raw hitam-putih tanpa styling.';
     _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-html' : null, 'sync-blue');
   } else if (webMode === 'css') {
     pv.style.background = '#F8FAFF';
@@ -126,9 +126,9 @@ function renderWebMode(highlight) {
         </div>
       </div>`;
     pill.className = 'pill red';
-    pill.textContent = 'Aktif: HTML + CSS';
+    pill.textContent = 'Active: HTML + CSS';
     note.className = 'callout red';
-    note.innerHTML = '<strong>HTML + CSS:</strong> Tampilan langsung berubah profesional dengan font modern, kartu berbayangan, dan warna rapi — tetapi tombol belum bisa diklik!';
+    note.innerHTML = '<strong>HTML + CSS:</strong> Langsung berubah jadi modern card dengan font rapi, spacing lega, dan warna clean — tapi button-nya belum bisa diklik!';
     _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-css' : null, 'sync-red');
   } else {
     const bgOuter = webDark ? '#202124' : '#F8FAFF';
@@ -167,9 +167,9 @@ function renderWebMode(highlight) {
         </div>
       </div>`;
     pill.className = 'pill green';
-    pill.textContent = 'Aktif: HTML + CSS + JS';
+    pill.textContent = 'Active: HTML + CSS + JS';
     note.className = 'callout green';
-    note.innerHTML = '<strong>HTML + CSS + JS Lengkap:</strong> Coba klik tombol <strong>Coba Dark Mode</strong> atau <strong>Salin Email</strong> di atas — JavaScript membuat halaman bereaksi langsung!';
+    note.innerHTML = '<strong>HTML + CSS + JS Complete:</strong> Coba klik <strong>Coba Dark Mode</strong> atau <strong>Salin Email</strong> di atas — JavaScript bikin halaman langsung interactive!';
     _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-js' : null, 'sync-green');
   }
 }
@@ -290,7 +290,7 @@ function setPromptLab(mode, highlight = true) {
 
   if (mode === 'weak') {
     pill.className = 'pill red';
-    pill.textContent = 'Skor Kualitas: 34 / 100';
+    pill.textContent = 'Quality Score: 34 / 100';
     pv.style.borderColor = '#F6AEA9';
     pv.style.background = '#FFF8F7';
     pv.innerHTML = `
@@ -314,7 +314,7 @@ function setPromptLab(mode, highlight = true) {
     _syncCards(['sc-pr-weak','sc-pr-strong'], highlight ? 'sc-pr-weak' : null, 'sync-red');
   } else {
     pill.className = 'pill green';
-    pill.textContent = 'Skor Kualitas: 94 / 100';
+    pill.textContent = 'Quality Score: 94 / 100';
     pv.style.borderColor = '#A8DAB5';
     pv.style.background = '#FFFFFF';
     pv.innerHTML = `

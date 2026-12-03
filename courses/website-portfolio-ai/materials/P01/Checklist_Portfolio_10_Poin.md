@@ -1,6 +1,6 @@
-# Checklist 10 Poin Sebelum Membagikan Link Portfolio
+# 10-Point Launch Checklist — Before Sharing Your Portfolio Link
 
-Gunakan daftar ini untuk mengaudit website portfolio buatanmu sebelum ditaruh di **CV, LinkedIn, atau Bio**:
+Pakai daftar ini buat quick audit portfolio website kamu sebelum ditaruh di **CV, LinkedIn, atau Bio**:
 
 - [ ] **1. Link HTTPS Aktif:** URL `https://...vercel.app` atau `https://...github.io` terbuka normal di mode *Incognito* tanpa error 404.
 - [ ] **2. Aturan 6 Detik Terpenuhi:** Begitu halaman terbuka (*Above the Fold*), nama, peran spesifik, 1 kalimat nilai jual, dan tombol CTA langsung terlihat tanpa perlu scroll.

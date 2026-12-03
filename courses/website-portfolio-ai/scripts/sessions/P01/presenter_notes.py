@@ -4,9 +4,9 @@ from __future__ import annotations
 
 SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     1: [
-        "Tujuan Slide (1.0 menit): Membuka workshop tunggal 2 jam Building Website Portfolio with AI dengan janji konkret: 45 menit materi tajam + 75 menit praktik live hingga pulang membawa link portfolio HTTPS aktif.",
-        "Naskah Pengajar: Tunjuk tangkapan layar live muhammadhaerul.tech di sisi kanan sebagai standar kualitas kita hari ini. Tekankan bahwa peserta tidak perlu bisa coding sebelumnya — kita membawa 8 simulator interaktif dan Prompt Playbook PDF siap salin.",
-        "Transisi: Mari lihat peta perjalanan 120 menit (45m materi + 75m hands-on) dan 3 kemampuan inti hari ini.",
+        "Tujuan Slide (1.0 menit): Opening workshop tunggal 2 jam Building Website Portfolio with AI — 45m core theory + 75m live hands-on sampai peserta pulang bawa live HTTPS portfolio link.",
+        "Naskah Pengajar: Tunjuk live showcase muhammadhaerul.tech di sisi kanan sebagai official benchmark kita. Tekankan zero coding required — kita punya 8 interactive simulators dan Prompt Playbook PDF siap copy.",
+        "Transisi: Yuk lihat workshop roadmap 120 menit (45m materi + 75m hands-on) dan 3 learning goals hari ini.",
     ],
     2: [
         "Tujuan Slide (1.5 menit): Menjelaskan ritme 1 pertemuan (120 menit) — 45 menit pertama konsep visual, simulator & kuis cepat; 75 menit kedua full praktik membangun, memoles & mempublikasikan portfolio.",
@@ -14,9 +14,9 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "Transisi: Sebelum menyentuh alat AI apa pun, mari luruskan dulu cara pandang paling penting di era AI.",
     ],
     3: [
-        "Tujuan Slide (1.5 menit): Mengubah rasa takut terhadap coding menjadi percaya diri sebagai Creative Director yang mengarahkan AI.",
-        "Naskah Pengajar: Bandingkan CV PDF statis (terbatas kertas & teks) vs Website Portfolio Live (etalase karya 24 jam). Jelaskan pembagian peran: manusia menyiapkan cerita asli & cek kualitas, AI menuliskan file kode dalam detik.",
-        "Transisi: Mari pemanasan singkat dengan satu pertanyaan pemantik sebelum masuk Bab 1.",
+        "Tujuan Slide (1.5 menit): Shift mindset peserta dari takut coding menjadi Creative Director yang mengarahkan AI.",
+        "Naskah Pengajar: Bandingkan static CV PDF vs live Portfolio Website (24/7 digital showcase). Jelaskan pembagian peran: human owns real story & quality bar, AI Agent writes the code in seconds.",
+        "Transisi: Yuk pemanasan cepat lewat Q&A #1 sebelum masuk Part 1.",
     ],
     4: [
         "Tujuan Slide (0.5 menit): Menguji intuisi peserta soal prinsip Content First sebelum mulai prompting.",
@@ -239,8 +239,8 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "Transisi: Kita masuk ke slide penutup dan apresiasi bersama.",
     ],
     48: [
-        "Tujuan Slide (1.0 menit): Closing — Apresiasi & pesan kunci penutup workshop tunggal 2 jam.",
-        "Naskah Pengajar: Bacakan pesan penutup dengan hangat: AI menulis kodenya dalam detik, namun cerita asli, rasa desain, dan keberanian mempublikasikan karya adalah milik peserta. Tutup sesi dengan foto bersama & saling kunjung link portfolio!",
-        "Transisi: Selesai — seluruh peserta pulang membawa link portfolio HTTPS live dan Prompt Playbook PDF.",
+        "Tujuan Slide (1.0 menit): Closing — Apresiasi & key takeaway penutup workshop 1 session (2 jam).",
+        "Naskah Pengajar: Bacakan closing quote dengan hangat: AI writes the code in seconds, tapi real story, design taste, dan keberanian nge-ship karya yang bikin portfoliomu stand out. Tutup sesi dengan foto bareng & saling share link live!",
+        "Transisi: Done — semua peserta pulang bawa live HTTPS portfolio link dan Prompt Playbook PDF.",
     ],
 }

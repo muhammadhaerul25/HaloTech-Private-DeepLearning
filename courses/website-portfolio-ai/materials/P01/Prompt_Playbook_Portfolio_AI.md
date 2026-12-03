@@ -1,13 +1,13 @@
 # Prompt Playbook — Building Website Portfolio with AI
 
-Disusun oleh **Muhammad Haerul** (HaloTech Learning Hub) · Panduan siap salin untuk membangun, memoles, menguji responsif, dan mempublikasikan website portfolio profesional memakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
+Curated by **Muhammad Haerul** (HaloTech Learning Hub) · Ready-to-copy guide untuk build, polish, mobile-check, dan free deploy website portfolio profesional pakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
 
-> **Standar & Referensi Portfolio Live:** https://www.muhammadhaerul.tech/  
-> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, Hero 6 detik + metrik kredibilitas, kartu Skills bertopi warna + filter kategori (tanpa `%` bar), Dark Mode, serta SEO Open Graph lengkap.
+> **Live Portfolio Benchmark:** https://www.muhammadhaerul.tech/  
+> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, 6-second Hero + real metrics, color-capped Skills cards + category filter (tanpa `%` bar), Dark Mode, serta Open Graph SEO lengkap.
 
 ---
 
-## 1. Template Brief Diri (Isi 6 Baris Sebelum Prompting!)
+## 1. Personal Brief Template (Isi 6 Baris Sebelum Prompting!)
 
 ```text
 1. Nama Lengkap   : [Nama Kamu]
@@ -23,7 +23,7 @@ Disusun oleh **Muhammad Haerul** (HaloTech Learning Hub) · Panduan siap salin u
 
 ---
 
-## 2. Prompt Master Formula R-C-S-D-C (Generate Versi Pertama)
+## 2. Master Prompt Framework: R-C-S-D-C (Generate Portfolio v1)
 
 ```text
 [ROLE]
@@ -59,7 +59,7 @@ Susun 1 halaman modern dengan 6 seksi berurutan:
 
 ---
 
-## 3. Variasi Gaya Desain (Tempel Menggantikan Bagian `[DESIGN]`)
+## 3. Design Style Presets (Tempel Menggantikan Bagian `[DESIGN]`)
 
 - **Gaya A — Modern Dark Tech (Cocok IT / Data / Developer):**
   `Latar gelap #0F172A, kartu #1E293B, teks #F8FAFC, aksen cyan #38BDF8 & hijau #34D399, font Space Grotesk + Inter.`
@@ -70,7 +70,7 @@ Susun 1 halaman modern dengan 6 seksi berurutan:
 
 ---
 
-## 4. 6 Prompt Iterasi & Debugging Tanpa Coding (1 Prompt = 1 Fokus!)
+## 4. 6 Zero-Coding Iteration & Debugging Prompts (1 Prompt = 1 Focus!)
 
 1. **Perbaiki Layout HP Berantakan:**
    `Pada lebar layar HP (375px), bagian Hero dan kartu proyek masih terlalu mepet / ada scroll ke samping. Perbaiki CSS media query agar di bawah 768px semua grid menjadi 1 kolom rapi dengan padding kiri-kanan 20px dan 0 horizontal overflow.`

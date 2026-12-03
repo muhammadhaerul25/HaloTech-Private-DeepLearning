@@ -17,14 +17,14 @@ MAT_DIR = SESSION.material_dir
 
 PLAYBOOK_MD = """# Prompt Playbook — Building Website Portfolio with AI
 
-Disusun oleh **Muhammad Haerul** (HaloTech Learning Hub) · Panduan siap salin untuk membangun, memoles, menguji responsif, dan mempublikasikan website portfolio profesional memakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
+Curated by **Muhammad Haerul** (HaloTech Learning Hub) · Ready-to-copy guide untuk build, polish, mobile-check, dan free deploy website portfolio profesional pakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
 
-> **Standar & Referensi Portfolio Live:** https://www.muhammadhaerul.tech/  
-> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, Hero 6 detik + metrik kredibilitas, kartu Skills bertopi warna + filter kategori (tanpa `%` bar), Dark Mode, serta SEO Open Graph lengkap.
+> **Live Portfolio Benchmark:** https://www.muhammadhaerul.tech/  
+> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, 6-second Hero + real metrics, color-capped Skills cards + category filter (tanpa `%` bar), Dark Mode, serta Open Graph SEO lengkap.
 
 ---
 
-## 1. Template Brief Diri (Isi 6 Baris Sebelum Prompting!)
+## 1. Personal Brief Template (Isi 6 Baris Sebelum Prompting!)
 
 ```text
 1. Nama Lengkap   : [Nama Kamu]
@@ -40,7 +40,7 @@ Disusun oleh **Muhammad Haerul** (HaloTech Learning Hub) · Panduan siap salin u
 
 ---
 
-## 2. Prompt Master Formula R-C-S-D-C (Generate Versi Pertama)
+## 2. Master Prompt Framework: R-C-S-D-C (Generate Portfolio v1)
 
 ```text
 [ROLE]
@@ -76,7 +76,7 @@ Susun 1 halaman modern dengan 6 seksi berurutan:
 
 ---
 
-## 3. Variasi Gaya Desain (Tempel Menggantikan Bagian `[DESIGN]`)
+## 3. Design Style Presets (Tempel Menggantikan Bagian `[DESIGN]`)
 
 - **Gaya A — Modern Dark Tech (Cocok IT / Data / Developer):**
   `Latar gelap #0F172A, kartu #1E293B, teks #F8FAFC, aksen cyan #38BDF8 & hijau #34D399, font Space Grotesk + Inter.`
@@ -87,7 +87,7 @@ Susun 1 halaman modern dengan 6 seksi berurutan:
 
 ---
 
-## 4. 6 Prompt Iterasi & Debugging Tanpa Coding (1 Prompt = 1 Fokus!)
+## 4. 6 Zero-Coding Iteration & Debugging Prompts (1 Prompt = 1 Focus!)
 
 1. **Perbaiki Layout HP Berantakan:**
    `Pada lebar layar HP (375px), bagian Hero dan kartu proyek masih terlalu mepet / ada scroll ke samping. Perbaiki CSS media query agar di bawah 768px semua grid menjadi 1 kolom rapi dengan padding kiri-kanan 20px dan 0 horizontal overflow.`
@@ -103,9 +103,9 @@ Susun 1 halaman modern dengan 6 seksi berurutan:
    `Tambahkan tag <title>, <meta name="description">, favicon SVG sederhana, serta Open Graph tags (og:title, og:description) di dalam <head> index.html agar tautan terlihat profesional saat dibagikan di WhatsApp dan LinkedIn.`
 """
 
-CHECKLIST_MD = """# Checklist 10 Poin Sebelum Membagikan Link Portfolio
+CHECKLIST_MD = """# 10-Point Launch Checklist — Before Sharing Your Portfolio Link
 
-Gunakan daftar ini untuk mengaudit website portfolio buatanmu sebelum ditaruh di **CV, LinkedIn, atau Bio**:
+Pakai daftar ini buat quick audit portfolio website kamu sebelum ditaruh di **CV, LinkedIn, atau Bio**:
 
 - [ ] **1. Link HTTPS Aktif:** URL `https://...vercel.app` atau `https://...github.io` terbuka normal di mode *Incognito* tanpa error 404.
 - [ ] **2. Aturan 6 Detik Terpenuhi:** Begitu halaman terbuka (*Above the Fold*), nama, peran spesifik, 1 kalimat nilai jual, dan tombol CTA langsung terlihat tanpa perlu scroll.
@@ -143,12 +143,12 @@ PLAYBOOK_HTML = """<!DOCTYPE html>
 </head>
 <body>
   <div class="banner">
-    <h1>Prompt Playbook &amp; Checklist Portfolio AI</h1>
-    <p>HaloTech Learning Hub · Building Website Portfolio with AI (120 Menit) · Standar Referensi: muhammadhaerul.tech</p>
+    <h1>Prompt Playbook &amp; Launch Checklist</h1>
+    <p>HaloTech Learning Hub · Building Website Portfolio with AI (45m Theory + 75m Hands-On) · Benchmark: muhammadhaerul.tech</p>
   </div>
   <div class="spectrum"></div>
 
-  <h2>1. Template Brief Diri (Isi 6 Baris Sebelum Menulis Prompt!)</h2>
+  <h2>1. Personal Brief Template (Isi 6 Baris Sebelum Prompting!)</h2>
   <pre>1. Nama Lengkap   : [Nama Kamu]
 2. Peran / Bidang : [Mis. Mahasiswa Sistem Informasi / Fresh Grad UI/UX / Digital Marketing]
 3. Nilai Jual     : [1 kalimat: masalah apa yang bisa kamu bantu selesaikan?]
@@ -156,7 +156,7 @@ PLAYBOOK_HTML = """<!DOCTYPE html>
 5. 5 Skill Inti   : [Skill 1, Skill 2, Skill 3, Skill 4, Skill 5]
 6. Kontak         : [Email profesional, URL LinkedIn, URL GitHub/Behance]</pre>
 
-  <h2>2. Prompt Master Formula R-C-S-D-C (Generate Versi Pertama)</h2>
+  <h2>2. Master Prompt Framework: R-C-S-D-C (Generate Portfolio v1)</h2>
   <pre>[ROLE]
 Bertindaklah sebagai Senior UI/UX Designer sekaligus Frontend Web Developer.
 
@@ -178,14 +178,14 @@ teks #202124, tombol CTA pill gelap, Google Fonts Sora / Poppins (judul) &amp; I
 - HTML, CSS, &amp; JavaScript murni (`index.html`, `style.css`, `script.js`) agar siap deploy gratis ke Vercel/GitHub Pages.
 - 100% responsif HP (375px) tanpa horizontal scroll; dilarang memakai teks Lorem Ipsum / proyek palsu.</pre>
 
-  <h2>3. Tiga Variasi Gaya Desain Siap Pakai</h2>
+  <h2>3. Extra Design Presets (Opsional Ganti Bagian [DESIGN])</h2>
   <div class="card-grid">
     <div class="mini"><strong>A. Modern Dark Tech (IT / Data)</strong>Latar #0F172A, kartu #1E293B, teks #F8FAFC, aksen cyan #38BDF8 &amp; hijau #34D399, font Space Grotesk + Inter.</div>
     <div class="mini"><strong>B. Warm Editorial (Bisnis / Kreatif)</strong>Latar krem #FAF7F2, kartu putih, teks #1F2937, aksen terakota #C2410C, font Playfair Display + Plus Jakarta Sans.</div>
   </div>
 
   <div class="pb"></div>
-  <h2>4. Enam Prompt Iterasi &amp; Debugging Tanpa Coding (1 Prompt = 1 Fokus)</h2>
+  <h2>4. 6 Zero-Coding Iteration &amp; Debugging Prompts (1 Prompt = 1 Focus)</h2>
   <pre>1. PERBAIKI TAMPILAN HP:
    "Pada layar HP (375px), bagian Hero/kartu masih mepet atau scroll ke samping. Perbaiki CSS media query
     di bawah 768px agar semua grid jadi 1 kolom rapi dengan padding 20px dan 0 horizontal overflow."
@@ -205,7 +205,7 @@ teks #202124, tombol CTA pill gelap, Google Fonts Sora / Poppins (judul) &amp; I
 6. RAPIKAN SEO &amp; PREVIEW LINK:
    "Tambahkan &lt;title&gt;, meta description, favicon SVG, serta og:title &amp; og:description di &lt;head&gt; index.html."</pre>
 
-  <h2>5. Checklist 10 Poin Sebelum Membagikan Link Portfolio</h2>
+  <h2>5. 10-Point Launch Checklist Before Sharing on CV &amp; LinkedIn</h2>
   <div class="chk">
     <div>&#9744; <strong>1. HTTPS Aktif:</strong> Terbuka mulus di Incognito (0 error 404).</div>
     <div>&#9744; <strong>2. Aturan 6 Detik:</strong> Nama, peran, nilai jual &amp; CTA langsung terlihat.</div>

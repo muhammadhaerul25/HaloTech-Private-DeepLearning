@@ -28,13 +28,13 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-yellow",
-            kicker="EVALUASI &amp; REFERENSI &middot; PEMANTAPAN KONSEP",
-            title="Kuis 5 Soal, Kamus &amp; Tools Gratis",
-            description="Kita cek pemahaman inti dengan cepat dalam 5 menit sebelum masuk 75 menit praktik live membangun &amp; mempublikasikan portfoliomu sendiri!",
+            kicker="QUICK CHECK &amp; FREE RESOURCES &middot; RECAP KONSEP",
+            title="Quick Quiz, Tech Glossary &amp; Free Tools",
+            description="Cek pemahaman inti cepat dalam 5 menit sebelum masuk 75 menit live hands-on membangun &amp; deploy portfoliomu sendiri!",
             chips=[
-                ("1", "Kuis Cepat 5 Soal", "2.5m &middot; Klik A/B/C langsung cek jawaban"),
-                ("2", "Kamus 16 Istilah Web &amp; AI", "2.0m &middot; Cari, filter Bab 1–4, &amp; lompat slide"),
-                ("3", "12 Tools &amp; Referensi Gratis", "0.0m &middot; Benchmark, font, ikon, AI &amp; hosting gratis"),
+                ("1", "Quick Quiz (5 Soal)", "2.5m &middot; Klik A/B/C langsung cek jawaban"),
+                ("2", "16 Web &amp; AI Glossary", "2.0m &middot; Search, filter Part 1–4, &amp; jump slide"),
+                ("3", "12 Free Tools &amp; Benchmark", "0.0m &middot; Benchmark, fonts, icons, AI &amp; free hosting"),
             ],
             footer_label=footer,
             data_title="Cover — Kuis, Kamus &amp; Referensi",
@@ -140,8 +140,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(
         make_glossary_slide(
-            kicker="KAMUS ISTILAH SANTAI &middot; BUILDING WEBSITE PORTFOLIO WITH AI",
-            title_html='Kamus <span class="hl-blue">16 Istilah Web &amp; AI</span> untuk Pemula',
+            kicker="TECH GLOSSARY &middot; BUILDING WEBSITE PORTFOLIO WITH AI",
+            title_html='Quick Glossary: <span class="hl-blue">16 Web &amp; AI Terms</span> untuk Pemula',
             groups=[
                 {
                     "ch": "b1", "color": "b1", "label": "Bab 1", "heading": "Bab 1 &middot; Fondasi Web &amp; Portfolio",
@@ -195,8 +195,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     # =========================================================================
     slides.append(
         make_references_slide(
-            kicker="REFERENSI &amp; TOOLS GRATIS &middot; BAGIAN 1/2 (DESAIN &amp; FONDASI WEB)",
-            title_html='Tools Desain &amp; Belajar Web <span class="hl-blue">100% Gratis</span>',
+            kicker="FREE TOOLS &amp; RESOURCES &middot; PART 1/2 (BENCHMARK &amp; DESIGN)",
+            title_html='Benchmark &amp; Design Tools <span class="hl-blue">100% Free</span>',
             cards=[
                 {
                     "num": "1", "title": "Muhammad Haerul — Portfolio Benchmark",
@@ -255,8 +255,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
 
     slides.append(
         make_references_slide(
-            kicker="REFERENSI &amp; TOOLS GRATIS &middot; BAGIAN 2/2 (AI AGENT &amp; DEPLOY)",
-            title_html='Platform AI Coding &amp; <span class="hl-green">Hosting Gratis</span>',
+            kicker="FREE TOOLS &amp; RESOURCES &middot; PART 2/2 (AI AGENT &amp; DEPLOY)",
+            title_html='AI Coding Agents &amp; <span class="hl-green">Free Hosting</span>',
             cards=[
                 {
                     "num": "7", "title": "Vercel — Deploy Website Statis Gratis",
@@ -319,16 +319,16 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-blue",
-            kicker="HANDS-ON LIVE PRAKTIK &middot; 75 MENIT MENUJU WEB LIVE (+ PENUTUP)",
-            title="Saatnya Bangun Portfoliomu!",
-            description="Ikuti 6 langkah mikro berurutan (72 menit praktik + 3 menit penutup) memakai Prompt Playbook &amp; AI Coding Agent — target akhir: 1 URL HTTPS aktif!",
+            kicker="LIVE HANDS-ON SESSION &middot; 75 MINS TO SHIP YOUR PORTFOLIO (+ CLOSING)",
+            title="Hands-On Time: Build &amp; Ship Your Portfolio!",
+            description="Ikuti 6 micro-steps berurutan (72m live build + 3m closing) pakai Prompt Playbook &amp; AI Coding Agent — target akhir: 1 live HTTPS link!",
             chips=[
-                ("L1", "Isi Brief Diri (9m)", "6 baris konten asli + siapkan 1 foto"),
-                ("L2", "Generate v1 (15m)", "Tempel Prompt Master R-C-S-D-C"),
-                ("L3", "Poles Visual (14m)", "Foto rapi, warna tajam, 3 proyek P-A-R"),
-                ("L4", "Cek HP &amp; JS (12m)", "DevTools 375px + Dark Mode / Copy Email"),
-                ("L5", "Deploy Gratis (14m)", "Upload ke Vercel / GitHub Pages (HTTPS)"),
-                ("L6", "Audit &amp; Share (7m)", "Checklist 10 Poin &rarr; pasang di LinkedIn!"),
+                ("S1", "Personal Brief (9m)", "6 baris konten asli + siapin 1 foto"),
+                ("S2", "Generate v1 (15m)", "Paste Master Prompt R-C-S-D-C"),
+                ("S3", "Visual Polish (14m)", "Foto rapi, kontras tajam, 3 proyek P-A-R"),
+                ("S4", "Mobile &amp; JS (12m)", "DevTools 375px + Dark Mode / Copy Email"),
+                ("S5", "Free Deploy (14m)", "Ship ke Vercel / GitHub Pages (HTTPS)"),
+                ("S6", "Audit &amp; Share (7m)", "10-Point Checklist &rarr; taruh di LinkedIn!"),
             ],
             grid_3x2=True,
             env_strip="&#128214; Prompt_Playbook_Portfolio_AI.pdf &nbsp;|&nbsp; &#128193; portfolio-ku/ &nbsp;|&nbsp; &#9989; Target: Link HTTPS Live!",
@@ -341,13 +341,13 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     # =========================================================================
     # S41–S46 · HANDS-ON LANGKAH 1–6 (56.0m)
     # =========================================================================
-    step_labels = ["L1 Brief", "L2 Gen v1", "L3 Polish", "L4 HP+JS", "L5 Deploy", "L6 Audit"]
+    step_labels = ["S1 Brief", "S2 Gen v1", "S3 Polish", "S4 HP+JS", "S5 Deploy", "S6 Audit"]
     pb_name = "Prompt_Playbook_Portfolio_AI.pdf"
 
     ho_steps = [
         {
-            "num": 1, "stage": "Langkah 1", "mins": 9.0, "color": "blue",
-            "title": "Susun Brief Diri &amp; Bahan Asli",
+            "num": 1, "stage": "Step 1", "mins": 9.0, "color": "blue",
+            "title": "Personal Brief &amp; Real Content",
             "goal": "Mengisi 6 baris bahan asli agar AI tidak mengarang teks palsu (<em>Content First</em>).",
             "bullets": (
                 '<li><span class="ho-sub-tag">Siapkan</span><span>Buat folder baru <code>portfolio-ku/</code> &amp; subfolder <code>assets/</code>, lalu masukkan 1 foto profil (<code>foto.jpg</code>).</span></li>'
@@ -369,8 +369,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 1: 6 blok bahan asli siap dimasukkan ke Prompt Master R-C-S-D-C.",
         },
         {
-            "num": 2, "stage": "Langkah 2", "mins": 15.0, "color": "red",
-            "title": "Generate Portfolio v1 dengan R-C-S-D-C",
+            "num": 2, "stage": "Step 2", "mins": 15.0, "color": "red",
+            "title": "Generate Portfolio v1 (R-C-S-D-C)",
             "goal": "Menyuruh AI Coding Agent membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> versi pertama.",
             "bullets": (
                 '<li><span class="ho-sub-tag red">Salin</span><span>Ambil <strong>Prompt Master R-C-S-D-C</strong> dari Playbook (atau Slide 16 Prompt Builder), lalu tempel Brief 6 Barismu.</span></li>'
@@ -391,8 +391,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 2: AI Agent membuat struktur folder rapi & halaman versi 1 terbuka di browser.",
         },
         {
-            "num": 3, "stage": "Langkah 3", "mins": 14.0, "color": "yellow",
-            "title": "Poles Visual, Foto &amp; 3 Kartu Proyek",
+            "num": 3, "stage": "Step 3", "mins": 14.0, "color": "yellow",
+            "title": "Visual Polish, Photo &amp; 3 Projects",
             "goal": "Melakukan 2–3 putaran revisi presisi (<em>1 Prompt = 1 Fokus</em>) agar tampilan bersih &amp; asli.",
             "bullets": (
                 '<li><span class="ho-sub-tag yellow">Cek Foto</span><span>Pastikan foto profil di <code>assets/foto.jpg</code> tampil tajam &amp; proporsional (<code>object-fit: cover</code>).</span></li>'
@@ -413,8 +413,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 3: Transformasi dari versi mentah menjadi tampilan lega, tajam, & bebas teks palsu.",
         },
         {
-            "num": 4, "stage": "Langkah 4", "mins": 12.0, "color": "green",
-            "title": "Uji Responsif HP &amp; Tambah 1 Fitur JS",
+            "num": 4, "stage": "Step 4", "mins": 12.0, "color": "green",
+            "title": "Mobile Check (375px) &amp; 1 JS Feature",
             "goal": "Memastikan 0 scroll samping di layar HP <code>375px</code> + menambahkan 1 sentuhan interaktif JavaScript.",
             "bullets": (
                 '<li><span class="ho-sub-tag green">Uji F12</span><span>Tekan <code>F12</code> &rarr; klik ikon HP/Tablet &rarr; pilih <code>375px</code>. Cek apakah ada teks nabrak atau geser ke samping.</span></li>'
@@ -434,8 +434,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 4: Tampilan rapi di Desktop (3 kolom) sekaligus mulus di HP 375px (1 kolom).",
         },
         {
-            "num": 5, "stage": "Langkah 5", "mins": 14.0, "color": "blue",
-            "title": "Deploy Gratis ke Internet (HTTPS Live!)",
+            "num": 5, "stage": "Step 5", "mins": 14.0, "color": "blue",
+            "title": "Free Deploy to Live HTTPS!",
             "goal": "Mempublikasikan folder <code>portfolio-ku/</code> ke <strong>Vercel</strong> atau <strong>GitHub Pages</strong> secara gratis.",
             "bullets": (
                 '<li><span class="ho-sub-tag">Cek File</span><span>Pastikan halaman utama tepat bernama <code>index.html</code> dan seluruh nama file gambar huruf kecil sama persis.</span></li>'
@@ -456,8 +456,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 5: Folder lokal berubah menjadi URL publik HTTPS yang aktif 24 jam.",
         },
         {
-            "num": 6, "stage": "Langkah 6", "mins": 7.0, "color": "green",
-            "title": "Audit Checklist 10 Poin &amp; Share Link!",
+            "num": 6, "stage": "Step 6", "mins": 7.0, "color": "green",
+            "title": "10-Point Audit &amp; Share Your Link!",
             "goal": "Membuka link live langsung di HP sendiri, menyelesaikan audit 10 poin, lalu siap pasang di CV &amp; LinkedIn.",
             "bullets": (
                 '<li><span class="ho-sub-tag green">Buka di HP</span><span>Kirim URL <code>https://</code> ke WhatsApp dirimu sendiri &rarr; buka di browser HP &rarr; cek preview judul &amp; semua gambar.</span></li>'
@@ -482,16 +482,16 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         slides.append(
             make_handson_step_slide(
                 step_num=st["num"], step_labels=step_labels, stage_badge=st["stage"],
-                title=st["title"], kicker=f"HANDS-ON LANGKAH {st['num']}/6 &middot; LIVE PRAKTIK",
+                title=st["title"], kicker=f"LIVE HANDS-ON &middot; STEP {st['num']}/6",
                 notebook_name=pb_name, goal_html=st["goal"], bullets_html=st["bullets"],
                 code_snippet=st["code"], callout_html=st["callout"], color=st["color"],
                 footer_label=footer,
                 notes=f"Alokasi waktu: {st['mins']} menit. Pandu peserta menjalankan Hands-On {st['stage']} ({st['title']}), bantu troubleshoot cepat jika ada kendala path gambar atau responsif.",
                 theory_ref=st["theory"], output_img=st["img"], output_caption=st["cap"],
                 checklist_html=st["check"], session_badge="PLAYBOOK",
-                output_badge="● TARGET VISUAL LANGKAH INI",
-                output_sub="Contoh hasil akhir langkah",
-                code_hint="Salin ke AI Agent",
+                output_badge="● VISUAL TARGET STEP INI",
+                output_sub="Expected output preview",
+                code_hint="Copy to AI Agent",
                 highlight_code=False,
             )
         )
@@ -502,8 +502,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides.append(
         make_summary_3pillars_slide(
             session_id="P01",
-            kicker="RANGKUMAN WORKSHOP &middot; BUILDING WEBSITE PORTFOLIO WITH AI",
-            title_html='3 Poin Utama <span class="hl-green">Hari Ini</span>',
+            kicker="WORKSHOP RECAP &middot; BUILDING WEBSITE PORTFOLIO WITH AI",
+            title_html='3 Key Takeaways <span class="hl-green">Today</span>',
             pillars=[
                 {
                     "bar": "blue", "pill_cls": "blue", "badge": "BAB 1 · FONDASI",
@@ -555,9 +555,9 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides.append(
         make_closing_slide(
             session_id="HALOTECH",
-            status_badge="&#10003; Portfolio Resmi Live!",
-            headline_html='AI menulis kodenya dalam detik &mdash; tetapi <span class="hl-green">cerita asli, rasa desain, dan keberanianmu mempublikasikan karya</span> yang membuatnya berharga.',
-            subtext_html='Terima kasih sudah mengikuti workshop <strong style="color:#202124;">Building Website Portfolio with AI</strong>! Terus perbarui proyek terbarumu di link <code>https://</code> tersebut setiap kali kamu menyelesaikan karya baru.',
+            status_badge="&#10003; Portfolio Officially Live!",
+            headline_html='AI writes the code in seconds &mdash; tapi <span class="hl-green">cerita asli, taste desain, dan keberanianmu nge-ship karya</span> yang bikin portfoliomu stand out.',
+            subtext_html='Thank you sudah join workshop <strong style="color:#202124;">Building Website Portfolio with AI</strong>! Keep updating proyek barumu di link <code>https://</code> tadi setiap kali kamu menyelesaikan karya baru.',
             footer_label=footer,
             notes="Alokasi waktu: 1.0 menit. Berikan apresiasi kepada peserta yang berhasil mempublikasikan portfolionya hari ini dan tutup workshop dengan sesi foto / share link bersama.",
         )
