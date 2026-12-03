@@ -1,14 +1,14 @@
 """Generate 48-slide interactive HTML5 deck (SSOT) for Building Website Portfolio with AI.
 
-Structure (exact 120.0 minutes across 48 slides):
-- Pembuka (S01–S04 · 6.0m): Cover, Agenda+Goals, Mindset Creative Director, Q&A #1
-- Bab 1 (S05–S11 · 11.5m): Fondasi Web (HTML/CSS/JS), Sim #1 Sakelar Live, Aturan 6 Detik, Sim #2 Bedah 6 Seksi, Rumus P-A-R, Q&A #2
-- Bab 2 (S12–S18 · 13.0m): Kenapa Generik, Formula R-C-S-D-C, Sim #3 Lab Prompt, Sim #4 Interactive Prompt Builder, AI Coding Agent & Folder, Q&A #3
-- Bab 3 (S19–S25 · 13.0m): Pola Iterasi 1 Fokus, Sim #5 Lab Debugging 4 Kasus, Sim #6 Uji Responsif HP, 5 Micro-Polish, Etika & Privasi, Q&A #4
-- Bab 4 (S26–S30 · 9.0m): Hosting/Domain/HTTPS, Sim #7 Deploy Gratis, Checklist 10 Poin, Ultimate Sim Portfolio AI Studio
-- Evaluasi (S31–S39 · 7.5m): Cover Evaluasi, Kuis 1–5, Kamus 16 Istilah, Referensi 1/2 & 2/2 (0.0m)
-- Hands-On (S40–S46 · 57.0m): Cover Hands-On + 6 Langkah Visual-First dengan Prompt Playbook
-- Penutup (S47–S48 · 3.0m): 3 Poin Utama Putih + Closing Putih Google I/O
+Structure (1 pertemuan tunggal · exact 120.0 minutes = 45m Materi & Evaluasi + 75m Hands-On & Penutup · 48 slides):
+- Pembuka (S01–S04 · 4.5m): Cover, Agenda+Goals, Mindset Creative Director, Q&A #1
+- Bab 1 (S05–S11 · 9.0m): Fondasi Web (HTML/CSS/JS), Sim #1 Sakelar Live, Aturan 6 Detik, Sim #2 Bedah 6 Seksi, Rumus P-A-R, Q&A #2
+- Bab 2 (S12–S18 · 9.5m): Kenapa Generik, Formula R-C-S-D-C, Sim #3 Lab Prompt, Sim #4 Interactive Prompt Builder, AI Coding Agent & Folder, Q&A #3
+- Bab 3 (S19–S25 · 9.5m): Pola Iterasi 1 Fokus, Sim #5 Lab Debugging 4 Kasus, Sim #6 Uji Responsif HP, 5 Micro-Polish, Etika & Privasi, Q&A #4
+- Bab 4 (S26–S30 · 7.5m): Hosting/Domain/HTTPS, Sim #7 Deploy Gratis, Checklist 10 Poin, Ultimate Sim Portfolio AI Studio
+- Evaluasi (S31–S39 · 5.0m): Cover Evaluasi, Kuis Cepat 1–5, Kamus 16 Istilah, Referensi 1/2 & 2/2 (0.0m)
+- Hands-On (S40–S46 · 72.0m): Cover Hands-On (1m) + 6 Langkah Visual-First (9m + 15m + 14m + 12m + 14m + 7m)
+- Penutup (S47–S48 · 3.0m): 3 Poin Utama Putih (2m) + Closing Putih Google I/O (1m)
 """
 
 from __future__ import annotations

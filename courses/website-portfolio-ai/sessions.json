@@ -1,7 +1,7 @@
 {
   "courseSlug": "website-portfolio-ai",
   "courseTitle": "Building Website Portfolio with AI",
-  "subtitle": "Workshop Praktik 120 Menit: Bangun & Publish Website Portfolio Profesional Tanpa Coding Pakai AI Coding Agent",
+  "subtitle": "1 Pertemuan Praktik (120 Menit: 45m Materi + 75m Hands-On): Bangun & Publish Website Portfolio Profesional Tanpa Coding Pakai AI Coding Agent",
   "instructor": "Muhammad Haerul",
   "sessions": [
     {
@@ -14,9 +14,9 @@
       "phase": "Workshop Praktik",
       "color": "#34A853",
       "tint": "#E6F4EA",
-      "planRef": "Workshop Utama (120 Menit)",
+      "planRef": "1 Pertemuan (45m Materi + 75m Hands-On)",
       "hasNotebooks": false,
-      "description": "Workshop 120 menit untuk pemula/non-IT: pahami HTML/CSS/JS tanpa coding, bedah 6 seksi portfolio pemikat perekrut, kuasai Formula Prompt R-C-S-D-C, iterasi & uji responsif HP, hingga deploy gratis live di Vercel / GitHub Pages.",
+      "description": "Workshop 1 pertemuan (45 menit materi visual + 8 simulator & kuis cepat, 75 menit praktik live): pahami HTML/CSS/JS tanpa coding, bedah standar muhammadhaerul.tech, kuasai Formula Prompt R-C-S-D-C, iterasi HP, hingga deploy gratis HTTPS di Vercel / GitHub Pages.",
       "topics": ["HTML/CSS/JS", "Prompt R-C-S-D-C", "AI Coding Agent", "Deploy Vercel/GitHub"],
       "duration": "120 menit",
       "status": "available",

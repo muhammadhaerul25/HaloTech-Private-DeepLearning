@@ -30,15 +30,15 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             bg_class="bg-yellow",
             kicker="EVALUASI &amp; REFERENSI &middot; PEMANTAPAN KONSEP",
             title="Kuis 5 Soal, Kamus &amp; Tools Gratis",
-            description="Kita cek pemahaman inti dulu dalam 7,5 menit sebelum mulai praktik live membangun website portfoliomu sendiri!",
+            description="Kita cek pemahaman inti dengan cepat dalam 5 menit sebelum masuk 75 menit praktik live membangun &amp; mempublikasikan portfoliomu sendiri!",
             chips=[
-                ("1", "Kuis Interaktif 5 Soal", "5.0m &middot; Klik A/B/C langsung cek jawaban"),
+                ("1", "Kuis Cepat 5 Soal", "2.5m &middot; Klik A/B/C langsung cek jawaban"),
                 ("2", "Kamus 16 Istilah Web &amp; AI", "2.0m &middot; Cari, filter Bab 1–4, &amp; lompat slide"),
-                ("3", "12 Tools &amp; Referensi Gratis", "0.0m &middot; Font, ikon, foto, AI &amp; hosting gratis"),
+                ("3", "12 Tools &amp; Referensi Gratis", "0.0m &middot; Benchmark, font, ikon, AI &amp; hosting gratis"),
             ],
             footer_label=footer,
             data_title="Cover — Kuis, Kamus &amp; Referensi",
-            notes="Alokasi waktu: 0.5 menit. Transisi dari teori Bab 1-4 ke kuis singkat sebelum masuk 57 menit praktik hands-on live.",
+            notes="Alokasi waktu: 0.5 menit. Transisi dari teori Bab 1-4 ke kuis cepat 5 menit sebelum masuk 75 menit sesi Hands-On live & penutup.",
         )
     )
 
@@ -130,7 +130,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 question_html=q["q"], choices=q["choices"], correct_choice=q["ok"],
                 answer_html=q["ans"], vis_q_html=q["vq"], vis_a_html=q["va"],
                 footer_label=footer,
-                notes=f"Alokasi waktu: 1.0 menit. Kuis {q['idx']}/5: ajak peserta mengklik opsi A/B/C sebelum membuka penjelasan.",
+                notes=f"Alokasi waktu: 0.5 menit. Kuis cepat {q['idx']}/5: ajak peserta mengklik opsi A/B/C sebelum membuka penjelasan.",
                 bar_color=q["bar"], data_title=q["dt"], quiz_progress_idx=q["idx"], quiz_total=5,
             )
         )
@@ -319,15 +319,15 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-blue",
-            kicker="HANDS-ON LIVE PRAKTIK &middot; 57 MENIT MENUJU WEB LIVE",
+            kicker="HANDS-ON LIVE PRAKTIK &middot; 75 MENIT MENUJU WEB LIVE (+ PENUTUP)",
             title="Saatnya Bangun Portfoliomu!",
-            description="Ikuti 6 langkah mikro berurutan memakai Prompt Playbook &amp; AI Coding Agent pilihanmu — target akhir: 1 URL HTTPS publik yang aktif di HP-mu!",
+            description="Ikuti 6 langkah mikro berurutan (72 menit praktik + 3 menit penutup) memakai Prompt Playbook &amp; AI Coding Agent — target akhir: 1 URL HTTPS aktif!",
             chips=[
-                ("L1", "Isi Brief Diri (7m)", "6 baris konten asli + siapkan 1 foto"),
-                ("L2", "Generate v1 (11m)", "Tempel Prompt Master R-C-S-D-C"),
-                ("L3", "Poles Visual (10m)", "Foto rapi, warna tajam, 3 proyek P-A-R"),
-                ("L4", "Cek HP &amp; JS (10m)", "DevTools 375px + Dark Mode / Copy Email"),
-                ("L5", "Deploy Gratis (11m)", "Upload ke Vercel / GitHub Pages (HTTPS)"),
+                ("L1", "Isi Brief Diri (9m)", "6 baris konten asli + siapkan 1 foto"),
+                ("L2", "Generate v1 (15m)", "Tempel Prompt Master R-C-S-D-C"),
+                ("L3", "Poles Visual (14m)", "Foto rapi, warna tajam, 3 proyek P-A-R"),
+                ("L4", "Cek HP &amp; JS (12m)", "DevTools 375px + Dark Mode / Copy Email"),
+                ("L5", "Deploy Gratis (14m)", "Upload ke Vercel / GitHub Pages (HTTPS)"),
                 ("L6", "Audit &amp; Share (7m)", "Checklist 10 Poin &rarr; pasang di LinkedIn!"),
             ],
             grid_3x2=True,
@@ -346,7 +346,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
 
     ho_steps = [
         {
-            "num": 1, "stage": "Langkah 1", "mins": 7.0, "color": "blue",
+            "num": 1, "stage": "Langkah 1", "mins": 9.0, "color": "blue",
             "title": "Susun Brief Diri &amp; Bahan Asli",
             "goal": "Mengisi 6 baris bahan asli agar AI tidak mengarang teks palsu (<em>Content First</em>).",
             "bullets": (
@@ -369,7 +369,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 1: 6 blok bahan asli siap dimasukkan ke Prompt Master R-C-S-D-C.",
         },
         {
-            "num": 2, "stage": "Langkah 2", "mins": 11.0, "color": "red",
+            "num": 2, "stage": "Langkah 2", "mins": 15.0, "color": "red",
             "title": "Generate Portfolio v1 dengan R-C-S-D-C",
             "goal": "Menyuruh AI Coding Agent membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> versi pertama.",
             "bullets": (
@@ -391,7 +391,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 2: AI Agent membuat struktur folder rapi & halaman versi 1 terbuka di browser.",
         },
         {
-            "num": 3, "stage": "Langkah 3", "mins": 10.0, "color": "yellow",
+            "num": 3, "stage": "Langkah 3", "mins": 14.0, "color": "yellow",
             "title": "Poles Visual, Foto &amp; 3 Kartu Proyek",
             "goal": "Melakukan 2–3 putaran revisi presisi (<em>1 Prompt = 1 Fokus</em>) agar tampilan bersih &amp; asli.",
             "bullets": (
@@ -413,7 +413,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 3: Transformasi dari versi mentah menjadi tampilan lega, tajam, & bebas teks palsu.",
         },
         {
-            "num": 4, "stage": "Langkah 4", "mins": 10.0, "color": "green",
+            "num": 4, "stage": "Langkah 4", "mins": 12.0, "color": "green",
             "title": "Uji Responsif HP &amp; Tambah 1 Fitur JS",
             "goal": "Memastikan 0 scroll samping di layar HP <code>375px</code> + menambahkan 1 sentuhan interaktif JavaScript.",
             "bullets": (
@@ -434,7 +434,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Langkah 4: Tampilan rapi di Desktop (3 kolom) sekaligus mulus di HP 375px (1 kolom).",
         },
         {
-            "num": 5, "stage": "Langkah 5", "mins": 11.0, "color": "blue",
+            "num": 5, "stage": "Langkah 5", "mins": 14.0, "color": "blue",
             "title": "Deploy Gratis ke Internet (HTTPS Live!)",
             "goal": "Mempublikasikan folder <code>portfolio-ku/</code> ke <strong>Vercel</strong> atau <strong>GitHub Pages</strong> secara gratis.",
             "bullets": (

@@ -76,21 +76,21 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_agenda_goals_slide(
             footer_label=footer,
-            notes="Alokasi waktu: 2.0 menit. Paparkan peta 120 menit: 60 menit pertama fondasi, prompting, iterasi, deploy & kuis; 60 menit kedua praktik langsung membangun & mempublikasikan website portfolio masing-masing.",
+            notes="Alokasi waktu: 1.5 menit. Paparkan peta 120 menit (1 pertemuan tunggal): 45 menit pertama materi visual + simulator + kuis cepat; 75 menit kedua full praktik Hands-On live membangun & mempublikasikan website portfolio masing-masing.",
             steps=[
-                ("0", "blue", "Pembuka & Mindset AI", "6.0m", "Peran baru: dari pengetik kode menjadi Creative Director untuk AI."),
-                ("1", "blue", "Bab 1: Fondasi Web & 6 Seksi Portfolio", "11.5m", "HTML/CSS/JS tanpa coding, aturan 6 detik HR, & rumus proyek P-A-R."),
-                ("2", "red", "Bab 2: Formula Prompt R-C-S-D-C", "13.0m", "Prompt Lab + Prompt Builder siap salin untuk AI Coding Agent."),
-                ("3", "green", "Bab 3: Iterasi, Responsif & Debugging", "13.0m", "Memperbaiki bug tampilan HP tanpa coding + etika privasi konten."),
-                ("4", "yellow", "Bab 4: Publish Gratis + Evaluasi", "16.5m", "Deploy HTTPS ke Vercel/GitHub Pages, Ultimate Studio, Kuis & Kamus."),
-                ("5", "green", "Hands-On Live 6 Langkah & Penutup", "60.0m", "Praktik bangun portfolio sendiri dari brief sampai link publik live!"),
+                ("0", "blue", "Pembuka & Mindset AI", "4.5m", "Peran baru: dari pengetik kode menjadi Creative Director untuk AI."),
+                ("1", "blue", "Bab 1: Fondasi Web & 6 Seksi Portfolio", "9.0m", "HTML/CSS/JS tanpa coding, bedah muhammadhaerul.tech, & rumus P-A-R."),
+                ("2", "red", "Bab 2: Formula Prompt R-C-S-D-C", "9.5m", "Prompt Lab + Prompt Builder Clean Pro siap salin ke AI Coding Agent."),
+                ("3", "green", "Bab 3: Iterasi, Responsif & Debugging", "9.5m", "Memperbaiki bug tampilan HP tanpa coding + etika privasi konten."),
+                ("4", "yellow", "Bab 4: Publish Gratis + Kuis Cepat", "12.5m", "Deploy HTTPS Vercel/GitHub Pages, Ultimate Studio, Kuis & Kamus."),
+                ("5", "green", "Hands-On Live 6 Langkah & Penutup", "75.0m", "72m praktik bangun & deploy portfoliomu sendiri + 3m penutup!"),
             ],
             goals=[
                 ("Anatomi Website & Portfolio", "Memahami peran HTML/CSS/JS dan 6 seksi pemikat HR/klien tanpa hafal sintaks."),
                 ("Prompting R-C-S-D-C & Iterasi", "Mengarahkan AI Coding Agent menghasilkan desain modern, bersih, dan responsif HP."),
                 ("Publish Gratis ke Internet", "Men-deploy website ke URL HTTPS publik dan mengauditnya dengan Checklist 10 Poin."),
             ],
-            rhythm_callout="<strong>Ritme 120 Menit:</strong> 60 menit teori visual + simulator + kuis &rarr; 60 menit praktik live sampai pulang bawa <strong>link portfolio aktif</strong>!",
+            rhythm_callout="<strong>Ritme 1 Pertemuan (120 Menit):</strong> <strong>45 menit</strong> materi visual + simulator + kuis &rarr; <strong>75 menit</strong> praktik Hands-On live sampai pulang bawa <strong>link portfolio aktif</strong>!",
         )
     )
 
@@ -98,7 +98,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S03 · KENAPA WEBSITE PORTFOLIO & PERAN BARU DENGAN AI (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Pembuka — Kenapa Portfolio Website &amp; Peran Baru dengan AI" data-notes="Alokasi waktu: 2.0 menit. Bandingkan CV PDF statis vs Website Portfolio interaktif, lalu luruskan mindset: dengan AI kita bukan lagi pengetik kode, melainkan Creative Director / Product Manager.">
+    <section class="slide" data-title="Pembuka — Kenapa Portfolio Website &amp; Peran Baru dengan AI" data-notes="Alokasi waktu: 1.5 menit. Bandingkan CV PDF statis vs Website Portfolio interaktif, lalu luruskan mindset: dengan AI kita bukan lagi pengetik kode, melainkan Creative Director / Product Manager.">
       <div class="kicker">PEMBUKA &middot; MINDSET BARU ERA AI</div>
       <h2>Kamu Bukan Pengetik Kode &mdash; Kamu <span class="hl-green">Creative Director</span></h2>
       <p class="subtitle">Dulu membuat website butuh berbulan-bulan belajar coding. Kini AI menulis kodenya; tugas kita adalah memberi <strong>arah, isi asli, dan standar kualitas</strong>.</p>
@@ -176,7 +176,7 @@ def build_teori_slides(footer: str) -> list[str]:
               </div>
             """,
             footer_label=footer,
-            notes="Alokasi waktu: 1.0 menit. Minta peserta memilih A/B/C. Tekankan prinsip Content First — kesalahan paling sering pemula adalah langsung minta desain tanpa membawa bahan isi.",
+            notes="Alokasi waktu: 0.5 menit. Minta peserta memilih A/B/C. Tekankan prinsip Content First — kesalahan paling sering pemula adalah langsung minta desain tanpa membawa bahan isi.",
             bar_color="blue",
             data_title="Tanya-Jawab #1 — Prinsip Content First",
         )
@@ -193,7 +193,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Memahami peran HTML, CSS, dan JavaScript tanpa perlu menghafal kode, plus membedah apa yang dicari perekrut dalam 6 detik pertama.",
             footer_label=footer,
             data_title="Bab 1 — Fondasi Website &amp; Anatomi Portfolio",
-            notes="Alokasi waktu: 0.5 menit. Masuk Bab 1 (11.5 menit): bekal bahasa yang tepat supaya kita bisa memberi instruksi jitu kepada AI.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Bab 1 (9.0 menit): bekal bahasa yang tepat supaya kita bisa memberi instruksi jitu kepada AI.",
         )
     )
 
@@ -254,7 +254,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S07 · SIM #1 SAKELAR LIVE HTML / CSS / JS (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-web-slide" data-title="1.2 Simulator #1 — Sakelar Live HTML / CSS / JS" data-notes="Alokasi waktu: 2.5 menit. Simulator #1: mainkan sakelar HTML, CSS, dan JS secara live pada kartu portfolio di kanan. Tunjukkan bedanya HTML polos (hitam putih mentah) -> +CSS (modern rapi) -> +JS (tombol Dark Mode & Salin Email aktif!).">
+    <section class="slide" id="sim-web-slide" data-title="1.2 Simulator #1 — Sakelar Live HTML / CSS / JS" data-notes="Alokasi waktu: 1.5 menit. Simulator #1: mainkan sakelar HTML, CSS, dan JS secara live pada kartu portfolio di kanan. Tunjukkan bedanya HTML polos (hitam putih mentah) -> +CSS (modern rapi) -> +JS (tombol Dark Mode & Salin Email aktif!).">
       <div class="kicker">BAB 1 &middot; TAHAP 1.2 &middot; SIMULATOR #1 INTERAKTIF</div>
       <h2>Lihat Sendiri Efek <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -334,7 +334,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S09 · SIM #2 BEDAH 6 SEKSI PORTFOLIO IDEAL (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-sec-slide" data-title="1.4 Simulator #2 — Bedah 6 Seksi Portfolio Ideal" data-notes="Alokasi waktu: 2.5 menit. Simulator #2: klik tiap blok pada peta wireframe portfolio (1. Hero, 2. About, 3. Skills, 4. Projects, 5. Prestasi/Sertifikat, 6. Contact CTA) untuk melihat tips isi dan contoh konkretnya.">
+    <section class="slide" id="sim-sec-slide" data-title="1.4 Simulator #2 — Bedah 6 Seksi Portfolio Ideal" data-notes="Alokasi waktu: 2.0 menit. Simulator #2: klik tiap blok pada peta wireframe portfolio (1. Hero, 2. About, 3. Skills, 4. Projects, 5. Prestasi/Sertifikat, 6. Contact CTA) untuk melihat tips isi dan contoh konkretnya.">
       <div class="kicker">BAB 1 &middot; TAHAP 1.4 &middot; SIMULATOR #2 INTERAKTIF</div>
       <h2>Bedah <span class="hl-blue">6 Seksi Wajib</span> dalam 1 Halaman Portfolio</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -372,7 +372,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S10 · RUMUS MENULIS PROYEK P-A-R (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="1.5 Menulis Kartu Proyek dengan Rumus P-A-R" data-notes="Alokasi waktu: 2.0 menit. Ajarkan rumus Problem -> Action -> Result agar proyek kuliah, organisasi, atau tugas pribadi terdengar bernilai di mata HR/klien.">
+    <section class="slide" data-title="1.5 Menulis Kartu Proyek dengan Rumus P-A-R" data-notes="Alokasi waktu: 1.5 menit. Ajarkan rumus Problem -> Action -> Result agar proyek kuliah, organisasi, atau tugas pribadi terdengar bernilai di mata HR/klien.">
       <div class="kicker">BAB 1 &middot; TAHAP 1.5 &middot; COPYWRITING PROYEK</div>
       <h2>Cara Menulis Proyek yang Menjual: Rumus <span class="hl-green">P &rarr; A &rarr; R</span></h2>
       <p class="subtitle">Jangan cuma menulis judul proyek! Gunakan 3 kalimat pendek: <strong>Problem</strong> (masalah), <strong>Action</strong> (tindakanmu), &amp; <strong>Result</strong> (hasil nyata).</p>
@@ -440,7 +440,7 @@ def build_teori_slides(footer: str) -> list[str]:
               </div>
             """,
             footer_label=footer,
-            notes="Alokasi waktu: 1.0 menit. Pastikan peserta membedakan kapan harus menyebut HTML, CSS, dan JavaScript saat memberi arahan ke AI.",
+            notes="Alokasi waktu: 0.5 menit. Pastikan peserta membedakan kapan harus menyebut HTML, CSS, dan JavaScript saat memberi arahan ke AI.",
             bar_color="blue",
             data_title="Tanya-Jawab #2 — Peran CSS",
         )
@@ -457,7 +457,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Mengubah perintah generik 1 kalimat menjadi spesifikasi produk yang membuat AI Coding Agent menghasilkan website bersih, asli, dan siap pakai.",
             footer_label=footer,
             data_title="Bab 2 — Formula Prompt R-C-S-D-C",
-            notes="Alokasi waktu: 0.5 menit. Masuk Bab 2 (13 menit): inti seni mengarahkan AI agar hasilnya tidak terlihat pasaran.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Bab 2 (9.5 menit): inti seni mengarahkan AI agar hasilnya tidak terlihat pasaran.",
         )
     )
 
@@ -465,7 +465,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S13 · KENAPA WEBSITE AI SERING GENERIK (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="2.1 Kenapa Website Buatan AI Sering Terlihat Generik?" data-notes="Alokasi waktu: 1.5 menit. Bedah 3 jebakan prompting pemula yang membuat website AI langsung ketahuan 'buatan AI mentah' (prompt terlalu pendek, teks Lorem Ipsum, dan tidak ada batasan teknis).">
+    <section class="slide" data-title="2.1 Kenapa Website Buatan AI Sering Terlihat Generik?" data-notes="Alokasi waktu: 1.0 menit. Bedah 3 jebakan prompting pemula yang membuat website AI langsung ketahuan 'buatan AI mentah' (prompt terlalu pendek, teks Lorem Ipsum, dan tidak ada batasan teknis).">
       <div class="kicker">BAB 2 &middot; TAHAP 2.1 &middot; DIAGNOSIS MASALAH</div>
       <h2>Kenapa Website AI Sering Terlihat <span class="hl-red">&ldquo;Generik&rdquo;</span>?</h2>
       <p class="subtitle">AI sebenarnya mampu membuat desain sangat rapi &mdash; tetapi jika perintah kita kabur, AI akan menebak semuanya secara rata-rata!</p>
@@ -503,7 +503,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S14 · FORMULA PROMPT R-C-S-D-C (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="2.2 Formula Prompt Master: R-C-S-D-C" data-notes="Alokasi waktu: 2.0 menit. Perkenalkan Formula R-C-S-D-C (Role, Context, Structure, Design, Constraints) sebagai kerangka wajib setiap kali meminta AI membangun halaman web.">
+    <section class="slide" data-title="2.2 Formula Prompt Master: R-C-S-D-C" data-notes="Alokasi waktu: 1.5 menit. Perkenalkan Formula R-C-S-D-C (Role, Context, Structure, Design, Constraints) sebagai kerangka wajib setiap kali meminta AI membangun halaman web.">
       <div class="kicker">BAB 2 &middot; TAHAP 2.2 &middot; KERANGKA PROMPT MASTER</div>
       <h2>Formula Prompt Master: <span class="hl-red">R &middot; C &middot; S &middot; D &middot; C</span></h2>
       <p class="subtitle">Cukup isi 5 blok ini satu kali (sudah tersedia di <em>Prompt Playbook PDF</em>), dan AI akan bekerja seperti tim desainer + programmer profesional.</p>
@@ -547,7 +547,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S15 · SIM #3 LAB PROMPT LEMAH VS PROMPT R-C-S-D-C (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-prompt-slide" data-title="2.3 Simulator #3 — Prompt Lemah vs Prompt R-C-S-D-C" data-notes="Alokasi waktu: 2.5 menit. Simulator #3: bandingkan langsung output AI dari prompt 1 kalimat vs Prompt R-C-S-D-C pada pratinjau visual dan skor 4 indikator kualitas.">
+    <section class="slide" id="sim-prompt-slide" data-title="2.3 Simulator #3 — Prompt Lemah vs Prompt R-C-S-D-C" data-notes="Alokasi waktu: 2.0 menit. Simulator #3: bandingkan langsung output AI dari prompt 1 kalimat vs Prompt R-C-S-D-C pada pratinjau visual dan skor 4 indikator kualitas.">
       <div class="kicker">BAB 2 &middot; TAHAP 2.3 &middot; SIMULATOR #3 INTERAKTIF</div>
       <h2>Lab Prompting: <span class="hl-red">Prompt Lemah</span> vs <span class="hl-green">Prompt R-C-S-D-C</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -590,7 +590,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S16 · SIM #4 INTERACTIVE PROMPT BUILDER (3.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-builder-slide" data-title="2.4 Simulator #4 — Interactive Prompt Builder Siap Salin" data-notes="Alokasi waktu: 3.0 menit. Simulator #4: ajak peserta memilih profil jurusan, gaya visual, dan warna aksen secara live untuk menghasilkan Prompt Master R-C-S-D-C lengkap yang bisa langsung disalin!">
+    <section class="slide" id="sim-builder-slide" data-title="2.4 Simulator #4 — Interactive Prompt Builder Siap Salin" data-notes="Alokasi waktu: 2.0 menit. Simulator #4: ajak peserta memilih profil jurusan, gaya visual Clean Pro (muhammadhaerul.tech), dan fitur JS secara live untuk menghasilkan Prompt Master R-C-S-D-C lengkap yang bisa langsung disalin!">
       <div class="kicker">BAB 2 &middot; TAHAP 2.4 &middot; SIMULATOR #4 INTERAKTIF (SIAP SALIN!)</div>
       <h2>Interactive <span class="hl-blue">Prompt Builder</span> untuk Portfoliomu</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -642,7 +642,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S17 · AI CODING AGENT & STRUKTUR FOLDER RAPI (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="2.5 AI Coding Agent vs Chat Biasa &amp; Struktur Folder" data-notes="Alokasi waktu: 2.5 menit. Jelaskan beda AI Coding Agent (Antigravity, Cursor, Claude Code) yang langsung menulis file di folder lokal vs copy-paste manual dari chat biasa, serta struktur folder standar 4 file.">
+    <section class="slide" data-title="2.5 AI Coding Agent vs Chat Biasa &amp; Struktur Folder" data-notes="Alokasi waktu: 2.0 menit. Jelaskan beda AI Coding Agent (Antigravity, Cursor, Claude Code) yang langsung menulis file di folder lokal vs copy-paste manual dari chat biasa, serta struktur folder standar 4 file.">
       <div class="kicker">BAB 2 &middot; TAHAP 2.5 &middot; ALAT KERJA &amp; FOLDER PROYEK</div>
       <h2>AI Coding Agent vs Chat Biasa &amp; <span class="hl-blue">Struktur Folder Rapi</span></h2>
       <div class="split-60-40" style="align-items:stretch;">
@@ -709,7 +709,7 @@ def build_teori_slides(footer: str) -> list[str]:
               </div>
             """,
             footer_label=footer,
-            notes="Alokasi waktu: 1.0 menit. Kunci pemahaman tentang bagian Constraints dalam R-C-S-D-C.",
+            notes="Alokasi waktu: 0.5 menit. Kunci pemahaman tentang bagian Constraints dalam R-C-S-D-C.",
             bar_color="red",
             data_title="Tanya-Jawab #3 — Peran Constraints",
         )
@@ -726,7 +726,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Rahasia website yang terlihat profesional bukan prompt pertama yang ajaib — melainkan 3–5 putaran revisi presisi, cek tampilan HP, & disiplin privasi.",
             footer_label=footer,
             data_title="Bab 3 — Iterasi, Responsif &amp; Debugging AI",
-            notes="Alokasi waktu: 0.5 menit. Masuk Bab 3 (13 menit): cara memperbaiki bug tampilan dan memoles hasil AI seperti seorang desainer.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Bab 3 (9.5 menit): cara memperbaiki bug tampilan dan memoles hasil AI seperti seorang desainer.",
         )
     )
 
@@ -734,7 +734,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S20 · POLA KERJA ITERATIF (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="3.1 Pola Kerja Iteratif: 1 Prompt = 1 Fokus" data-notes="Alokasi waktu: 2.0 menit. Ajarkan aturan emas revisi dengan AI: jangan minta 10 perubahan sekaligus atau minta 'buat ulang dari nol', melainkan 1 prompt = 1 fokus spesifik.">
+    <section class="slide" data-title="3.1 Pola Kerja Iteratif: 1 Prompt = 1 Fokus" data-notes="Alokasi waktu: 1.5 menit. Ajarkan aturan emas revisi dengan AI: jangan minta 10 perubahan sekaligus atau minta 'buat ulang dari nol', melainkan 1 prompt = 1 fokus spesifik.">
       <div class="kicker">BAB 3 &middot; TAHAP 3.1 &middot; ATURAN EMAS REVISI AI</div>
       <h2>Aturan Emas Iterasi: <span class="hl-green">1 Prompt = 1 Fokus Perbaikan</span></h2>
       <p class="subtitle">Jika ada 1 bagian kurang pas, jangan suruh AI membuat ulang seluruh website! Tunjuk bagian spesifiknya seperti memberi catatan ke desainer.</p>
@@ -772,7 +772,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S21 · SIM #5 LAB DEBUGGING TANPA CODING (3.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-dbg-slide" data-title="3.2 Simulator #5 — Lab Debugging 4 Kasus Nyata" data-notes="Alokasi waktu: 3.0 menit. Simulator #5: klik 4 masalah paling sering muncul saat bikin portfolio dengan AI (layout HP pecah, foto tidak muncul, kontras pudar, tambah Dark Mode) untuk melihat Prompt Perbaikan Presisi + hasil Before vs After.">
+    <section class="slide" id="sim-dbg-slide" data-title="3.2 Simulator #5 — Lab Debugging 4 Kasus Nyata" data-notes="Alokasi waktu: 2.0 menit. Simulator #5: klik 4 masalah paling sering muncul saat bikin portfolio dengan AI (layout HP pecah, foto tidak muncul, kontras pudar, tambah Dark Mode) untuk melihat Prompt Perbaikan Presisi + hasil Before vs After.">
       <div class="kicker">BAB 3 &middot; TAHAP 3.2 &middot; SIMULATOR #5 INTERAKTIF</div>
       <h2>Lab Debugging Tanpa Coding: <span class="hl-green">4 Kasus Paling Sering</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -831,7 +831,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S22 · SIM #6 SIMULATOR RESPONSIF DESKTOP / TABLET / HP (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-resp-slide" data-title="3.3 Simulator #6 — Uji Responsif Desktop, Tablet &amp; HP" data-notes="Alokasi waktu: 2.5 menit. Simulator #6: klik Desktop (1280px), Tablet (768px), dan HP (375px) untuk memperlihatkan bagaimana grid 3 kolom otomatis menyusun ulang jadi 2 dan 1 kolom tanpa horizontal scroll.">
+    <section class="slide" id="sim-resp-slide" data-title="3.3 Simulator #6 — Uji Responsif Desktop, Tablet &amp; HP" data-notes="Alokasi waktu: 2.0 menit. Simulator #6: klik Desktop (1280px), Tablet (768px), dan HP (375px) untuk memperlihatkan bagaimana grid 3 kolom otomatis menyusun ulang jadi 2 dan 1 kolom tanpa horizontal scroll.">
       <div class="kicker">BAB 3 &middot; TAHAP 3.3 &middot; SIMULATOR #6 INTERAKTIF</div>
       <h2>Wajib Cek di HP: <span class="hl-blue">Responsive Design</span> (Desktop &rarr; Mobile)</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -889,7 +889,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S23 · 5 MICRO-POLISH VISUAL (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="3.4 5 Sentuhan Kecil yang Membuat Web Terlihat Mahal" data-notes="Alokasi waktu: 2.0 menit. Berikan 5 rahasia micro-polish yang bisa diminta ke AI dalam 1-2 menit: whitespace lega, maksimal 2 font, kontras teks, proporsi foto object-fit: cover, dan favicon + title tab.">
+    <section class="slide" data-title="3.4 5 Sentuhan Kecil yang Membuat Web Terlihat Mahal" data-notes="Alokasi waktu: 1.5 menit. Berikan 5 rahasia micro-polish yang bisa diminta ke AI dalam 1-2 menit: whitespace lega, maksimal 2 font, kontras teks, proporsi foto object-fit: cover, dan favicon + title tab.">
       <div class="kicker">BAB 3 &middot; TAHAP 3.4 &middot; SENTUHAN DESAIN PROFESIONAL</div>
       <h2>5 Sentuhan Kecil yang Membuat Website Terlihat <span class="hl-green">Profesional</span></h2>
       <p class="subtitle">Desain bagus bukan yang paling ramai warna &mdash; melainkan yang paling rapi, lega, dan nyaman dibaca.</p>
@@ -933,7 +933,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S24 · ETIKA, PRIVASI & KEASLIAN KONTEN AI (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="3.5 Etika, Privasi &amp; Keaslian Konten Portfolio" data-notes="Alokasi waktu: 2.0 menit. Ingatkan 3 aturan etika & keamanan penting sebelum mempublikasikan website ke internet publik: privasi data diri, kejujuran isi (jangan klaim proyek palsu), dan hak cipta aset gambar.">
+    <section class="slide" data-title="3.5 Etika, Privasi &amp; Keaslian Konten Portfolio" data-notes="Alokasi waktu: 1.5 menit. Ingatkan 3 aturan etika & keamanan penting sebelum mempublikasikan website ke internet publik: privasi data diri, kejujuran isi (jangan klaim proyek palsu), dan hak cipta aset gambar.">
       <div class="kicker">BAB 3 &middot; TAHAP 3.5 &middot; KEAMANAN &amp; ETIKA DIGITAL</div>
       <h2>Sebelum Online: Jaga <span class="hl-red">Privasi</span> &amp; <span class="hl-green">Keaslian</span></h2>
       <p class="subtitle">Website portfolio bersifat <strong>publik</strong> &mdash; siapa saja di internet bisa membukanya. Pastikan 3 hal ini aman!</p>
@@ -1006,7 +1006,7 @@ def build_teori_slides(footer: str) -> list[str]:
               </div>
             """,
             footer_label=footer,
-            notes="Alokasi waktu: 1.0 menit. Pastikan peserta tidak panik menghapus proyek saat menemui bug tampilan kecil.",
+            notes="Alokasi waktu: 0.5 menit. Pastikan peserta tidak panik menghapus proyek saat menemui bug tampilan kecil.",
             bar_color="green",
             data_title="Tanya-Jawab #4 — Revisi Presisi",
         )
@@ -1023,7 +1023,7 @@ def build_teori_slides(footer: str) -> list[str]:
             description="Mengenal Hosting, Domain &amp; HTTPS dengan bahasa sederhana, alur deploy gratis ke Vercel &amp; GitHub Pages, serta simulasi lengkap End-to-End.",
             footer_label=footer,
             data_title="Bab 4 — Publish Gratis ke Internet",
-            notes="Alokasi waktu: 0.5 menit. Masuk Bab 4 (9 menit): langkah terakhir yang mengubah file di laptop menjadi website hidup yang bisa dibuka siapa saja.",
+            notes="Alokasi waktu: 0.5 menit. Masuk Bab 4 (7.5 menit): langkah terakhir yang mengubah file di laptop menjadi website hidup yang bisa dibuka siapa saja.",
         )
     )
 
@@ -1063,7 +1063,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S28 · SIM #7 SIMULATOR DEPLOY GRATIS (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-dep-slide" data-title="4.2 Simulator #7 — Alur Deploy Gratis (Vercel &amp; GitHub Pages)" data-notes="Alokasi waktu: 2.5 menit. Simulator #7: putar alur 4 langkah deploy dari folder lokal sampai URL HTTPS aktif, plus sorot 2 jebakan fatal (nama file wajib index.html & huruf besar-kecil nama gambar di server Linux!).">
+    <section class="slide" id="sim-dep-slide" data-title="4.2 Simulator #7 — Alur Deploy Gratis (Vercel &amp; GitHub Pages)" data-notes="Alokasi waktu: 2.0 menit. Simulator #7: putar alur 4 langkah deploy dari folder lokal sampai URL HTTPS aktif, plus sorot 2 jebakan fatal (nama file wajib index.html & huruf besar-kecil nama gambar di server Linux!).">
       <div class="kicker">BAB 4 &middot; TAHAP 4.2 &middot; SIMULATOR #7 INTERAKTIF</div>
       <h2>Simulator Deploy Gratis: <span class="hl-green">Lokal &rarr; Vercel / GitHub Pages</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
@@ -1118,7 +1118,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S29 · CHECKLIST 10 POIN SEBELUM BAGIKAN LINK (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="4.3 Checklist 10 Poin Sebelum Membagikan Link" data-notes="Alokasi waktu: 2.0 menit. Tunjukkan 10 poin audit cepat sebelum link portfolio ditaruh di CV dan LinkedIn (file lengkap tersedia di Checklist_Portfolio_10_Poin.md).">
+    <section class="slide" data-title="4.3 Checklist 10 Poin Sebelum Membagikan Link" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan 10 poin audit cepat sebelum link portfolio ditaruh di CV dan LinkedIn (file lengkap tersedia di Checklist_Portfolio_10_Poin.md).">
       <div class="kicker">BAB 4 &middot; TAHAP 4.3 &middot; QUALITY CONTROL</div>
       <h2>Checklist <span class="hl-green">10 Poin</span> Sebelum Taruh di CV &amp; LinkedIn</h2>
       <p class="subtitle">Luangkan 3 menit mengecek daftar ini (tersedia juga di <code>Checklist_Portfolio_10_Poin.md</code>) agar kesan pertamamu sempurna!</p>
@@ -1158,7 +1158,7 @@ def build_teori_slides(footer: str) -> list[str]:
     # S30 · ULTIMATE SIMULATOR: END-TO-END PORTFOLIO AI STUDIO (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-studio-slide" data-title="4.4 Ultimate — End-to-End Portfolio AI Studio" data-notes="Alokasi waktu: 2.5 menit. Ultimate Simulator: putar perjalanan lengkap 5 tahap membangun website portfolio dari Brief Kosong sampai Link HTTPS Live agar peserta punya gambaran utuh sebelum Hands-On.">
+    <section class="slide" id="sim-studio-slide" data-title="4.4 Ultimate — End-to-End Portfolio AI Studio" data-notes="Alokasi waktu: 2.0 menit. Ultimate Simulator: putar perjalanan lengkap 5 tahap membangun website portfolio dari Brief Kosong sampai Link HTTPS Live agar peserta punya gambaran utuh sebelum Hands-On.">
       <div class="kicker">BAB 4 &middot; ULTIMATE SIMULATOR &middot; ALUR END-TO-END</div>
       <h2>End-to-End Portfolio Studio: <span class="hl-green">Brief &rarr; Live HTTPS</span></h2>
       <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;">

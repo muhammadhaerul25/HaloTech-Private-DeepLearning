@@ -19,10 +19,10 @@
     {
       "slug": "website-portfolio-ai",
       "title": "Building Website Portfolio with AI",
-      "subtitle": "Workshop Praktik 120 Menit: Bangun & Publish Website Portfolio Profesional Tanpa Coding Pakai AI Coding Agent",
+      "subtitle": "1 Pertemuan (45m Materi + 75m Hands-On): Bangun & Publish Website Portfolio Profesional Tanpa Coding Pakai AI Coding Agent",
       "instructor": "Muhammad Haerul",
       "color": "#34A853",
-      "badge": "Web & AI Workshop · 1 Sesi Praktik · 120 Menit",
+      "badge": "Web & AI Workshop · 1 Pertemuan (45m + 75m)",
       "urlHint": "/portfolio-ai",
       "sessionsFile": "courses/website-portfolio-ai/sessions.json",
       "status": "active"
