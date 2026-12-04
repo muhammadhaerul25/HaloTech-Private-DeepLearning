@@ -253,7 +253,7 @@ def build_teori_slides(footer: str) -> list[str]:
             bg_class="bg-blue",
             kicker="BAB 1 &middot; 13 MENIT &middot; 2 DEMO INTERAKTIF",
             title="Web Fundamental &amp; Isi Portfolio",
-            description="Pahami 3 file dasar website (HTML, CSS, JS), alurnya dari laptop sampai online, serta isi portfolio yang langsung memikat HR dalam 10 detik.",
+            description="Pahami peran HTML, CSS, JS, alur kerja web statis, dan struktur isi portfolio yang jelas.",
             chips=[
                 ("1.1", "HTML, CSS, JS + Demo", "Tahu peran 3 file tanpa hafal kode"),
                 ("1.2", "Arsitektur Web 4-Kotak", "Laptop &rarr; Browser &rarr; GitHub &rarr; Vercel"),
@@ -601,7 +601,7 @@ def build_teori_slides(footer: str) -> list[str]:
             bg_class="bg-red",
             kicker="BAB 2 &middot; 11 MENIT &middot; 1 DEMO INTERAKTIF",
             title="Arahkan AI dengan Design Wizard",
-            description="Gabungkan cara berpikir Design Thinking dengan 4 blok prompt terstruktur agar AI mengikuti pilihan desain &amp; data aslimu sebelum mulai coding.",
+            description="Gunakan Design Thinking dan prompt terstruktur agar AI mengikuti desain serta data aslimu.",
             chips=[
                 ("2.1", "Design Thinking &times; Prompt", "Kenapa prompt terstruktur hasilnya rapi"),
                 ("2.2", "Demo Asal vs Wizard", "Bandingkan hasil AI secara langsung"),
@@ -862,7 +862,7 @@ def build_teori_slides(footer: str) -> list[str]:
             bg_class="bg-yellow",
             kicker="BAB 3 &middot; 11 MENIT &middot; 2 DEMO INTERAKTIF",
             title="Fix Bug, Cek HP &amp; Publish Live",
-            description="Kuasai cara merapikan tampilan tanpa coding, uji layar HP 375px, jaga privasi &amp; NDA, lalu online-kan portfoliomu gratis via GitHub dan Vercel.",
+            description="Cara revisi tampilan, cek layar HP 375px, jaga privasi, hingga deploy gratis ke Vercel.",
             chips=[
                 ("3.1", "Revisi &amp; Cek HP 375px", "1 Prompt = 1 Fokus + tes F12"),
                 ("3.2", "Privasi, NDA &amp; Legal", "Aman sebelum dibuka ke publik"),

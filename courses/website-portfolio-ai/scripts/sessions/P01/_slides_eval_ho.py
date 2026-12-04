@@ -106,7 +106,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             bg_class="bg-blue",
             kicker="BAB 4 &middot; LIVE HANDS-ON SESSION &middot; 75 MENIT (+ PENUTUP)",
             title="Hands-On Time: 7-Phase End-to-End Build!",
-            description="Saatnya praktik! Kita siapkan 5 tools gratisnya lalu eksekusi 7 langkah berurutan (72m praktik + 3m closing) sampai link HTTPS aktif di Vercel!",
+            description="Siapkan 5 tools gratis lalu jalankan 7 langkah praktik sampai portfolio live di Vercel.",
             chips=[
                 ("P1", "Pilih Desain (10m)", "Paste prompt &rarr; pilih gaya, warna &amp; layout"),
                 ("P2", "Isi Data Asli (10m)", "Isi Formulir A–C &amp; taruh foto di assets/"),
