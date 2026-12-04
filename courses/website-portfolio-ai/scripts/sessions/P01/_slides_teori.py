@@ -60,6 +60,9 @@ def build_teori_slides(footer: str) -> list[str]:
               <span style="width:26px; height:26px; border-radius:50%; background:#137333; color:#FFF; font-family:var(--font-title); font-size:11px; font-weight:700; display:grid; place-items:center;">MH</span>
               <span style="font-size:12px; font-weight:600; color:#202124;">Presented by <strong>Muhammad Haerul</strong></span>
             </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; background:#E8F0FE; border:1.4px solid #C6DAFC; border-radius:999px; padding:7px 14px; font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#174EA6;">
+              <span>45 Mins Teori + 75 Mins Hands-On</span>
+            </div>
           </div>
         </div>
 

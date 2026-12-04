@@ -18,6 +18,7 @@ ROOT_DIR = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from _halotech_chrome import HALOTECH_CHROME_CSS, apply_halotech_chrome  # noqa: E402
 from _sim_js import build_sim_js  # noqa: E402
 from _slides_eval_ho import build_eval_and_ho_slides  # noqa: E402
 from _slides_teori import build_teori_slides  # noqa: E402
@@ -160,13 +161,14 @@ EXTRA_CSS = """
 
 def main() -> None:
     slides = build_teori_slides(FOOTER) + build_eval_and_ho_slides(FOOTER)
+    slides = apply_halotech_chrome(slides)
     slides_html = "\n".join(slides)
     extra_js = build_sim_js()
 
     out_path, total = write_deck_html(
         SESSION,
         slides_html,
-        extra_css=EXTRA_CSS,
+        extra_css=EXTRA_CSS + "\n" + HALOTECH_CHROME_CSS,
         extra_js=extra_js,
     )
     print(f"HTML Website Portfolio AI terbangun: {out_path} ({total} slide)")

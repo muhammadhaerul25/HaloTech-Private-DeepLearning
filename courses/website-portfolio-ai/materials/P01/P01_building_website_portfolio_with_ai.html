@@ -719,6 +719,208 @@
       .anim-flow { animation: none !important; }
     }
 
+
+    /* =====================================================================
+       HALOTECH ACADEMY 4-COMPONENT UNIFORM SLIDE CHROME (website-portfolio-ai)
+       1. Top-Left Circular Navy Icon Badge + Navy Heading
+       2. Top-Right Proprietary Document Notice
+       3. Bottom-Left HaloTech Academy Logo (HALOTECH ACADEMY)
+       4. Bottom-Center Strictly Private and Confidential
+       ===================================================================== */
+    .slide {
+      padding: 36px 50px 52px;
+    }
+
+    /* Component 2: Top-Right Proprietary Notice */
+    .ht-proprietary {
+      position: absolute;
+      top: 11px;
+      right: 50px;
+      z-index: 6;
+      font-family: var(--font-body);
+      font-size: 10.2px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: #4B587C;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .slide.dark .ht-proprietary,
+    .slide.bg-blue .ht-proprietary,
+    .slide.bg-red .ht-proprietary {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .slide.bg-yellow .ht-proprietary,
+    .slide.bg-green .ht-proprietary {
+      color: rgba(30, 45, 91, 0.86);
+    }
+
+    /* Component 1: Top-Left Circular Navy Icon Badge + Heading */
+    .ht-icon-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1E2D5B;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(30, 45, 91, 0.20);
+    }
+    .ht-icon-circle.ht-icon-sm {
+      width: 30px;
+      height: 30px;
+    }
+    .ht-icon-circle.ht-icon-lg {
+      width: 46px;
+      height: 46px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+    .slide.bg-blue .ht-icon-circle,
+    .slide.bg-red .ht-icon-circle,
+    .slide.dark .ht-icon-circle {
+      background: #FFFFFF;
+      color: #1E2D5B;
+    }
+    .slide.bg-yellow .ht-icon-circle,
+    .slide.bg-green .ht-icon-circle {
+      background: #1E2D5B;
+      color: #FFFFFF;
+    }
+
+    .slide h2.ht-h2 {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #1E2D5B;
+      font-size: 24px;
+      line-height: 1.18;
+      margin-bottom: 7px;
+    }
+    .slide .ho-head-row h2.ht-h2 {
+      margin-bottom: 0;
+      font-size: 21.8px;
+      gap: 9px;
+    }
+    .slide .ho-head-row h2.ht-h2 .ht-icon-circle {
+      width: 30px;
+      height: 30px;
+    }
+    .slide .ho-head-row h2.ht-h2 .ht-icon-circle svg {
+      width: 17px;
+      height: 17px;
+    }
+    .ht-h2-text {
+      min-width: 0;
+    }
+
+    .divider-center h1.ht-h1 {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 44px;
+      margin-top: 10px;
+      line-height: 1.15;
+    }
+    .ht-h1-text {
+      min-width: 0;
+    }
+
+    .ht-cover-head-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Components 3 & 4: Bottom-Left HaloTech Logo + Bottom-Center Confidential Notice */
+    .slide-footer.ht-footer {
+      bottom: 8px;
+      left: 50px;
+      right: 50px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding-top: 6px;
+      font-size: 10.5px;
+    }
+    .ht-footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: start;
+      color: #1B2234;
+      --ht-logo-accent: #3A5BA0;
+    }
+    .ht-brand-svg {
+      display: block;
+      flex-shrink: 0;
+    }
+    .ht-brand-text {
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-title);
+      font-size: 8.6px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+    .ht-footer-conf {
+      justify-self: center;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #707582;
+      white-space: nowrap;
+    }
+    .ht-footer-meta {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.2px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .ht-footer-num {
+      font-family: var(--font-code);
+      font-weight: 600;
+    }
+
+    /* Color adaptations on colored / dark divider slides */
+    .slide.dark .ht-footer-brand,
+    .slide.bg-blue .ht-footer-brand,
+    .slide.bg-red .ht-footer-brand {
+      color: #FFFFFF;
+      --ht-logo-accent: #A8C7FA;
+    }
+    .slide.dark .ht-footer-conf,
+    .slide.bg-blue .ht-footer-conf,
+    .slide.bg-red .ht-footer-conf {
+      color: rgba(255, 255, 255, 0.86);
+    }
+    .slide.dark .ht-footer-meta,
+    .slide.bg-blue .ht-footer-meta,
+    .slide.bg-red .ht-footer-meta {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .slide.bg-yellow .ht-footer-brand,
+    .slide.bg-green .ht-footer-brand {
+      color: #1B2234;
+      --ht-logo-accent: #1E2D5B;
+    }
+    .slide.bg-yellow .ht-footer-conf,
+    .slide.bg-green .ht-footer-conf {
+      color: rgba(32, 33, 36, 0.80);
+    }
+    .slide.bg-yellow .ht-footer-meta,
+    .slide.bg-green .ht-footer-meta {
+      color: rgba(32, 33, 36, 0.84);
+    }
+
   </style>
 </head>
 <body>
@@ -733,11 +935,12 @@
 
 
     <section class="slide active" data-title="Cover — Building Website Portfolio with AI" data-notes="Alokasi waktu: 1.0 menit. Opening workshop 2 jam (45m materi inti + 75m praktik langsung) Building Website Portfolio with AI sampai pulang bawa link portfolio live gratis di internet." style="background: radial-gradient(circle at 86% 20%, rgba(52,168,83,0.06) 0%, rgba(66,133,244,0.045) 45%, #FFFFFF 100%);">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div style="position:relative; z-index:1; display:grid; grid-template-columns:1.15fr 0.85fr; gap:24px; align-items:center; flex:1; min-height:0;">
         <div style="display:flex; flex-direction:column; gap:13px;">
-          <div style="display:inline-flex; align-items:center; gap:8px; background:#E6F4EA; border:1px solid #A8DAB5; color:#137333; font-family:var(--font-title); font-size:11px; font-weight:700; letter-spacing:0.8px; padding:5px 12px; border-radius:999px; width:fit-content;">
+          <div class="ht-cover-head-row"><span class="ht-icon-circle ht-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M3.8 12h16.4M12 3.5a12.5 12.5 0 0 1 0 17M12 3.5a12.5 12.5 0 0 0 0 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div style="display:inline-flex; align-items:center; gap:8px; background:#E6F4EA; border:1px solid #A8DAB5; color:#137333; font-family:var(--font-title); font-size:11px; font-weight:700; letter-spacing:0.8px; padding:5px 12px; border-radius:999px; width:fit-content;">
             <span>HALOTECH WORKSHOP &middot; AI PORTFOLIO SERIES &middot; 120 MENIT</span>
-          </div>
+          </div></div>
           <h1 style="font-size:clamp(28px,3.1vw,38px); line-height:1.15; letter-spacing:-0.6px; margin:0; color:#202124;">
             <span style="background:linear-gradient(90deg,#1A73E8 0%,#0F9D58 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Building Website Portfolio</span><br/>with AI (Zero Coding to Live)
           </h1>
@@ -749,6 +952,9 @@
             <div style="display:inline-flex; align-items:center; gap:9px; background:#F8F9FA; border:1.4px solid #DADCE0; border-radius:999px; padding:5px 14px 5px 6px;">
               <span style="width:26px; height:26px; border-radius:50%; background:#137333; color:#FFF; font-family:var(--font-title); font-size:11px; font-weight:700; display:grid; place-items:center;">MH</span>
               <span style="font-size:12px; font-weight:600; color:#202124;">Presented by <strong>Muhammad Haerul</strong></span>
+            </div>
+            <div style="display:inline-flex; align-items:center; gap:6px; background:#E8F0FE; border:1.4px solid #C6DAFC; border-radius:999px; padding:7px 14px; font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#174EA6;">
+              <span>45 Mins Teori + 75 Mins Hands-On</span>
             </div>
           </div>
         </div>
@@ -774,13 +980,14 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>01 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 01 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Agenda &amp; Learning Goals (120 Menit)" data-notes="Alokasi waktu: 1.0 menit. Tunjukkan alur 2 jam yang sangat jelas &amp; ringan: 45 menit konsep inti berurutan (Pembukaan + Bab 1–2 + 3 kuis singkat), lalu 75 menit langsung praktik membangun dan mempublikasikan portfoliomu sendiri!">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">PETA 120 MENIT &amp; TARGET BELAJAR</div>
-      <h2>Peta Perjalanan &amp; <span class="hl-blue">Target Belajar</span></h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><polygon points="15.5,8.5 13.4,13.4 8.5,15.5 10.6,10.6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Peta Perjalanan &amp; <span class="hl-blue">Target Belajar</span></span></h2>
       <div class="split-60-40" style="flex:1; min-height:0; align-items:stretch;">
         <div class="step-list" style="justify-content:space-between; gap:8px;">
           <div class="step-item" style="padding:10px 13px; flex:1; align-items:center;"><div class="step-num">1</div><div style="flex:1;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="step-title">Pembukaan & Peta 7 Langkah</span><span class="pill blue" style="font-size:10px; padding:2px 8px; white-space:nowrap;">5.5m</span></div><div class="step-desc">Alasan punya portfolio & gambaran utuh dari nol sampai live.</div></div></div><div class="step-item" style="padding:10px 13px; flex:1; align-items:center;"><div class="step-num">2</div><div style="flex:1;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="step-title">Bab 1: Web Fundamentals & Portfolio Content</span><span class="pill blue" style="font-size:10px; padding:2px 8px; white-space:nowrap;">13.0m</span></div><div class="step-desc">HTML/CSS/JS, web architecture, bedah muhammadhaerul.tech, & 7 essential sections.</div></div></div><div class="step-item" style="padding:10px 13px; flex:1; align-items:center;"><div class="step-num red">3</div><div style="flex:1;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="step-title">Bab 2: 7-Phase Building Web Portfolio with AI</span><span class="pill red" style="font-size:10px; padding:2px 8px; white-space:nowrap;">22.0m</span></div><div class="step-desc">Alur lengkap Phase 1–7: Design, Data, APPROVE, Build, Debug & Mobile, GitHub → Vercel.</div></div></div><div class="step-item" style="padding:10px 13px; flex:1; align-items:center;"><div class="step-num yellow">4</div><div style="flex:1;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="step-title">Quick Quiz (3 Soal · 4 Opsi)</span><span class="pill yellow" style="font-size:10px; padding:2px 8px; white-space:nowrap;">4.5m</span></div><div class="step-desc">Cek pemahaman inti tiap bab sebelum langsung praktik.</div></div></div><div class="step-item" style="padding:10px 13px; flex:1; align-items:center;"><div class="step-num green">5</div><div style="flex:1;"><div style="display:flex; justify-content:space-between; align-items:center; gap:8px;"><span class="step-title">Bab 3: Live Hands-On 7-Phase Build & Penutup</span><span class="pill green" style="font-size:10px; padding:2px 8px; white-space:nowrap;">75.0m</span></div><div class="step-desc">72m bangun & online-kan web portfoliomu + 3m penutup!</div></div></div>
@@ -797,13 +1004,14 @@
           <div class="callout" style="padding:8px 11px; font-size:12px;"><strong>Struktur Sesi (120 Menit):</strong> <strong>45 menit</strong> konsep jelas + 4 demo interaktif + 3 kuis &rarr; <strong>75 menit</strong> praktik langsung sampai <strong>link live!</strong></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>02 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 02 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Pembukaan — Warm-Up: Mengapa Perlu Website Portfolio?" data-notes="Alokasi waktu: 1.5 menit. Pemanasan WHY: beri waktu peserta memilih A/B/C/D lalu bahas sekilas 3 mitos umum (A menggantikan CV, C harus punya banyak proyek dulu, D harus coding manual) sebelum menegaskan jawaban B!">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">PEMBUKAAN &middot; WARM-UP (WHY PORTFOLIO?)</div>
-      <h2>Mengapa Kita Perlu <span class="hl-blue">Website Portfolio</span>?</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.6-2.5 2-2.5 3.3M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Mengapa Kita Perlu <span class="hl-blue">Website Portfolio</span>?</span></h2>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="qa-box" style="justify-content:center; gap:10px;">
           <div class="qa-question" style="font-size:15.2px;">Jika kita sudah punya CV PDF dan akun LinkedIn, apa alasan utama memiliki <strong>Website Portfolio pribadi</strong> tetap sangat penting?</div>
@@ -880,13 +1088,14 @@
             </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>03 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 03 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Pembukaan — Peta Besar 7 Langkah Dari Nol Sampai Live" data-notes="Alokasi waktu: 2.0 menit. Tunjukkan gambaran besar 7 langkah praktik (Phase 1–7) yang terbagi ke 3 kelompok besar agar mudah diingat. Klik beberapa kartu fase lalu jelaskan aturan emas: jangan langsung suruh AI coding sebelum Phase 1–3 disetujui.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">PEMBUKAAN &middot; GAMBARAN BESAR PROSES END-TO-END</div>
-      <h2>Peta Besar: <span class="hl-green">7 Langkah</span> Dari Nol Sampai Live HTTPS</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2v-13zM9 4.5v13M15 6.5v13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Peta Besar: <span class="hl-green">7 Langkah</span> Dari Nol Sampai Live HTTPS</span></h2>
       <p class="subtitle">AI membantu menulis kodenya; kamu memimpin <strong>desain, isi asli, dan kualitas</strong> lewat 7 langkah (<code>Phase 1–7</code>) dalam 3 kelompok ini:</p>
       <div style="display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:7px; margin-bottom:5px;">
         <div style="grid-column:span 3; background:#E8F0FE; border:1px solid #C6DAFC; border-radius:7px; padding:2.5px 8px; text-align:center; font-family:var(--font-title); font-size:9.3px; font-weight:700; color:#174EA6; letter-spacing:0.3px;">1. DESAIN &amp; DATA (PHASE 1–3)</div>
@@ -1107,14 +1316,15 @@
 
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>04 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 04 / 36</span></span></div>
     </section>
 
 
     <section class="slide bg-blue" data-title="Cover Bab 1 — Web Fundamentals &amp; Portfolio Content" data-notes="Alokasi waktu: 0.0 menit. Pembatas Bab 1: perkenalkan singkat 3 topik inti Bab 1 selama ~10 detik lalu langsung masuk ke slide HTML, CSS, &amp; JavaScript.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="divider-center" style="position:relative; z-index:1;">
         <div class="kicker">BAB 1 &middot; 13 MENIT &middot; 2 DEMO INTERAKTIF</div>
-        <h1>Web Fundamentals &amp; Portfolio Content</h1>
+        <h1 class="ht-h1"><span class="ht-icon-circle ht-icon-lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 4.5L3.5 9 12 13.5 20.5 9 12 4.5zM3.5 13l8.5 4.5 8.5-4.5M3.5 16.8l8.5 4.5 8.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h1-text">Web Fundamentals &amp; Portfolio Content</span></h1>
         <p>Pahami peran HTML, CSS, JS, alur kerja web statis, dan struktur isi portfolio yang jelas.</p>
         <div class="cover-roadmap">
           <div class="cover-chip"><span class="cover-chip-num">1.1</span><div><div class="cover-chip-ttl">HTML, CSS, JS + Demo</div><div class="cover-chip-sub">Tahu peran 3 file tanpa hafal kode</div></div></div>
@@ -1123,13 +1333,14 @@
         </div>
         
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>05 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 05 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 1 — 3 Komponen Inti Website (HTML, CSS, JavaScript)" data-notes="Alokasi waktu: 2.0 menit. Masuk Bab 1 (Web Fundamentals &amp; Portfolio Content): kenalkan fungsi 3 file utama tanpa perlu hafal kode, plus contoh perintah ke AI untuk tiap file.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 1 &middot; WEB FUNDAMENTALS &amp; PORTFOLIO CONTENT</div>
-      <h2>3 Komponen Inti Website: <span class="hl-blue">HTML</span>, <span class="hl-red">CSS</span>, &amp; <span class="hl-yellow">JavaScript</span></h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M8.5 8l-4 4 4 4M15.5 8l4 4-4 4M13.5 6l-3 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">3 Komponen Inti Website: <span class="hl-blue">HTML</span>, <span class="hl-red">CSS</span>, &amp; <span class="hl-yellow">JavaScript</span></span></h2>
       <p class="subtitle">Kamu nggak perlu hafal kodenya &mdash; cukup tahu tugas 3 file ini supaya tahu file mana yang perlu diperbaiki AI.</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card tint-blue" style="padding:13px 15px; justify-content:space-between; gap:8px;">
@@ -1321,13 +1532,14 @@
       <div class="callout green" style="margin-top:10px;">
         <strong>Kenapa Cukup 3 File Static Ini?</strong> Ringan, bisa langsung dibuka di browser laptop, 0 error install software tambahan, &amp; 100% gratis di-online-kan!
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>06 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 06 / 36</span></span></div>
     </section>
 
 
-    <section class="slide" id="sim-web-slide" data-title="Bab 1 — Demo #1: Live Toggle HTML / CSS / JavaScript" data-notes="Alokasi waktu: 2.5 menit. Demo interaktif #1 langsung setelah pengenalan HTML/CSS/JS: klik HTML Only -> +CSS -> +JS Full, lalu klik langsung tombol Try Dark Mode &amp; Salin Email di kanan agar peserta merasakan perbedaannya.">
+    <section class="slide" id="sim-web-slide" data-title="Bab 1 — Demo #1: Live Toggle HTML / CSS / JavaScript" data-notes="Alokasi waktu: 2.5 menit. Demo interaktif #1 langsung setelah pengenalan HTML/CSS/JS: klik HTML Only ->
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div> +CSS -> +JS Full, lalu klik langsung tombol Try Dark Mode &amp; Salin Email di kanan agar peserta merasakan perbedaannya.">
       <div class="kicker">BAB 1 &middot; DEMO INTERAKTIF #1</div>
-      <h2>Lihat Bedanya: <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="17" r="2" fill="currentColor"/></svg></span><span class="ht-h2-text">Lihat Bedanya: <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:8px;">
           <div class="card surface sync-card" id="sc-w-html" onclick="setWebMode('html')" style="padding:12px 14px; gap:5px; cursor:pointer; justify-content:center;">
@@ -1369,13 +1581,14 @@
           <div id="wb-note" class="callout green" style="font-size:11.4px; padding:7px 11px; margin-top:0;"></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>07 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 07 / 36</span></span></div>
     </section>
 
 
-    <section class="slide" data-title="Bab 1 — Arsitektur Web Portfolio (Laptop ke Internet Live)" data-notes="Alokasi waktu: 2.5 menit. Setelah peserta melihat langsung cara kerja HTML/CSS/JS, jelaskan arsitektur website statis secara ringkas dari kiri ke kanan dalam 4 kotak besar: File di Laptop -> Langsung Dibuka Browser -> Simpan di GitHub -> Online Gratis di Vercel.">
+    <section class="slide" data-title="Bab 1 — Arsitektur Web Portfolio (Laptop ke Internet Live)" data-notes="Alokasi waktu: 2.5 menit. Setelah peserta melihat langsung cara kerja HTML/CSS/JS, jelaskan arsitektur website statis secara ringkas dari kiri ke kanan dalam 4 kotak besar: File di Laptop ->
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div> Langsung Dibuka Browser -> Simpan di GitHub -> Online Gratis di Vercel.">
       <div class="kicker">BAB 1 &middot; ARSITEKTUR WEB PORTFOLIO (RINGKAS)</div>
-      <h2>Arsitektur Web Portfolio: <span class="hl-blue">File Laptop</span> &rarr; <span class="hl-green">Live di Internet</span></h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 10h11l-3.5-3.5M17 14H6l3.5 3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Arsitektur Web Portfolio: <span class="hl-blue">File Laptop</span> &rarr; <span class="hl-green">Live di Internet</span></span></h2>
       <p class="subtitle">Begitu 3 file tadi jadi, begini alur perjalanannya &mdash; <strong>tanpa server rumit, tanpa database, &amp; tanpa biaya bulanan!</strong></p>
 
       <div class="card surface" style="padding:10px 14px; flex:1; min-height:0; justify-content:space-between; gap:8px; background:#FFFFFF;">
@@ -1592,13 +1805,14 @@
         <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.3px; padding:7px 10px;"><strong>2. Tanpa Server Rumit:</strong> Cukup klik-ganda <code>index.html</code> untuk langsung cek di laptop.</div>
         <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.3px; padding:7px 10px;"><strong>3. Update Otomatis:</strong> Upload proyek baru ke GitHub &rarr; Vercel otomatis perbarui link live!</div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>08 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 08 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 1 — Aturan 10 Detik Pertama (Bedah muhammadhaerul.tech)" data-notes="Alokasi waktu: 3.0 menit. Bedah contoh nyata Hero muhammadhaerul.tech: apa 4 hal yang wajib langsung kebaca HR dalam 10 detik pertama sebelum scroll.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 1 &middot; KESAN PERTAMA RECRUITER</div>
-      <h2>Aturan <span class="hl-blue">10 Detik Pertama</span> (Hero Section)</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.5V12l3.2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Aturan <span class="hl-blue">10 Detik Pertama</span> (Hero Section)</span></h2>
       <p class="subtitle">HR memutuskan lanjut baca atau tutup tab dalam beberapa detik awal. Pastikan <strong>4 hal ini</strong> langsung jelas di atas!</p>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="card surface" style="padding:13px 16px; gap:9px; justify-content:space-between;">
@@ -1678,13 +1892,14 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>09 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 09 / 36</span></span></div>
     </section>
 
 
     <section class="slide" id="sim-sec-slide" data-title="Bab 1 — Demo #2: 7 Seksi Penting Portfolio" data-notes="Alokasi waktu: 3.0 menit. Demo #2: klik cepat 7 seksi penting di 1 halaman portfolio (Hero Section, Profile, Educations, Experiences, Skills &amp; Projects, Awards &amp; Certifications, Contact &amp; CTA) lengkap dengan anotasi panah merah dan contoh prompt ke AI untuk tiap seksi.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 1 &middot; DEMO INTERAKTIF #2</div>
-      <h2><span class="hl-blue">7 Essential Sections</span> dalam 1 Halaman Portfolio</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.9"/><path d="M4 9.5h16M10 9.5V19" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="ht-h2-text"><span class="hl-blue">7 Essential Sections</span> dalam 1 Halaman Portfolio</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:12px 14px; gap:9px; justify-content:space-between;">
           <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#5F6368;">KLIK SECTION UNTUK MELIHAT ISINYA:</div>
@@ -1731,14 +1946,15 @@
           <div id="sec-prompt" class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.1px; padding:6px 10px; line-height:1.38;"></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>10 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 10 / 36</span></span></div>
     </section>
 
 
     <section class="slide bg-red" data-title="Cover Bab 2 — 7-Phase Building Web Portfolio with AI" data-notes="Alokasi waktu: 0.0 menit. Pembatas Bab 2: transisi cepat (~10 detik) dari Web Fundamentals &amp; Portfolio Content menuju alur lengkap Phase 1–7 Building Web Portfolio with AI.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="divider-center" style="position:relative; z-index:1;">
         <div class="kicker">BAB 2 &middot; 22 MENIT &middot; PHASE 1–7 &middot; 2 DEMO INTERAKTIF</div>
-        <h1>7-Phase Building Web Portfolio with AI</h1>
+        <h1 class="ht-h1"><span class="ht-icon-circle ht-icon-lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 4l1.7 5.3L19 11l-5.3 1.7L12 18l-1.7-5.3L5 11l5.3-1.7L12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="ht-h1-text">7-Phase Building Web Portfolio with AI</span></h1>
         <p>Alur terstruktur dari Phase 1 hingga Phase 7: pilih style, isi data asli, build static, cek HP, hingga publish live di Vercel.</p>
         <div class="cover-roadmap">
           <div class="cover-chip"><span class="cover-chip-num">2.1</span><div><div class="cover-chip-ttl">Phase 1–3 &middot; Design &amp; Data</div><div class="cover-chip-sub">Pilih style, isi form, &amp; APPROVE</div></div></div>
@@ -1747,13 +1963,14 @@
         </div>
         
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>11 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 11 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Phase 1: Pilih Desain Bareng AI (3 Kelompok Simpel)" data-notes="Alokasi waktu: 3.5 menit. Sederhanakan 10 dimensi Phase 1 (A–J) menjadi 3 kelompok mudah beserta contoh jawaban singkat ke AI. Peserta tidak perlu menghafalnya karena AI akan menanyakan satu per satu saat praktik.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 1 — DESIGN SELECTION</div>
-      <h2>Phase 1: <span class="hl-blue">Pilih Desain Bareng AI</span> (Cukup 3 Kelompok!)</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 4a8 8 0 1 0 0 16h1.3a2 2 0 0 0 1.4-3.4 1.6 1.6 0 0 1 1.1-2.7h1.4A3.8 3.8 0 0 0 21 10.2C21 6.7 16.9 4 12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor"/><circle cx="11.5" cy="8" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/></svg></span><span class="ht-h2-text">Phase 1: <span class="hl-blue">Pilih Desain Bareng AI</span> (Cukup 3 Kelompok!)</span></h2>
       <p class="subtitle">Nggak perlu hafal 10 pilihan desain (<code>A–J</code>) sekarang &mdash; AI Wizard akan mewawancaraimu satu per satu dalam 3 kelompok ini:</p>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F8FAFF; border:1.2px solid #C6DAFC; border-radius:9px; padding:6px 12px; margin-bottom:8px; font-size:11.2px;">
         <span><strong style="color:#174EA6;">Cara Mulai Phase 1:</strong> Copy <strong>Master Prompt</strong> dari <code>Prompt Playbook</code> &rarr; Paste ke <strong>ChatGPT / Gemini / Claude</strong> &rarr; AI bertanya A–J bertahap!</span>
@@ -1846,13 +2063,14 @@
       <div class="callout" style="margin-top:8px;">
         <strong>Bingung pilih nanti?</strong> Cukup bilang ke AI: <em>&ldquo;Pakai style Clean Minimal + Ocean Blue + Modern Sans + Split Hero&rdquo;</em> (seperti benchmark <code>muhammadhaerul.tech</code>)!
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>12 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 12 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Phase 2: Isi Formulir Data Asli (A–D)" data-notes="Alokasi waktu: 2.5 menit. Fokus penuh ke Phase 2: jelaskan 4 bagian Formulir Data Portofolio (A Profile &amp; Educations, B Experiences &amp; Skills, C Featured Projects, D Awards/Certs &amp; Foto) yang 100% sinkron dengan 7 Essential Sections, plus aturan 0 secrets dan 0 Lorem Ipsum.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 2 — DATA COLLECTION</div>
-      <h2>Phase 2: <span class="hl-blue">Isi Formulir Data Asli</span> (Bagian A–D)</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="5.5" y="5" width="13" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="ht-h2-text">Phase 2: <span class="hl-blue">Isi Formulir Data Asli</span> (Bagian A–D)</span></h2>
       <p class="subtitle">Kirim fakta aslimu lewat template siap pakai &mdash; supaya AI mengisi seluruh <strong>7 essential sections</strong> tanpa mengarang <em>Lorem Ipsum</em>!</p>
       <div class="split-60-40" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:14px 16px; gap:9px; justify-content:space-between;">
@@ -1954,13 +2172,14 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>13 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 13 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Phase 3: Cek Ringkasan Desain &amp; APPROVE Gate" data-notes="Alokasi waktu: 2.0 menit. Fokus penuh ke Phase 3: jelaskan 3 hal yang wajib dicek pada ringkasan desain dari AI, lalu demokan klik button APPROVE, REVISE, dan RESET agar peserta paham mekanisme persetujuan sebelum AI mulai menulis kode.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 3 — DESIGN CONFIRMATION (APPROVE GATE)</div>
-      <h2>Phase 3: <span class="hl-green">Cek Ringkasan Desain</span> &amp; Ketik APPROVE</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 12.2l2.3 2.4 4.8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Phase 3: <span class="hl-green">Cek Ringkasan Desain</span> &amp; Ketik APPROVE</span></h2>
       <p class="subtitle">AI <strong>belum boleh menulis 1 baris kode pun</strong> sebelum kamu memeriksa ringkasan rancangan dan memilih salah satu perintah ini:</p>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:14px 16px; gap:10px; justify-content:space-between;">
@@ -2005,13 +2224,14 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>14 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 14 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Phase 4: Build Static Bersih (3 File Saja)" data-notes="Alokasi waktu: 3.0 menit. Tunjukkan hasil Phase 4 yang sangat bersih: hanya 3 file utama + folder assets/, tanpa framework berat agar 0 error saat dibuka di laptop maupun saat deploy ke Vercel.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 4 — WEBSITE DEVELOPMENT</div>
-      <h2>Phase 4: <span class="hl-blue">Build Static Bersih</span> (Cukup 3 File + Folder Foto!)</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 7.5a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Phase 4: <span class="hl-blue">Build Static Bersih</span> (Cukup 3 File + Folder Foto!)</span></h2>
       <div class="split-60-40" style="align-items:stretch;">
         <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
           <div class="card tint-green" style="padding:13px 16px; gap:6px; justify-content:center;">
@@ -2082,13 +2302,14 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>15 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 15 / 36</span></span></div>
     </section>
 
 
     <section class="slide" id="sim-resp-slide" data-title="Bab 2 — Phase 5: Responsive Multi-Device &amp; PWA Check (Demo #3)" data-notes="Alokasi waktu: 2.0 menit. Masuk Phase 5 (Demo #3): fokus ke pengalaman Responsive Multi-Device &amp; PWA (Progressive Web App) — cek langsung tampilan Laptop 1280px, iPad 768px, dan Mobile 375px via F12 DevTools + jelaskan bagaimana menambahkan manifest.json membuat portfolio terasa seperti aplikasi yang bisa Add to Home Screen.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 5 — RESPONSIVE MULTI-DEVICE &amp; PWA (DEMO #3)</div>
-      <h2>Phase 5: <span class="hl-blue">Responsive Multi-Device</span> &amp; <span class="hl-green">PWA-Ready</span></h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="2.5" y="5.5" width="11.5" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 17.5h5.5M8.25 14v3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="15.8" y="8" width="5.7" height="10" rx="1.2" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="ht-h2-text">Phase 5: <span class="hl-blue">Responsive Multi-Device</span> &amp; <span class="hl-green">PWA-Ready</span></span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:9px;">
           <div class="card tint-blue" style="padding:12px 15px; gap:6px; justify-content:center;">
@@ -2151,13 +2372,14 @@
           <div id="rp-note" style="font-size:11.2px; color:#137333; font-weight:600;">&#10003; Di Laptop 1280px, 3 project card berjajar lapang dalam 3-column grid dengan header navbar lengkap.</div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>16 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 16 / 36</span></span></div>
     </section>
 
 
-    <section class="slide" id="sim-dbg-slide" data-title="Bab 2 — Phase 5: Debugging Lab Tanpa Coding (Demo #4)" data-notes="Alokasi waktu: 3.0 menit. Lanjutan Phase 5 (Demo #4 — Debugging &amp; Revision): jelaskan aturan emas 4 langkah di strip atas (Cek Browser -> Tunjuk 1 Bagian -> Kirim Screenshot -> Kunci Bagian Bagus), lalu demo 4 kasus bug tersering lengkap dengan prompt siap salin.">
+    <section class="slide" id="sim-dbg-slide" data-title="Bab 2 — Phase 5: Debugging Lab Tanpa Coding (Demo #4)" data-notes="Alokasi waktu: 3.0 menit. Lanjutan Phase 5 (Demo #4 — Debugging &amp; Revision): jelaskan aturan emas 4 langkah di strip atas (Cek Browser ->
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div> Tunjuk 1 Bagian -> Kirim Screenshot -> Kunci Bagian Bagus), lalu demo 4 kasus bug tersering lengkap dengan prompt siap salin.">
       <div class="kicker">BAB 2 &middot; PHASE 5 — DEBUGGING &amp; REVISION (DEMO #4)</div>
-      <h2>Phase 5: <span class="hl-green">Fix Bug Tanpa Coding</span> (1 Prompt = 1 Fokus)</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4.5 16.5a1.6 1.6 0 1 0 2.3 2.3l4.8-4.8a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.3-2.3 2.3-2.3z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Phase 5: <span class="hl-green">Fix Bug Tanpa Coding</span> (1 Prompt = 1 Fokus)</span></h2>
 
       <!-- Compact 4-step Golden Rule banner merged cleanly -->
       <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:7px; margin-bottom:8px;">
@@ -2219,13 +2441,14 @@
           <div id="dbg-tip" class="callout" style="font-size:11.3px; padding:7px 11px; margin-top:0;"></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>17 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 17 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Phase 6 Prep: Privasi, NDA &amp; Aset Legal" data-notes="Alokasi waktu: 1.5 menit. Persiapan Phase 6 sebelum upload ke GitHub: ingatkan 3 aturan aman sebelum website dan repo dibuka ke publik — 0 password/API key, pakai data dummy untuk proyek kantor ber-NDA, &amp; pakai foto/ikon legal.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 6 PREP — PRIVACY, NDA &amp; LEGAL ASSETS</div>
-      <h2>Phase 6 Prep: Cek <span class="hl-red">Privasi</span>, <span class="hl-yellow">NDA</span> &amp; <span class="hl-green">Aset Legal</span></h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 3.8l7 2.8v5.2c0 4.3-2.9 7.6-7 8.8-4.1-1.2-7-4.5-7-8.8V6.6l7-2.8z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 12l2 2 3.8-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Phase 6 Prep: Cek <span class="hl-red">Privasi</span>, <span class="hl-yellow">NDA</span> &amp; <span class="hl-green">Aset Legal</span></span></h2>
       <p class="subtitle">Website portfolio &amp; repo GitHub bisa dilihat siapa saja di internet. Pastikan 3 hal ini 100% aman!</p>
       <div class="grid-3" style="align-items:stretch;">
         <div class="card tint-red" style="padding:13px 14px; justify-content:space-between; gap:8px;">
@@ -2331,13 +2554,14 @@
 
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>18 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 18 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Phase 6: Upload &amp; Simpan Aman ke GitHub" data-notes="Alokasi waktu: 1.0 menit. Fokus penuh ke Phase 6: jelaskan 2 cara upload kode ke GitHub (Drag &amp; Drop web untuk pemula atau git push opsional) serta cek penting agar index.html berada langsung di root repo (bukan di dalam subfolder lagi).">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 6 — VERSION CONTROL &amp; GITHUB UPLOAD</div>
-      <h2>Phase 6: <span class="hl-blue">Upload &amp; Simpan Aman</span> ke GitHub</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="7" cy="6.5" r="2.2" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="8" r="2.2" stroke="currentColor" stroke-width="1.9"/><circle cx="7" cy="17.5" r="2.2" stroke="currentColor" stroke-width="1.9"/><path d="M7 8.7v6.6M17 10.2c0 3-2.5 4.8-10 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="ht-h2-text">Phase 6: <span class="hl-blue">Upload &amp; Simpan Aman</span> ke GitHub</span></h2>
       <p class="subtitle">Simpan seluruh file portfoliomu di cloud gratis agar aman, punya riwayat versi, &amp; siap dihubungkan ke Vercel!</p>
       <div class="grid-2" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:14px 16px; gap:10px; justify-content:space-between;">
@@ -2411,13 +2635,14 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>19 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 19 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Phase 7: Deploy Gratis &amp; Live di Vercel" data-notes="Alokasi waktu: 1.5 menit. Fokus penuh ke Phase 7: jelaskan 4 langkah deploy 30 detik di Vercel, 3 setting wajib anti-gagal (Preset Other, Build Command kosong, Output Directory ./), tip ubah Project Name jadi yourname.vercel.app, Auto-Deploy otomatis saat update GitHub, serta aturan anti-404 huruf kecil Linux.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; PHASE 7 — FREE HTTPS DEPLOYMENT (VERCEL)</div>
-      <h2>Phase 7: <span class="hl-green">Deploy Gratis &amp; Live</span> di Vercel!</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 17.5h10.2a3.5 3.5 0 0 0 .6-6.9A5 5 0 0 0 8.2 9.2 3.8 3.8 0 0 0 7 17.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15v-5m0 0l-2.2 2.2M12 10l2.2 2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Phase 7: <span class="hl-green">Deploy Gratis &amp; Live</span> di Vercel!</span></h2>
       <p class="subtitle">Hubungkan repo GitHub ke Vercel dalam <strong>30 detik</strong> &mdash; langsung dapat link HTTPS aktif 24 jam + auto-deploy!</p>
       <div class="split-60-40" style="align-items:stretch; gap:15px;">
         <div class="card tint-green" style="padding:14px 16px; gap:10px; justify-content:space-between;">
@@ -2487,13 +2712,14 @@
           </div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>20 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 20 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Bab 2 — Checklist Web Portfolio (6 Poin Wajib)" data-notes="Alokasi waktu: 2.0 menit. Penutup Bab 2: Checklist Web Portfolio dalam 6 poin interaktif yang sangat mudah diingat peserta sebelum memasang link di CV dan LinkedIn.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 2 &middot; FINAL QUALITY CHECK</div>
-      <h2><span class="hl-green">Checklist Web Portfolio</span> Sebelum Share Link</h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4.5 7.5l1.6 1.6 3-3M12 7.5h7.5M4.5 12.5l1.6 1.6 3-3M12 12.5h7.5M4.5 17.5l1.6 1.6 3-3M12 17.5h7.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text"><span class="hl-green">Checklist Web Portfolio</span> Sebelum Share Link</span></h2>
       <p class="subtitle">Jangan langsung share sebelum dicek sendiri! Klik tiap baris untuk simulasi pengecekan akhir:</p>
 
       <div style="display:flex; align-items:center; gap:10px; background:#F4FBF6; border:1.2px solid #A8DAB5; border-radius:10px; padding:8px 13px; margin-bottom:10px;">
@@ -2526,14 +2752,15 @@
       <div class="callout green" style="margin-top:9px; font-size:11.5px; padding:7.5px 12px;">
         <strong>Lulus 6/6?</strong> Langsung pasang link <code>https://yourname.vercel.app</code> di <strong>Header CV</strong>, <strong>LinkedIn Featured Section</strong>, &amp; <strong>Bio</strong>!
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>21 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 21 / 36</span></span></div>
     </section>
 
 
     <section class="slide bg-yellow" data-title="Cover Quick Quiz — Cek Pemahaman Cepat (3 Soal)" data-notes="Alokasi waktu: 0.0 menit. Cover pembatas Quick Quiz: transisi cepat (~10 detik) dari akhir Bab 2 menuju 3 soal kuis ringan (4 opsi A/B/C/D) sebelum masuk 75 menit Live Hands-On.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="divider-center" style="position:relative; z-index:1;">
         <div class="kicker">QUICK QUIZ &middot; 3 SOAL (4.5 MENIT) &middot; PEMANASAN SEBELUM HANDS-ON</div>
-        <h1>Quiz Time: Cek Pemahaman!</h1>
+        <h1 class="ht-h1"><span class="ht-icon-circle ht-icon-lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 1c0 1.6-2.5 2-2.5 3.3M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h1-text">Quiz Time: Cek Pemahaman!</span></h1>
         <p>Uji 3 konsep kunci Bab 1 &amp; Bab 2 (Phase 1–7) secara santai sebelum masuk 75 menit Live Hands-On.</p>
         <div class="cover-roadmap">
           <div class="cover-chip"><span class="cover-chip-num">Q1</span><div><div class="cover-chip-ttl">HTML, CSS &amp; JS</div><div class="cover-chip-sub">Bedakan peran 3 file inti website</div></div></div>
@@ -2542,12 +2769,13 @@
         </div>
         <div class="cover-env-strip">&#9889; 3 Soal Pilihan Ganda (A/B/C/D) &nbsp;|&nbsp; &#128172; Jawab santai di chat / langsung &nbsp;|&nbsp; &#127919; Pemanasan menuju Live Hands-On!</div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>22 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 22 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Quiz 1/3 — HTML, CSS &amp; JavaScript" data-notes="Alokasi waktu: 1.5 menit. Quick Quiz 1/3 (4 opsi A/B/C/D): beri waktu peserta memilih opsi lalu bahas kunci singkat dengan santai.">
-      <div class="ho-head-row" style="margin-bottom:10px;"><div><div class="kicker">QUIZ 1/3 (4 OPTIONS) &middot; BAB 1: HTML, CSS &amp; JS</div><h2 style="margin-bottom:0;">Membedakan <span class="hl-blue">HTML, CSS &amp; JavaScript</span></h2></div><div class="ho-stepper"><span class="ho-step-dot cur">Soal 1</span><span class="ho-step-dot ">Soal 2</span><span class="ho-step-dot ">Soal 3</span></div></div>
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
+      <div class="ho-head-row" style="margin-bottom:10px;"><div><div class="kicker">QUIZ 1/3 (4 OPTIONS) &middot; BAB 1: HTML, CSS &amp; JS</div><h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M8.5 8l-4 4 4 4M15.5 8l4 4-4 4M13.5 6l-3 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Membedakan <span class="hl-blue">HTML, CSS &amp; JavaScript</span></span></h2></div><div class="ho-stepper"><span class="ho-step-dot cur">Soal 1</span><span class="ho-step-dot ">Soal 2</span><span class="ho-step-dot ">Soal 3</span></div></div>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="qa-box" style="justify-content:center; gap:10px;">
           <div class="qa-question" style="font-size:15.2px;">Kamu ingin menambahkan button <strong>'Copy Email'</strong> yang saat diklik memunculkan notif <em>'Email Copied!'</em> selama 2 detik. File mana yang menjalankan aksi klik tersebut?</div>
@@ -2581,12 +2809,13 @@
 <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; JavaScript (script.js)!</strong> Menangani semua interactions: Dark Mode toggle, Copy Email, &amp; project filter.</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>23 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 23 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Quiz 2/3 — Urutan Phase 1 sampai Phase 4" data-notes="Alokasi waktu: 1.5 menit. Quick Quiz 2/3 (4 opsi A/B/C/D): beri waktu peserta memilih opsi lalu bahas kunci singkat dengan santai.">
-      <div class="ho-head-row" style="margin-bottom:10px;"><div><div class="kicker">QUIZ 2/3 (4 OPTIONS) &middot; BAB 2: PHASE 1–4 (DESIGN WIZARD)</div><h2 style="margin-bottom:0;">Urutan Wajib <span class="hl-red">Phase 1 &rarr; Phase 4</span></h2></div><div class="ho-stepper"><span class="ho-step-dot done">✓ Soal 1</span><span class="ho-step-dot cur">Soal 2</span><span class="ho-step-dot ">Soal 3</span></div></div>
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
+      <div class="ho-head-row" style="margin-bottom:10px;"><div><div class="kicker">QUIZ 2/3 (4 OPTIONS) &middot; BAB 2: PHASE 1–4 (DESIGN WIZARD)</div><h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 10h11l-3.5-3.5M17 14H6l3.5 3.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Urutan Wajib <span class="hl-red">Phase 1 &rarr; Phase 4</span></span></h2></div><div class="ho-stepper"><span class="ho-step-dot done">✓ Soal 1</span><span class="ho-step-dot cur">Soal 2</span><span class="ho-step-dot ">Soal 3</span></div></div>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="qa-box" style="justify-content:center; gap:10px;">
           <div class="qa-question" style="font-size:15.2px;">Dalam <strong>Interactive Design Wizard</strong>, urutan yang BENAR sebelum AI mulai membuat file website (Phase 4) adalah...</div>
@@ -2638,12 +2867,13 @@
 <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Desain &rarr; Data Asli &rarr; APPROVE!</strong> Kalau mau ganti warna saja di Phase 3, cukup ketik <code>REVISE</code>.</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>24 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 24 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Quiz 3/3 — Setting Wajib Vercel Static Deploy" data-notes="Alokasi waktu: 1.5 menit. Quick Quiz 3/3 (4 opsi A/B/C/D): beri waktu peserta memilih opsi lalu bahas kunci singkat dengan santai.">
-      <div class="ho-head-row" style="margin-bottom:10px;"><div><div class="kicker">QUIZ 3/3 (4 OPTIONS) &middot; BAB 2: PHASE 5–7 (RESPONSIVE, PWA &amp; VERCEL LIVE)</div><h2 style="margin-bottom:0;">Setting Wajib <span class="hl-green">Vercel Static Deploy</span></h2></div><div class="ho-stepper"><span class="ho-step-dot done">✓ Soal 1</span><span class="ho-step-dot done">✓ Soal 2</span><span class="ho-step-dot cur">Soal 3</span></div></div>
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
+      <div class="ho-head-row" style="margin-bottom:10px;"><div><div class="kicker">QUIZ 3/3 (4 OPTIONS) &middot; BAB 2: PHASE 5–7 (RESPONSIVE, PWA &amp; VERCEL LIVE)</div><h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 17.5h10.2a3.5 3.5 0 0 0 .6-6.9A5 5 0 0 0 8.2 9.2 3.8 3.8 0 0 0 7 17.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15v-5m0 0l-2.2 2.2M12 10l2.2 2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Setting Wajib <span class="hl-green">Vercel Static Deploy</span></span></h2></div><div class="ho-stepper"><span class="ho-step-dot done">✓ Soal 1</span><span class="ho-step-dot done">✓ Soal 2</span><span class="ho-step-dot cur">Soal 3</span></div></div>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="qa-box" style="justify-content:center; gap:10px;">
           <div class="qa-question" style="font-size:15.2px;">Setelah lolos uji <strong>Responsive Multi-Device</strong> (Laptop, iPad, Mobile <code>375px</code>) di <code>F12</code> dan upload ke GitHub, setting mana yang BENAR saat deploy ke <strong>Vercel (Phase 7)</strong>?</div>
@@ -2697,14 +2927,15 @@
 <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; Preset: Other &middot; Build: kosong &middot; Output: ./ (index.html)!</strong> 30 detik langsung Live HTTPS!</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>25 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 25 / 36</span></span></div>
     </section>
 
 
     <section class="slide bg-blue" data-title="Cover Bab 3 — Live Hands-On 7 Phases" data-notes="Alokasi waktu: 1.0 menit. Masuk Bab 3 Live Hands-On! Sampaikan gambaran 75 menit praktik: mulai dari mengecek 5 tools gratis (termasuk Guideline PDF &amp; Formulir Data Portfolio), lalu lanjut Step 1–7 (Phase 1 sampai Phase 7) sampai website portfolio live.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="divider-center" style="position:relative; z-index:1;">
         <div class="kicker">BAB 3 &middot; LIVE HANDS-ON SESSION &middot; 75 MENIT (+ PENUTUP)</div>
-        <h1>Hands-On Time: 7-Phase End-to-End Build!</h1>
+        <h1 class="ht-h1"><span class="ht-icon-circle ht-icon-lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none"><path d="M12 4.5c3.2 1.8 4.8 5.2 4.8 9.2l-2.8 1.5h-4l-2.8-1.5c0-4 1.6-7.4 4.8-9.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="1.4" fill="currentColor"/><path d="M9.2 15.2l-1.5 3.3 2.8-1.5M14.8 15.2l1.5 3.3-2.8-1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h1-text">Hands-On Time: 7-Phase End-to-End Build!</span></h1>
         <p>Siapkan 5 tools gratis lalu jalankan 7 langkah praktik sampai portfolio live di Vercel.</p>
         <div class="cover-roadmap-3x2">
           <div class="cover-chip"><span class="cover-chip-num">P1</span><div><div class="cover-chip-ttl">Design Selection (10m)</div><div class="cover-chip-sub">Paste Master Prompt &rarr; pilih style, color &amp; layout</div></div></div>
@@ -2716,13 +2947,14 @@
         </div>
         <div class="cover-env-strip">&#128214; Guideline PDF &amp; Formulir MD &nbsp;|&nbsp; &#129302; ChatGPT / Gemini / Claude &nbsp;|&nbsp; &#9989; Target: Live HTTPS!</div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>26 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 26 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Persiapan — 5 Tools &amp; Tech Stack" data-notes="Alokasi waktu: 2.0 menit. Sebelum mulai Step 1, pastikan peserta sudah membuka 5 tools/bahan utama: (1) muhammadhaerul.tech sebagai referensi, (2) Guideline - Web Portfolio with AI.pdf &amp; Formulir - Data Portfolio.md, (3) salah satu Aplikasi Gen AI (ChatGPT, Gemini, atau Claude), (4) akun GitHub, dan (5) akun Vercel.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker">BAB 3 &middot; PERSIAPAN LIVE HANDS-ON (5 TOOLS &amp; TECH STACK)</div>
-      <h2>5 Tools &amp; Tech Stack yang <span class="hl-green">Kita Pakai</span></h2>
+      <h2 class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="3.5" y="5" width="17" height="14" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10l2.8 2.3-2.8 2.3M12.2 14.6h4.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">5 Tools &amp; Tech Stack yang <span class="hl-green">Kita Pakai</span></span></h2>
       <p class="subtitle">Semua gratis &amp; bisa langsung dibuka lewat browser &mdash; pastikan <strong>5 alat ini siap</strong> sebelum masuk Step 1:</p>
 
       <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;">
@@ -2893,15 +3125,16 @@
           <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11px; padding:6.5px 10px;"><strong style="color:#137333;">Cek 3 (#4 &amp; #5):</strong> Login akun gratis <strong>GitHub</strong> &amp; <strong>Vercel</strong>.</div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>27 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 27 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Step 1 (Phase 1): Start Wizard &amp; Design Selection" data-notes="Alokasi waktu: 10.0 menit. Pandu peserta menjalankan Hands-On Step 1 (Phase 1) (Start Wizard &amp;amp; Design Selection), bantu troubleshoot cepat jika ada kendala.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="ho-head-row">
         <div>
           <div class="kicker">LIVE HANDS-ON &middot; STEP 1/7</div>
-          <h2 style="margin-bottom:0;">Step 1 (Phase 1): <span class="hl-blue">Start Wizard &amp; Design Selection</span></h2>
+          <h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 4a8 8 0 1 0 0 16h1.3a2 2 0 0 0 1.4-3.4 1.6 1.6 0 0 1 1.1-2.7h1.4A3.8 3.8 0 0 0 21 10.2C21 6.7 16.9 4 12 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor"/><circle cx="11.5" cy="8" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/></svg></span><span class="ht-h2-text">Step 1 (Phase 1): <span class="hl-blue">Start Wizard &amp; Design Selection</span></span></h2>
         </div>
         <div class="ho-stepper"><span class="ho-step-dot cur">P1 Design</span><span class="ho-step-dot ">P2 Form</span><span class="ho-step-dot ">P3 Approve</span><span class="ho-step-dot ">P4 Build</span><span class="ho-step-dot ">P5 PWA+QA</span><span class="ho-step-dot ">P6 GitHub</span><span class="ho-step-dot ">P7 Vercel</span></div>
       </div>
@@ -2938,15 +3171,16 @@ ATURAN: Wajib urut Phase 1-&gt;7. DILARANG buat file sebelum APPROVE!
           <div class="ho-vis-card"><div class="ho-vis-bar"><span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● VISUAL TARGET PHASE INI</span><span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Expected output preview</span></div><div class="ho-vis-body"><img src="assets/P01/ho_step1_wizard.png" alt="Visual Output Start Wizard &amp;amp; Design Selection" /></div><div class="ho-vis-cap">Target Step 1 (Phase 1): Semua pilihan desain (3 kelompok) terkumpul interaktif sebelum masuk Phase 2.</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>28 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 28 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Step 2 (Phase 2): Isi Formulir Data Portfolio (A–D)" data-notes="Alokasi waktu: 10.0 menit. Pandu peserta menjalankan Hands-On Step 2 (Phase 2) (Isi Formulir Data Portfolio (A–D)), bantu troubleshoot cepat jika ada kendala.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="ho-head-row">
         <div>
           <div class="kicker">LIVE HANDS-ON &middot; STEP 2/7</div>
-          <h2 style="margin-bottom:0;">Step 2 (Phase 2): <span class="hl-red">Isi Formulir Data Portfolio (A–D)</span></h2>
+          <h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="5.5" y="5" width="13" height="15" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 11h6M9 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="ht-h2-text">Step 2 (Phase 2): <span class="hl-red">Isi Formulir Data Portfolio (A–D)</span></span></h2>
         </div>
         <div class="ho-stepper"><span class="ho-step-dot done">✓ P1 Design</span><span class="ho-step-dot cur">P2 Form</span><span class="ho-step-dot ">P3 Approve</span><span class="ho-step-dot ">P4 Build</span><span class="ho-step-dot ">P5 PWA+QA</span><span class="ho-step-dot ">P6 GitHub</span><span class="ho-step-dot ">P7 Vercel</span></div>
       </div>
@@ -2983,15 +3217,16 @@ D. AWARDS &amp; FOTO : Awards/Certs relevan, Target Audiens, assets/foto.jpg</co
           <div class="ho-vis-card"><div class="ho-vis-bar"><span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● VISUAL TARGET PHASE INI</span><span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Expected output preview</span></div><div class="ho-vis-body"><img src="assets/P01/ho_step2_form.png" alt="Visual Output Isi Formulir Data Portfolio (A–D)" /></div><div class="ho-vis-cap">Target Step 2 (Phase 2): Bagian A–D untuk 7 Essential Sections terkumpul jujur sebagai sumber fakta utama.</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>29 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 29 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Step 3 (Phase 3): Cek Ringkasan Desain &amp; Ketik APPROVE" data-notes="Alokasi waktu: 8.0 menit. Pandu peserta menjalankan Hands-On Step 3 (Phase 3) (Cek Ringkasan Desain &amp;amp; Ketik APPROVE), bantu troubleshoot cepat jika ada kendala.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="ho-head-row">
         <div>
           <div class="kicker">LIVE HANDS-ON &middot; STEP 3/7</div>
-          <h2 style="margin-bottom:0;">Step 3 (Phase 3): <span class="hl-yellow">Cek Ringkasan Desain &amp; Ketik APPROVE</span></h2>
+          <h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M8.5 12.2l2.3 2.4 4.8-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Step 3 (Phase 3): <span class="hl-yellow">Cek Ringkasan Desain &amp; Ketik APPROVE</span></span></h2>
         </div>
         <div class="ho-stepper"><span class="ho-step-dot done">✓ P1 Design</span><span class="ho-step-dot done">✓ P2 Form</span><span class="ho-step-dot cur">P3 Approve</span><span class="ho-step-dot ">P4 Build</span><span class="ho-step-dot ">P5 PWA+QA</span><span class="ho-step-dot ">P6 GitHub</span><span class="ho-step-dot ">P7 Vercel</span></div>
       </div>
@@ -3029,15 +3264,16 @@ D. AWARDS &amp; FOTO : Awards/Certs relevan, Target Audiens, assets/foto.jpg</co
           <div class="ho-vis-card"><div class="ho-vis-bar"><span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● VISUAL TARGET PHASE INI</span><span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Expected output preview</span></div><div class="ho-vis-body"><img src="assets/P01/ho_step3_approve.png" alt="Visual Output Cek Ringkasan Desain &amp;amp; Ketik APPROVE" /></div><div class="ho-vis-cap">Target Step 3 (Phase 3): Color, Font, 7 Sections, & Interactive Features disepakati lewat APPROVE.</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>30 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 30 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Step 4 (Phase 4): Pure Static Build &amp; Preview Lokal" data-notes="Alokasi waktu: 12.0 menit. Pandu peserta menjalankan Hands-On Step 4 (Phase 4) (Pure Static Build &amp;amp; Preview Lokal), bantu troubleshoot cepat jika ada kendala.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="ho-head-row">
         <div>
           <div class="kicker">LIVE HANDS-ON &middot; STEP 4/7</div>
-          <h2 style="margin-bottom:0;">Step 4 (Phase 4): <span class="hl-blue">Pure Static Build &amp; Preview Lokal</span></h2>
+          <h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 7.5a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Step 4 (Phase 4): <span class="hl-blue">Pure Static Build &amp; Preview Lokal</span></span></h2>
         </div>
         <div class="ho-stepper"><span class="ho-step-dot done">✓ P1 Design</span><span class="ho-step-dot done">✓ P2 Form</span><span class="ho-step-dot done">✓ P3 Approve</span><span class="ho-step-dot cur">P4 Build</span><span class="ho-step-dot ">P5 PWA+QA</span><span class="ho-step-dot ">P6 GitHub</span><span class="ho-step-dot ">P7 Vercel</span></div>
       </div>
@@ -3075,15 +3311,16 @@ portfolio/
           <div class="ho-vis-card"><div class="ho-vis-bar"><span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● VISUAL TARGET PHASE INI</span><span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Expected output preview</span></div><div class="ho-vis-body"><img src="assets/P01/ho_step4_build.png" alt="Visual Output Pure Static Build &amp;amp; Preview Lokal" /></div><div class="ho-vis-cap">Target Step 4 (Phase 4): Folder static bersih terbentuk & halaman v1 menyala langsung di browser lokal.</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>31 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 31 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Step 5 (Phase 5): Responsive, PWA &amp; Fix Bug" data-notes="Alokasi waktu: 12.0 menit. Pandu peserta menjalankan Hands-On Step 5 (Phase 5) (Responsive, PWA &amp;amp; Fix Bug), bantu troubleshoot cepat jika ada kendala.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="ho-head-row">
         <div>
           <div class="kicker">LIVE HANDS-ON &middot; STEP 5/7</div>
-          <h2 style="margin-bottom:0;">Step 5 (Phase 5): <span class="hl-green">Responsive, PWA &amp; Fix Bug</span></h2>
+          <h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="2.5" y="5.5" width="11.5" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 17.5h5.5M8.25 14v3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="15.8" y="8" width="5.7" height="10" rx="1.2" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="ht-h2-text">Step 5 (Phase 5): <span class="hl-green">Responsive, PWA &amp; Fix Bug</span></span></h2>
         </div>
         <div class="ho-stepper"><span class="ho-step-dot done">✓ P1 Design</span><span class="ho-step-dot done">✓ P2 Form</span><span class="ho-step-dot done">✓ P3 Approve</span><span class="ho-step-dot done">✓ P4 Build</span><span class="ho-step-dot cur">P5 PWA+QA</span><span class="ho-step-dot ">P6 GitHub</span><span class="ho-step-dot ">P7 Vercel</span></div>
       </div>
@@ -3121,15 +3358,16 @@ Jangan ubah Hero section dan color palette yang sudah disetujui.</code></pre>
           <div class="ho-vis-card"><div class="ho-vis-bar"><span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● VISUAL TARGET PHASE INI</span><span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Expected output preview</span></div><div class="ho-vis-body"><img src="assets/P01/ho_step5_qa.png" alt="Visual Output Responsive, PWA &amp;amp; Fix Bug" /></div><div class="ho-vis-cap">Target Step 5 (Phase 5): Lolos cek tampilan di Laptop, iPad, & Mobile 375px (0 error & PWA-ready).</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>32 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 32 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Step 6 (Phase 6): Upload Aman ke GitHub" data-notes="Alokasi waktu: 9.0 menit. Pandu peserta menjalankan Hands-On Step 6 (Phase 6) (Upload Aman ke GitHub), bantu troubleshoot cepat jika ada kendala.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="ho-head-row">
         <div>
           <div class="kicker">LIVE HANDS-ON &middot; STEP 6/7</div>
-          <h2 style="margin-bottom:0;">Step 6 (Phase 6): <span class="hl-blue">Upload Aman ke GitHub</span></h2>
+          <h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="7" cy="6.5" r="2.2" stroke="currentColor" stroke-width="1.9"/><circle cx="17" cy="8" r="2.2" stroke="currentColor" stroke-width="1.9"/><circle cx="7" cy="17.5" r="2.2" stroke="currentColor" stroke-width="1.9"/><path d="M7 8.7v6.6M17 10.2c0 3-2.5 4.8-10 4.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span><span class="ht-h2-text">Step 6 (Phase 6): <span class="hl-blue">Upload Aman ke GitHub</span></span></h2>
         </div>
         <div class="ho-stepper"><span class="ho-step-dot done">✓ P1 Design</span><span class="ho-step-dot done">✓ P2 Form</span><span class="ho-step-dot done">✓ P3 Approve</span><span class="ho-step-dot done">✓ P4 Build</span><span class="ho-step-dot done">✓ P5 PWA+QA</span><span class="ho-step-dot cur">P6 GitHub</span><span class="ho-step-dot ">P7 Vercel</span></div>
       </div>
@@ -3167,15 +3405,16 @@ git branch -M main &amp;&amp; git push -u origin main</code></pre>
           <div class="ho-vis-card"><div class="ho-vis-bar"><span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● VISUAL TARGET PHASE INI</span><span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Expected output preview</span></div><div class="ho-vis-body"><img src="assets/P01/ho_step6_github.png" alt="Visual Output Upload Aman ke GitHub" /></div><div class="ho-vis-cap">Target Step 6 (Phase 6): Seluruh file website tersimpan aman dan rapi di root repositori GitHub.</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>33 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 33 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Hands-On Step 7 (Phase 7): Vercel Live &amp; Checklist" data-notes="Alokasi waktu: 8.0 menit. Pandu peserta menjalankan Hands-On Step 7 (Phase 7) (Vercel Live &amp;amp; Checklist), bantu troubleshoot cepat jika ada kendala.">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="ho-head-row">
         <div>
           <div class="kicker">LIVE HANDS-ON &middot; STEP 7/7</div>
-          <h2 style="margin-bottom:0;">Step 7 (Phase 7): <span class="hl-green">Vercel Live &amp; Checklist</span></h2>
+          <h2 style="margin-bottom:0;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M7 17.5h10.2a3.5 3.5 0 0 0 .6-6.9A5 5 0 0 0 8.2 9.2 3.8 3.8 0 0 0 7 17.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 15v-5m0 0l-2.2 2.2M12 10l2.2 2.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">Step 7 (Phase 7): <span class="hl-green">Vercel Live &amp; Checklist</span></span></h2>
         </div>
         <div class="ho-stepper"><span class="ho-step-dot done">✓ P1 Design</span><span class="ho-step-dot done">✓ P2 Form</span><span class="ho-step-dot done">✓ P3 Approve</span><span class="ho-step-dot done">✓ P4 Build</span><span class="ho-step-dot done">✓ P5 PWA+QA</span><span class="ho-step-dot done">✓ P6 GitHub</span><span class="ho-step-dot cur">P7 Vercel</span></div>
       </div>
@@ -3212,13 +3451,14 @@ git branch -M main &amp;&amp; git push -u origin main</code></pre>
           <div class="ho-vis-card"><div class="ho-vis-bar"><span style="font-family:var(--font-title); font-size:9.6px; font-weight:800; color:#137333; letter-spacing:0.03em;">● VISUAL TARGET PHASE INI</span><span style="font-family:var(--font-code); font-size:9.4px; color:#5F6368;">Expected output preview</span></div><div class="ho-vis-body"><img src="assets/P01/ho_step7_vercel.png" alt="Visual Output Vercel Live &amp;amp; Checklist" /></div><div class="ho-vis-cap">Target Step 7 (Phase 7): Website portfolio resmi online 24 jam via HTTPS & lolos Checklist Web Portfolio!</div></div>
         </div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>34 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 34 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="3 Poin Utama Hari Ini" data-notes="Alokasi waktu: 2.0 menit. Rangkum 3 poin utama workshop (Phase 1–3, Phase 4–5 Responsive+PWA, Phase 6–7 GitHub+Vercel+Checklist) dan ingatkan peserta menyimpan Guideline PDF &amp; Formulir Data Portfolio." style="background: radial-gradient(circle at 88% 18%, rgba(66,133,244,0.06) 0%, rgba(52,168,83,0.04) 42%, #FFFFFF 100%);">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <div class="kicker" style="position:relative; z-index:1;">WORKSHOP RECAP &middot; BUILDING WEBSITE PORTFOLIO WITH AI</div>
-      <h2 style="position:relative; z-index:1;">3 Poin Utama <span class="hl-green">Workshop Ini</span></h2>
+      <h2 style="position:relative; z-index:1;" class="ht-h2"><span class="ht-icon-circle" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><circle cx="12" cy="9.5" r="5" stroke="currentColor" stroke-width="1.9"/><path d="M9.5 14l-1 6 3.5-2 3.5 2-1-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ht-h2-text">3 Poin Utama <span class="hl-green">Workshop Ini</span></span></h2>
       <div class="finale-grid" style="position:relative; z-index:1;">
         <div class="finale-card"><div class="card-top-bar bar-blue"></div><div class="finale-top"><div class="big-num" style="color:#1A73E8; font-size:32px;">01</div><span class="pill blue" style="font-size:9.6px; padding:2px 8px;">PHASE 1–3 · DESIGN &amp; DATA</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">Desain &amp; Data Dulu, Baru Coding</div><ul class="finale-pts"><li>Pilih <strong>Style, Color Palette, &amp; Layout</strong> lalu kirim <strong>Formulir A–D</strong> sebelum AI coding.</li><li>Sepakati rancangan lewat <strong><code>APPROVE / REVISE / RESET</code></strong>.</li><li>Menangkan <strong>10 detik pertama</strong> &amp; lengkapi <strong>7 Essential Sections</strong> (0 <em>Lorem Ipsum</em>).</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (Design) &rarr; Phase 2 (Data A–D) &rarr; Phase 3 (APPROVE)</span></div><div class="finale-pill blue"><strong>Kunci:</strong> Kamu menentukan arah desain; data aslimu menjadi satu-satunya acuan isi.</div></div><div class="finale-card"><div class="card-top-bar bar-red"></div><div class="finale-top"><div class="big-num" style="color:#E37400; font-size:32px;">02</div><span class="pill red" style="font-size:9.6px; padding:2px 8px;">PHASE 4–5 · STATIC, PWA &amp; QA</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">3 File Static + Responsive &amp; PWA</div><ul class="finale-pts"><li>Cukup <strong>HTML5 + CSS3 + Vanilla JS</strong> murni (tanpa framework rumit atau database).</li><li>Uji <strong>Laptop (1280px), iPad (768px), Mobile (375px)</strong> &amp; <strong>PWA</strong> + fix pakai <code>1 Prompt = 1 Fokus</code>.</li><li>Jaga <strong>privasi &amp; NDA</strong>: 0 data rahasia, pakai data dummy jika proyek kantor.</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#C5221F;">HTML/CSS/JS &rarr; Laptop/iPad/Mobile + PWA &rarr; 1 Fokus Fix</span></div><div class="finale-pill yellow"><strong>Kunci:</strong> Selalu cek sendiri di browser multi-device &amp; Console sebelum dibagikan!</div></div><div class="finale-card"><div class="card-top-bar bar-green"></div><div class="finale-top"><div class="big-num" style="color:#137333; font-size:32px;">03</div><span class="pill green" style="font-size:9.6px; padding:2px 8px;">PHASE 6–7 · GITHUB &amp; VERCEL LIVE</span></div><div class="card-title" style="color:#202124; font-size:15.5px;">GitHub &rarr; Vercel HTTPS Live</div><ul class="finale-pts"><li>Upload aman ke root repo <strong>GitHub</strong> (0 password/API key, nama file huruf kecil semua).</li><li>Deploy gratis di <strong>Vercel</strong>: Preset <code>Other</code>, Build kosong, Output <code>./</code> &rarr; <code>yourname.vercel.app</code>.</li><li>Lulus <strong>Checklist Web Portfolio (6 Poin)</strong> &rarr; pasang langsung di CV &amp; LinkedIn!</li></ul><div class="finale-strip"><span style="font-family:var(--font-code); font-size:9.8px; color:#137333;">GitHub Root &rarr; Vercel (Other) &rarr; Checklist 6/6 LIVE!</span></div><div class="finale-pill green"><strong>Kunci:</strong> Tiap selesai proyek baru, update GitHub &rarr; link Vercel otomatis ikut ter-update!</div></div>
       </div>
@@ -3226,11 +3466,12 @@ git branch -M main &amp;&amp; git push -u origin main</code></pre>
         <div style="font-size:12.2px; color:#202124;"><strong>Next Action:</strong> Simpan <code>Guideline PDF</code> &amp; <code>Formulir Data Portfolio</code> &mdash; setiap selesai proyek baru, tinggal update GitHub &rarr; link Vercel otomatis ter-update!</div>
         <div style="font-size:11.6px; font-style:italic; color:#5F6368; white-space:nowrap;">Clear design &middot; Real proof &middot; Live HTTPS.</div>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>35 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 35 / 36</span></span></div>
     </section>
 
 
     <section class="slide" data-title="Closing &amp; Key Quote" data-notes="Alokasi waktu: 1.0 menit. Penutup hangat, apresiasi peserta yang sudah live HTTPS, foto bersama &amp; saling kunjung link portfolio!" style="background: radial-gradient(circle at 84% 24%, rgba(66,133,244,0.09) 0%, rgba(234,67,53,0.05) 36%, rgba(52,168,83,0.06) 68%, #FFFFFF 100%); justify-content: space-between;">
+      <div class="ht-proprietary">Proprietary document of HaloTech Academy 2026</div>
       <svg viewBox="0 0 960 540" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0;">
         <circle cx="885" cy="84" r="24" fill="#E8F0FE" stroke="#4285F4" stroke-width="2" opacity="0.8"/>
         <rect x="64" y="408" width="22" height="22" rx="7" transform="rotate(18 75 419)" fill="#FCE8E6" stroke="#EA4335" stroke-width="2" opacity="0.78"/>
@@ -3238,8 +3479,7 @@ git branch -M main &amp;&amp; git push -u origin main</code></pre>
         <circle cx="96" cy="96" r="12" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2" opacity="0.85"/>
       </svg>
       <div style="position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-family:var(--font-title); font-size:12px; font-weight:700; letter-spacing:1.8px; color:#5F6368;">CLOSING · P01</span>
+        <div style="display:flex; align-items:center; gap:10px;"><span class="ht-icon-circle ht-icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><path d="M12 4.5c3.2 1.8 4.8 5.2 4.8 9.2l-2.8 1.5h-4l-2.8-1.5c0-4 1.6-7.4 4.8-9.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="1.4" fill="currentColor"/><path d="M9.2 15.2l-1.5 3.3 2.8-1.5M14.8 15.2l1.5 3.3-2.8-1.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="font-family:var(--font-title); font-size:12px; font-weight:700; letter-spacing:1.8px; color:#5F6368;">CLOSING · P01</span>
           <span style="background:#E6F4EA; border:1px solid #A8DAB5; color:#137333; font-family:var(--font-title); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:999px;">&#10003; 7 Phases Complete &middot; Officially Live!</span>
         </div>
         <div style="display:flex; gap:7px; align-items:center;">
@@ -3254,7 +3494,7 @@ git branch -M main &amp;&amp; git push -u origin main</code></pre>
         <div style="height:4px; width:240px; border-radius:999px; background:linear-gradient(90deg, #4285F4 0%, #EA4335 35%, #FBBC04 70%, #34A853 100%); margin:2px 0;"></div>
         <p style="font-size:15.5px; color:#5F6368; max-width:820px; line-height:1.5; margin:0;">Thank you sudah join workshop <strong>Building Website Portfolio with AI</strong>! Keep updating proyek barumu di GitHub &rarr; Vercel setiap kali kamu menyelesaikan karya baru.</p>
       </div>
-      <div class="slide-footer"><span>Building Website Portfolio with AI — Workshop 120m (45m + 75m)</span><span>36 / 36</span></div>
+      <div class="slide-footer ht-footer"><span class="ht-footer-brand"><svg class="ht-brand-svg" viewBox="0 0 42 50" width="21" height="25" fill="none" aria-hidden="true"><path d="M5 17.5V35L14 40.8" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 10.5V28.5M19.2 4.5V24.5M12.2 19.2H19.2" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M26.5 9.8V24.5M34 13.8V28.2M26.5 14.8H34M26.5 20.6H34" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22.2 31.7A6.4 6.4 0 0 0 22.2 43.3" stroke="var(--ht-logo-accent, #3A5BA0)" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/><circle cx="24.2" cy="37.5" r="8.6" stroke="currentColor" stroke-width="3.5"/></svg><span class="ht-brand-text"><span>HALOTECH</span><span>ACADEMY</span></span></span><span class="ht-footer-conf">Strictly Private and Confidential</span><span class="ht-footer-meta"><span class="ht-footer-label">Building Website Portfolio with AI</span><span class="ht-footer-num">&middot; 36 / 36</span></span></div>
     </section>
 
   </div>
