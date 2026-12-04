@@ -130,18 +130,18 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     26: [
         'Tujuan Slide (1.5 menit): Quick Quiz 3/3 (4 opsi) — menguji konfigurasi wajib Vercel Static Deploy (Preset Other, Build Command kosong, index.html di root).',
-        'Naskah Pengajar: Buka jawaban A! Sampaikan bahwa slide berikutnya berisi rangkuman 6 tools gratis yang bisa diakses kapan saja.',
-        'Transisi: Teori 45 menit selesai tepat waktu — saatnya masuk 75 menit Live Hands-On!',
+        'Naskah Pengajar: Buka jawaban A! Selamat — seluruh materi teori 45 menit selesai tepat waktu!',
+        'Transisi: Saatnya masuk Bab 4 (75 menit Live Hands-On) untuk langsung membangun dan meng-online-kan website portfoliomu!',
     ],
     27: [
-        'Tujuan Slide (0.0 menit · Referensi Mandiri): Rangkuman 6 Tools Gratis yang dipakai hari ini (muhammadhaerul.tech, Cursor, GitHub, Vercel, Google Fonts/Lucide, Chrome DevTools).',
-        'Naskah Pengajar: Tidak perlu dibahas lama (0 menit) — cukup beri tahu peserta bahwa semua link penting ada di slide ini.',
-        'Transisi: Mari mulai 75 menit sesi praktik membangun portfoliomu sendiri!',
+        'Tujuan Slide (1.0 menit): Cover Bab 4 Live Hands-On 7 Langkah (persiapan 5 tools + 7 step praktik + 3m penutup = 75 menit).',
+        'Naskah Pengajar: Bangkitkan semangat peserta — dalam 75 menit ke depan kita akan membangun website portfolio asli dari nol sampai live HTTPS gratis!',
+        'Transisi: Sebelum masuk Step 1, mari cek dulu 5 tools & bahan utama yang kita pakai hari ini.',
     ],
     28: [
-        'Tujuan Slide (1.0 menit): Cover Live Hands-On 7 Langkah (72 menit praktik + 3 menit penutup = 75 menit).',
-        'Naskah Pengajar: Minta semua peserta membuat folder portfolio/ di AI Coding Agent serta membuka Prompt_Playbook_Portfolio_AI.pdf dan Formulir_Data_Portofolio.md.',
-        'Transisi: Mulai Step 1 (Phase 1): paste Wizard Prompt & pilih desain bareng AI (10 menit)!',
+        'Tujuan Slide (2.0 menit): Memperkenalkan 5 Tools & Tech Stack Live Hands-On beserta fungsi masing-masing.',
+        'Naskah Pengajar: Pastikan 5 tools ini sudah siap di layar peserta: (1) muhammadhaerul.tech untuk referensi visual, (2) Prompt Playbook, (3) pilih 1 Aplikasi Gen AI (ChatGPT, Gemini, atau Claude), (4) akun GitHub, dan (5) akun Vercel.',
+        'Transisi: Kelima tools sudah siap? Yuk langsung eksekusi Step 1 — mulai Design Wizard (10 menit)!',
     ],
     29: [
         'Tujuan Slide (10.0 menit): Hands-On Step 1 (Phase 1) — Mengaktifkan Interactive Design Wizard dan menjawab pilihan desain.',
@@ -156,7 +156,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     31: [
         'Tujuan Slide (8.0 menit): Hands-On Step 3 (Phase 3) — Mengecek ringkasan warna, font, & urutan seksi dari AI lalu mengetik APPROVE atau REVISE.',
         'Naskah Pengajar: Dampingi peserta mengecek ringkasan sebelum mengetik APPROVE.',
-        'Transisi: APPROVE beres — masuk Step 4 (Phase 4): AI membangun 3 file static & preview lokal (14 menit)!',
+        'Transisi: APPROVE beres — masuk Step 4 (Phase 4): AI membangun 3 file static & preview lokal (12 menit)!',
     ],
     32: [
         'Tujuan Slide (14.0 menit): Hands-On Step 4 (Phase 4) — AI Agent membangun index.html, style.css, script.js, & assets/ lalu klik-ganda index.html di browser.',

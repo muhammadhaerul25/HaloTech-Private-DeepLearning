@@ -9,6 +9,11 @@ ROOT_DIR = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from _svg_illustrations import (  # noqa: E402
+    SVG_LOGO_BENCHMARK,
+    SVG_LOGO_GENAI_ROW,
+    SVG_LOGO_GITHUB,
+    SVG_LOGO_PLAYBOOK,
+    SVG_LOGO_VERCEL,
     SVG_QUIZ1_JS,
     SVG_QUIZ2_ORDER,
     SVG_QUIZ3_DEPLOY,
@@ -18,7 +23,6 @@ from core.html_shell import (  # noqa: E402
     make_cover_roadmap_slide,
     make_handson_step_slide,
     make_qa_slide,
-    make_references_slide,
     make_summary_3pillars_slide,
 )
 
@@ -93,95 +97,155 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         )
 
     # =========================================================================
-    # S24 · 6 ESSENTIAL FREE TOOLS USED TODAY (0.0m SELF-STUDY REFERENCE)
-    # =========================================================================
-    slides.append(
-        make_references_slide(
-            kicker="REFERENSI MANDIRI (0 MENIT) &middot; 6 TOOLS GRATIS HARI INI",
-            title_html='6 Tools Gratis yang <span class="hl-green">Kita Pakai Hari Ini</span>',
-            cards=[
-                {
-                    "num": "1", "title": "Muhammad Haerul — Benchmark Portfolio",
-                    "url": "https://www.muhammadhaerul.tech/",
-                    "tag": "Referensi Utama ★", "tag_cls": "must", "featured": True,
-                    "desc": "Contoh portfolio live standar industri: Hero 6 detik jelas, kategori Skills rapi, Dark Mode, &amp; mulus di HP.",
-                    "ctx": "Slide 01 &amp; 09", "accent": "acc-blue",
-                },
-                {
-                    "num": "2", "title": "Cursor — AI Coding Agent",
-                    "url": "https://cursor.com/",
-                    "tag": "AI Agent", "tag_cls": "code",
-                    "desc": "Aplikasi untuk menjalankan Interactive Design Wizard langsung di folder portfolio/ laptopmu.",
-                    "ctx": "Step 1–5", "accent": "acc-blue",
-                },
-                {
-                    "num": "3", "title": "GitHub — Simpan Kode Gratis",
-                    "url": "https://docs.github.com/en/pages/quickstart",
-                    "tag": "Phase 6", "tag_cls": "code",
-                    "desc": "Tempat menyimpan folder index.html, style.css, script.js, &amp; assets/ secara aman dan gratis.",
-                    "ctx": "Slide 22 &amp; Step 6", "accent": "acc-yellow",
-                },
-                {
-                    "num": "4", "title": "Vercel — Online-kan Website Gratis",
-                    "url": "https://vercel.com/docs/deployments/overview",
-                    "tag": "Phase 7 Utama ★", "tag_cls": "must", "featured": True,
-                    "desc": "Import repo GitHub (Preset Other, Build kosong) &rarr; langsung dapat link https:// gratis dalam 30 detik!",
-                    "ctx": "Slide 22 &amp; Step 7", "accent": "acc-green",
-                },
-                {
-                    "num": "5", "title": "Google Fonts &amp; Lucide Icons",
-                    "url": "https://fonts.google.com/",
-                    "tag": "Font &amp; Ikon", "tag_cls": "doc",
-                    "desc": "Pilihan font modern gratis (Inter, Poppins, Sora) &amp; ikon ringan (lucide.dev) bebas lisensi.",
-                    "ctx": "Slide 15 &amp; 21", "accent": "acc-red",
-                },
-                {
-                    "num": "6", "title": "Chrome DevTools (F12) — Cek HP 375px",
-                    "url": "https://developer.chrome.com/docs/devtools/device-mode",
-                    "tag": "Phase 5 Cek HP", "tag_cls": "doc",
-                    "desc": "Panduan cepat menguji tampilan layar HP 375px &amp; cek 0 error Console di Chrome/Edge.",
-                    "ctx": "Slide 20 &amp; Step 5", "accent": "acc-green",
-                },
-            ],
-            route_title="&#128640; Alur Cepat Praktik 75 Menit Hari Ini",
-            route_steps=[
-                ("#1A73E8", "1. Siapkan Folder &amp; AI (#2):", "Buka folder portfolio/ di AI Coding Agent &amp; paste Master Wizard Prompt."),
-                ("#B06000", "2. Cek HP di Browser (#6):", "Tekan F12 &rarr; 375px + Console untuk pastikan 0 bug sebelum upload."),
-                ("#137333", "3. Online-kan Gratis (#3 &rarr; #4):", "Push ke GitHub &rarr; Import ke Vercel Preset Other &rarr; Link Live!"),
-            ],
-            footer_label=footer,
-            notes="Alokasi waktu: 0.0 menit. Slide rujukan mandiri berisi 6 tools gratis utama yang langsung dipakai pada 75 menit sesi Hands-On.",
-            data_title="Referensi — 6 Essential Free Tools",
-        )
-    )
-
-    # =========================================================================
-    # S25 · COVER LIVE HANDS-ON 7 PHASES (1.0m)
+    # S27 · COVER BAB 4 — LIVE HANDS-ON 7 PHASES (1.0m)
     # =========================================================================
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-blue",
             kicker="BAB 4 &middot; LIVE HANDS-ON SESSION &middot; 75 MENIT (+ PENUTUP)",
             title="Hands-On Time: 7-Phase End-to-End Build!",
-            description="Saatnya praktik! Kita eksekusi 7 langkah secara berurutan (72m build + 3m closing) — dari folder kosong sampai link HTTPS aktif di Vercel!",
+            description="Saatnya praktik! Kita siapkan 5 tools gratisnya lalu eksekusi 7 langkah berurutan (72m praktik + 3m closing) sampai link HTTPS aktif di Vercel!",
             chips=[
                 ("P1", "Pilih Desain (10m)", "Paste prompt &rarr; pilih gaya, warna &amp; layout"),
                 ("P2", "Isi Data Asli (10m)", "Isi Formulir A–C &amp; taruh foto di assets/"),
                 ("P3", "APPROVE (8m)", "Cek ringkasan desain &rarr; ketik APPROVE"),
-                ("P4", "Static Build (14m)", "AI build HTML, CSS, &amp; JS + preview lokal"),
+                ("P4", "Static Build (12m)", "AI build HTML, CSS, &amp; JS + preview lokal"),
                 ("P5", "Cek HP &amp; Fix (12m)", "F12 375px, 0 error Console &amp; poles rapi"),
-                ("P6–7", "GitHub &rarr; Vercel (17m)", "Upload GitHub (9m) &rarr; Vercel Live (8m)"),
+                ("6–7", "GitHub &rarr; Vercel (17m)", "Upload GitHub (9m) &rarr; Vercel Live (8m)"),
             ],
             grid_3x2=True,
-            env_strip="&#128214; Prompt_Playbook_Portfolio_AI.pdf &nbsp;|&nbsp; &#128221; Formulir_Data_Portofolio.md &nbsp;|&nbsp; &#9989; Target: Live HTTPS!",
+            env_strip="&#128214; Prompt_Playbook_Portfolio_AI.pdf &nbsp;|&nbsp; &#129302; ChatGPT / Gemini / Claude &nbsp;|&nbsp; &#9989; Target: Live HTTPS!",
             footer_label=footer,
-            data_title="Cover — Live Hands-On 7 Phases",
-            notes="Alokasi waktu: 1.0 menit. Minta peserta membuka folder baru bernama portfolio/ di AI Coding Agent dan membuka Prompt_Playbook_Portfolio_AI.pdf + Formulir_Data_Portofolio.md.",
+            data_title="Cover Bab 4 — Live Hands-On 7 Phases",
+            notes="Alokasi waktu: 1.0 menit. Masuk Bab 4 Live Hands-On! Sampaikan gambaran 75 menit praktik: mulai dari mengecek 5 tools gratis di slide berikutnya, lalu lanjut Step 1–7 sampai website portfolio live.",
         )
     )
 
     # =========================================================================
-    # S26–S32 · HANDS-ON STEPS 1–7 (EXACT 7 PHASES = 71.0m; + S25 1.0m = 72.0m!)
+    # S28 · HANDS-ON PREP — 5 TOOLS & TECH STACK YANG KITA PAKAI (2.0m)
+    # =========================================================================
+    slides.append(f"""
+    <section class="slide" data-title="Hands-On Persiapan — 5 Tools &amp; Tech Stack" data-notes="Alokasi waktu: 2.0 menit. Sebelum mulai Step 1, pastikan peserta sudah membuka 5 tools/bahan utama: (1) muhammadhaerul.tech sebagai referensi, (2) Prompt Playbook, (3) salah satu Aplikasi Gen AI (ChatGPT, Gemini, atau Claude), (4) akun GitHub, dan (5) akun Vercel.">
+      <div class="kicker">BAB 4 &middot; PERSIAPAN LIVE HANDS-ON (5 TOOLS &amp; TECH STACK)</div>
+      <h2>5 Tools &amp; Tech Stack yang <span class="hl-green">Kita Pakai Hari Ini</span></h2>
+      <p class="subtitle">Semua gratis &amp; bisa langsung dibuka lewat browser &mdash; pastikan <strong>5 alat ini siap</strong> sebelum masuk Step 1:</p>
+
+      <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;">
+        <!-- ROW 1: 3 CARDS -->
+        <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:11px; flex:1;">
+          <a href="https://www.muhammadhaerul.tech/" target="_blank" rel="noopener" class="card surface" style="padding:13px 14px; justify-content:space-between; gap:8px; text-decoration:none; color:inherit; border-top:4px solid #1A73E8; background:#FFFDF5; border-color:#FBBC04;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              {SVG_LOGO_BENCHMARK}
+              <div style="min-width:0;">
+                <span class="pill yellow" style="font-size:8.6px; padding:1.5px 7px;">1. REFERENSI UTAMA ★</span>
+                <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#202124; margin-top:3px;">muhammadhaerul.tech</div>
+              </div>
+            </div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.45;">
+              <strong>Fungsi:</strong> Contoh benchmark portfolio live (Hero 6 detik jelas, kategori Skills rapi, Dark Mode, &amp; tampilan HP mulus) sebagai acuan desain.
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.6px; color:#1A73E8; border-top:1px dashed #E0E3E7; padding-top:6px;">
+              <span>www.muhammadhaerul.tech &#8599;</span>
+              <span style="background:#FEF7E0; color:#B06000; padding:1.5px 7px; border-radius:999px; font-weight:700;">Acuan Visual</span>
+            </div>
+          </a>
+
+          <div class="card surface" style="padding:13px 14px; justify-content:space-between; gap:8px; border-top:4px solid #34A853;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              {SVG_LOGO_PLAYBOOK}
+              <div style="min-width:0;">
+                <span class="pill green" style="font-size:8.6px; padding:1.5px 7px;">2. PANDUAN PROMPT</span>
+                <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#202124; margin-top:3px;">Prompt Playbook</div>
+              </div>
+            </div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.45;">
+              <strong>Fungsi:</strong> Sumber <strong>Master Wizard Prompt (Phase 1–7)</strong> siap salin, Formulir Data Portofolio, 6 prompt perbaikan bug, &amp; checklist rilis.
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.4px; color:#137333; border-top:1px dashed #E0E3E7; padding-top:6px;">
+              <span>Prompt_Playbook_Portfolio_AI.pdf</span>
+              <span style="background:#E6F4EA; color:#137333; padding:1.5px 7px; border-radius:999px; font-weight:700;">Step 1–7</span>
+            </div>
+          </div>
+
+          <div class="card surface" style="padding:13px 14px; justify-content:space-between; gap:8px; border-top:4px solid #EA4335;">
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                <span class="pill red" style="font-size:8.6px; padding:1.5px 7px;">3. APLIKASI GEN AI</span>
+                <span style="font-family:var(--font-code); font-size:9px; color:#5F6368; font-weight:700;">Pilih salah 1</span>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                {SVG_LOGO_GENAI_ROW}
+                <div style="font-family:var(--font-title); font-size:12.6px; font-weight:700; color:#202124; line-height:1.25;">ChatGPT, Gemini<br/>&amp; Claude</div>
+              </div>
+            </div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.45;">
+              <strong>Fungsi:</strong> Menjalankan <strong>Interactive Design Wizard</strong> untuk memilih desain, membuat kode <code>HTML/CSS/JS</code> bersih, &amp; merapikan bug tanpa coding.
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; border-top:1px dashed #E0E3E7; padding-top:6px; font-family:var(--font-code); font-size:9.2px;">
+              <span style="background:#E6F4EA; color:#137333; padding:1.5px 7px; border-radius:999px; font-weight:700;">ChatGPT</span>
+              <span style="background:#E8F0FE; color:#174EA6; padding:1.5px 7px; border-radius:999px; font-weight:700;">Gemini</span>
+              <span style="background:#FCE8E6; color:#C5221F; padding:1.5px 7px; border-radius:999px; font-weight:700;">Claude</span>
+              <span style="margin-left:auto; color:#5F6368; font-weight:700;">Step 1–5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 2: 2 WIDE BALANCED CARDS (GITHUB & VERCEL) -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:11px; flex:0.9;">
+          <a href="https://github.com/" target="_blank" rel="noopener" class="card surface" style="padding:13px 16px; justify-content:space-between; gap:8px; text-decoration:none; color:inherit; border-top:4px solid #202124;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:11px;">
+                {SVG_LOGO_GITHUB}
+                <div>
+                  <span class="pill dark" style="font-size:8.6px; padding:1.5px 7px;">4. PENYIMPANAN KODE GRATIS</span>
+                  <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#202124; margin-top:2px;">GitHub</div>
+                </div>
+              </div>
+              <span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8; font-weight:700;">github.com &#8599;</span>
+            </div>
+            <div style="font-size:11.8px; color:#3C4043; line-height:1.45;">
+              <strong>Fungsi:</strong> Menyimpan folder <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> secara aman di cloud (bisa upload langsung lewat browser tanpa install Git!).
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.4px; color:#3C4043; border-top:1px dashed #E0E3E7; padding-top:6px;">
+              <span>Public Repo &middot; 0 Password / API Key</span>
+              <span style="background:#E8EAED; color:#202124; padding:1.5px 7px; border-radius:999px; font-weight:700;">Step 6 (Phase 6)</span>
+            </div>
+          </a>
+
+          <a href="https://vercel.com/" target="_blank" rel="noopener" class="card surface" style="padding:13px 16px; justify-content:space-between; gap:8px; text-decoration:none; color:inherit; border-top:4px solid #34A853; background:#F7FBF8;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <div style="display:flex; align-items:center; gap:11px;">
+                {SVG_LOGO_VERCEL}
+                <div>
+                  <span class="pill green" style="font-size:8.6px; padding:1.5px 7px;">5. HOSTING HTTPS GRATIS ★</span>
+                  <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#137333; margin-top:2px;">Vercel</div>
+                </div>
+              </div>
+              <span style="font-family:var(--font-code); font-size:9.8px; color:#137333; font-weight:700;">vercel.com &#8599;</span>
+            </div>
+            <div style="font-size:11.8px; color:#3C4043; line-height:1.45;">
+              <strong>Fungsi:</strong> Mengubah repo GitHub menjadi link live <code>https://namamu.vercel.app</code> dalam 30 detik (Preset <code>Other</code>, Build kosong) &amp; otomatis update tiap ada proyek baru!
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.4px; color:#137333; border-top:1px dashed #A8DAB5; padding-top:6px;">
+              <span>Preset: Other &middot; Build Kosong &middot; Auto-Deploy</span>
+              <span style="background:#E6F4EA; color:#137333; padding:1.5px 7px; border-radius:999px; font-weight:700;">Step 7 (Phase 7)</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- BOTTOM QUICK PREP STRIP -->
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:9px;">
+          <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11px; padding:6.5px 10px;"><strong style="color:#174EA6;">Cek 1 (#1 &amp; #2):</strong> Buka <code>muhammadhaerul.tech</code> &amp; file <code>Prompt Playbook</code>.</div>
+          <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:11px; padding:6.5px 10px;"><strong style="color:#C5221F;">Cek 2 (#3):</strong> Login ke <strong>ChatGPT, Gemini, atau Claude</strong> pilihanmu.</div>
+          <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11px; padding:6.5px 10px;"><strong style="color:#137333;">Cek 3 (#4 &amp; #5):</strong> Login akun gratis <strong>GitHub</strong> &amp; <strong>Vercel</strong>.</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
+    </section>
+""")
+
+    # =========================================================================
+    # S29–S35 · HANDS-ON STEPS 1–7 (EXACT 7 PHASES = 69.0m; + S27 1m + S28 2m = 72.0m!)
     # =========================================================================
     step_labels = ["P1 Design", "P2 Form", "P3 Gate", "P4 Build", "P5 QA", "P6 GitHub", "P7 Vercel"]
     pb_name = "Prompt_Playbook_Portfolio_AI.pdf"
@@ -192,8 +256,8 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "title": "Start Design Wizard &amp; Pilih Desain (A–J)",
             "goal": "Mengaktifkan <strong>Interactive Design Wizard</strong> dan menjawab pilihan desain bersama AI.",
             "bullets": (
-                '<li><span class="ho-sub-tag">Folder</span><span>Buat folder baru <code>portfolio/</code> &amp; subfolder <code>assets/</code>, lalu buka di AI Coding Agent (Antigravity / Cursor).</span></li>'
-                '<li><span class="ho-sub-tag">Paste</span><span>Copy seluruh <strong>Interactive Design Wizard Prompt</strong> dari Playbook (bagian 1) dan kirim ke AI Agent.</span></li>'
+                '<li><span class="ho-sub-tag">Folder</span><span>Buat folder baru <code>portfolio/</code> &amp; subfolder <code>assets/</code>, lalu buka aplikasi Gen AI pilihanmu (<strong>ChatGPT / Gemini / Claude</strong>).</span></li>'
+                '<li><span class="ho-sub-tag">Paste</span><span>Copy seluruh <strong>Interactive Design Wizard Prompt</strong> dari <code>Prompt Playbook</code> (bagian 1) dan kirim ke Gen AI.</span></li>'
                 '<li><span class="ho-sub-tag">Pilih</span><span>Jawab pertanyaan AI satu per satu (Gaya, Warna, Font, Layout, Kartu/Foto, &amp; Mode/Bahasa).</span></li>'
             ),
             "theory": "Sesuai Bab 2 (Slide 13–15): Design Thinking &times; Wizard &amp; 3 Kelompok Desain",
@@ -255,7 +319,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "cap": "Target Step 3 (Phase 3): Seluruh warna, font, & urutan seksi disepakati lewat perintah APPROVE.",
         },
         {
-            "num": 4, "stage": "Step 4 (Phase 4)", "mins": 14.0, "color": "blue",
+            "num": 4, "stage": "Step 4 (Phase 4)", "mins": 12.0, "color": "blue",
             "title": "Build Static Website &amp; Preview Lokal",
             "goal": "AI Coding Agent menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni sesuai rancangan.",
             "bullets": (

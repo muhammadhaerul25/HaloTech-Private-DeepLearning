@@ -688,3 +688,75 @@ SVG_QUIZ3_DEPLOY = """
   <text x="173" y="92.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#137333">root (index.html)</text>
 </svg>
 """
+
+# =============================================================================
+# S28 · 5 HANDS-ON TECH STACK CUSTOM VECTOR LOGOS (CODE-DRAWN, PRINT-SAFE)
+# =============================================================================
+
+SVG_LOGO_BENCHMARK = """
+<svg viewBox="0 0 44 44" style="width:42px; height:42px; flex-shrink:0;" role="img" aria-label="Logo Referensi muhammadhaerul.tech">
+  <defs>
+    <linearGradient id="mhGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#mhGrad)"/>
+  <text x="22" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="15.5" font-weight="800" fill="#FFFFFF" letter-spacing="-0.5">MH</text>
+  <circle cx="35" cy="9" r="4.5" fill="#FBBC04" stroke="#FFFFFF" stroke-width="1.6"/>
+</svg>
+"""
+
+SVG_LOGO_PLAYBOOK = """
+<svg viewBox="0 0 44 44" style="width:42px; height:42px; flex-shrink:0;" role="img" aria-label="Logo Prompt Playbook">
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+  <rect x="11" y="9" width="20" height="26" rx="4" fill="#FFFFFF" stroke="#137333" stroke-width="1.6"/>
+  <line x1="15" y1="16" x2="27" y2="16" stroke="#1A73E8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="15" y1="21" x2="25" y2="21" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="15" y1="26" x2="23" y2="26" stroke="#5F6368" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="31" cy="30" r="7" fill="#FBBC04" stroke="#FFFFFF" stroke-width="1.5"/>
+  <path d="M 31 26 L 32.1 28.9 L 35 30 L 32.1 31.1 L 31 34 L 29.9 31.1 L 27 30 L 29.9 28.9 Z" fill="#202124"/>
+</svg>
+"""
+
+SVG_LOGO_GENAI_ROW = """
+<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+  <!-- ChatGPT geometric swirl emblem -->
+  <span title="ChatGPT" style="width:36px; height:36px; border-radius:10px; background:#10A37F; display:grid; place-items:center; box-shadow:0 2px 6px rgba(16,163,127,0.22);">
+    <svg viewBox="0 0 24 24" style="width:20px; height:20px;" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3.4"/>
+      <path d="M12 3.5a4.2 4.2 0 0 1 3.7 2.2l2.1 3.6a4.2 4.2 0 0 1-.1 4.2"/>
+      <path d="M19.4 16.2a4.2 4.2 0 0 1-3.7 2.2h-4.2a4.2 4.2 0 0 1-3.6-2.1"/>
+      <path d="M4.6 16.2a4.2 4.2 0 0 1 0-4.3l2.1-3.6A4.2 4.2 0 0 1 10.4 6"/>
+    </svg>
+  </span>
+  <!-- Gemini 4-point sparkle star emblem -->
+  <span title="Gemini" style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg,#1A73E8,#7B61FF); display:grid; place-items:center; box-shadow:0 2px 6px rgba(26,115,232,0.22);">
+    <svg viewBox="0 0 24 24" style="width:20px; height:20px;" fill="#FFFFFF">
+      <path d="M12 2.5C12.7 7.6 16.4 11.3 21.5 12C16.4 12.7 12.7 16.4 12 21.5C11.3 16.4 7.6 12.7 2.5 12C7.6 11.3 11.3 7.6 12 2.5Z"/>
+    </svg>
+  </span>
+  <!-- Claude warm terracotta starburst emblem -->
+  <span title="Claude" style="width:36px; height:36px; border-radius:10px; background:#D97757; display:grid; place-items:center; box-shadow:0 2px 6px rgba(217,119,87,0.24);">
+    <svg viewBox="0 0 24 24" style="width:20px; height:20px;" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round">
+      <line x1="12" y1="3.5" x2="12" y2="20.5"/>
+      <line x1="3.5" y1="12" x2="20.5" y2="12"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+      <line x1="18" y1="6" x2="6" y2="18"/>
+    </svg>
+  </span>
+</div>
+"""
+
+SVG_LOGO_GITHUB = """
+<svg viewBox="0 0 44 44" style="width:42px; height:42px; flex-shrink:0;" role="img" aria-label="Logo GitHub">
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="#202124"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M22 10.5c-6.4 0-11.5 5.1-11.5 11.5 0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.7.4-1.3.7-1.6-2.6-.3-5.2-1.3-5.2-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.1v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9 0-6.4-5.1-11.5-11.5-11.5z"/>
+</svg>
+"""
+
+SVG_LOGO_VERCEL = """
+<svg viewBox="0 0 44 44" style="width:42px; height:42px; flex-shrink:0;" role="img" aria-label="Logo Vercel">
+  <rect x="2" y="2" width="40" height="40" rx="12" fill="#111111"/>
+  <polygon points="22,12 33.5,32 10.5,32" fill="#FFFFFF"/>
+</svg>
+"""
