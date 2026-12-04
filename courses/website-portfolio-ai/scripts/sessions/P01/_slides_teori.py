@@ -358,7 +358,7 @@ def build_teori_slides(footer: str) -> list[str]:
               <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#137333;">3. HTML + CSS + JS (Interaktif!)</div>
               <span style="font-family:var(--font-code); font-size:9.8px; font-weight:700; color:#137333; background:#E6F4EA; padding:1.5px 7px; border-radius:6px;">+ script.js</span>
             </div>
-            <div style="font-size:11.6px; color:#3C4043; line-height:1.4;">Klik <strong>Dark Mode</strong> dan <strong>Salin Email</strong> di kanan &mdash; langsung bereaksi!</div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.4;">Klik <strong>Dark Mode</strong>, <strong>Filter Proyek</strong>, &amp; <strong>Salin Email</strong> di kanan &mdash; langsung bereaksi!</div>
           </div>
           <div class="sim-bar">
             <button type="button" class="btn-ui outline" id="wb-btn-html" onclick="setWebMode('html')" style="padding:5px 10px; font-size:11px;">HTML Only</button>
@@ -366,13 +366,13 @@ def build_teori_slides(footer: str) -> list[str]:
             <button type="button" class="btn-ui green" id="wb-btn-js" onclick="setWebMode('js')" style="padding:5px 10px; font-size:11px;">+ JS Full</button>
           </div>
         </div>
-        <div class="card surface" style="padding:12px 15px; gap:9px; justify-content:space-between;">
+        <div class="card surface" style="padding:11px 14px; gap:8px; justify-content:space-between;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#202124;">Live Portfolio Card Preview</span>
+            <span style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#202124;">Live Mini Website Preview</span>
             <span id="wb-pill" class="pill green" style="font-size:10px; padding:2px 9px;">Active: HTML + CSS + JS</span>
           </div>
-          <div id="wb-preview" style="flex:1; border:1.5px solid #DADCE0; border-radius:12px; padding:18px; background:#FFFFFF; transition:all 0.25s; display:flex; flex-direction:column; justify-content:center;"></div>
-          <div id="wb-note" class="callout green" style="font-size:11.6px; padding:7px 11px;"></div>
+          <div id="wb-preview" style="flex:1; min-height:0; border:1.5px solid #DADCE0; border-radius:12px; padding:0; overflow:hidden; background:#FFFFFF; transition:all 0.25s; display:flex; flex-direction:column;"></div>
+          <div id="wb-note" class="callout green" style="font-size:11.4px; padding:7px 11px; margin-top:0;"></div>
         </div>
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>

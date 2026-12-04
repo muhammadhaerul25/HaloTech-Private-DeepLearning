@@ -43,29 +43,63 @@ function copyTextById(id, btn) {
 }
 
 // ============================================================================
-// SIM #1 (S06): LIVE TOGGLE HTML / CSS / JS
+// SIM #1 (S07): LIVE MINI WEBSITE PREVIEW (HTML / CSS / JS)
 // ============================================================================
 let webMode = 'js';
 let webDark = false;
 let webCopied = false;
+let webFilter = 'all';
+let webStaticHint = false;
+
+const WEB_DEMO_PROJECTS = [
+  { cat: 'web', badge: 'Web', title: 'Personal Portfolio', desc: 'Static HTML/CSS/JS live di Vercel.', tag: 'HTML · CSS · JS', bgL: '#E8F0FE', colL: '#174EA6', bgD: '#1E3A5F', colD: '#93C5FD' },
+  { cat: 'data', badge: 'Data', title: 'Sales Dashboard', desc: 'Analisis tren & KPI interaktif.', tag: 'Python · SQL', bgL: '#E6F4EA', colL: '#137333', bgD: '#143D2B', colD: '#86EFAC' },
+  { cat: 'web', badge: 'Web', title: 'Product Landing', desc: 'Skor mobile 375px & loading cepat.', tag: 'Responsive UI', bgL: '#FEF7E0', colL: '#B06000', bgD: '#423315', colD: '#FCD34D' },
+];
 
 function togglePreviewDark() {
-  if (webMode !== 'js') return;
+  if (webMode !== 'js') { webStaticHint = true; renderWebMode(true); return; }
   webDark = !webDark;
   renderWebMode(true);
 }
 
+function setPreviewFilter(cat) {
+  if (webMode !== 'js') { webStaticHint = true; renderWebMode(true); return; }
+  webFilter = cat;
+  renderWebMode(true);
+}
+
 function triggerPreviewCopy() {
-  if (webMode !== 'js') return;
+  if (webMode !== 'js') { webStaticHint = true; renderWebMode(true); return; }
   webCopied = true;
   renderWebMode(true);
-  setTimeout(() => { webCopied = false; renderWebMode(false); }, 1800);
+  setTimeout(() => { webCopied = false; renderWebMode(false); }, 2000);
 }
 
 function setWebMode(mode) {
   webMode = mode;
-  if (mode !== 'js') { webDark = false; webCopied = false; }
+  webStaticHint = false;
+  if (mode !== 'js') { webDark = false; webCopied = false; webFilter = 'all'; }
   renderWebMode(true);
+}
+
+function _wbBrowserBar(filesLabel, isDark) {
+  const barBg = isDark ? '#18191C' : '#F1F3F4';
+  const barBd = isDark ? '#3C4043' : '#E0E3E7';
+  const urlBg = isDark ? '#282A2E' : '#FFFFFF';
+  const urlCol = isDark ? '#81C995' : '#137333';
+  const chipBg = isDark ? '#2D2E31' : '#FFFFFF';
+  const chipCol = isDark ? '#BDC1C6' : '#5F6368';
+  return `
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 11px; background:${barBg}; border-bottom:1px solid ${barBd}; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:5px;">
+        <span style="width:8px; height:8px; border-radius:50%; background:#EA4335; display:inline-block;"></span>
+        <span style="width:8px; height:8px; border-radius:50%; background:#FBBC04; display:inline-block;"></span>
+        <span style="width:8px; height:8px; border-radius:50%; background:#34A853; display:inline-block;"></span>
+      </div>
+      <div style="flex:1; max-width:210px; text-align:center; background:${urlBg}; border:1px solid ${barBd}; border-radius:999px; padding:1.5px 9px; font-family:var(--font-code); font-size:9.8px; font-weight:700; color:${urlCol};">&#128274; nadiaputri.vercel.app</div>
+      <span style="font-family:var(--font-code); font-size:9.2px; font-weight:700; color:${chipCol}; background:${chipBg}; border:1px solid ${barBd}; border-radius:6px; padding:1.5px 6px;">${filesLabel}</span>
+    </div>`;
 }
 
 function renderWebMode(highlight) {
@@ -86,91 +120,138 @@ function renderWebMode(highlight) {
     pv.style.borderColor = '#DADCE0';
     pv.style.color = '#000000';
     pv.innerHTML = `
-      <div style="font-family:'Times New Roman', serif; color:#000; text-align:left; line-height:1.45;">
-        <h3 style="margin:0 0 6px 0; font-size:20px; font-weight:700; font-family:'Times New Roman', serif;">Nadia Putri</h3>
-        <p style="margin:0 0 8px 0; font-size:13.5px;">Digital Product &amp; Analytics Enthusiast. Membangun solusi digital &amp; presentasi karya yang mudah dipahami.</p>
-        <ul style="margin:0 0 10px 18px; padding:0; font-size:13px;">
-          <li>Project 1: Personal Website Portfolio (Static AI)</li>
-          <li>Project 2: Studi Kasus &amp; Interactive Dashboard</li>
-        </ul>
-        <button type="button" style="font-family:sans-serif; font-size:12px; padding:2px 8px; margin-right:6px;">Dark Mode</button>
-        <button type="button" style="font-family:sans-serif; font-size:12px; padding:2px 8px;">Salin Email</button>
-        <div style="margin-top:8px; font-size:11.5px; color:#555;">(Klik tombol di atas — belum terjadi apa-apa karena belum ada JavaScript!)</div>
+      ${_wbBrowserBar('index.html', false)}
+      <div style="flex:1; padding:14px 18px; font-family:'Times New Roman', serif; color:#000; text-align:left; line-height:1.45; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="font-size:12px; margin-bottom:8px;"><a href="javascript:void(0)" style="color:#0000EE; text-decoration:underline;">About</a> | <a href="javascript:void(0)" style="color:#0000EE; text-decoration:underline;">Projects</a> | <a href="javascript:void(0)" style="color:#0000EE; text-decoration:underline;">Contact</a></div>
+          <h3 style="margin:0 0 4px 0; font-size:21px; font-weight:700; font-family:'Times New Roman', serif;">Nadia Putri</h3>
+          <p style="margin:0 0 8px 0; font-size:13px;"><b>Digital Product &amp; Analytics Enthusiast</b> — Menyajikan karya, studi kasus, dan proyek nyata untuk HR &amp; klien.</p>
+          <div style="margin:0 0 8px 0;">
+            <button type="button" onclick="togglePreviewDark()" style="font-family:sans-serif; font-size:11.5px; padding:2px 8px; margin-right:4px;">Dark Mode</button>
+            <button type="button" onclick="triggerPreviewCopy()" style="font-family:sans-serif; font-size:11.5px; padding:2px 8px;">Salin Email</button>
+          </div>
+          <h4 style="margin:6px 0 4px 0; font-size:14px; font-family:'Times New Roman', serif;">Selected Projects</h4>
+          <ul style="margin:0 0 8px 18px; padding:0; font-size:12.5px;">
+            <li><b>Personal Portfolio</b> (Web) — Static HTML/CSS/JS live di Vercel.</li>
+            <li><b>Sales Dashboard</b> (Data) — Analisis tren &amp; KPI interaktif.</li>
+            <li><b>Product Landing</b> (Web) — Skor mobile 375px &amp; loading cepat.</li>
+          </ul>
+        </div>
+        <div style="font-family:sans-serif; font-size:11px; color:${webStaticHint ? '#C5221F' : '#5F6368'}; background:${webStaticHint ? '#FCE8E6' : '#F8F9FA'}; border:1px dashed ${webStaticHint ? '#EA4335' : '#DADCE0'}; border-radius:6px; padding:6px 10px;">
+          ${webStaticHint ? '<strong>Belum bereaksi!</strong> Tombol hanya tampil mentah karena <code>style.css</code> &amp; <code>script.js</code> belum aktif.' : '<em>Tampilan default browser tanpa CSS:</em> semua isi &amp; tombol ada, tapi masih hitam-putih polos.'}
+        </div>
       </div>`;
     pill.className = 'pill blue';
     pill.textContent = 'Active: HTML Only';
     note.className = 'callout';
-    note.innerHTML = '<strong>HTML Only:</strong> Semua teks, daftar, dan tombol sudah ada, tapi tampilannya masih hitam-putih polos tanpa styling.';
+    note.innerHTML = '<strong>HTML Only:</strong> Semua teks, daftar proyek, &amp; tombol sudah ada di <code>index.html</code>, tapi masih polos tanpa layout.';
     _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-html' : null, 'sync-blue');
-  } else if (webMode === 'css') {
-    pv.style.background = '#F8FAFF';
-    pv.style.borderColor = '#C6DAFC';
-    pv.style.color = '#202124';
-    pv.innerHTML = `
-      <div style="background:#FFFFFF; border:1.5px solid #D2E3FC; border-radius:14px; padding:16px 18px; box-shadow:0 6px 18px rgba(26,115,232,0.08); display:flex; flex-direction:column; gap:10px;">
-        <div style="display:flex; align-items:center; gap:12px;">
-          <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#4285F4,#34A853); color:#FFF; font-family:var(--font-title); font-weight:700; display:grid; place-items:center; flex-shrink:0;">NP</div>
-          <div>
-            <div style="font-family:var(--font-title); font-size:16px; font-weight:700; color:#202124;">Nadia Putri</div>
-            <div style="font-size:12px; color:#1A73E8; font-weight:600;">Digital Product &amp; Analytics Enthusiast</div>
-          </div>
-        </div>
-        <div style="font-size:12.2px; color:#3C4043; line-height:1.48;">Menyajikan karya, studi kasus, dan proyek nyata secara rapi dan mudah diakses HR maupun klien.</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div style="background:#E8F0FE; border-radius:8px; padding:8px 10px; font-size:11px; color:#174EA6;"><strong>Project 1</strong><br/>Personal Website Portfolio</div>
-          <div style="background:#E6F4EA; border-radius:8px; padding:8px 10px; font-size:11px; color:#137333;"><strong>Project 2</strong><br/>Studi Kasus &amp; Dashboard</div>
-        </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <button type="button" style="background:#E8EAED; color:#5F6368; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:not-allowed;">&#9790; Dark Mode (Off)</button>
-          <button type="button" style="background:#1A73E8; color:#FFF; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:not-allowed;">Salin Email (Static)</button>
-        </div>
-      </div>`;
-    pill.className = 'pill red';
-    pill.textContent = 'Active: HTML + CSS';
-    note.className = 'callout red';
-    note.innerHTML = '<strong>HTML + CSS:</strong> Langsung jadi kartu modern dengan font rapi, spasi lega, dan warna clean — tapi tombolnya belum bisa diklik!';
-    _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-css' : null, 'sync-red');
   } else {
-    const bgOuter = webDark ? '#202124' : '#F8FAFF';
-    const bgCard = webDark ? '#2D2E31' : '#FFFFFF';
-    const bdCard = webDark ? '#5F6368' : '#A8DAB5';
-    const txtMain = webDark ? '#FFFFFF' : '#202124';
-    const txtSub = webDark ? '#E8EAED' : '#3C4043';
-    const p1Bg = webDark ? '#174EA6' : '#E8F0FE';
-    const p1Col = webDark ? '#E8F0FE' : '#174EA6';
-    const p2Bg = webDark ? '#137333' : '#E6F4EA';
-    const p2Col = webDark ? '#E6F4EA' : '#137333';
+    const isJs = webMode === 'js';
+    const dk = isJs && webDark;
+    const bgPage = dk ? '#111827' : '#F8FAFF';
+    const bgNav = dk ? '#1F2937' : '#FFFFFF';
+    const bgCard = dk ? '#1F2937' : '#FFFFFF';
+    const bdCol = dk ? '#374151' : '#E2E8F0';
+    const txtMain = dk ? '#F9FAFB' : '#111827';
+    const txtSub = dk ? '#D1D5DB' : '#4B5563';
+    const accent = dk ? '#60A5FA' : '#1A73E8';
+    const visibleProjects = isJs && webFilter !== 'all'
+      ? WEB_DEMO_PROJECTS.filter((p) => p.cat === webFilter)
+      : WEB_DEMO_PROJECTS;
 
-    pv.style.background = bgOuter;
-    pv.style.borderColor = bdCard;
+    const projHtml = visibleProjects.map((p) => {
+      const cBg = dk ? p.bgD : p.bgL;
+      const cCol = dk ? p.colD : p.colL;
+      return `
+        <div style="background:${bgCard}; border:1px solid ${bdCol}; border-radius:9px; padding:8px 9px; display:flex; flex-direction:column; justify-content:space-between; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,${dk ? '0.25' : '0.04'});">
+          <div>
+            <span style="display:inline-block; font-size:8.6px; font-weight:700; padding:1px 6px; border-radius:999px; background:${cBg}; color:${cCol};">${p.badge}</span>
+            <div style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:${txtMain}; margin-top:4px; line-height:1.25;">${p.title}</div>
+            <div style="font-size:9.6px; color:${txtSub}; margin-top:2px; line-height:1.3;">${p.desc}</div>
+          </div>
+          <div style="font-family:var(--font-code); font-size:8.6px; font-weight:600; color:${accent};">${p.tag}</div>
+        </div>`;
+    }).join('');
+
+    const filterBtns = [
+      { k: 'all', lbl: 'Semua (3)' },
+      { k: 'web', lbl: 'Web (2)' },
+      { k: 'data', lbl: 'Data (1)' },
+    ].map((f) => {
+      const active = isJs ? webFilter === f.k : f.k === 'all';
+      const bBg = active ? (isJs ? '#1A73E8' : '#E8EAED') : (dk ? '#374151' : '#FFFFFF');
+      const bCol = active ? (isJs ? '#FFFFFF' : '#5F6368') : txtSub;
+      const bBd = active ? (isJs ? '#1A73E8' : '#DADCE0') : bdCol;
+      return `<button type="button" onclick="setPreviewFilter('${f.k}')" style="background:${bBg}; color:${bCol}; border:1px solid ${bBd}; border-radius:999px; padding:2px 8px; font-size:9.4px; font-weight:700; cursor:${isJs ? 'pointer' : 'not-allowed'};">${f.lbl}</button>`;
+    }).join('');
+
+    pv.style.background = bgPage;
+    pv.style.borderColor = isJs ? (dk ? '#4B5563' : '#A8DAB5') : '#C6DAFC';
     pv.style.color = txtMain;
     pv.innerHTML = `
-      <div style="background:${bgCard}; border:1.5px solid ${bdCard}; border-radius:14px; padding:16px 18px; box-shadow:0 6px 18px rgba(0,0,0,0.12); display:flex; flex-direction:column; gap:10px; transition:all 0.25s;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div style="width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#4285F4,#34A853); color:#FFF; font-family:var(--font-title); font-weight:700; display:grid; place-items:center; flex-shrink:0;">NP</div>
-            <div>
-              <div style="font-family:var(--font-title); font-size:16px; font-weight:700; color:${txtMain};">Nadia Putri</div>
-              <div style="font-size:12px; color:${webDark ? '#8AB4F8' : '#1A73E8'}; font-weight:600;">Digital Product &amp; Analytics Enthusiast</div>
-            </div>
+      ${_wbBrowserBar(isJs ? 'HTML + CSS + JS' : 'HTML + CSS', dk)}
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between; background:${bgPage}; transition:all 0.25s; overflow:hidden;">
+        <!-- Mini Website Navbar -->
+        <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 14px; background:${bgNav}; border-bottom:1px solid ${bdCol};">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="width:20px; height:20px; border-radius:6px; background:linear-gradient(135deg,#1A73E8,#34A853); color:#FFF; font-family:var(--font-title); font-size:9px; font-weight:700; display:grid; place-items:center;">NP</span>
+            <span style="font-family:var(--font-title); font-size:11px; font-weight:700; color:${txtMain};">Nadia.dev</span>
           </div>
-          <span style="font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px; background:${webDark ? '#3C4043' : '#E6F4EA'}; color:${webDark ? '#81C995' : '#137333'};">${webDark ? 'Dark Mode On' : 'Light Mode On'}</span>
+          <div style="display:flex; align-items:center; gap:10px; font-size:10px; color:${txtSub}; font-weight:600;">
+            <span>About</span><span>Projects</span><span>Contact</span>
+            <button type="button" onclick="togglePreviewDark()" style="background:${isJs ? (dk ? '#FBBC04' : '#202124') : '#E8EAED'}; color:${isJs ? (dk ? '#202124' : '#FFFFFF') : '#5F6368'}; border:none; border-radius:999px; padding:3px 9px; font-size:9.6px; font-weight:700; cursor:${isJs ? 'pointer' : 'not-allowed'};">${isJs ? (dk ? '&#9728; Light' : '&#9790; Dark') : '&#9790; Dark (Off)'}</button>
+          </div>
         </div>
-        <div style="font-size:12.2px; color:${txtSub}; line-height:1.48;">Menyajikan karya, studi kasus, dan proyek nyata secara rapi dan mudah diakses HR maupun klien.</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div style="background:${p1Bg}; border-radius:8px; padding:8px 10px; font-size:11px; color:${p1Col};"><strong>Project 1</strong><br/>Personal Website Portfolio</div>
-          <div style="background:${p2Bg}; border-radius:8px; padding:8px 10px; font-size:11px; color:${p2Col};"><strong>Project 2</strong><br/>Studi Kasus &amp; Dashboard</div>
+
+        <!-- Mini Hero Banner -->
+        <div style="padding:11px 14px 8px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <div style="flex:1; min-width:0;">
+            <span style="display:inline-block; font-size:8.8px; font-weight:700; padding:2px 7px; border-radius:999px; background:${dk ? '#143D2B' : '#E6F4EA'}; color:${dk ? '#86EFAC' : '#137333'};">&#9679; Open to Work</span>
+            <div style="font-family:var(--font-title); font-size:16px; font-weight:700; color:${txtMain}; margin-top:3px; line-height:1.18;">Nadia Putri</div>
+            <div style="font-size:10.6px; color:${accent}; font-weight:700;">Digital Product &amp; Analytics Enthusiast</div>
+            <div style="font-size:10.2px; color:${txtSub}; margin-top:3px; line-height:1.35;">Menyajikan karya, studi kasus, &amp; proyek nyata secara rapi dan mudah diakses HR maupun klien.</div>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">
+            <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#1A73E8,#34A853); color:#FFF; font-family:var(--font-title); font-size:14px; font-weight:700; display:grid; place-items:center; box-shadow:0 4px 10px rgba(26,115,232,0.22);">NP</div>
+            <button type="button" onclick="triggerPreviewCopy()" style="background:${isJs ? (webCopied ? '#34A853' : '#1A73E8') : '#9AA0A6'}; color:#FFFFFF; border:none; border-radius:7px; padding:4px 9px; font-size:10px; font-weight:700; cursor:${isJs ? 'pointer' : 'not-allowed'}; white-space:nowrap;">${isJs ? (webCopied ? '&#10003; Email Disalin!' : '&#128203; Salin Email') : 'Salin Email (Static)'}</button>
+          </div>
         </div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <button type="button" onclick="togglePreviewDark()" style="background:${webDark ? '#FBBC04' : '#202124'}; color:${webDark ? '#202124' : '#FFFFFF'}; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:pointer;">${webDark ? '&#9728; Light Mode' : '&#9790; Try Dark Mode'}</button>
-          <button type="button" onclick="triggerPreviewCopy()" style="background:${webCopied ? '#34A853' : '#1A73E8'}; color:#FFF; border:none; border-radius:8px; padding:6px 12px; font-size:11.5px; font-weight:700; cursor:pointer;">${webCopied ? '&#10003; Email Disalin!' : '&#128203; Salin Email'}</button>
+
+        <!-- Mini Projects Section + Interactive Filter -->
+        <div style="padding:0 14px 8px 14px; flex:1; display:flex; flex-direction:column; gap:6px; justify-content:center;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span style="font-family:var(--font-title); font-size:10.8px; font-weight:700; color:${txtMain};">Selected Projects</span>
+            <div style="display:flex; gap:4px;">${filterBtns}</div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px; min-height:86px;">
+            ${projHtml}
+          </div>
+        </div>
+
+        <!-- Mini Footer / Live Feedback Toast Bar -->
+        <div style="padding:5.5px 14px; background:${webCopied ? '#137333' : (webStaticHint && !isJs ? '#FCE8E6' : bgNav)}; border-top:1px solid ${bdCol}; display:flex; align-items:center; justify-content:space-between; font-size:9.6px; color:${webCopied ? '#FFFFFF' : (webStaticHint && !isJs ? '#C5221F' : txtSub)}; transition:all 0.2s;">
+          ${webCopied
+            ? '<strong>&#10003; nadia.putri@email.com berhasil disalin ke clipboard!</strong><span>JS Event Active</span>'
+            : (webStaticHint && !isJs
+              ? '<strong>&#9888; Mode CSS-only: tombol masih statis! Klik "+ JS Full" di kiri untuk mengaktifkan interaksi.</strong><span>Static</span>'
+              : `<span>nadia.putri@email.com &middot; LinkedIn &middot; GitHub</span><span style="font-weight:700; color:${isJs ? '#34A853' : '#5F6368'};">${isJs ? (dk ? 'Dark Mode On' : 'Interactive Ready &#10003;') : 'Visual Only (Static)'}</span>`)}
         </div>
       </div>`;
-    pill.className = 'pill green';
-    pill.textContent = 'Active: HTML + CSS + JS';
-    note.className = 'callout green';
-    note.innerHTML = '<strong>HTML + CSS + JS Lengkap:</strong> Coba klik <strong>Try Dark Mode</strong> atau <strong>Salin Email</strong> di atas — JavaScript bikin halaman langsung interaktif!';
-    _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-js' : null, 'sync-green');
+
+    if (!isJs) {
+      pill.className = 'pill red';
+      pill.textContent = 'Active: HTML + CSS';
+      note.className = 'callout red';
+      note.innerHTML = '<strong>HTML + CSS:</strong> Langsung berubah jadi website portfolio modern (navbar, hero, kartu proyek) &mdash; tapi tombol &amp; filter masih statis!';
+      _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-css' : null, 'sync-red');
+    } else {
+      pill.className = 'pill green';
+      pill.textContent = 'Active: HTML + CSS + JS';
+      note.className = 'callout green';
+      note.innerHTML = '<strong>HTML + CSS + JS Lengkap:</strong> Coba klik <strong>&#9790; Dark</strong>, tab <strong>Web / Data</strong>, &amp; <strong>Salin Email</strong> di browser atas &mdash; semua langsung hidup!';
+      _syncCards(['sc-w-html','sc-w-css','sc-w-js'], highlight ? 'sc-w-js' : null, 'sync-green');
+    }
   }
 }
 
@@ -575,7 +656,7 @@ window.SLIDE_PDF_EXPANDERS.push(({ cloneSlideWithCanvases }) => {
   const slide = document.getElementById('sim-web-slide');
   if (!slide) return;
   const clones = ['html', 'js'].map((m) => {
-    webMode = m; webDark = false; webCopied = false; renderWebMode(true);
+    webMode = m; webDark = false; webCopied = false; webFilter = 'all'; webStaticHint = false; renderWebMode(true);
     return cloneSlideWithCanvases(slide, 'web-' + m);
   });
   clones.forEach((cl) => slide.parentNode.insertBefore(cl, slide));
