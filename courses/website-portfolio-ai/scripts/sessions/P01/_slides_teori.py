@@ -388,14 +388,31 @@ def build_teori_slides(footer: str) -> list[str]:
       <h2>Arsitektur Web Portfolio: <span class="hl-blue">File Laptop</span> &rarr; <span class="hl-green">Live di Internet</span></h2>
       <p class="subtitle">Begitu 3 file tadi jadi, begini alur perjalanannya &mdash; <strong>tanpa server rumit, tanpa database, &amp; tanpa biaya bulanan!</strong></p>
 
-      <div class="card surface" style="padding:14px 16px; flex:1; min-height:0; justify-content:center; background:#FFFFFF;">
+      <div class="card surface" style="padding:10px 14px; flex:1; min-height:0; justify-content:space-between; gap:8px; background:#FFFFFF;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:nowrap;">
+          <div style="display:flex; align-items:center; gap:5px;">
+            <button type="button" id="arch-tab-0" class="btn-ui outline" onclick="selectArchStep(0, true)" style="padding:4px 9px; font-size:10.5px;">1. Folder Laptop</button>
+            <button type="button" id="arch-tab-1" class="btn-ui outline" onclick="selectArchStep(1, true)" style="padding:4px 9px; font-size:10.5px;">2. Browser Lokal</button>
+            <button type="button" id="arch-tab-2" class="btn-ui outline" onclick="selectArchStep(2, true)" style="padding:4px 9px; font-size:10.5px;">3. GitHub</button>
+            <button type="button" id="arch-tab-3" class="btn-ui outline" onclick="selectArchStep(3, true)" style="padding:4px 9px; font-size:10.5px;">4. Vercel Live</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span id="arch-url-pill" style="font-family:var(--font-code); font-size:10px; font-weight:700; padding:3px 10px; border-radius:999px; background:#E8F0FE; color:#174EA6; border:1px solid #C6DAFC;">file:///portfolio/index.html</span>
+            <button type="button" id="arch-play-btn" class="btn-ui green" onclick="toggleArchTour()" style="padding:4px 10px; font-size:10.5px;">&#9654; Simulasikan Alur</button>
+            <button type="button" class="btn-ui outline" onclick="stepArchStep()" style="padding:4px 9px; font-size:10.5px;">&#9197; Next</button>
+          </div>
+        </div>
         {SVG_ARCH_WEB_SIMPLE}
+        <div id="arch-live-tip" class="callout" style="margin-top:0; padding:6px 11px; font-size:11.4px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <span id="arch-tip-text"><strong>Klik kotak mana saja atau tekan &#9654; Simulasikan Alur:</strong> Ikuti perjalanan 4 file statis dari laptop sampai live HTTPS gratis!</span>
+          <span id="arch-tip-badge" class="pill blue" style="font-size:9.2px; padding:2px 8px; flex-shrink:0;">TAHAP 1 / 4</span>
+        </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px;">
-        <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:8px 11px;"><strong>1. Terpisah Rapi:</strong> Isi (HTML), Gaya (CSS), &amp; Aksi (JS) dipisah agar mudah direvisi AI.</div>
-        <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.6px; padding:8px 11px;"><strong>2. Tanpa Server Rumit:</strong> Cukup klik-ganda <code>index.html</code> untuk langsung cek di laptop.</div>
-        <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.6px; padding:8px 11px;"><strong>3. Update Otomatis:</strong> Upload proyek baru ke GitHub &rarr; Vercel otomatis perbarui link live!</div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px;">
+        <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.3px; padding:7px 10px;"><strong>1. Terpisah Rapi:</strong> Isi (HTML), Gaya (CSS), &amp; Aksi (JS) dipisah agar mudah direvisi AI.</div>
+        <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.3px; padding:7px 10px;"><strong>2. Tanpa Server Rumit:</strong> Cukup klik-ganda <code>index.html</code> untuk langsung cek di laptop.</div>
+        <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.3px; padding:7px 10px;"><strong>3. Update Otomatis:</strong> Upload proyek baru ke GitHub &rarr; Vercel otomatis perbarui link live!</div>
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
     </section>

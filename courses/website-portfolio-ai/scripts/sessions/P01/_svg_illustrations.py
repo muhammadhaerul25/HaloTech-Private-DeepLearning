@@ -308,92 +308,194 @@ SVG_S06_JS = """
 # =============================================================================
 
 SVG_ARCH_WEB_SIMPLE = """
-<svg viewBox="0 0 1040 272" style="width:100%; height:auto; max-height:275px; display:block;" role="img" aria-label="Arsitektur sederhana website portfolio dari 4 file lokal hingga online di Vercel">
-  <!-- STEP 1: LOCAL FILES -->
-  <rect x="8" y="10" width="230" height="252" rx="14" fill="#F8FAFF" stroke="#4285F4" stroke-width="2"/>
-  <rect x="8" y="10" width="230" height="36" rx="14" fill="#4285F4"/>
-  <rect x="8" y="30" width="230" height="16" fill="#4285F4"/>
-  <text x="123" y="33" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">1. FILE DI LAPTOP</text>
+<svg viewBox="0 0 1040 264" style="width:100%; height:auto; max-height:268px; display:block;" role="img" aria-label="Arsitektur interaktif website portfolio dari folder laptop, browser lokal, repositori GitHub, hingga online gratis di Vercel">
+  <defs>
+    <linearGradient id="archAv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
 
-  <rect x="24" y="58" width="198" height="40" rx="8" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.4"/>
-  <text x="36" y="76" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#174EA6">index.html</text>
-  <text x="36" y="91" font-family="Roboto, sans-serif" font-size="10" fill="#5F6368">Struktur &amp; isi teks</text>
+  <!-- STEP 1: LOCAL FOLDER & 4 FILES -->
+  <g id="arch-s0" onclick="selectArchStep(0, true)" style="cursor:pointer; transition:opacity 0.25s ease;">
+    <rect x="6" y="6" width="224" height="252" rx="14" fill="#F8FAFF" stroke="#4285F4" stroke-width="2"/>
+    <rect x="6" y="6" width="224" height="34" rx="14" fill="#4285F4"/>
+    <rect x="6" y="26" width="224" height="14" fill="#4285F4"/>
+    <!-- Folder icon -->
+    <path d="M 22 18 L 28 18 L 30 20 L 38 20 L 38 29 L 22 29 Z" fill="#FFFFFF" opacity="0.92"/>
+    <text x="128" y="28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF">1. FOLDER DI LAPTOP</text>
 
-  <rect x="24" y="106" width="198" height="40" rx="8" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.4"/>
-  <text x="36" y="124" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#C5221F">style.css</text>
-  <text x="36" y="139" font-family="Roboto, sans-serif" font-size="10" fill="#5F6368">Warna, font, layout HP</text>
+    <!-- Breadcrumb strip -->
+    <rect x="18" y="48" width="200" height="21" rx="6" fill="#E8F0FE"/>
+    <text x="27" y="62" font-family="Roboto Mono, monospace" font-size="9.4" font-weight="700" fill="#174EA6">portfolio/</text>
+    <text x="209" y="62" text-anchor="end" font-family="Roboto, sans-serif" font-size="8.6" font-weight="700" fill="#1A73E8">4 item &middot; &lt;2 MB</text>
 
-  <rect x="24" y="154" width="198" height="40" rx="8" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.4"/>
-  <text x="36" y="172" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#B06000">script.js</text>
-  <text x="36" y="187" font-family="Roboto, sans-serif" font-size="10" fill="#5F6368">Dark mode &amp; salin email</text>
+    <!-- 4 color-coded file items -->
+    <rect x="18" y="75" width="200" height="33" rx="7" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.3"/>
+    <rect x="24" y="83" width="32" height="17" rx="4" fill="#E8F0FE"/>
+    <text x="40" y="94.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#174EA6">HTML</text>
+    <text x="63" y="90" font-family="Roboto Mono, monospace" font-size="10.2" font-weight="700" fill="#202124">index.html</text>
+    <text x="63" y="102" font-family="Roboto, sans-serif" font-size="8.8" fill="#5F6368">Struktur &amp; isi teks</text>
 
-  <rect x="24" y="202" width="198" height="44" rx="8" fill="#FFFFFF" stroke="#34A853" stroke-width="1.4"/>
-  <text x="36" y="220" font-family="Roboto Mono, monospace" font-size="11.5" font-weight="700" fill="#137333">assets/</text>
-  <text x="36" y="236" font-family="Roboto, sans-serif" font-size="10" fill="#5F6368">foto.jpg &amp; gambar proyek</text>
+    <rect x="18" y="113" width="200" height="33" rx="7" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.3"/>
+    <rect x="24" y="121" width="32" height="17" rx="4" fill="#FCE8E6"/>
+    <text x="40" y="132.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">CSS</text>
+    <text x="63" y="128" font-family="Roboto Mono, monospace" font-size="10.2" font-weight="700" fill="#202124">style.css</text>
+    <text x="63" y="140" font-family="Roboto, sans-serif" font-size="8.8" fill="#5F6368">Warna, font, layout HP</text>
 
-  <!-- ARROW 1->2 -->
-  <path d="M 244 136 L 274 136" stroke="#1A73E8" stroke-width="2.6" stroke-dasharray="5 3" class="anim-flow"/>
-  <polygon points="272,130 284,136 272,142" fill="#1A73E8"/>
+    <rect x="18" y="151" width="200" height="33" rx="7" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.3"/>
+    <rect x="24" y="159" width="32" height="17" rx="4" fill="#FEF7E0"/>
+    <text x="40" y="170.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#B06000">JS</text>
+    <text x="63" y="166" font-family="Roboto Mono, monospace" font-size="10.2" font-weight="700" fill="#202124">script.js</text>
+    <text x="63" y="178" font-family="Roboto, sans-serif" font-size="8.8" fill="#5F6368">Dark mode &amp; salin email</text>
 
-  <!-- STEP 2: BROWSER -->
-  <rect x="288" y="10" width="234" height="252" rx="14" fill="#F8F9FA" stroke="#202124" stroke-width="1.8"/>
-  <rect x="288" y="10" width="234" height="36" rx="14" fill="#202124"/>
-  <rect x="288" y="30" width="234" height="16" fill="#202124"/>
-  <text x="405" y="33" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">2. BROWSER (LANGSUNG)</text>
+    <rect x="18" y="189" width="200" height="33" rx="7" fill="#FFFFFF" stroke="#34A853" stroke-width="1.3"/>
+    <rect x="24" y="197" width="32" height="17" rx="4" fill="#E6F4EA"/>
+    <text x="40" y="208.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#137333">IMG</text>
+    <text x="63" y="204" font-family="Roboto Mono, monospace" font-size="10.2" font-weight="700" fill="#202124">assets/</text>
+    <text x="63" y="216" font-family="Roboto, sans-serif" font-size="8.8" fill="#5F6368">foto.jpg &amp; gambar proyek</text>
 
-  <rect x="304" y="60" width="202" height="82" rx="10" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.4"/>
-  <text x="405" y="84" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#202124">Chrome / Safari / Edge</text>
-  <text x="405" y="105" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.8" fill="#3C4043">Langsung menggabungkan</text>
-  <text x="405" y="122" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.8" fill="#3C4043">HTML + CSS + JS jadi halaman</text>
+    <rect x="18" y="229" width="200" height="20" rx="10" fill="#E8F0FE"/>
+    <text x="118" y="242" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#174EA6">Disusun lewat ChatGPT / Gemini / Claude</text>
+  </g>
 
-  <rect x="304" y="156" width="202" height="90" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
-  <text x="405" y="178" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#137333">Otomatis Menyesuaikan:</text>
-  <rect x="316" y="190" width="84" height="42" rx="7" fill="#FFFFFF" stroke="#A8DAB5"/>
-  <text x="358" y="209" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#202124">Laptop</text>
-  <text x="358" y="224" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" fill="#1A73E8">3 Kolom</text>
-  <rect x="410" y="190" width="84" height="42" rx="7" fill="#FFFFFF" stroke="#34A853" stroke-width="1.5"/>
-  <text x="452" y="209" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.5" font-weight="700" fill="#137333">HP 375px</text>
-  <text x="452" y="224" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" fill="#137333">1 Kolom</text>
+  <!-- CONNECTOR 1 -> 2 -->
+  <g id="arch-c0" style="transition:opacity 0.25s ease;">
+    <rect x="234" y="106" width="42" height="16" rx="8" fill="#E8F0FE"/>
+    <text x="255" y="117" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#174EA6">Klik 2x</text>
+    <path d="M 235 132 L 266 132" stroke="#1A73E8" stroke-width="2.6" stroke-dasharray="5 3" class="anim-flow"/>
+    <polygon points="264,126 276,132 264,138" fill="#1A73E8"/>
+  </g>
 
-  <!-- ARROW 2->3 -->
-  <path d="M 528 136 L 558 136" stroke="#202124" stroke-width="2.6" stroke-dasharray="5 3" class="anim-flow"/>
-  <polygon points="556,130 568,136 556,142" fill="#202124"/>
+  <!-- STEP 2: BROWSER PREVIEW (DESKTOP + HP 375px) -->
+  <g id="arch-s1" onclick="selectArchStep(1, true)" style="cursor:pointer; transition:opacity 0.25s ease;">
+    <rect x="280" y="6" width="232" height="252" rx="14" fill="#F8F9FA" stroke="#202124" stroke-width="2"/>
+    <rect x="280" y="6" width="232" height="34" rx="14" fill="#202124"/>
+    <rect x="280" y="26" width="232" height="14" fill="#202124"/>
+    <circle cx="295" cy="23" r="3.2" fill="#EA4335"/><circle cx="305" cy="23" r="3.2" fill="#FBBC04"/><circle cx="315" cy="23" r="3.2" fill="#34A853"/>
+    <text x="410" y="28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF">2. BROWSER LOKAL</text>
 
-  <!-- STEP 3: GITHUB -->
-  <rect x="572" y="10" width="204" height="252" rx="14" fill="#FEFBF0" stroke="#FBBC04" stroke-width="2"/>
-  <rect x="572" y="10" width="204" height="36" rx="14" fill="#FBBC04"/>
-  <rect x="572" y="30" width="204" height="16" fill="#FBBC04"/>
-  <text x="674" y="33" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#202124">3. GITHUB (SIMPAN)</text>
+    <!-- Mini live browser mockup -->
+    <rect x="292" y="48" width="208" height="84" rx="9" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.3"/>
+    <rect x="292" y="48" width="208" height="18" rx="9" fill="#F1F3F4"/><rect x="292" y="58" width="208" height="8" fill="#F1F3F4"/>
+    <text x="396" y="60.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#3C4043">file:///portfolio/index.html</text>
+    <!-- Rendered mini website inside browser -->
+    <circle cx="314" cy="86" r="10.5" fill="url(#archAv)"/>
+    <text x="314" y="89.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.4" font-weight="700" fill="#FFFFFF">NP</text>
+    <rect x="331" y="77" width="84" height="6" rx="3" fill="#202124"/>
+    <rect x="331" y="87" width="60" height="4.5" rx="2" fill="#1A73E8"/>
+    <rect x="444" y="79" width="46" height="14" rx="7" fill="#137333"/>
+    <text x="467" y="88.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6.8" font-weight="700" fill="#FFFFFF">Projects</text>
+    <rect x="303" y="105" width="58" height="19" rx="4" fill="#E8F0FE" stroke="#C6DAFC"/>
+    <rect x="367" y="105" width="58" height="19" rx="4" fill="#E6F4EA" stroke="#A8DAB5"/>
+    <rect x="431" y="105" width="58" height="19" rx="4" fill="#FEF7E0" stroke="#FDE293"/>
 
-  <rect x="588" y="64" width="172" height="84" rx="10" fill="#FFFFFF" stroke="#FDE293" stroke-width="1.5"/>
-  <text x="674" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#202124">Repositori Online</text>
-  <text x="674" y="111" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.5" fill="#5F6368">Menyimpan semua file</text>
-  <text x="674" y="128" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.5" fill="#5F6368">&amp; riwayat update</text>
+    <!-- Responsive comparison box (Laptop vs HP 375px) -->
+    <rect x="292" y="140" width="208" height="82" rx="9" fill="#E6F4EA" stroke="#34A853" stroke-width="1.4"/>
+    <text x="396" y="156" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.6" font-weight="700" fill="#137333">Cek Chrome / Edge / Safari:</text>
+    <!-- Mini Laptop -->
+    <rect x="304" y="164" width="96" height="48" rx="6" fill="#FFFFFF" stroke="#A8DAB5"/>
+    <text x="352" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#202124">Laptop (3 Kolom)</text>
+    <rect x="313" y="184" width="23" height="20" rx="3" fill="#E8F0FE" stroke="#4285F4"/>
+    <rect x="340" y="184" width="23" height="20" rx="3" fill="#E6F4EA" stroke="#34A853"/>
+    <rect x="367" y="184" width="23" height="20" rx="3" fill="#FEF7E0" stroke="#FBBC04"/>
+    <!-- Mini Phone -->
+    <rect x="410" y="164" width="78" height="48" rx="6" fill="#202124"/>
+    <rect x="415" y="168" width="68" height="40" rx="4" fill="#FFFFFF"/>
+    <text x="449" y="179.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#137333">HP 375px &#10003;</text>
+    <rect x="424" y="184" width="50" height="8" rx="2" fill="#E8F0FE" stroke="#4285F4"/>
+    <rect x="424" y="195" width="50" height="8" rx="2" fill="#E6F4EA" stroke="#34A853"/>
 
-  <rect x="588" y="164" width="172" height="78" rx="10" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.4"/>
-  <text x="674" y="190" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#1A73E8">Upload / Push</text>
-  <text x="674" y="210" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.4" fill="#3C4043">Dibantu AI Agent</text>
-  <text x="674" y="227" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.4" fill="#137333" font-weight="700">100% Gratis</text>
+    <rect x="292" y="229" width="208" height="20" rx="10" fill="#E8EAED"/>
+    <text x="396" y="242" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#202124">0 Server &middot; 0 Install &middot; 0 Error Console</text>
+  </g>
 
-  <!-- ARROW 3->4 -->
-  <path d="M 782 136 L 812 136" stroke="#34A853" stroke-width="2.6" stroke-dasharray="5 3" class="anim-flow"/>
-  <polygon points="810,130 822,136 810,142" fill="#34A853"/>
+  <!-- CONNECTOR 2 -> 3 -->
+  <g id="arch-c1" style="transition:opacity 0.25s ease;">
+    <rect x="516" y="106" width="44" height="16" rx="8" fill="#FEF7E0"/>
+    <text x="538" y="117" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#B06000">Upload</text>
+    <path d="M 517 132 L 548 132" stroke="#B06000" stroke-width="2.6" stroke-dasharray="5 3" class="anim-flow"/>
+    <polygon points="546,126 558,132 546,138" fill="#B06000"/>
+  </g>
 
-  <!-- STEP 4: VERCEL LIVE -->
-  <rect x="826" y="10" width="206" height="252" rx="14" fill="#F4FBF6" stroke="#34A853" stroke-width="2"/>
-  <rect x="826" y="10" width="206" height="36" rx="14" fill="#34A853"/>
-  <rect x="826" y="30" width="206" height="16" fill="#34A853"/>
-  <text x="929" y="33" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">4. VERCEL (LIVE!)</text>
+  <!-- STEP 3: GITHUB REPOSITORY -->
+  <g id="arch-s2" onclick="selectArchStep(2, true)" style="cursor:pointer; transition:opacity 0.25s ease;">
+    <rect x="562" y="6" width="212" height="252" rx="14" fill="#FEFBF0" stroke="#FBBC04" stroke-width="2"/>
+    <rect x="562" y="6" width="212" height="34" rx="14" fill="#FBBC04"/>
+    <rect x="562" y="26" width="212" height="14" fill="#FBBC04"/>
+    <!-- Geometric Git branch mark -->
+    <circle cx="580" cy="18" r="2.5" fill="#202124"/><circle cx="580" cy="28" r="2.5" fill="#202124"/><circle cx="589" cy="23" r="2.5" fill="#202124"/>
+    <path d="M 580 20.5 L 580 25.5 M 582 23 L 586.5 23" stroke="#202124" stroke-width="1.6"/>
+    <text x="677" y="28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.8" font-weight="700" fill="#202124">3. GITHUB (SIMPAN)</text>
 
-  <rect x="842" y="64" width="174" height="78" rx="10" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.5"/>
-  <text x="929" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="12" font-weight="700" fill="#137333">Auto-Deploy Gratis</text>
-  <text x="929" y="110" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.5" fill="#5F6368">Tiap push ke GitHub,</text>
-  <text x="929" y="126" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.5" fill="#5F6368">web otomatis update!</text>
+    <!-- Repo header box -->
+    <rect x="574" y="48" width="188" height="36" rx="8" fill="#FFFFFF" stroke="#FDE293" stroke-width="1.4"/>
+    <text x="583" y="63" font-family="Roboto Mono, monospace" font-size="9.4" font-weight="700" fill="#174EA6">kamu/portfolio</text>
+    <rect x="716" y="53" width="38" height="14" rx="7" fill="#E6F4EA"/>
+    <text x="735" y="63" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.4" font-weight="700" fill="#137333">Public</text>
+    <text x="583" y="77" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">branch: main &middot; 4 files</text>
 
-  <rect x="842" y="158" width="174" height="86" rx="11" fill="#137333"/>
-  <text x="929" y="186" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">&#128274; namamu.vercel.app</text>
-  <text x="929" y="208" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.6" fill="#E6F4EA">Bisa dibuka HR &amp; Klien</text>
-  <text x="929" y="226" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.6" font-weight="700" fill="#A8DAB5">24 Jam · Tanpa Biaya</text>
+    <!-- Commit version timeline -->
+    <rect x="574" y="92" width="188" height="76" rx="9" fill="#FFFFFF" stroke="#FDE293" stroke-width="1.4"/>
+    <text x="585" y="108" font-family="Poppins, sans-serif" font-size="9.2" font-weight="700" fill="#B06000">Riwayat Versi Aman:</text>
+    <line x1="592" y1="120" x2="592" y2="156" stroke="#FBBC04" stroke-width="2"/>
+    <circle cx="592" cy="121" r="3.5" fill="#34A853"/>
+    <text x="603" y="124" font-family="Roboto, sans-serif" font-size="8.8" font-weight="700" fill="#202124">v1.0 Upload awal (4 file)</text>
+    <circle cx="592" cy="138" r="3.5" fill="#4285F4"/>
+    <text x="603" y="141" font-family="Roboto, sans-serif" font-size="8.8" fill="#3C4043">v1.1 Rapikan layar HP</text>
+    <circle cx="592" cy="155" r="3.5" fill="#FBBC04"/>
+    <text x="603" y="158" font-family="Roboto, sans-serif" font-size="8.8" fill="#3C4043">v1.2 Tambah proyek baru</text>
+
+    <!-- Upload method card -->
+    <rect x="574" y="175" width="188" height="47" rx="9" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.3"/>
+    <text x="668" y="194" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.4" font-weight="700" fill="#1A73E8">Drag &amp; Drop / Push</text>
+    <text x="668" y="211" text-anchor="middle" font-family="Roboto, sans-serif" font-size="9.2" fill="#3C4043">Tanpa terminal rumit &middot; Gratis</text>
+
+    <rect x="574" y="229" width="188" height="20" rx="10" fill="#FEF7E0"/>
+    <text x="668" y="242" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#B06000">Cloud Backup &middot; 0 Data Rahasia</text>
+  </g>
+
+  <!-- CONNECTOR 3 -> 4 -->
+  <g id="arch-c2" style="transition:opacity 0.25s ease;">
+    <rect x="778" y="106" width="44" height="16" rx="8" fill="#E6F4EA"/>
+    <text x="800" y="117" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#137333">Auto 30s</text>
+    <path d="M 779 132 L 810 132" stroke="#34A853" stroke-width="2.6" stroke-dasharray="5 3" class="anim-flow"/>
+    <polygon points="808,126 820,132 808,138" fill="#34A853"/>
+  </g>
+
+  <!-- STEP 4: VERCEL LIVE HTTPS -->
+  <g id="arch-s3" onclick="selectArchStep(3, true)" style="cursor:pointer; transition:opacity 0.25s ease;">
+    <rect x="824" y="6" width="210" height="252" rx="14" fill="#F4FBF6" stroke="#34A853" stroke-width="2"/>
+    <rect x="824" y="6" width="210" height="34" rx="14" fill="#34A853"/>
+    <rect x="824" y="26" width="210" height="14" fill="#34A853"/>
+    <!-- Clean geometric triangle mark -->
+    <polygon points="846,16 854,29 838,29" fill="#FFFFFF"/>
+    <text x="938" y="28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.8" font-weight="700" fill="#FFFFFF">4. VERCEL (LIVE!)</text>
+
+    <!-- Auto-Deploy config card -->
+    <rect x="836" y="48" width="186" height="58" rx="9" fill="#FFFFFF" stroke="#A8DAB5" stroke-width="1.4"/>
+    <circle cx="850" cy="64" r="4" fill="#34A853"/>
+    <text x="860" y="67.5" font-family="Poppins, sans-serif" font-size="9.8" font-weight="700" fill="#137333">Auto-Deploy &middot; 30 dtk</text>
+    <text x="846" y="84" font-family="Roboto Mono, monospace" font-size="8.4" fill="#3C4043">Preset: Other &middot; Build: Kosong</text>
+    <text x="846" y="98" font-family="Roboto, sans-serif" font-size="8.4" fill="#5F6368">Tiap update GitHub &rarr; auto live!</text>
+
+    <!-- Live HTTPS dark green showcase card -->
+    <rect x="836" y="114" width="186" height="108" rx="11" fill="#137333"/>
+    <rect x="846" y="124" width="166" height="24" rx="12" fill="#0D5524"/>
+    <text x="929" y="139.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#FFFFFF">&#128274; namamu.vercel.app</text>
+    <!-- Mini live preview bar -->
+    <rect x="848" y="155" width="162" height="32" rx="6" fill="#FFFFFF" opacity="0.14"/>
+    <circle cx="863" cy="171" r="8" fill="#81C995"/>
+    <rect x="876" y="164" width="66" height="5" rx="2.5" fill="#FFFFFF"/>
+    <rect x="876" y="173" width="44" height="4" rx="2" fill="#CEEAD6"/>
+    <rect x="962" y="165" width="40" height="12" rx="6" fill="#FBBC04"/>
+    <text x="982" y="173.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6.8" font-weight="700" fill="#202124">LIVE</text>
+    <!-- Visitors row -->
+    <text x="929" y="203" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.4" font-weight="700" fill="#FFFFFF">Bisa dibuka HR &amp; Klien</text>
+    <text x="929" y="216" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.4" fill="#CEEAD6">Laptop &amp; HP &middot; 24 Jam &middot; Gratis</text>
+
+    <rect x="836" y="229" width="186" height="20" rx="10" fill="#E6F4EA"/>
+    <text x="929" y="242" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">Siap Pajang di CV &amp; LinkedIn &#10003;</text>
+  </g>
 </svg>
 """
 

@@ -590,6 +590,93 @@ function toggleIntroTour() {
   }, 1500);
 }
 
+const ARCH_STEPS = [
+  {
+    url: 'file:///portfolio/index.html',
+    urlBg: '#E8F0FE', urlCol: '#174EA6', urlBd: '#C6DAFC',
+    calloutCls: 'callout', badgeCls: 'pill blue', badge: 'TAHAP 1 / 4 · LAPTOP',
+    btnCls: '',
+    tip: '<strong>1. Folder di Laptop:</strong> Semua file hasil AI (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code>) tersimpan rapi dalam 1 folder ringan (&lt;2 MB).',
+  },
+  {
+    url: 'Chrome Preview · HP 375px OK',
+    urlBg: '#F1F3F4', urlCol: '#202124', urlBd: '#DADCE0',
+    calloutCls: 'callout', badgeCls: 'pill dark', badge: 'TAHAP 2 / 4 · BROWSER',
+    btnCls: '',
+    tip: '<strong>2. Browser Lokal:</strong> Cukup klik-ganda <code>index.html</code> — Chrome/Edge langsung merender tampilan Laptop &amp; HP 375px tanpa perlu install server!',
+  },
+  {
+    url: 'github.com/kamu/portfolio (main)',
+    urlBg: '#FEF7E0', urlCol: '#B06000', urlBd: '#FDE293',
+    calloutCls: 'callout yellow', badgeCls: 'pill yellow', badge: 'TAHAP 3 / 4 · GITHUB',
+    btnCls: '',
+    tip: '<strong>3. Simpan di GitHub:</strong> Upload folder ke repositori publik via Drag &amp; Drop atau Push — riwayat versi v1.0 &rarr; v1.2 tersimpan aman 100% gratis!',
+  },
+  {
+    url: '&#128274; namamu.vercel.app · LIVE!',
+    urlBg: '#E6F4EA', urlCol: '#137333', urlBd: '#A8DAB5',
+    calloutCls: 'callout green', badgeCls: 'pill green', badge: 'TAHAP 4 / 4 · LIVE HTTPS',
+    btnCls: 'green',
+    tip: '<strong>4. Vercel Live (Auto-Deploy 30 dtk):</strong> Import repo GitHub (Preset <code>Other</code>, Build kosong) &rarr; link HTTPS aktif 24 jam siap pajang di CV &amp; LinkedIn!',
+  },
+];
+let archStepIdx = 0;
+let archTourTimer = null;
+
+function selectArchStep(idx, focusSvg = true) {
+  archStepIdx = idx;
+  const d = ARCH_STEPS[idx];
+  if (!d) return;
+  const urlPill = document.getElementById('arch-url-pill');
+  const tipBox = document.getElementById('arch-live-tip');
+  const tipText = document.getElementById('arch-tip-text');
+  const tipBadge = document.getElementById('arch-tip-badge');
+  if (urlPill) {
+    urlPill.innerHTML = d.url;
+    urlPill.style.background = d.urlBg;
+    urlPill.style.color = d.urlCol;
+    urlPill.style.borderColor = d.urlBd;
+  }
+  if (tipBox) tipBox.className = d.calloutCls;
+  if (tipText) tipText.innerHTML = d.tip;
+  if (tipBadge) { tipBadge.className = d.badgeCls; tipBadge.textContent = d.badge; }
+  for (let i = 0; i < 4; i++) {
+    const t = document.getElementById('arch-tab-' + i);
+    if (t) t.className = 'btn-ui ' + (focusSvg && i === idx ? (i === 3 ? 'green' : '') : 'outline');
+    const sg = document.getElementById('arch-s' + i);
+    if (sg) sg.style.opacity = (!focusSvg || i === idx) ? '1' : '0.38';
+  }
+  for (let c = 0; c < 3; c++) {
+    const cg = document.getElementById('arch-c' + c);
+    if (cg) cg.style.opacity = (!focusSvg || c < idx) ? '1' : '0.35';
+  }
+}
+
+function stepArchStep() {
+  selectArchStep((archStepIdx + 1) % 4, true);
+}
+
+function toggleArchTour() {
+  const btn = document.getElementById('arch-play-btn');
+  if (archTourTimer) {
+    clearInterval(archTourTimer);
+    archTourTimer = null;
+    if (btn) btn.innerHTML = '&#9654; Simulasikan Alur';
+    return;
+  }
+  if (btn) btn.innerHTML = '&#9632; Stop';
+  selectArchStep(0, true);
+  archTourTimer = setInterval(() => {
+    if (archStepIdx >= 3) {
+      clearInterval(archTourTimer);
+      archTourTimer = null;
+      if (btn) btn.innerHTML = '&#9654; Simulasikan Alur';
+      return;
+    }
+    selectArchStep(archStepIdx + 1, true);
+  }, 1600);
+}
+
 const GATE_SIM_STATES = {
   approve: {
     cls: 'callout green',
@@ -643,6 +730,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setDbgCase(0, false);
   setRespMode('desk');
   selectIntroPhase(0, false);
+  selectArchStep(0, false);
   setGateSim('approve');
   renderLaunchChk();
 });
