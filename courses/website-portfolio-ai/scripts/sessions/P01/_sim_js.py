@@ -261,8 +261,8 @@ function renderWebMode(highlight) {
 const SEC_DATA = [
   {
     title: '1. Hero Section (Layar Pembuka)',
-    pill: 'Section 1 / 6 · 6 Detik Pertama',
-    why: '<strong>Kenapa penting:</strong> Bagian pertama yang dilihat HR dalam 6 detik awal. Jika kurang jelas, mereka langsung tutup tab.',
+    pill: 'Section 1 / 6 · 10 Detik Pertama',
+    why: '<strong>Kenapa penting:</strong> Bagian pertama yang dilihat HR dalam 10 detik pertama. Jika kurang jelas, mereka langsung tutup tab.',
     doTxt: '<strong>Wajib ada:</strong> Nama lengkap, peran/target karier, tagline singkat, foto/initial avatar, &amp; tombol <em>View Projects</em>.',
     avoid: '<strong>Hindari:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my website"</em>.',
     prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat Hero 1 layar penuh berisi nama, target karier, tagline 1 kalimat, tombol View Projects, &amp; ikon LinkedIn/Email."</em>',

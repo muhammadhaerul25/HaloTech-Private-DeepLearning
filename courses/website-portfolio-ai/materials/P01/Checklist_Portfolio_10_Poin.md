@@ -3,7 +3,7 @@
 Pakai daftar ini untuk mengaudit website portfolio kamu setelah **Phase 7 (Vercel Deploy)** sebelum ditaruh di **CV, LinkedIn, atau Bio**:
 
 - [ ] **1. Live HTTPS Verified:** URL `https://...vercel.app` (Preset `Other`, Build Command kosong, `index.html` di root) terbuka normal di mode *Incognito* tanpa error 404.
-- [ ] **2. 6-Second Rule Pass:** Begitu halaman terbuka (*Above the Fold*), nama, profesi/target karier, tagline nilai jual, dan CTA utama langsung jelas.
+- [ ] **2. Aturan 10 Detik Pertama Pass:** Begitu halaman terbuka (*Above the Fold*), nama, profesi/target karier, tagline nilai jual, dan CTA utama langsung jelas.
 - [ ] **3. Zero Dummy / Fake Stats:** Tidak ada *Lorem Ipsum*, nama contoh, atau angka pencapaian fiktif hasil karangan AI.
 - [ ] **4. All Assets & Fallbacks OK:** Foto memakai path relatif huruf kecil (`assets/foto.jpg`), `object-fit: cover`, dan fallback font/avatar rapi.
 - [ ] **5. Real Mobile Test (375px):** Dicek di `F12` sekaligus langsung di HP sendiri — 0 horizontal scroll & menu berfungsi.

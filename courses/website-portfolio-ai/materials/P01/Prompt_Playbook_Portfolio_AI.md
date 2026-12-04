@@ -3,7 +3,7 @@
 Curated by **Muhammad Haerul** (HaloTech Learning Hub) · Ready-to-copy end-to-end guide (45m Theory + 75m Live Hands-On) untuk build, QA, GitHub push, dan free deploy website portfolio profesional pakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
 
 > **Live Portfolio Benchmark:** https://www.muhammadhaerul.tech/  
-> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, 6-second Hero + real metrics, color-capped Skills cards + category filter (tanpa `%` bar), Dark Mode, serta Open Graph SEO lengkap.
+> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, Hero 10 detik pertama + real metrics, color-capped Skills cards + category filter (tanpa `%` bar), Dark Mode, serta Open Graph SEO lengkap.
 
 ---
 

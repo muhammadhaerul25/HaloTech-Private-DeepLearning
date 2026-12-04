@@ -175,7 +175,7 @@ PLAYBOOK_MD = f"""# Prompt Playbook — Building Website Portfolio with AI (7-Ph
 Curated by **Muhammad Haerul** (HaloTech Learning Hub) · Ready-to-copy end-to-end guide (45m Theory + 75m Live Hands-On) untuk build, QA, GitHub push, dan free deploy website portfolio profesional pakai AI Coding Agent (**Antigravity / Cursor / Claude / Gemini**).
 
 > **Live Portfolio Benchmark:** https://www.muhammadhaerul.tech/  
-> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, 6-second Hero + real metrics, color-capped Skills cards + category filter (tanpa `%` bar), Dark Mode, serta Open Graph SEO lengkap.
+> Pelajari pola *Clean Pro*: latar `#F8F9FA`, tipografi `Sora + Inter`, Hero 10 detik pertama + real metrics, color-capped Skills cards + category filter (tanpa `%` bar), Dark Mode, serta Open Graph SEO lengkap.
 
 ---
 
@@ -224,7 +224,7 @@ CHECKLIST_MD = """# 10-Point Launch Checklist — Before Sharing Your Portfolio 
 Pakai daftar ini untuk mengaudit website portfolio kamu setelah **Phase 7 (Vercel Deploy)** sebelum ditaruh di **CV, LinkedIn, atau Bio**:
 
 - [ ] **1. Live HTTPS Verified:** URL `https://...vercel.app` (Preset `Other`, Build Command kosong, `index.html` di root) terbuka normal di mode *Incognito* tanpa error 404.
-- [ ] **2. 6-Second Rule Pass:** Begitu halaman terbuka (*Above the Fold*), nama, profesi/target karier, tagline nilai jual, dan CTA utama langsung jelas.
+- [ ] **2. Aturan 10 Detik Pertama Pass:** Begitu halaman terbuka (*Above the Fold*), nama, profesi/target karier, tagline nilai jual, dan CTA utama langsung jelas.
 - [ ] **3. Zero Dummy / Fake Stats:** Tidak ada *Lorem Ipsum*, nama contoh, atau angka pencapaian fiktif hasil karangan AI.
 - [ ] **4. All Assets & Fallbacks OK:** Foto memakai path relatif huruf kecil (`assets/foto.jpg`), `object-fit: cover`, dan fallback font/avatar rapi.
 - [ ] **5. Real Mobile Test (375px):** Dicek di `F12` sekaligus langsung di HP sendiri — 0 horizontal scroll & menu berfungsi.
@@ -310,7 +310,7 @@ C. INFORMASI TAMBAHAN (OPSIONAL)
   <h2>4. 10-Point Launch Checklist (Phase 7 Vercel Verification)</h2>
   <div class="chk">
     <div>&#9744; <strong>1. HTTPS Verified:</strong> URL Vercel (Preset <code>Other</code>, Build kosong) 200 OK di Incognito.</div>
-    <div>&#9744; <strong>2. 6-Second Rule:</strong> Nama, peran, tagline &amp; CTA langsung jelas di layar pertama.</div>
+    <div>&#9744; <strong>2. 10 Detik Pertama:</strong> Nama, peran, tagline &amp; CTA langsung jelas di layar pertama.</div>
     <div>&#9744; <strong>3. Zero Dummy Text:</strong> Bersih dari Lorem Ipsum &amp; angka fiktif karangan AI.</div>
     <div>&#9744; <strong>4. Assets &amp; Fallback:</strong> Path relatif huruf kecil (Linux case-sensitive) &amp; tidak gepeng.</div>
     <div>&#9744; <strong>5. Mobile 375px OK:</strong> Dicek di F12 + HP sendiri (0 horizontal scroll).</div>

@@ -25,7 +25,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     5: [
         'Tujuan Slide (0.0 menit — Cover Pembatas Bab 1): Penanda visual masuk Bab 1 (Cara Kerja Web & Isi Portfolio · 13 menit).',
-        'Naskah Pengajar: Perkenalkan cepat 3 sub-topik Bab 1 selama ~10 detik: HTML/CSS/JS + Demo, Arsitektur Web 4-Kotak, serta Aturan 6 Detik, 6 Seksi, & Rumus P-A-R.',
+        'Naskah Pengajar: Perkenalkan cepat 3 sub-topik Bab 1 selama ~10 detik: HTML/CSS/JS + Demo, Arsitektur Web 4-Kotak, serta Aturan 10 Detik Pertama, 6 Seksi, & Rumus P-A-R.',
         'Transisi: Mari mulai dari 3 komponen inti setiap website!',
     ],
     6: [
@@ -41,10 +41,10 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     8: [
         'Tujuan Slide (2.5 menit): Menjelaskan Arsitektur Web Portfolio secara sederhana dalam 4 kotak besar dari kiri ke kanan (File di Laptop -> Browser -> GitHub -> Vercel Live).',
         'Naskah Pengajar: Telusuri 4 kotak dengan tenang: (1) 4 elemen di laptop, (2) langsung dibuka di Chrome/Safari otomatis rapi di Laptop & HP tanpa server rumit, (3) disimpan gratis di GitHub dibantu AI Agent, (4) otomatis online via HTTPS di Vercel!',
-        'Transisi: Cara kerja teknisnya sudah jelas — sekarang sisi isinya: apa yang dilihat HR dalam 6 detik pertama?',
+        'Transisi: Cara kerja teknisnya sudah jelas — sekarang sisi isinya: apa yang dilihat HR dalam 10 detik pertama?',
     ],
     9: [
-        'Tujuan Slide (2.0 menit): Menjelaskan Aturan 6 Detik Pertama memakai contoh nyata Hero muhammadhaerul.tech.',
+        'Tujuan Slide (2.0 menit): Menjelaskan Aturan 10 Detik Pertama memakai contoh nyata Hero muhammadhaerul.tech.',
         'Naskah Pengajar: Tunjuk 4 elemen wajib di kartu kanan: peran/target karier spesifik, tagline singkat yang jelas, bukti fakta asli (tanpa mengarang angka), dan tombol CTA + link kontak 1-klik.',
         'Transisi: Di bawah layar pembuka, 6 seksi apa saja yang ideal ada dalam 1 halaman portfolio?',
     ],

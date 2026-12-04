@@ -144,7 +144,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
               </div>
             </div>
             <div style="font-size:11.6px; color:#3C4043; line-height:1.45;">
-              <strong>Fungsi:</strong> Contoh benchmark portfolio live (Hero 6 detik jelas, kategori Skills rapi, Dark Mode, &amp; tampilan HP mulus) sebagai acuan desain.
+              <strong>Fungsi:</strong> Contoh benchmark portfolio live (Hero 10 detik pertama jelas, kategori Skills rapi, Dark Mode, &amp; tampilan HP mulus) sebagai acuan desain.
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.6px; color:#1A73E8; border-top:1px dashed #E0E3E7; padding-top:6px;">
               <span>www.muhammadhaerul.tech &#8599;</span>
@@ -446,7 +446,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "bullets": [
                         "Pilih <strong>gaya, warna, &amp; layout</strong> lalu kirim <strong>data asli</strong> sebelum AI mulai coding.",
                         "Sepakati rancangan lewat <strong><code>APPROVE / REVISE / RESET</code></strong>.",
-                        "Menangkan <strong>6 detik pertama</strong> &amp; tulis proyek dengan rumus <strong>P-A-R</strong>.",
+                        "Menangkan <strong>10 detik pertama</strong> &amp; tulis proyek dengan rumus <strong>P-A-R</strong>.",
                     ],
                     "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (Desain) &rarr; Phase 2 (Data) &rarr; Phase 3 (APPROVE)</span>',
                     "foot_cls": "blue",

@@ -253,11 +253,11 @@ def build_teori_slides(footer: str) -> list[str]:
             bg_class="bg-blue",
             kicker="BAB 1 &middot; 13 MENIT &middot; 2 DEMO INTERAKTIF",
             title="Cara Kerja Web &amp; Isi Portfolio",
-            description="Pahami 3 file dasar website (HTML, CSS, JS), alurnya dari laptop sampai online, serta isi portfolio yang langsung memikat HR dalam 6 detik.",
+            description="Pahami 3 file dasar website (HTML, CSS, JS), alurnya dari laptop sampai online, serta isi portfolio yang langsung memikat HR dalam 10 detik.",
             chips=[
                 ("1.1", "HTML, CSS, JS + Demo", "Tahu peran 3 file tanpa hafal kode"),
                 ("1.2", "Arsitektur Web 4-Kotak", "Laptop &rarr; Browser &rarr; GitHub &rarr; Vercel"),
-                ("1.3", "6 Detik, 6 Seksi &amp; P-A-R", "Bedah muhammadhaerul.tech &amp; proyek"),
+                ("1.3", "10 Detik, 6 Seksi &amp; P-A-R", "Bedah muhammadhaerul.tech &amp; proyek"),
             ],
             footer_label=footer,
             data_title="Cover Bab 1 — Cara Kerja Web & Isi Portfolio",
@@ -419,12 +419,12 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S08 · THE 6-SECOND RULE (muhammadhaerul.tech) (2.0m)
+    # S09 · ATURAN 10 DETIK PERTAMA (muhammadhaerul.tech) (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bab 1 — Aturan 6 Detik Pertama (Bedah muhammadhaerul.tech)" data-notes="Alokasi waktu: 2.0 menit. Bedah contoh nyata Hero muhammadhaerul.tech: apa 4 hal yang wajib langsung kebaca HR dalam 6 detik pertama sebelum scroll.">
+    <section class="slide" data-title="Bab 1 — Aturan 10 Detik Pertama (Bedah muhammadhaerul.tech)" data-notes="Alokasi waktu: 2.0 menit. Bedah contoh nyata Hero muhammadhaerul.tech: apa 4 hal yang wajib langsung kebaca HR dalam 10 detik pertama sebelum scroll.">
       <div class="kicker">BAB 1 &middot; KESAN PERTAMA RECRUITER</div>
-      <h2>Aturan <span class="hl-blue">6 Detik Pertama</span> (Layar Pembuka)</h2>
+      <h2>Aturan <span class="hl-blue">10 Detik Pertama</span> (Layar Pembuka)</h2>
       <p class="subtitle">HR memutuskan lanjut baca atau tutup tab dalam beberapa detik awal. Pastikan <strong>4 hal ini</strong> langsung jelas di atas!</p>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="card surface" style="padding:13px 16px; gap:9px; justify-content:space-between;">
@@ -481,7 +481,7 @@ def build_teori_slides(footer: str) -> list[str]:
             </svg>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:11.2px;">
-            <div class="mini-box" style="padding:6px 9px; background:#E8F0FE; border-color:#C6DAFC;"><strong>1 &amp; 2 · Peran + Tagline:</strong> Langsung terbaca profesi &amp; nilai tambah dalam 3 detik.</div>
+            <div class="mini-box" style="padding:6px 9px; background:#E8F0FE; border-color:#C6DAFC;"><strong>1 &amp; 2 · Peran + Tagline:</strong> Langsung terbaca profesi &amp; nilai tambah dalam 10 detik pertama.</div>
             <div class="mini-box" style="padding:6px 9px; background:#E6F4EA; border-color:#A8DAB5;"><strong>3 &amp; 4 · Bukti + CTA:</strong> Fakta asli + tombol <code>View my work</code> &amp; link kontak 1-klik.</div>
           </div>
         </div>
@@ -500,7 +500,7 @@ def build_teori_slides(footer: str) -> list[str]:
             </div>
           </div>
           <div class="callout green" style="font-size:11.3px; padding:7.5px 10.5px; margin-top:0;">
-            <strong>Tes 6 Detik:</strong> Tunjukkan layar pembukamu ke teman selama 6 detik &mdash; langsung paham bidangmu?
+            <strong>Tes 10 Detik:</strong> Tunjukkan layar pembukamu ke teman selama 10 detik &mdash; langsung paham bidangmu?
           </div>
         </div>
       </div>
@@ -519,7 +519,7 @@ def build_teori_slides(footer: str) -> list[str]:
         <div class="card surface" style="padding:13px 14px; gap:10px; justify-content:space-between;">
           <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#5F6368;">KLIK SEKSI UNTUK MELIHAT ISINYA:</div>
           <div style="display:flex; flex-direction:column; justify-content:space-between; gap:7px; flex:1;" id="sec-wireframe">
-            <button type="button" class="wf-btn active" id="wf-0" onclick="setSecIdx(0)" style="padding:11px 13px;"><span>1. Hero Section</span><span class="wf-tag">6 detik awal</span></button>
+            <button type="button" class="wf-btn active" id="wf-0" onclick="setSecIdx(0)" style="padding:11px 13px;"><span>1. Hero Section</span><span class="wf-tag">10 detik awal</span></button>
             <button type="button" class="wf-btn" id="wf-1" onclick="setSecIdx(1)" style="padding:11px 13px;"><span>2. About / Profile</span><span class="wf-tag">Max 3 kalimat</span></button>
             <button type="button" class="wf-btn" id="wf-2" onclick="setSecIdx(2)" style="padding:11px 13px;"><span>3. Core Skills</span><span class="wf-tag">Per kategori</span></button>
             <button type="button" class="wf-btn" id="wf-3" onclick="setSecIdx(3)" style="padding:11px 13px;"><span>4. Featured Projects</span><span class="wf-tag">Bukti utama ★</span></button>
@@ -1105,7 +1105,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card-top-bar bar-blue"></div>
           <div class="card-title" style="font-size:15px; color:#1A73E8;">A. Konten &amp; Keamanan (1–3)</div>
           <div style="display:flex; flex-direction:column; gap:12px;">
-            <div class="qa-chk-row checked" id="lchk-r0" onclick="toggleLaunchChk(0)" style="padding:13px 13px; font-size:12.6px;"><span class="qa-chk-box">&#10003;</span><span><strong>1. 6 Detik Pertama Jelas:</strong> Nama, profesi/target, tagline, &amp; tombol utama langsung terbaca.</span></div>
+            <div class="qa-chk-row checked" id="lchk-r0" onclick="toggleLaunchChk(0)" style="padding:13px 13px; font-size:12.6px;"><span class="qa-chk-box">&#10003;</span><span><strong>1. 10 Detik Pertama Jelas:</strong> Nama, profesi/target, tagline, &amp; tombol utama langsung terbaca.</span></div>
             <div class="qa-chk-row checked" id="lchk-r1" onclick="toggleLaunchChk(1)" style="padding:13px 13px; font-size:12.6px;"><span class="qa-chk-box">&#10003;</span><span><strong>2. 100% Data Asli (P-A-R):</strong> Bersih dari <em>Lorem Ipsum</em> &amp; angka karangan; proyek NDA pakai dummy.</span></div>
             <div class="qa-chk-row checked" id="lchk-r2" onclick="toggleLaunchChk(2)" style="padding:13px 13px; font-size:12.6px;"><span class="qa-chk-box">&#10003;</span><span><strong>3. Aman untuk Publik:</strong> 0 password, 0 API key, 0 nomor/alamat rumah pribadi.</span></div>
           </div>
