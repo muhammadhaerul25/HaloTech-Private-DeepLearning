@@ -1602,27 +1602,75 @@
       <p class="subtitle">HR memutuskan lanjut baca atau tutup tab dalam beberapa detik awal. Pastikan <strong>4 hal ini</strong> langsung jelas di atas!</p>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="card surface" style="padding:13px 16px; gap:9px; justify-content:space-between;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <span style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#1A73E8;">Contoh Nyata: <code>muhammadhaerul.tech</code></span>
-            <span class="pill green" style="font-size:9.5px; padding:2px 8px;">4/4 Kriteria Pass</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <button type="button" id="hero-ann-reset" class="btn-ui outline" onclick="selectHeroCallout(0)" style="padding:2px 8px; font-size:9.6px; display:none;">Tampilkan Semua (4)</button>
+              <span class="pill green" style="font-size:9.5px; padding:2px 8px;">4/4 Kriteria Pass</span>
+            </div>
           </div>
-          <div style="border:1.5px solid #4285F4; border-radius:11px; overflow:hidden; background:#FFF; height:274px;">
-            <img src="assets/P01/ref_haerul_hero.png" alt="Contoh Hero Section muhammadhaerul.tech" style="width:calc(100% + 14px); max-width:none; height:100%; object-fit:cover; object-position:left top; display:block;" />
+          <div style="position:relative; border:1.5px solid #4285F4; border-radius:11px; overflow:hidden; background:#FFF; height:274px;">
+            <img src="assets/P01/ref_haerul_hero.png" alt="Contoh Hero Section muhammadhaerul.tech dengan anotasi 4 elemen wajib" style="width:calc(100% + 14px); max-width:none; height:100%; object-fit:cover; object-position:left top; display:block;" />
+            <!-- Soft bottom fade so clipped second stats row disappears cleanly -->
+            <div style="position:absolute; left:0; right:0; bottom:0; height:16px; background:linear-gradient(to top, #FFFFFF 55%, rgba(255,255,255,0)); pointer-events:none;"></div>
+            <!-- Crisp Red Callout Annotation Overlay (synced with 4 right-hand cards) -->
+            <svg viewBox="0 0 600 300" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; overflow:visible;" role="img" aria-label="Anotasi tanda panah merah 4 elemen utama layar pembuka portfolio">
+              <defs>
+                <marker id="redArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                  <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#EA4335"/>
+                </marker>
+              </defs>
+
+              <!-- 1. Peran Spesifik -->
+              <g id="hero-ann-1" onclick="selectHeroCallout(1)" style="cursor:pointer; transition:opacity 0.25s ease;">
+                <rect x="244" y="64" width="118" height="19" rx="5" fill="rgba(234,67,53,0.08)" stroke="#EA4335" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+                <rect x="14" y="61" width="144" height="24" rx="12" fill="#EA4335"/>
+                <text x="86" y="76.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">1 &middot; Peran Spesifik</text>
+                <path d="M 160 73 L 239 73" fill="none" stroke="#EA4335" stroke-width="2.4" marker-end="url(#redArr)"/>
+              </g>
+
+              <!-- 2. Tagline Kuat -->
+              <g id="hero-ann-2" onclick="selectHeroCallout(2)" style="cursor:pointer; transition:opacity 0.25s ease;">
+                <rect x="132" y="89" width="344" height="94" rx="9" fill="rgba(234,67,53,0.05)" stroke="#EA4335" stroke-width="1.8" stroke-dasharray="5 3"/>
+                <rect x="444" y="47" width="142" height="24" rx="12" fill="#EA4335"/>
+                <text x="515" y="62.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">2 &middot; Tagline Kuat</text>
+                <path d="M 498 72 Q 492 84 479 95" fill="none" stroke="#EA4335" stroke-width="2.4" marker-end="url(#redArr)"/>
+              </g>
+
+              <!-- 3. Bukti Jujur -->
+              <g id="hero-ann-3" onclick="selectHeroCallout(3)" style="cursor:pointer; transition:opacity 0.25s ease;">
+                <rect x="135" y="255" width="340" height="29" rx="14" fill="rgba(234,67,53,0.08)" stroke="#EA4335" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+                <rect x="14" y="214" width="118" height="24" rx="12" fill="#EA4335"/>
+                <text x="73" y="229.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">3 &middot; Bukti Jujur</text>
+                <path d="M 76 239 Q 84 268 130 269" fill="none" stroke="#EA4335" stroke-width="2.4" marker-end="url(#redArr)"/>
+              </g>
+
+              <!-- 4. Tombol Aksi (CTA) -->
+              <g id="hero-ann-4" onclick="selectHeroCallout(4)" style="cursor:pointer; transition:opacity 0.25s ease;">
+                <rect x="255" y="193" width="98" height="54" rx="10" fill="rgba(234,67,53,0.08)" stroke="#EA4335" stroke-width="1.8" stroke-dasharray="4 2.5"/>
+                <rect x="426" y="207" width="160" height="24" rx="12" fill="#EA4335"/>
+                <text x="506" y="222.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.2" font-weight="700" fill="#FFFFFF">4 &middot; Tombol Aksi (CTA)</text>
+                <path d="M 424 219 L 358 219" fill="none" stroke="#EA4335" stroke-width="2.4" marker-end="url(#redArr)"/>
+              </g>
+            </svg>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; font-size:11.2px;">
-            <div class="mini-box" style="padding:6px 9px; background:#E8F0FE; border-color:#C6DAFC;"><strong>Peran Jelas:</strong> Langsung tertulis profesi + 1 kalimat keahlian inti.</div>
-            <div class="mini-box" style="padding:6px 9px; background:#E6F4EA; border-color:#A8DAB5;"><strong>Tombol &amp; Bukti:</strong> <code>View my work</code>, link sosial, &amp; angka fakta asli.</div>
+            <div class="mini-box" style="padding:6px 9px; background:#E8F0FE; border-color:#C6DAFC;"><strong>1 &amp; 2 · Peran + Tagline:</strong> Langsung terbaca profesi &amp; nilai tambah dalam 3 detik.</div>
+            <div class="mini-box" style="padding:6px 9px; background:#E6F4EA; border-color:#A8DAB5;"><strong>3 &amp; 4 · Bukti + CTA:</strong> Fakta asli + tombol <code>View my work</code> &amp; link kontak 1-klik.</div>
           </div>
         </div>
         <div class="card tint-green" style="padding:14px 16px; justify-content:space-between; gap:9px;">
           <div class="card-top-bar bar-green"></div>
           <div>
-            <span class="pill green">4 ELEMEN WAJIB UNTUK PEMULA</span>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <span class="pill green">4 ELEMEN WAJIB UNTUK PEMULA</span>
+              <span style="font-size:10px; font-weight:600; color:#137333;">Klik item untuk sorot &rarr;</span>
+            </div>
             <div style="display:flex; flex-direction:column; gap:8.5px; margin-top:10px;">
-              <div class="mini-box"><strong>1. Peran Spesifik:</strong> Belum kerja? Tulis target kariermu (mis. <em>Junior Data Analyst</em>).</div>
-              <div class="mini-box"><strong>2. Tagline Kuat:</strong> Hindari <em>&ldquo;Selamat datang di web saya&rdquo;</em> &mdash; tulis value yang kamu bawa!</div>
-              <div class="mini-box"><strong>3. Bukti Jujur:</strong> Pakai fakta asli saja (<strong>jangan mengarang angka</strong>!).</div>
-              <div class="mini-box"><strong>4. Tombol Aksi (CTA):</strong> <code>View Projects</code> + link LinkedIn/GitHub/Email 1-klik.</div>
+              <div class="mini-box" id="hero-card-1" onclick="selectHeroCallout(1)" style="cursor:pointer; transition:all 0.2s;"><strong style="color:#C5221F;">1. Peran Spesifik:</strong> Belum kerja? Tulis target kariermu (mis. <em>Junior Data Analyst</em>).</div>
+              <div class="mini-box" id="hero-card-2" onclick="selectHeroCallout(2)" style="cursor:pointer; transition:all 0.2s;"><strong style="color:#C5221F;">2. Tagline Kuat:</strong> Hindari <em>&ldquo;Selamat datang di web saya&rdquo;</em> &mdash; tulis value yang kamu bawa!</div>
+              <div class="mini-box" id="hero-card-3" onclick="selectHeroCallout(3)" style="cursor:pointer; transition:all 0.2s;"><strong style="color:#C5221F;">3. Bukti Jujur:</strong> Pakai fakta asli saja (<strong>jangan mengarang angka</strong>!).</div>
+              <div class="mini-box" id="hero-card-4" onclick="selectHeroCallout(4)" style="cursor:pointer; transition:all 0.2s;"><strong style="color:#C5221F;">4. Tombol Aksi (CTA):</strong> <code>View Projects</code> + link LinkedIn/GitHub/Email 1-klik.</div>
             </div>
           </div>
           <div class="callout green" style="font-size:11.3px; padding:7.5px 10.5px; margin-top:0;">
@@ -4164,6 +4212,24 @@ function toggleArchTour() {
     }
     selectArchStep(archStepIdx + 1, true);
   }, 1600);
+}
+
+let activeHeroCallout = 0;
+function selectHeroCallout(num) {
+  activeHeroCallout = (num === 0 || activeHeroCallout === num) ? 0 : num;
+  const resetBtn = document.getElementById('hero-ann-reset');
+  if (resetBtn) resetBtn.style.display = activeHeroCallout ? 'inline-flex' : 'none';
+  for (let i = 1; i <= 4; i++) {
+    const ann = document.getElementById('hero-ann-' + i);
+    const card = document.getElementById('hero-card-' + i);
+    const on = activeHeroCallout === 0 || activeHeroCallout === i;
+    if (ann) ann.style.opacity = on ? '1' : '0.22';
+    if (card) {
+      card.style.borderColor = (activeHeroCallout === i) ? '#EA4335' : '';
+      card.style.background = (activeHeroCallout === i) ? '#FCE8E6' : '';
+      card.style.opacity = on ? '1' : '0.55';
+    }
+  }
 }
 
 const GATE_SIM_STATES = {

@@ -677,6 +677,24 @@ function toggleArchTour() {
   }, 1600);
 }
 
+let activeHeroCallout = 0;
+function selectHeroCallout(num) {
+  activeHeroCallout = (num === 0 || activeHeroCallout === num) ? 0 : num;
+  const resetBtn = document.getElementById('hero-ann-reset');
+  if (resetBtn) resetBtn.style.display = activeHeroCallout ? 'inline-flex' : 'none';
+  for (let i = 1; i <= 4; i++) {
+    const ann = document.getElementById('hero-ann-' + i);
+    const card = document.getElementById('hero-card-' + i);
+    const on = activeHeroCallout === 0 || activeHeroCallout === i;
+    if (ann) ann.style.opacity = on ? '1' : '0.22';
+    if (card) {
+      card.style.borderColor = (activeHeroCallout === i) ? '#EA4335' : '';
+      card.style.background = (activeHeroCallout === i) ? '#FCE8E6' : '';
+      card.style.opacity = on ? '1' : '0.55';
+    }
+  }
+}
+
 const GATE_SIM_STATES = {
   approve: {
     cls: 'callout green',
