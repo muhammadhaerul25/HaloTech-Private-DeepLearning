@@ -110,7 +110,7 @@ SVG_S03_CONTROLLED = """
     <circle cx="233" cy="17" r="2.7" fill="#EA4335"/><circle cx="241.5" cy="17" r="2.7" fill="#FBBC04"/><circle cx="250" cy="17" r="2.7" fill="#34A853"/>
     <rect x="259" y="10.5" width="54" height="13" rx="6.5" fill="#137333"/>
     <text x="286" y="19.3" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6.8" font-weight="700" fill="#FFFFFF">PHASE 4–7</text>
-    <text x="373" y="19.8" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" font-weight="700" fill="#137333">&#128274; namamu.vercel.app</text>
+    <text x="373" y="19.8" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" font-weight="700" fill="#137333">&#128274; yourname.vercel.app</text>
 
     <!-- Crisp mini Hero inside live portfolio -->
     <rect x="231" y="33" width="196" height="28" rx="6.5" fill="#F8FAFF" stroke="#C6DAFC"/>
@@ -284,7 +284,7 @@ SVG_S06_JS = """
 
   <!-- ACTION 2: COPY EMAIL BUTTON -->
   <rect x="13" y="94" width="102" height="48" rx="8" fill="#F8FAFF" stroke="#C6DAFC" stroke-width="1.3"/>
-  <text x="64" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#5F6368">2. Klik Tombol</text>
+  <text x="64" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#5F6368">2. Click Button</text>
   <rect x="23" y="114" width="80" height="20" rx="7" fill="#1A73E8"/>
   <text x="63" y="127" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#FFFFFF">&#128203; Salin Email</text>
   <polygon points="94,129 94,140 98,137 102,141 104,139 100,135 104,133" fill="#202124" stroke="#FFFFFF" stroke-width="0.9"/>
@@ -481,7 +481,7 @@ SVG_ARCH_WEB_SIMPLE = """
     <!-- Live HTTPS dark green showcase card -->
     <rect x="836" y="114" width="186" height="108" rx="11" fill="#137333"/>
     <rect x="846" y="124" width="166" height="24" rx="12" fill="#0D5524"/>
-    <text x="929" y="139.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#FFFFFF">&#128274; namamu.vercel.app</text>
+    <text x="929" y="139.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.6" font-weight="700" fill="#FFFFFF">&#128274; yourname.vercel.app</text>
     <!-- Mini live preview bar -->
     <rect x="848" y="155" width="162" height="32" rx="6" fill="#FFFFFF" opacity="0.14"/>
     <circle cx="863" cy="171" r="8" fill="#81C995"/>
@@ -652,7 +652,7 @@ SVG_P1_GRP1 = """
   <text x="174" y="35" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#1A73E8">Aa</text>
   <rect x="210" y="18" width="54" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4"/>
   <rect x="216" y="23" width="18" height="14" rx="2" fill="#1A73E8"/><rect x="238" y="23" width="20" height="14" rx="2" fill="#FFFFFF"/>
-  <text x="140" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#174EA6">Style &middot; Warna &middot; Font &middot; Layout</text>
+  <text x="140" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#174EA6">Style &middot; Color &middot; Font &middot; Layout</text>
 </svg>
 """
 
@@ -665,7 +665,7 @@ SVG_P1_GRP2 = """
   <text x="96" y="37" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">Button</text>
   <rect x="136" y="18" width="60" height="32" rx="6" fill="#F8F9FA" stroke="#DADCE0"/>
   <rect x="204" y="18" width="60" height="32" rx="6" fill="#FEF7E0" stroke="#FBBC04"/>
-  <text x="140" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#B06000">Avatar &middot; Kartu &middot; Animasi Ringan</text>
+  <text x="140" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#B06000">Avatar &middot; Card &middot; Hover Motion</text>
 </svg>
 """
 
@@ -679,7 +679,7 @@ SVG_P1_GRP3 = """
   <text x="144" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#174EA6">ID / EN</text>
   <rect x="190" y="20" width="72" height="28" rx="8" fill="#E6F4EA" stroke="#34A853"/>
   <text x="226" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#137333">Sticky Nav</text>
-  <text x="140" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#137333">Tema &middot; Bahasa &middot; Menu Atas</text>
+  <text x="140" y="72" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#137333">Theme &middot; Language &middot; Sticky Header</text>
 </svg>
 """
 
@@ -695,9 +695,49 @@ SVG_S19_FORM_HEADER = """
   <rect x="20" y="28" width="16" height="3.5" rx="1.5" fill="#D2E3FC"/>
   <rect x="20" y="35" width="20" height="3.5" rx="1.5" fill="#D2E3FC"/>
   <text x="60" y="27" font-family="Roboto Mono, monospace" font-size="10.2" font-weight="700" fill="#174EA6">Formulir_Data_Portofolio.md</text>
-  <text x="60" y="43" font-family="Roboto, sans-serif" font-size="9.2" fill="#5F6368">Sumber Fakta Utama &middot; A. Personal &middot; B. Proyek &middot; C. Target</text>
+  <text x="60" y="43" font-family="Roboto, sans-serif" font-size="9.0" fill="#5F6368">Sumber Fakta Utama &middot; Bagian A&ndash;D (7 Sections)</text>
   <rect x="332" y="17" width="84" height="26" rx="13" fill="#E6F4EA" stroke="#34A853"/>
   <text x="374" y="33.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">&#10003; 0 Secrets</text>
+</svg>
+"""
+
+SVG_P2_DATA_FLOW = """
+<svg viewBox="0 0 430 78" style="width:100%; height:auto; max-height:86px; display:block;" role="img" aria-label="Ilustrasi alur data asli Phase 2 menjadi konten portfolio nyata tanpa Lorem Ipsum">
+  <rect x="2" y="3" width="426" height="72" rx="10" fill="#F8FAFF" stroke="#C6DAFC" stroke-width="1.3"/>
+  <!-- Left: Form A-D + Foto -->
+  <rect x="12" y="11" width="122" height="56" rx="8" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.3"/>
+  <circle cx="31" cy="30" r="10.5" fill="#1A73E8"/>
+  <text x="31" y="33.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.5" font-weight="700" fill="#FFFFFF">NP</text>
+  <rect x="47" y="21" width="76" height="5" rx="2.5" fill="#174EA6"/>
+  <rect x="47" y="30" width="58" height="4" rx="2" fill="#8AB4F8"/>
+  <rect x="47" y="38" width="66" height="4" rx="2" fill="#A8DAB5"/>
+  <text x="73" y="58" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#174EA6">Form A&ndash;D + Foto</text>
+
+  <!-- Arrow 1 -->
+  <path d="M 138 39 L 157 39" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="155,35 163,39 155,43" fill="#1A73E8"/>
+
+  <!-- Middle: Filter Guard -->
+  <rect x="166" y="13" width="106" height="52" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.3"/>
+  <text x="219" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#B06000">100% Real Data</text>
+  <rect x="175" y="35" width="88" height="11" rx="5.5" fill="#FFFFFF" stroke="#FDE293"/>
+  <text x="219" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.6" font-weight="700" fill="#C5221F">0 Lorem Ipsum</text>
+  <text x="219" y="58" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.2" font-weight="700" fill="#137333">&#10003; NDA Safe</text>
+
+  <!-- Arrow 2 -->
+  <path d="M 276 39 L 295 39" stroke="#34A853" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="293,35 301,39 293,43" fill="#34A853"/>
+
+  <!-- Right: Mini Portfolio Card -->
+  <rect x="304" y="11" width="114" height="56" rx="8" fill="#FFFFFF" stroke="#34A853" stroke-width="1.4"/>
+  <rect x="304" y="11" width="114" height="13" rx="8" fill="#E6F4EA"/>
+  <rect x="304" y="18" width="114" height="6" fill="#E6F4EA"/>
+  <circle cx="312" cy="17.5" r="2" fill="#EA4335"/><circle cx="318" cy="17.5" r="2" fill="#FBBC04"/><circle cx="324" cy="17.5" r="2" fill="#34A853"/>
+  <text x="369" y="20" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.4" font-weight="700" fill="#137333">7 Sections</text>
+  <rect x="312" y="29" width="30" height="22" rx="4" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <rect x="346" y="29" width="30" height="22" rx="4" fill="#FEF7E0" stroke="#FDE293"/>
+  <rect x="380" y="29" width="30" height="22" rx="4" fill="#E6F4EA" stroke="#A8DAB5"/>
+  <text x="361" y="61" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.4" font-weight="700" fill="#137333">Siap Dirancang AI</text>
 </svg>
 """
 
@@ -805,10 +845,10 @@ SVG_S30_GITHUB = """
   <polygon points="148,52 156,56 148,60" fill="#1A73E8"/>
 
   <rect x="159" y="18" width="112" height="76" rx="8" fill="#FEF7E0" stroke="#FBBC04"/>
-  <text x="215" y="36" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#B06000">2. Safe Commit</text>
-  <rect x="168" y="44" width="94" height="19" rx="5" fill="#FFFFFF" stroke="#FDE293"/>
-  <text x="215" y="56.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" fill="#202124">git commit -m</text>
-  <text x="215" y="81" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#C5221F">No Force-Push!</text>
+  <text x="215" y="36" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#B06000">2. Upload / Push</text>
+  <rect x="167" y="44" width="96" height="19" rx="5" fill="#FFFFFF" stroke="#FDE293"/>
+  <text x="215" y="56.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#174EA6">Drag &amp; Drop Web</text>
+  <text x="215" y="81" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#5F6368">atau git push</text>
 
   <path d="M 275 56 L 301 56" stroke="#202124" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
   <polygon points="299,52 307,56 299,60" fill="#202124"/>
@@ -849,7 +889,7 @@ SVG_S30_VERCEL_UI = """
   <text x="84" y="142" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10" font-weight="700" fill="#FFFFFF">Deploy Now</text>
 
   <rect x="148" y="124" width="264" height="28" rx="8" fill="#E6F4EA" stroke="#34A853"/>
-  <text x="280" y="142" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#137333">&#128274; https://namamu.vercel.app &middot; LIVE!</text>
+  <text x="280" y="142" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#137333">&#128274; https://yourname.vercel.app &middot; LIVE!</text>
 </svg>
 """
 
@@ -910,9 +950,9 @@ SVG_QA1_WHY = """
 SVG_QUIZ1_JS = """
 <svg viewBox="0 0 280 116" style="width:100%; height:auto; max-height:175px; display:block; margin-bottom:12px;" role="img" aria-label="Tumpukan 3 lapisan HTML CSS JS">
   <rect x="24" y="8" width="232" height="26" rx="7" fill="#E8F0FE" stroke="#4285F4"/>
-  <text x="140" y="25" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#174EA6">1. HTML5 &mdash; Tombol &lt;button&gt;</text>
+  <text x="140" y="25" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#174EA6">1. HTML5 &mdash; &lt;button&gt; Element</text>
   <rect x="24" y="42" width="232" height="26" rx="7" fill="#FCE8E6" stroke="#EA4335"/>
-  <text x="140" y="59" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#C5221F">2. CSS3 &mdash; Warna &amp; Bentuk Tombol</text>
+  <text x="140" y="59" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9" font-weight="700" fill="#C5221F">2. CSS3 &mdash; Color &amp; Button Style</text>
   <rect x="24" y="76" width="232" height="32" rx="7" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
   <text x="140" y="96" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#B06000">3. ??? &mdash; Klik &rarr; "Email Disalin!"</text>
 </svg>

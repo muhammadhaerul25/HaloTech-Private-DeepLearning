@@ -211,7 +211,7 @@ def make_ho7_vercel() -> None:
     _rbox(ax, 5.52, 0.15, 4.38, 2.7, C["t_green"], C["green"], 1.6, 0.12)
     ax.text(7.71, 2.42, "PORTFOLIO OFFICIALLY LIVE!", fontsize=9.0, fontweight="bold", color=C["green_d"], ha="center")
     _rbox(ax, 5.76, 1.55, 3.90, 0.56, "#FFFFFF", C["green"], 1.2, 0.08)
-    ax.text(7.71, 1.83, "https://namamu.vercel.app  [200 OK]", fontsize=7.9, family="monospace", fontweight="bold", color=C["green_d"], ha="center", va="center")
+    ax.text(7.71, 1.83, "https://yourname.vercel.app  [200 OK]", fontsize=7.9, family="monospace", fontweight="bold", color=C["green_d"], ha="center", va="center")
     ax.text(7.71, 0.92, "✓ 10-Point Launch Checklist Lulus\n✓ Test di HP Sendiri (Incognito)\n✓ Pasang di CV & LinkedIn!", fontsize=7.7, color=C["dark"], ha="center", va="center")
     _save(fig, "ho_step7_vercel.png")
 

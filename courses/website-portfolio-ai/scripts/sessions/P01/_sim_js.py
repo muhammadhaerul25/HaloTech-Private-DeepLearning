@@ -256,113 +256,273 @@ function renderWebMode(highlight) {
 }
 
 // ============================================================================
-// SIM #2 (S10): BREAKDOWN 6 ESSENTIAL SECTIONS + LIVE SCREENSHOTS
+// SIM #2 (S10): BREAKDOWN 7 ESSENTIAL SECTIONS + LIVE SCREENSHOTS + RED ARROWS
 // ============================================================================
 const SEC_DATA = [
   {
-    title: '1. Hero Section (Layar Pembuka)',
-    pill: 'Section 1 / 6 · 10 Detik Pertama',
-    img: 'assets/P01/ref_haerul_hero.png',
-    url: '&#128274; muhammadhaerul.tech/#hero',
-    cropHero: true,
+    title: '1. Hero Section',
+    pill: 'Section 1 / 7 · 10 Detik Pertama',
+    views: [
+      {
+        label: 'Hero',
+        img: 'assets/P01/ref_haerul_hero.png',
+        url: '&#128274; muhammadhaerul.tech/#hero',
+        cropHero: true,
+        stageW: 416,
+        vbH: 338,
+        ann: [
+          { box: [241, 59, 114, 18], pill: [-78, 56, 134, 24], label: '1 · Peran Spesifik', path: 'M 58 68 L 235 68' },
+          { box: [128, 83, 336, 97], pill: [534, 48, 134, 24], label: '2 · Tagline Kuat', path: 'M 532 61 Q 495 65 469 94' },
+          { box: [250, 182, 98, 51], pill: [524, 195, 144, 24], label: '3 · CTA & Sosial', path: 'M 522 207 L 354 207' },
+          { box: [128, 241, 338, 55], pill: [-78, 256, 126, 24], label: '4 · Bukti Jujur', path: 'M 50 268 L 122 268' },
+        ],
+      },
+    ],
     why: '<strong>Kenapa penting:</strong> Bagian pertama yang dilihat HR dalam 10 detik pertama — menentukan apakah mereka lanjut scroll.',
-    doTxt: '<strong>Wajib ada:</strong> Nama, peran/target karier, tagline kuat, &amp; tombol <em>View Projects</em>.',
+    doTxt: '<strong>Wajib ada:</strong> Nama, role/target karier, tagline kuat, &amp; button <em>View Projects</em>.',
     avoid: '<strong>Hindari:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my web"</em>.',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat Hero 1 layar penuh berisi nama, target karier, tagline 1 kalimat, tombol View Projects, &amp; ikon LinkedIn/Email."</em>',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat Hero section 1 layar penuh berisi nama, target karier, tagline 1 kalimat, CTA button View Projects, &amp; social icons."</em>',
   },
   {
-    title: '2. About / Profile Summary',
-    pill: 'Section 2 / 6 · Singkat & Padat',
-    img: 'assets/P01/ref_haerul_about.png',
-    url: '&#128274; muhammadhaerul.tech/#about',
+    title: '2. Profile (Ringkasan Diri)',
+    pill: 'Section 2 / 7 · Singkat & Padat',
+    views: [
+      {
+        label: 'Profile',
+        img: 'assets/P01/ref_haerul_about.png',
+        url: '&#128274; muhammadhaerul.tech/#about',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [41, 73, 164, 171], pill: [104, 16, 108, 24], label: '1 · Foto Rapi', path: 'M 156 42 L 156 68' },
+          { box: [224, 55, 284, 53], pill: [536, 69, 132, 24], label: '2 · Spesialisasi', path: 'M 534 81 L 513 81' },
+          { box: [224, 117, 332, 155], pill: [576, 180, 100, 24], label: '3 · Bio Ringkas', path: 'M 574 192 L 560 192' },
+          { box: [224, 279, 334, 37], pill: [576, 285, 100, 24], label: '4 · Kotak Misi', path: 'M 574 297 L 562 297' },
+        ],
+      },
+    ],
     why: '<strong>Kenapa penting:</strong> Memberi gambaran cepat latar belakang, spesialisasi, misi kerja, dan peran yang kamu tuju.',
     doTxt: '<strong>Wajib ada:</strong> Foto rapi + 2–3 paragraf ringkas (keahlian inti, fokus, &amp; target karier).',
     avoid: '<strong>Hindari:</strong> Cerita panjang dari SD sampai sekarang atau menempel teks CV mentah.',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Ringkas biodata saya menjadi 3 kalimat profesional + kotak misi singkat di seksi About."</em>',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Ringkas biodata saya menjadi 3 kalimat profesional + mission callout card di section Profile."</em>',
   },
   {
-    title: '3. Core Skills & Tools',
-    pill: 'Section 3 / 6 · Per Kategori',
-    img: 'assets/P01/ref_haerul_skills.png',
-    url: '&#128274; muhammadhaerul.tech/#skills',
-    why: '<strong>Kenapa penting:</strong> HR melakukan scan cepat kata kunci tools &amp; spesialisasi yang cocok dengan posisi lowongan.',
-    doTxt: '<strong>Wajib ada:</strong> Kelompokkan ke kartu per kategori + filter/badge bersih tanpa persen.',
-    avoid: '<strong>Hindari:</strong> Progress bar persentase subjektif seperti <em>"Excel 95%"</em> atau <em>"Figma 82%"</em>!',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Kelompokkan skill saya ke 3 kartu kategori bersih bertopi warna (tanpa progress bar persentase)."</em>',
+    title: '3. Educations (Riwayat Pendidikan)',
+    pill: 'Section 3 / 7 · Dasar Akademik',
+    views: [
+      {
+        label: 'Educations',
+        img: 'assets/P01/ref_haerul_education.png',
+        url: '&#128274; muhammadhaerul.tech/#education',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [60, 180, 224, 46], pill: [-76, 191, 114, 24], label: '1 · Gelar & Kampus', path: 'M 40 203 L 56 203' },
+          { box: [60, 242, 288, 75], pill: [-76, 268, 114, 24], label: '2 · Fokus & Skripsi', path: 'M 40 280 L 56 280' },
+          { box: [378, 179, 120, 108], pill: [534, 220, 134, 24], label: '3 · IPK & Prestasi', path: 'M 532 232 L 502 232' },
+        ],
+      },
+    ],
+    why: '<strong>Kenapa penting:</strong> Menunjukkan fondasi akademik, bidang spesialisasi, tugas akhir, dan prestasi belajarmu.',
+    doTxt: '<strong>Wajib ada:</strong> Jurusan/gelar, kampus, tahun lulus, fokus/skripsi, &amp; highlight prestasi (jika kuat).',
+    avoid: '<strong>Hindari:</strong> Mencantumkan TK/SD/SMP atau daftar seluruh mata kuliah tanpa konteks.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat Education card rapi berisi gelar, kampus, periode, topik skripsi, &amp; highlight prestasi utama."</em>',
   },
   {
-    title: '4. Featured Projects (★ Bukti Utama)',
-    pill: 'Section 4 / 6 · Paling Berdampak',
-    img: 'assets/P01/ref_haerul_projects.png',
-    url: '&#128274; muhammadhaerul.tech/#projects',
-    why: '<strong>Kenapa penting:</strong> Bukti paling kuat bahwa kamu benar-benar bisa mengeksekusi solusi nyata, bukan cuma teori.',
-    doTxt: '<strong>Wajib ada:</strong> Min. 2–3 proyek terbaik: Masalah &rarr; Solusi &rarr; Tools &rarr; Hasil + Preview/Demo.',
-    avoid: '<strong>Hindari:</strong> Mengarang angka palsu atau membocorkan data rahasia kantor/klien.',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Tampilkan 3 kartu proyek saya dalam format Problem–Action–Result lengkap dengan badge tools &amp; tombol Demo."</em>',
-  },
-  {
-    title: '5. Experience, Education & Certs',
-    pill: 'Section 5 / 6 · Kredibilitas',
-    img: 'assets/P01/ref_haerul_experience.png',
-    url: '&#128274; muhammadhaerul.tech/#experience',
-    why: '<strong>Kenapa penting:</strong> Menunjukkan rekam jejak nyata dari kerja, magang, organisasi kampus, maupun sertifikasi.',
+    title: '4. Experiences (Pengalaman Kerja & Organisasi)',
+    pill: 'Section 4 / 7 · Rekam Jejak',
+    views: [
+      {
+        label: 'Experiences',
+        img: 'assets/P01/ref_haerul_experience.png',
+        url: '&#128274; muhammadhaerul.tech/#experience',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [39, 116, 14, 178], pill: [-76, 190, 96, 24], label: '1 · Timeline', path: 'M 22 202 L 35 202' },
+          { box: [72, 129, 214, 33], pill: [294, 92, 138, 24], label: '2 · Peran & Instansi', path: 'M 292 104 Q 266 108 256 124' },
+          { box: [469, 131, 78, 20], pill: [446, 82, 138, 24], label: '3 · Periode Terbaru', path: 'M 510 108 L 510 126' },
+          { box: [72, 166, 470, 59], pill: [570, 184, 106, 24], label: '4 · Dampak Utama', path: 'M 568 196 L 547 196' },
+        ],
+      },
+    ],
+    why: '<strong>Kenapa penting:</strong> Membuktikan rekam jejak nyata dari kerja, magang, freelance, maupun organisasi kampus.',
     doTxt: '<strong>Wajib ada:</strong> Timeline terbaru di atas: peran, organisasi, periode, &amp; dampak utama.',
-    avoid: '<strong>Hindari:</strong> Memajang 20 gambar sertifikat webinar sekaligus yang bikin web berat.',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Susun pengalaman, pendidikan, &amp; sertifikasi saya dalam timeline vertikal ringkas (terbaru di atas)."</em>',
+    avoid: '<strong>Hindari:</strong> Hanya menyalin daftar jobdesc pasif tanpa menjelaskan hasil kontribusimu.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Susun pengalaman kerja &amp; magang saya dalam timeline vertikal ringkas (terbaru di atas) fokus pada dampak."</em>',
   },
   {
-    title: '6. Contact & Closing CTA',
-    pill: 'Section 6 / 6 · Konversi 1-Klik',
-    img: 'assets/P01/ref_haerul_contact.png',
-    url: '&#128274; muhammadhaerul.tech/#contact',
+    title: '5. Skills & Projects (★ Bukti Utama)',
+    pill: 'Section 5 / 7 · Bukti Nyata',
+    views: [
+      {
+        label: 'Skills',
+        img: 'assets/P01/ref_haerul_skills.png',
+        url: '&#128274; muhammadhaerul.tech/#skills',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [44, 113, 514, 26], pill: [436, 62, 140, 24], label: '1 · Filter Kategori', path: 'M 506 88 L 506 108' },
+          { box: [392, 151, 166, 123], pill: [576, 198, 102, 24], label: '2 · Per Kategori', path: 'M 574 210 L 562 210' },
+          { box: [50, 196, 146, 70], pill: [-76, 219, 104, 24], label: '3 · Tanpa Bar %', path: 'M 30 231 L 46 231' },
+        ],
+      },
+      {
+        label: 'Projects',
+        img: 'assets/P01/ref_haerul_projects.png',
+        url: '&#128274; muhammadhaerul.tech/#projects',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [45, 135, 512, 25], pill: [442, 82, 132, 24], label: '1 · Filter Proyek', path: 'M 508 108 L 508 130' },
+          { box: [42, 172, 165, 97], pill: [-76, 208, 100, 24], label: '2 · Video Demo', path: 'M 26 220 L 38 220' },
+          { box: [393, 271, 163, 45], pill: [574, 281, 104, 24], label: '3 · Judul & Info', path: 'M 572 293 L 560 293' },
+        ],
+      },
+    ],
+    why: '<strong>Kenapa penting:</strong> Bukti paling kuat bahwa kamu punya keahlian relevan sekaligus mampu mengeksekusi proyek nyata.',
+    doTxt: '<strong>Wajib ada:</strong> Skill dikelompokkan per category card (tanpa %) + min. 2–3 featured projects lengkap preview/demo.',
+    avoid: '<strong>Hindari:</strong> Percentage progress bar subjektif (<em>"Excel 95%"</em>), angka karangan, atau bocoran data rahasia kantor.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat section Skills per category card tanpa progress bar % diikuti 3 Featured Project cards lengkap tech badge &amp; button Demo."</em>',
+  },
+  {
+    title: '6. Awards & Certifications (Kredibilitas)',
+    pill: 'Section 6 / 7 · Validasi Eksternal',
+    views: [
+      {
+        label: 'Awards',
+        img: 'assets/P01/ref_haerul_awards.png',
+        url: '&#128274; muhammadhaerul.tech/#awards',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [51, 170, 147, 98], pill: [-78, 206, 108, 24], label: '1 · Bukti Asli', path: 'M 32 218 L 47 218' },
+          { box: [221, 165, 158, 148], pill: [424, 110, 146, 24], label: '2 · Kurasi Terbaik', path: 'M 422 122 Q 368 126 345 161' },
+          { box: [400, 273, 152, 42], pill: [572, 282, 108, 24], label: '3 · Judul & Tahun', path: 'M 570 294 L 556 294' },
+        ],
+      },
+      {
+        label: 'Certifications',
+        img: 'assets/P01/ref_haerul_certifications.png',
+        url: '&#128274; muhammadhaerul.tech/#certifications',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [45, 163, 506, 26], pill: [428, 114, 144, 24], label: '1 · Filter Sertifikat', path: 'M 500 140 L 500 159' },
+          { box: [51, 211, 148, 45], pill: [-78, 221, 110, 24], label: '2 · Penerbit & Tgl', path: 'M 34 233 L 47 233' },
+          { box: [403, 261, 146, 56], pill: [570, 277, 110, 24], label: '3 · Preview Bukti', path: 'M 568 289 L 553 289' },
+        ],
+      },
+    ],
+    why: '<strong>Kenapa penting:</strong> Validasi dari pihak ketiga (kompetisi, beasiswa, lembaga resmi) yang langsung menaikkan kepercayaan HR.',
+    doTxt: '<strong>Wajib ada:</strong> Pilih penghargaan &amp; sertifikasi paling relevan, cantumkan penerbit, tahun, &amp; bukti/link verifikasi.',
+    avoid: '<strong>Hindari:</strong> Memajang 20 gambar sertifikat webinar umum sekaligus yang membuat halaman berat &amp; tidak fokus.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Tampilkan 3–6 Awards &amp; Certifications cards paling relevan berisi judul, penerbit, tahun, &amp; button lihat bukti."</em>',
+  },
+  {
+    title: '7. Contact & Closing CTA',
+    pill: 'Section 7 / 7 · Konversi 1-Klik',
+    views: [
+      {
+        label: 'Contact',
+        img: 'assets/P01/ref_haerul_contact.png',
+        url: '&#128274; muhammadhaerul.tech/#contact',
+        stageW: 440,
+        vbH: 319,
+        ann: [
+          { box: [40, 60, 156, 49], pill: [186, 28, 126, 24], label: '1 · Ajakan Ramah', path: 'M 220 54 Q 212 72 200 76' },
+          { box: [40, 182, 258, 24], pill: [-78, 182, 98, 24], label: '2 · Salin Email', path: 'M 22 194 L 36 194' },
+          { box: [40, 218, 258, 48], pill: [-78, 230, 98, 24], label: '3 · Sosial Link', path: 'M 22 242 L 36 242' },
+          { box: [326, 38, 232, 232], pill: [576, 142, 102, 24], label: '4 · Form Pesan', path: 'M 574 154 L 562 154' },
+        ],
+      },
+    ],
     why: '<strong>Kenapa penting:</strong> Memudahkan HR atau klien menghubungimu dalam 1 klik begitu mereka tertarik dengan karyamu.',
-    doTxt: '<strong>Wajib ada:</strong> Ajakan ramah (<em>Let\'s Connect</em>), tombol <strong>Salin Email</strong>, LinkedIn, &amp; GitHub.',
+    doTxt: '<strong>Wajib ada:</strong> Ajakan ramah (<em>Let\'s Connect</em>), button <strong>Copy Email</strong>, LinkedIn, &amp; GitHub.',
     avoid: '<strong>Hindari:</strong> Alamat rumah lengkap, NIK/KTM, password, atau nomor pribadi rawan spam.',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat seksi Contact bersih dengan tombol Salin Email otomatis + link LinkedIn &amp; GitHub."</em>',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat section Contact bersih dengan button Copy Email otomatis + link LinkedIn &amp; GitHub."</em>',
   },
 ];
 let secIdx = 0;
-let secTimer = null;
+let secSubIdx = 0;
+
+function renderSecAnn(svgEl, annList, vbH) {
+  if (!svgEl) return;
+  svgEl.setAttribute('viewBox', '0 0 600 ' + (vbH || 319));
+  let html = '<defs><marker id="secRedArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#EA4335"/></marker></defs>';
+  (annList || []).forEach((a) => {
+    const [bx, by, bw, bh] = a.box;
+    const [px, py, pw, ph] = a.pill;
+    const tx = px + pw / 2;
+    const ty = py + ph / 2 + 3.8;
+    html += '<g>'
+      + '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="6" fill="rgba(234,67,53,0.06)" stroke="#EA4335" stroke-width="2" stroke-dasharray="5 3"/>'
+      + '<path d="' + a.path + '" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>'
+      + '<path d="' + a.path + '" fill="none" stroke="#EA4335" stroke-width="2.6" stroke-linecap="round" marker-end="url(#secRedArr)"/>'
+      + '<rect x="' + px + '" y="' + py + '" width="' + pw + '" height="' + ph + '" rx="12" fill="#EA4335" stroke="#FFFFFF" stroke-width="1.6"/>'
+      + '<text x="' + tx + '" y="' + ty + '" text-anchor="middle" font-family="Poppins, sans-serif" font-size="10.4" font-weight="700" fill="#FFFFFF">' + a.label + '</text>'
+      + '</g>';
+  });
+  svgEl.innerHTML = html;
+}
+
+function renderSecView() {
+  const s = SEC_DATA[secIdx];
+  if (!s) return;
+  const views = s.views || [];
+  const v = views[secSubIdx] || views[0];
+  const stage = document.getElementById('sec-ss-stage');
+  const img = document.getElementById('sec-ss-img');
+  const annSvg = document.getElementById('sec-ss-ann');
+  const url = document.getElementById('sec-ss-url');
+  const subtabs = document.getElementById('sec-subtabs');
+  if (stage && v && v.stageW) stage.style.width = v.stageW + 'px';
+  if (img && v && v.img) {
+    img.src = v.img;
+    img.alt = 'Sample nyata ' + s.title + ' dari muhammadhaerul.tech';
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'fill';
+    img.style.clipPath = v.cropHero ? 'inset(0 1.2% 0 0)' : 'none';
+  }
+  if (v) renderSecAnn(annSvg, v.ann, v.vbH);
+  if (url && v && v.url) url.innerHTML = v.url;
+  if (subtabs) {
+    if (views.length > 1) {
+      subtabs.innerHTML = views.map((vw, k) => {
+        const active = k === secSubIdx;
+        return '<button type="button" onclick="setSecSubIdx(' + k + ')" style="font-family:var(--font-title); font-size:9px; font-weight:700; padding:1.5px 8px; border-radius:999px; cursor:pointer; border:1px solid '
+          + (active ? '#1A73E8' : '#DADCE0') + '; background:' + (active ? '#1A73E8' : '#FFFFFF') + '; color:' + (active ? '#FFFFFF' : '#5F6368') + ';">' + vw.label + '</button>';
+      }).join('');
+    } else {
+      subtabs.innerHTML = '<span style="font-size:9px; font-weight:700; color:#174EA6; background:#E8F0FE; border-radius:999px; padding:1px 7px;">Sample Nyata</span>';
+    }
+  }
+}
+
+function setSecSubIdx(k) {
+  secSubIdx = k;
+  renderSecView();
+}
 
 function setSecIdx(i) {
   secIdx = i;
+  secSubIdx = 0;
   const s = SEC_DATA[secIdx];
   const t = document.getElementById('sec-title');
-  if (!t) return;
+  if (!t || !s) return;
   t.textContent = s.title;
   document.getElementById('sec-pill').textContent = s.pill;
-  const img = document.getElementById('sec-ss-img');
-  const url = document.getElementById('sec-ss-url');
-  if (img && s.img) {
-    img.src = s.img;
-    img.alt = 'Sample nyata ' + s.title + ' dari muhammadhaerul.tech';
-    img.style.width = '100%';
-    img.style.maxWidth = '100%';
-    img.style.objectFit = 'contain';
-    img.style.objectPosition = 'center center';
-    img.style.clipPath = s.cropHero ? 'inset(0 1.2% 0 0)' : 'none';
-  }
-  if (url && s.url) url.innerHTML = s.url;
+  renderSecView();
   document.getElementById('sec-why').innerHTML = s.why;
   document.getElementById('sec-do').innerHTML = s.doTxt;
   document.getElementById('sec-avoid').innerHTML = s.avoid;
   const pr = document.getElementById('sec-prompt');
   if (pr) pr.innerHTML = s.prompt || '';
-  for (let k = 0; k < 6; k++) {
+  for (let k = 0; k < SEC_DATA.length; k++) {
     const b = document.getElementById('wf-' + k);
     if (b) b.classList.toggle('active', k === secIdx);
   }
-}
-function stepSec() { setSecIdx((secIdx + 1) % 6); }
-function toggleSecPlay() {
-  const btn = document.getElementById('sec-play-btn');
-  if (secTimer) { clearInterval(secTimer); secTimer = null; if (btn) btn.innerHTML = '&#9654; Play Tour'; return; }
-  if (btn) btn.innerHTML = '&#9632; Stop';
-  setSecIdx(0);
-  secTimer = setInterval(() => {
-    if (secIdx >= 5) { clearInterval(secTimer); secTimer = null; if (btn) btn.innerHTML = '&#9654; Play Tour'; return; }
-    setSecIdx(secIdx + 1);
-  }, 1450);
 }
 
 // ============================================================================
@@ -418,7 +578,7 @@ function setPromptLab(mode, highlight = true) {
     pv.innerHTML = `
       <div style="border:1.5px solid #A8DAB5; border-radius:10px; overflow:hidden; background:#FFFFFF;">
         <div style="background:#E6F4EA; padding:5px 10px; display:flex; align-items:center; justify-content:space-between; font-family:var(--font-code); font-size:9.5px; color:#137333; font-weight:700;">
-          <span>&#128274; https://namamu.vercel.app</span>
+          <span>&#128274; https://yourname.vercel.app</span>
           <span>Desain Disetujui (APPROVE) &#10003;</span>
         </div>
         <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
@@ -450,35 +610,43 @@ function setPromptLab(mode, highlight = true) {
 // ============================================================================
 const DBG_CASES = [
   {
-    title: 'Case 1: Tampilan HP Kepotong / Geser Samping (375px)',
+    title: 'Case 1: Mobile Horizontal Overflow (375px)',
     col: 'sync-red',
-    before: 'Grid 3 kolom dipaksa muat di layar sempit HP &rarr; teks terpotong &amp; layar harus digeser ke samping.',
-    after: 'Pada layar HP semua kartu otomatis menumpuk rapi 1 kolom tanpa geser samping.',
-    prompt: 'Di layar HP 375px, kartu proyek & navbar masih bergeser ke samping.\nPerbaiki style.css agar pada layar HP semua grid menjadi 1 kolom,\npadding 16px, dan 0 geser samping.\nJangan ubah warna & teks Hero yang sudah disetujui.',
+    before: 'Grid 3 kolom dipaksa muat di layar sempit HP &rarr; teks terpotong &amp; horizontal overflow.',
+    after: 'Pada layar HP semua card otomatis menumpuk rapi dalam 1-column grid tanpa horizontal overflow.',
+    prompt: 'Di layar HP 375px, project card & header navbar masih horizontal overflow.\nPerbaiki style.css agar di mobile semua grid menjadi 1 kolom,\npadding 16px, dan 0 horizontal overflow.\nJangan ubah color & teks Hero section yang sudah disetujui.',
+    target: '<code>style.css</code> (@media max-width: 768px)',
+    lock: 'Hero section &amp; approved color',
     tip: '<strong>Tips:</strong> Ambil screenshot mode <code>F12 &rarr; 375px</code> lalu tempel langsung bersama prompt di atas!',
   },
   {
-    title: 'Case 2: Foto Profil Tidak Muncul / Gepeng',
+    title: 'Case 2: Profile Photo Tidak Muncul / Gepeng',
     col: 'sync-yellow',
     before: 'HTML memakai path lokal <code>C:\\Users\\...</code> atau gambar ditarik paksa sehingga wajah terlihat gepeng.',
     after: 'Memakai path relatif <code>assets/foto.jpg</code> dengan <code>object-fit: cover</code> &amp; fallback initial avatar.',
     prompt: 'Foto profil terlihat gepeng / tidak muncul saat dibuka.\nGanti src menjadi path relatif "assets/foto.jpg" (huruf kecil semua),\nset bulat dengan object-fit: cover & object-position: top,\ndan tambahkan fallback initial avatar jika foto gagal dimuat.',
+    target: '<code>index.html</code> + <code>style.css</code> (Avatar)',
+    lock: 'Card layout &amp; text bio',
     tip: '<strong>Cek Folder:</strong> Pastikan file di <code>portfolio/assets/</code> tepat bernama <code>foto.jpg</code> (bukan <code>Foto.JPG</code>).',
   },
   {
-    title: 'Case 3: Teks Terlalu Pudar / Kurang Kontras',
+    title: 'Case 3: Kontras Teks Terlalu Pudar',
     col: 'sync-blue',
     before: 'Teks abu-abu muda (<code>#AAAAAA</code>) di atas latar terang menyulitkan mata pembaca di layar HP.',
-    after: 'Warna teks utama gelap tajam (#202124) &amp; teks sekunder nyaman dibaca di terang maupun gelap.',
-    prompt: 'Beberapa teks deskripsi dan tombol terasa terlalu pudar.\nPerbaiki warna teks di style.css agar kontrasnya tajam dan nyaman dibaca\ndi mode terang maupun gelap.\nJangan ubah struktur HTML dan urutan seksi.',
+    after: 'Warna teks utama gelap tajam (#202124) &amp; teks sekunder nyaman dibaca di Light maupun Dark Mode.',
+    prompt: 'Beberapa teks deskripsi dan button terasa terlalu pudar.\nPerbaiki warna teks di style.css agar kontrasnya tajam dan nyaman dibaca\ndi Light maupun Dark Mode.\nJangan ubah struktur HTML dan urutan section.',
+    target: '<code>style.css</code> (Color tokens)',
+    lock: 'Struktur HTML &amp; urutan section',
     tip: '<strong>Tips Cepat:</strong> Pastikan semua teks langsung terbaca jelas tanpa harus menyipitkan mata di layar HP!',
   },
   {
-    title: 'Case 4: Tambah Dark Mode & Tombol Salin Email',
+    title: 'Case 4: Tambah Dark Mode & Copy Email Button',
     col: 'sync-green',
-    before: 'Website masih 100% statis — belum ada tombol ganti tema maupun konfirmasi salin alamat email.',
-    after: 'Tersedia tombol <strong>Dark/Light Mode</strong> &amp; tombol <strong>Salin Email</strong> ber-notifikasi 2 detik!',
-    prompt: 'Tambahkan 2 fitur JavaScript di script.js tanpa mengubah layout:\n1) Tombol Dark/Light Mode di Navbar.\n2) Tombol "Salin Email" di seksi Kontak yang menyalin email ke clipboard\n   lalu menampilkan label "Email Disalin!" selama 2 detik.',
+    before: 'Website masih 100% statis — belum ada toggle theme maupun konfirmasi Copy Email.',
+    after: 'Tersedia toggle <strong>Dark/Light Mode</strong> &amp; button <strong>Copy Email</strong> ber-toast notif 2 detik!',
+    prompt: 'Tambahkan 2 fitur JavaScript di script.js tanpa mengubah layout:\n1) Dark/Light Mode toggle button di Header Navbar.\n2) Button "Copy Email" di section Contact yang menyalin email ke clipboard\n   lalu menampilkan label "Email Copied!" selama 2 detik.',
+    target: '<code>script.js</code> (Event listeners)',
+    lock: 'Existing layout &amp; responsive grid',
     tip: '<strong>Aturan Emas:</strong> Tambahkan fitur ekstra setelah layout &amp; tampilan HP 375px sudah 100% beres!',
   },
 ];
@@ -491,6 +659,10 @@ function setDbgCase(idx, highlight = true) {
   document.getElementById('dbg-before').innerHTML = c.before;
   document.getElementById('dbg-after').innerHTML = c.after;
   document.getElementById('dbg-prompt').textContent = c.prompt;
+  const tg = document.getElementById('dbg-target');
+  const lk = document.getElementById('dbg-lock');
+  if (tg && c.target) tg.innerHTML = c.target;
+  if (lk && c.lock) lk.innerHTML = c.lock;
   document.getElementById('dbg-tip').innerHTML = c.tip;
   _syncCards(['sc-db-0','sc-db-1','sc-db-2','sc-db-3'], highlight ? ('sc-db-' + idx) : null, c.col);
 }
@@ -511,30 +683,34 @@ function setRespMode(mode) {
     if (b) b.className = 'btn-ui ' + (m === mode ? (m === 'mob' ? 'green' : '') : 'outline');
   });
 
+  const cons = document.getElementById('rp-console');
   if (mode === 'desk') {
     frame.style.maxWidth = '520px';
     grid.style.gridTemplateColumns = 'repeat(3, 1fr)';
     nav.textContent = 'Profile · Skills · Projects · Contact';
     pill.className = 'pill blue';
     pill.textContent = 'Desktop · 1280px (3-Col Grid)';
+    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; Viewport 1280px';
     note.style.color = '#1A73E8';
-    note.innerHTML = '&#10003; Di layar Laptop 1280px, 3 kartu proyek berjajar lapang 3 kolom dengan menu navigasi lengkap.';
+    note.innerHTML = '&#10003; Di layar Laptop 1280px, 3 project card berjajar lapang dalam 3-column grid dengan header navbar lengkap.';
   } else if (mode === 'tab') {
     frame.style.maxWidth = '360px';
     grid.style.gridTemplateColumns = 'repeat(2, 1fr)';
     nav.textContent = 'Profile · Projects · Contact';
     pill.className = 'pill yellow';
     pill.textContent = 'Tablet · 768px (2-Col Grid)';
+    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; Viewport 768px';
     note.style.color = '#B06000';
-    note.innerHTML = '&#10003; Di layar Tablet 768px, kartu otomatis menyusun ulang menjadi 2 kolom agar tetap lega.';
+    note.innerHTML = '&#10003; Di layar Tablet 768px, card otomatis menyusun ulang menjadi 2-column grid agar tetap lega.';
   } else {
     frame.style.maxWidth = '215px';
     grid.style.gridTemplateColumns = '1fr';
     nav.textContent = '☰ Menu';
     pill.className = 'pill green';
-    pill.textContent = 'HP · 375px (1-Col · 0 Overflow)';
+    pill.textContent = 'Mobile · 375px (1-Col · 0 Overflow)';
+    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; iPhone SE 375px';
     note.style.color = '#137333';
-    note.innerHTML = '&#10003; Di layar HP 375px, menu jadi ringkas &amp; kartu menumpuk 1 kolom tanpa scroll samping!';
+    note.innerHTML = '&#10003; Di layar HP 375px, header jadi ringkas &amp; card menumpuk 1-column tanpa horizontal scroll!';
   }
 }
 
@@ -542,7 +718,7 @@ function setRespMode(mode) {
 // MICRO-INTERACTIONS (S04 7-Phase Interactive Tour, S16 APPROVE Gate, S23 6-Point Checklist)
 // ============================================================================
 const INTRO_PHASE_DATA = [
-  { role: 'KAMU MEMILIH', cls: 'pill blue', out: 'Output: Gaya & Warna', grp: 1, tip: '<strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.' },
+  { role: 'KAMU MEMILIH', cls: 'pill blue', out: 'Output: Style & Color', grp: 1, tip: '<strong>Phase 1 — Design Selection:</strong> AI menuntunmu memilih style, color, &amp; layout bertahap sebelum menulis kode.' },
   { role: 'DATA ASLIMU', cls: 'pill red', out: 'Output: Formulir A–C', grp: 1, tip: '<strong>Phase 2 — Isi Data Asli:</strong> Isi Formulir Data Portofolio dengan biodata &amp; proyek asli — 0 Lorem Ipsum!' },
   { role: 'CEK & SETUJUI', cls: 'pill yellow', out: 'Output: APPROVE ✓', grp: 2, tip: '<strong>Phase 3 — APPROVE:</strong> Cek ringkasan rancangan AI. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!' },
   { role: 'GEN AI BUILD', cls: 'pill blue', out: 'Output: 3 File Static', grp: 3, tip: '<strong>Phase 4 — AI Build:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa framework rumit.' },
@@ -551,7 +727,6 @@ const INTRO_PHASE_DATA = [
   { role: 'ONLINE GRATIS', cls: 'pill green', out: 'Output: Live HTTPS ✓', grp: 3, tip: '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24 jam!' },
 ];
 let introPhaseIdx = 0;
-let introTourTimer = null;
 
 function selectIntroPhase(idx, highlightSvg = true) {
   introPhaseIdx = idx;
@@ -583,31 +758,6 @@ function selectIntroPhase(idx, highlightSvg = true) {
   });
 }
 
-function stepIntroPhase() {
-  selectIntroPhase((introPhaseIdx + 1) % 7, true);
-}
-
-function toggleIntroTour() {
-  const btn = document.getElementById('s03-play-btn');
-  if (introTourTimer) {
-    clearInterval(introTourTimer);
-    introTourTimer = null;
-    if (btn) btn.innerHTML = '&#9654; Play Tour';
-    return;
-  }
-  if (btn) btn.innerHTML = '&#9632; Stop';
-  selectIntroPhase(0, true);
-  introTourTimer = setInterval(() => {
-    if (introPhaseIdx >= 6) {
-      clearInterval(introTourTimer);
-      introTourTimer = null;
-      if (btn) btn.innerHTML = '&#9654; Play Tour';
-      return;
-    }
-    selectIntroPhase(introPhaseIdx + 1, true);
-  }, 1500);
-}
-
 const ARCH_STEPS = [
   {
     url: 'file:///portfolio/index.html',
@@ -631,7 +781,7 @@ const ARCH_STEPS = [
     tip: '<strong>3. Simpan di GitHub:</strong> Upload folder ke repositori publik via Drag &amp; Drop atau Push — riwayat versi v1.0 &rarr; v1.2 tersimpan aman 100% gratis!',
   },
   {
-    url: '&#128274; namamu.vercel.app · LIVE!',
+    url: '&#128274; yourname.vercel.app · LIVE!',
     urlBg: '#E6F4EA', urlCol: '#137333', urlBd: '#A8DAB5',
     calloutCls: 'callout green', badgeCls: 'pill green', badge: 'TAHAP 4 / 4 · LIVE HTTPS',
     btnCls: 'green',
@@ -639,7 +789,6 @@ const ARCH_STEPS = [
   },
 ];
 let archStepIdx = 0;
-let archTourTimer = null;
 
 function selectArchStep(idx, focusSvg = true) {
   archStepIdx = idx;
@@ -670,31 +819,6 @@ function selectArchStep(idx, focusSvg = true) {
   }
 }
 
-function stepArchStep() {
-  selectArchStep((archStepIdx + 1) % 4, true);
-}
-
-function toggleArchTour() {
-  const btn = document.getElementById('arch-play-btn');
-  if (archTourTimer) {
-    clearInterval(archTourTimer);
-    archTourTimer = null;
-    if (btn) btn.innerHTML = '&#9654; Simulasikan Alur';
-    return;
-  }
-  if (btn) btn.innerHTML = '&#9632; Stop';
-  selectArchStep(0, true);
-  archTourTimer = setInterval(() => {
-    if (archStepIdx >= 3) {
-      clearInterval(archTourTimer);
-      archTourTimer = null;
-      if (btn) btn.innerHTML = '&#9654; Simulasikan Alur';
-      return;
-    }
-    selectArchStep(archStepIdx + 1, true);
-  }, 1600);
-}
-
 let activeHeroCallout = 0;
 function selectHeroCallout(num) {
   activeHeroCallout = (num === 0 || activeHeroCallout === num) ? 0 : num;
@@ -716,23 +840,93 @@ function selectHeroCallout(num) {
 const GATE_SIM_STATES = {
   approve: {
     cls: 'callout green',
+    bd: '#A8DAB5',
+    userBg: '#137333',
+    userMsg: 'Kamu: APPROVE',
+    svg: '<svg viewBox="0 0 430 66" style="width:100%; height:auto; max-height:74px; display:block;" role="img" aria-label="Ilustrasi gerbang APPROVE membuka Phase 4 Static Build">'
+      + '<rect x="2" y="3" width="426" height="60" rx="9" fill="#F4FBF6" stroke="#A8DAB5" stroke-width="1.3"/>'
+      + '<rect x="12" y="12" width="114" height="42" rx="7" fill="#FFFFFF" stroke="#34A853"/>'
+      + '<text x="69" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#137333">Design Summary</text>'
+      + '<text x="69" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" fill="#3C4043">Style + Data &#10003;</text>'
+      + '<path d="M 130 33 L 154 33" stroke="#34A853" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>'
+      + '<polygon points="152,29 160,33 152,37" fill="#34A853"/>'
+      + '<rect x="163" y="12" width="104" height="42" rx="21" fill="#137333"/>'
+      + '<text x="215" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF">&#10003; APPROVE</text>'
+      + '<text x="215" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.0" fill="#CEEAD6">Gate Open!</text>'
+      + '<path d="M 271 33 L 295 33" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>'
+      + '<polygon points="293,29 301,33 293,37" fill="#1A73E8"/>'
+      + '<rect x="304" y="12" width="114" height="42" rx="7" fill="#E8F0FE" stroke="#4285F4"/>'
+      + '<text x="361" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#174EA6">Phase 4 Build</text>'
+      + '<text x="361" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" fill="#202124">html · css · js</text>'
+      + '</svg>',
+    aiMsg: '<strong style="color:#137333;">AI Assistant:</strong> Siap! Desain &amp; data asli terkunci. Memulai <strong>Phase 4</strong> &mdash; menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>...',
     html: '<strong>&#10003; APPROVE Dipilih:</strong> Rancangan disetujui! AI (ChatGPT / Gemini / Claude) resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.',
   },
   revise: {
     cls: 'callout yellow',
-    html: '<strong>&#9998; REVISE Dipilih:</strong> AI <em>tidak</em> menulis kode dulu &mdash; hanya memperbarui 1 poin yang kamu minta (mis. ganti warna utama ke hijau hutan), lalu menampilkan ulang ringkasan!',
+    bd: '#FDE293',
+    userBg: '#B06000',
+    userMsg: 'Kamu: REVISE: ganti primary color ke Forest Green',
+    svg: '<svg viewBox="0 0 430 66" style="width:100%; height:auto; max-height:74px; display:block;" role="img" aria-label="Ilustrasi REVISE hanya mengubah 1 poin tanpa menulis file kode">'
+      + '<rect x="2" y="3" width="426" height="60" rx="9" fill="#FFFDF5" stroke="#FDE293" stroke-width="1.3"/>'
+      + '<rect x="12" y="12" width="114" height="42" rx="7" fill="#FFFFFF" stroke="#FBBC04"/>'
+      + '<text x="69" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#B06000">Draft Summary</text>'
+      + '<text x="69" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" fill="#3C4043">Ocean Blue</text>'
+      + '<path d="M 130 33 L 154 33" stroke="#FBBC04" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>'
+      + '<polygon points="152,29 160,33 152,37" fill="#FBBC04"/>'
+      + '<rect x="163" y="12" width="104" height="42" rx="21" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>'
+      + '<text x="215" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#B06000">&#9998; REVISE</text>'
+      + '<text x="215" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.0" fill="#5F6368">Patch 1 Poin</text>'
+      + '<path d="M 271 33 L 295 33" stroke="#34A853" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>'
+      + '<polygon points="293,29 301,33 293,37" fill="#34A853"/>'
+      + '<rect x="304" y="12" width="114" height="42" rx="7" fill="#E6F4EA" stroke="#34A853"/>'
+      + '<text x="361" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#137333">Updated Draft</text>'
+      + '<text x="361" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" fill="#202124">Forest Green &#10003;</text>'
+      + '</svg>',
+    aiMsg: '<strong style="color:#B06000;">AI Assistant:</strong> Primary color diperbarui ke <em>Forest Green (#137333)</em>! Layout &amp; section lain tetap sama. Silakan cek ringkasan baru lalu ketik <code>APPROVE</code>.',
+    html: '<strong>&#9998; REVISE Dipilih:</strong> AI <em>tidak</em> menulis kode dulu &mdash; hanya memperbarui 1 poin yang kamu minta, lalu menampilkan ulang ringkasan!',
   },
   reset: {
     cls: 'callout red',
+    bd: '#F6AEA9',
+    userBg: '#C5221F',
+    userMsg: 'Kamu: RESET',
+    svg: '<svg viewBox="0 0 430 66" style="width:100%; height:auto; max-height:74px; display:block;" role="img" aria-label="Ilustrasi RESET mengulang pilihan desain Phase 1 tanpa mengubah file">'
+      + '<rect x="2" y="3" width="426" height="60" rx="9" fill="#FFF8F7" stroke="#F6AEA9" stroke-width="1.3"/>'
+      + '<rect x="12" y="12" width="114" height="42" rx="7" fill="#FFFFFF" stroke="#EA4335"/>'
+      + '<text x="69" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#C5221F">Draft Lama</text>'
+      + '<text x="69" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" fill="#5F6368">Cleared &#10005;</text>'
+      + '<path d="M 130 33 L 154 33" stroke="#EA4335" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>'
+      + '<polygon points="152,29 160,33 152,37" fill="#EA4335"/>'
+      + '<rect x="163" y="12" width="104" height="42" rx="21" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.6"/>'
+      + '<text x="215" y="30" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#C5221F">&#8634; RESET</text>'
+      + '<text x="215" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.0" fill="#C5221F">0 Files Edited</text>'
+      + '<path d="M 271 33 L 295 33" stroke="#4285F4" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>'
+      + '<polygon points="293,29 301,33 293,37" fill="#4285F4"/>'
+      + '<rect x="304" y="12" width="114" height="42" rx="7" fill="#E8F0FE" stroke="#4285F4"/>'
+      + '<text x="361" y="29" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#174EA6">Back to Phase 1</text>'
+      + '<text x="361" y="43" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" fill="#202124">A. Visual Style</text>'
+      + '</svg>',
+    aiMsg: '<strong style="color:#C5221F;">AI Assistant:</strong> Rancangan di-reset bersih! Mari mulai ulang dari <strong>Phase 1 (A. Visual Style)</strong> tanpa mengubah 1 file pun.',
     html: '<strong>&#8634; RESET Dipilih:</strong> Semua pilihan desain Phase 1 diulang bersih dari awal. <strong>0 file proyek diubah</strong> sampai kamu mengetik <code>APPROVE</code>!',
   },
 };
 
 function setGateSim(mode) {
   const out = document.getElementById('gate-sim-out');
-  if (!out || !GATE_SIM_STATES[mode]) return;
-  out.className = GATE_SIM_STATES[mode].cls;
-  out.innerHTML = GATE_SIM_STATES[mode].html;
+  const chat = document.getElementById('gate-chat-preview');
+  const st = GATE_SIM_STATES[mode];
+  if (!out || !st) return;
+  out.className = st.cls;
+  out.innerHTML = st.html;
+  if (chat) {
+    chat.style.borderColor = st.bd;
+    chat.innerHTML = (st.svg || '')
+      + '<div style="display:flex; justify-content:flex-end;">'
+      + '<span style="background:' + st.userBg + '; color:#FFFFFF; font-family:var(--font-code); font-size:10.2px; font-weight:700; padding:4px 10px; border-radius:10px 10px 2px 10px;">' + st.userMsg + '</span>'
+      + '</div>'
+      + '<div style="background:#F8FAFF; border:1px solid #DADCE0; border-radius:10px 10px 10px 2px; padding:6.5px 10px; font-size:10.9px; color:#202124; line-height:1.4;">' + st.aiMsg + '</div>';
+  }
   ['approve', 'revise', 'reset'].forEach((k) => {
     const b = document.getElementById('gate-btn-' + k);
     if (b) b.classList.toggle('is-active', k === mode);

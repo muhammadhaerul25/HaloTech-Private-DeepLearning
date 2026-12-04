@@ -145,7 +145,15 @@ Lihat juga file terpisah `Formulir_Data_Portofolio.md` untuk langsung diedit!
 
 ---
 
-## C. INFORMASI TAMBAHAN (OPSIONAL)
+## C. AWARDS & CERTIFICATIONS (OPSIONAL)
+- **Penghargaan / Prestasi:**
+  - `[Nama Penghargaan — Penyelenggara (Tahun)]`
+- **Sertifikasi Relevan:**
+  - `[Nama Sertifikasi — Lembaga Penerbit (Tahun) + Link verifikasi jika ada]`
+
+---
+
+## D. INFORMASI TAMBAHAN (OPSIONAL)
 - **Target portofolio:** `[Melamar kerja / Magang / Freelance / Personal branding]`
 - **Target audiens:** `[Recruiter / Hiring Manager / Client / Kolaborator]`
 - **Preferensi visual tambahan:** `[Clean minimalist / Data-inspired / dll.]`
