@@ -16,14 +16,16 @@
       "tint": "#E6F4EA",
       "planRef": "1 Session (45m Theory + 75m Hands-On)",
       "hasNotebooks": false,
-      "description": "Workshop 1 pertemuan (45m materi inti + 5 demo interaktif, 75m praktik langsung): kuasai alur 7-Phase Design Wizard, pahami arsitektur web & prompt secara simpel, cek HP 375px, sampai publish gratis HTTPS di GitHub + Vercel.",
-      "topics": ["HTML/CSS/JS", "7-Phase Design Wizard", "AI Coding Agent", "Deploy GitHub + Vercel"],
+      "description": "Workshop 1 pertemuan (45m materi inti + 4 demo interaktif, 75m praktik langsung): kuasai Web Fundamentals & 7 Essential Sections, alur 7-Phase Building Web Portfolio with AI, Responsive Multi-Device (Laptop/iPad/Mobile) & PWA, sampai publish gratis HTTPS di GitHub + Vercel.",
+      "topics": ["HTML/CSS/JS", "7-Phase Building Portfolio", "Responsive & PWA", "Deploy GitHub + Vercel"],
       "duration": "120 menit",
       "status": "available",
       "links": {
         "slidesHtml": "courses/website-portfolio-ai/materials/P01/P01_building_website_portfolio_with_ai.html",
         "slidesPdf": "courses/website-portfolio-ai/materials/P01/P01_building_website_portfolio_with_ai.pdf",
         "slidesPptx": "courses/website-portfolio-ai/materials/P01/P01_building_website_portfolio_with_ai.pptx",
+        "guidelinePdf": "courses/website-portfolio-ai/materials/P01/Guideline - Web Portfolio with AI.pdf",
+        "formulirMd": "courses/website-portfolio-ai/materials/P01/Formulir - Data Portfolio.md",
         "playbookPdf": "courses/website-portfolio-ai/materials/P01/Prompt_Playbook_Portfolio_AI.pdf",
         "playbook": "courses/website-portfolio-ai/materials/P01/Prompt_Playbook_Portfolio_AI.md",
         "checklist": "courses/website-portfolio-ai/materials/P01/Checklist_Portfolio_10_Poin.md"

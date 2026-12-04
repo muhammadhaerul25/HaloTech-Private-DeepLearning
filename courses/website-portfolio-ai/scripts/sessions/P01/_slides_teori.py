@@ -746,66 +746,114 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S16 · PHASE 2 FORMULIR DATA -> PHASE 3 APPROVE GATE (3.0m)
+    # S13 · PHASE 2 — FORMULIR DATA ASLI (A–D) (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bab 2 — Phase 2 Formulir Data &amp; Phase 3 APPROVE Gate" data-notes="Alokasi waktu: 4.5 menit. Jelaskan isi Formulir Data Portofolio Phase 2 (A Personal, B Proyek, C Target) lalu demo klik tombol APPROVE, REVISE, dan RESET di Phase 3 agar peserta paham penuh mekanisme persetujuan sebelum AI mulai coding.">
-      <div class="kicker">BAB 2 &middot; PHASE 2 (DATA ASLI) &amp; PHASE 3 (PERSETUJUAN)</div>
-      <h2>Phase 2 <span class="hl-blue">Isi Data Asli</span> &rarr; Phase 3 <span class="hl-green">Cek &amp; APPROVE</span></h2>
-      <div class="grid-2" style="align-items:stretch;">
-        <div class="card surface" style="padding:14px 16px; gap:8px; justify-content:space-between;">
+    <section class="slide" data-title="Bab 2 — Phase 2: Isi Formulir Data Asli (A–D)" data-notes="Alokasi waktu: 2.5 menit. Fokus penuh ke Phase 2: jelaskan 4 bagian Formulir Data Portofolio (A Profile &amp; Educations, B Experiences &amp; Skills, C Featured Projects, D Awards/Certs &amp; Foto) yang 100% sinkron dengan 7 Essential Sections, plus aturan 0 secrets dan 0 Lorem Ipsum.">
+      <div class="kicker">BAB 2 &middot; PHASE 2 — DATA COLLECTION</div>
+      <h2>Phase 2: <span class="hl-blue">Isi Formulir Data Asli</span> (Bagian A–D)</h2>
+      <p class="subtitle">Kirim fakta aslimu lewat template siap pakai &mdash; supaya AI mengisi seluruh <strong>7 essential sections</strong> tanpa mengarang <em>Lorem Ipsum</em>!</p>
+      <div class="split-60-40" style="align-items:stretch; gap:15px;">
+        <div class="card surface" style="padding:14px 16px; gap:9px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
-          <div>
-            <span class="pill blue">PHASE 2 &middot; FORMULIR DATA PORTOFOLIO (A–D)</span>
+          <div style="flex:1; display:flex; flex-direction:column;">
+            <span class="pill blue">FORMULIR DATA PORTOFOLIO (A–D)</span>
             <div style="margin-top:8px;">{SVG_S19_FORM_HEADER}</div>
-            <div style="display:flex; flex-direction:column; gap:7px; margin-top:8px;">
-              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.4px; padding:7.5px 11px;">
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px; flex:1; justify-content:space-evenly;">
+              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.2px; padding:10.5px 13px;">
                 <strong>A. Profile &amp; Educations:</strong> Nama, role/target karier, tagline, bio singkat, kampus/jurusan, &amp; link kontak.
               </div>
-              <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:11.4px; padding:7.5px 11px;">
+              <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:12.2px; padding:10.5px 13px;">
                 <strong>B. Experiences &amp; Skills:</strong> Pengalaman kerja/magang/organisasi (terbaru di atas) + skills per kategori.
               </div>
-              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.4px; padding:7.5px 11px;">
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.2px; padding:10.5px 13px;">
                 <strong>C. Featured Projects (Min. 2–3):</strong> Nama project, masalah, solusi, tech stack, hasil nyata, &amp; link demo (atau data dummy jika NDA).
               </div>
-              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.4px; padding:7.5px 11px;">
-                <strong>D. Awards, Certs &amp; Foto:</strong> Penghargaan/sertifikasi relevan, target audiens, &amp; foto <code>assets/foto.jpg</code>. <strong>0 password / API key!</strong>
+              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12.2px; padding:10.5px 13px;">
+                <strong>D. Awards, Certs &amp; Foto:</strong> Penghargaan/sertifikasi relevan, target audiens, &amp; foto <code>assets/foto.jpg</code>.
               </div>
             </div>
           </div>
-          {SVG_P2_DATA_FLOW}
-          <div class="callout" style="font-size:11.2px; padding:7.5px 11px; margin-top:0;">
-            <strong>&#10003; Template Siap Pakai:</strong> Tinggal salin &amp; isi <code>Formulir_Data_Portofolio.md</code> lalu tempel ke chat AI!
+          <div class="callout" style="font-size:11.5px; padding:8px 11px; margin-top:0;">
+            <strong>&#10003; Template Siap Pakai:</strong> Salin &amp; isi <code>Formulir_Data_Portofolio.md</code> lalu tempel langsung ke chat AI!
           </div>
         </div>
-        <div class="card tint-green" style="padding:14px 16px; gap:9px; justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
+          <div class="card tint-blue" style="padding:13px 15px; gap:9px; justify-content:center;">
+            <div class="card-top-bar bar-blue"></div>
+            <span class="pill blue">ALUR DATA PHASE 2</span>
+            {SVG_P2_DATA_FLOW}
+          </div>
+          <div class="card surface" style="padding:13px 15px; gap:8px; flex:1; justify-content:space-between;">
+            <div class="card-top-bar bar-green"></div>
+            <div style="flex:1; display:flex; flex-direction:column;">
+              <span class="pill green">CONTOH ISIAN SINGKAT</span>
+              <div style="font-family:var(--font-code); font-size:10.5px; line-height:1.65; background:#202124; color:#E8EAED; border-radius:9px; padding:12px 13px; margin-top:9px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+                <div><span style="color:#8AB4F8;">A. Nama/Role</span>: Nadia Putri &middot; Data Analyst</div>
+                <div><span style="color:#8AB4F8;">   Campus</span>   : S1 Sistem Informasi (Cumlaude)</div>
+                <div><span style="color:#81C995;">B. Skills</span>   : SQL, Python, Looker Studio</div>
+                <div><span style="color:#FDD663;">C. Project</span>  : Sales Dashboard (Sample Data)</div>
+                <div><span style="color:#F28B82;">D. Awards</span>   : Top 10 National Data Hackathon</div>
+                <div><span style="color:#F28B82;">   Foto</span>     : assets/foto.jpg (huruf kecil)</div>
+              </div>
+            </div>
+            <div class="callout red" style="font-size:11.2px; padding:7.5px 10px; margin-top:0;">
+              <strong>Wajib Aman:</strong> <strong>0 password, 0 API key, 0 NIK!</strong> Proyek kantor ber-NDA wajib pakai data dummy.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
+    </section>
+""")
+
+    # =========================================================================
+    # S14 · PHASE 3 — DESIGN CONFIRMATION / APPROVE GATE (2.0m)
+    # =========================================================================
+    slides.append(f"""
+    <section class="slide" data-title="Bab 2 — Phase 3: Cek Ringkasan Desain &amp; APPROVE Gate" data-notes="Alokasi waktu: 2.0 menit. Fokus penuh ke Phase 3: jelaskan 3 hal yang wajib dicek pada ringkasan desain dari AI, lalu demokan klik button APPROVE, REVISE, dan RESET agar peserta paham mekanisme persetujuan sebelum AI mulai menulis kode.">
+      <div class="kicker">BAB 2 &middot; PHASE 3 — DESIGN CONFIRMATION (APPROVE GATE)</div>
+      <h2>Phase 3: <span class="hl-green">Cek Ringkasan Desain</span> &amp; Ketik APPROVE</h2>
+      <p class="subtitle">AI <strong>belum boleh menulis 1 baris kode pun</strong> sebelum kamu memeriksa ringkasan rancangan dan memilih salah satu perintah ini:</p>
+      <div class="split-40-60" style="align-items:stretch; gap:15px;">
+        <div class="card surface" style="padding:14px 16px; gap:10px; justify-content:space-between;">
+          <div class="card-top-bar bar-blue"></div>
+          <div style="flex:1; display:flex; flex-direction:column;">
+            <span class="pill blue">4 HAL WAJIB CEK SEBELUM APPROVE</span>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px; flex:1; justify-content:space-evenly;">
+              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12px; padding:10.5px 12.5px;">
+                <strong style="color:#174EA6;">1. Color &amp; Font:</strong> Primary color, background Light/Dark, &amp; typography pairing sudah sesuai selera.
+              </div>
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12px; padding:10.5px 12.5px;">
+                <strong style="color:#137333;">2. Urutan 7 Sections:</strong> Hero &rarr; Profile &rarr; Educations &rarr; Experiences &rarr; Skills &amp; Projects &rarr; Awards &amp; Certs &rarr; Contact.
+              </div>
+              <div class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12px; padding:10.5px 12.5px;">
+                <strong style="color:#B06000;">3. Interactive Features:</strong> Dark Mode toggle, Copy Email button, &amp; responsive mobile layout aktif.
+              </div>
+              <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:12px; padding:10.5px 12.5px;">
+                <strong style="color:#202124;">4. 100% Data Asli:</strong> Semua biodata, proyek, &amp; link sesuai Formulir Phase 2 (0 <em>Lorem Ipsum</em>).
+              </div>
+            </div>
+          </div>
+          <div class="callout green" style="font-size:11.5px; padding:9px 12px; margin-top:0;">
+            <strong>Kenapa Gate Ini Penting?</strong> Revisi warna atau urutan section di Phase 3 cuma butuh <strong>10 detik</strong> &mdash; jauh lebih cepat daripada rombak kode di akhir!
+          </div>
+        </div>
+        <div class="card tint-green" style="padding:14px 16px; gap:10px; justify-content:space-between;">
           <div class="card-top-bar bar-green"></div>
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="pill green">PHASE 3 &middot; PERSETUJUAN DESAIN</span>
+              <span class="pill green">SIMULASI PERINTAH PHASE 3</span>
               <span style="font-family:var(--font-title); font-size:10px; font-weight:700; color:#137333;">KLIK BUTTON UNTUK SIMULASI</span>
             </div>
-            <div style="font-size:11.8px; color:#202124; margin-top:8px;">Sebelum menulis 1 baris kode pun, AI menampilkan <strong>ringkasan rancangan</strong> untuk kamu cek:</div>
-            <div class="mini-box" style="background:#FFF; border-color:#A8DAB5; font-size:11.5px; line-height:1.48; padding:9px 12px; margin-top:7px;">
-              &bull; <strong>Color &amp; Font:</strong> Primary color, background, &amp; typography pairing.<br/>
-              &bull; <strong>Urutan Section:</strong> Hero &rarr; Profile &rarr; Educations &rarr; Experiences &rarr; Skills &amp; Projects &rarr; Awards &amp; Certs &rarr; Contact.<br/>
-              &bull; <strong>Interactive Features:</strong> Dark Mode toggle, Copy Email, &amp; responsive layout.
-            </div>
-            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px;">
-              <button type="button" id="gate-btn-approve" class="gate-btn is-active" onclick="setGateSim('approve')" style="background:#137333; color:#FFF;">APPROVE<br/><span style="font-weight:400; font-size:9.6px;">Lanjut Build</span></button>
-              <button type="button" id="gate-btn-revise" class="gate-btn" onclick="setGateSim('revise')" style="background:#FEF7E0; border-color:#FBBC04; color:#B06000;">REVISE<br/><span style="font-weight:400; font-size:9.6px;">Ubah 1 poin</span></button>
-              <button type="button" id="gate-btn-reset" class="gate-btn" onclick="setGateSim('reset')" style="background:#FCE8E6; border-color:#EA4335; color:#C5221F;">RESET<br/><span style="font-weight:400; font-size:9.6px;">Ulang Phase 1</span></button>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:10px;">
+              <button type="button" id="gate-btn-approve" class="gate-btn is-active" onclick="setGateSim('approve')" style="background:#137333; color:#FFF; padding:11px 8px;">APPROVE<br/><span style="font-weight:400; font-size:9.8px;">Lanjut Phase 4</span></button>
+              <button type="button" id="gate-btn-revise" class="gate-btn" onclick="setGateSim('revise')" style="background:#FEF7E0; border-color:#FBBC04; color:#B06000; padding:11px 8px;">REVISE<br/><span style="font-weight:400; font-size:9.8px;">Ubah 1 poin</span></button>
+              <button type="button" id="gate-btn-reset" class="gate-btn" onclick="setGateSim('reset')" style="background:#FCE8E6; border-color:#EA4335; color:#C5221F; padding:11px 8px;">RESET<br/><span style="font-weight:400; font-size:9.8px;">Ulang Phase 1</span></button>
             </div>
           </div>
-          <div id="gate-chat-preview" style="background:#FFFFFF; border:1.4px solid #A8DAB5; border-radius:10px; padding:10px 12px; display:flex; flex-direction:column; gap:7px; flex:1; justify-content:center;">
-            <div style="display:flex; justify-content:flex-end;">
-              <span style="background:#1A73E8; color:#FFFFFF; font-family:var(--font-code); font-size:10.5px; font-weight:700; padding:5px 10px; border-radius:10px 10px 2px 10px;">Kamu: APPROVE</span>
-            </div>
-            <div style="background:#F8FAFF; border:1px solid #C6DAFC; border-radius:10px 10px 10px 2px; padding:7px 10px; font-size:11px; color:#202124; line-height:1.42;">
-              <strong style="color:#137333;">AI Assistant:</strong> Siap! Desain &amp; data asli terkunci. Memulai <strong>Phase 4</strong> &mdash; menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>...
-            </div>
-          </div>
-          <div id="gate-sim-out" class="callout green" style="font-size:11.3px; padding:8px 11px; line-height:1.42; margin-top:0;">
+          <div id="gate-chat-preview" style="background:#FFFFFF; border:1.5px solid #A8DAB5; border-radius:11px; padding:12px 14px; display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;"></div>
+          <div id="gate-sim-out" class="callout green" style="font-size:11.6px; padding:9px 12px; line-height:1.45; margin-top:0;">
             <strong>&#10003; APPROVE Dipilih:</strong> Rancangan disetujui! AI (ChatGPT / Gemini / Claude) resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.
           </div>
         </div>
@@ -891,44 +939,47 @@ def build_teori_slides(footer: str) -> list[str]:
         )
 
     # =========================================================================
-    # S15 · PHASE 5 — MOBILE-FIRST RESPONSIVE CHECK (DEMO #3 · 2.0m)
+    # S16 · PHASE 5 — RESPONSIVE MULTI-DEVICE (LAPTOP/IPAD/MOBILE) & PWA (DEMO #3 · 2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-resp-slide" data-title="Bab 2 — Phase 5: Cek Tampilan HP 375px &amp; Console (Demo #3)" data-notes="Alokasi waktu: 2.0 menit. Masuk Phase 5 (Demo #3): sebelum memperbaiki bug, cek dulu tampilan Desktop 1280px, Tablet 768px, dan HP 375px + ajarkan cara 3 detik menekan F12 di Chrome/Edge untuk cek layar HP dan memastikan 0 error merah di tab Console.">
-      <div class="kicker">BAB 2 &middot; PHASE 5 — MOBILE 375PX &amp; CONSOLE CHECK (DEMO #3)</div>
-      <h2>Phase 5: Wajib Cek <span class="hl-blue">Mobile Layout (375px)</span> &amp; Console!</h2>
+    <section class="slide" id="sim-resp-slide" data-title="Bab 2 — Phase 5: Responsive Multi-Device &amp; PWA Check (Demo #3)" data-notes="Alokasi waktu: 2.0 menit. Masuk Phase 5 (Demo #3): fokus ke pengalaman Responsive Multi-Device &amp; PWA (Progressive Web App) — cek langsung tampilan Laptop 1280px, iPad 768px, dan Mobile 375px via F12 DevTools + jelaskan bagaimana menambahkan manifest.json membuat portfolio terasa seperti aplikasi yang bisa Add to Home Screen.">
+      <div class="kicker">BAB 2 &middot; PHASE 5 — RESPONSIVE MULTI-DEVICE &amp; PWA (DEMO #3)</div>
+      <h2>Phase 5: <span class="hl-blue">Responsive Multi-Device</span> &amp; <span class="hl-green">PWA-Ready</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:9px;">
           <div class="card tint-blue" style="padding:12px 15px; gap:6px; justify-content:center;">
             <div class="card-top-bar bar-blue"></div>
-            <div class="card-title" style="font-size:14px;">Kenapa Wajib Cek Mode Mobile Dulu?</div>
-            <div class="card-body" style="font-size:12px; line-height:1.48;">
+            <div class="card-title" style="font-size:13.8px;">Kenapa Responsive &amp; PWA (Progressive Web App)?</div>
+            <div class="card-body" style="font-size:11.8px; line-height:1.48;">
               <ul>
-                <li>Mayoritas HR &amp; klien membuka link pertama kali dari <strong>HP (WhatsApp / LinkedIn)</strong>.</li>
-                <li>Temukan bug layout/foto di sini dulu sebelum lanjut ke prompt perbaikan!</li>
+                <li>HR &amp; klien membuka portfoliomu dari <strong>Laptop</strong>, <strong>iPad / Tablet</strong>, hingga <strong>Mobile</strong>.</li>
+                <li>Dengan standar <strong>PWA</strong>, web tampil adaptif, loading cepat, &amp; bisa di-<em>Add to Home Screen</em> layaknya aplikasi!</li>
               </ul>
             </div>
           </div>
           <div class="card surface" style="padding:12px 15px; gap:6px; flex:1; justify-content:center;">
             <div class="card-top-bar bar-green"></div>
-            <div class="card-title" style="font-size:14px;">Cara Cek 3 Detik di Chrome / Edge</div>
-            <div class="card-body" style="font-size:12px; line-height:1.48;">
-              1. Buka <code>index.html</code> di browser.<br/>
-              2. Tekan <code>F12</code> &rarr; cek tab <strong>Console</strong> (0 error merah!).<br/>
-              3. Klik ikon <strong>HP/Tablet</strong> &rarr; pilih <code>iPhone SE (375px)</code>!
+            <div class="card-title" style="font-size:13.8px;">Cara Cek 3 Ukuran Layar di F12 DevTools</div>
+            <div class="card-body" style="font-size:11.8px; line-height:1.48;">
+              1. Buka <code>index.html</code> &rarr; tekan <code>F12</code> &rarr; cek tab <strong>Console</strong> (0 error).<br/>
+              2. Klik ikon <strong>Device Mode</strong> &rarr; uji <strong>Laptop</strong> (<code>1280px</code>), <strong>iPad</strong> (<code>768px</code>), &amp; <strong>Mobile</strong> (<code>375px</code>).<br/>
+              3. <strong>PWA Bonus:</strong> minta AI tambah <code>manifest.json</code> + icon untuk <em>Add to Home Screen</em>!
             </div>
-            <div class="mini-box" style="margin-top:4px; padding:6px 9px; font-size:10.8px; background:#E6F4EA; border-color:#A8DAB5; color:#137333;"><strong>Target Lolos:</strong> 0 horizontal overflow, 0 teks kepotong, &amp; 0 Console error!</div>
+            <div class="mini-box" style="margin-top:4px; padding:6px 9px; font-size:10.7px; background:#E6F4EA; border-color:#A8DAB5; color:#137333;"><strong>Target Lolos:</strong> Laptop, iPad, &amp; Mobile rapi &middot; 0 overflow &middot; PWA-ready!</div>
           </div>
           <div class="sim-bar">
-            <button type="button" class="btn-ui" id="rp-btn-desk" onclick="setRespMode('desk')" style="padding:5px 10px; font-size:11px;">Desktop 1280px</button>
-            <button type="button" class="btn-ui outline" id="rp-btn-tab" onclick="setRespMode('tab')" style="padding:5px 10px; font-size:11px;">Tablet 768px</button>
+            <button type="button" class="btn-ui" id="rp-btn-desk" onclick="setRespMode('desk')" style="padding:5px 10px; font-size:11px;">Laptop 1280px</button>
+            <button type="button" class="btn-ui outline" id="rp-btn-tab" onclick="setRespMode('tab')" style="padding:5px 10px; font-size:11px;">iPad 768px</button>
             <button type="button" class="btn-ui outline" id="rp-btn-mob" onclick="setRespMode('mob')" style="padding:5px 10px; font-size:11px;">Mobile 375px</button>
           </div>
         </div>
         <div class="card surface" style="padding:12px 15px; gap:8px; align-items:center; justify-content:space-between;">
-          <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
-            <span style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#202124;">Simulasi Responsive Layout &rarr; Mobile 375px</span>
-            <span id="rp-pill" class="pill blue" style="font-size:10px; padding:2px 9px;">Desktop &middot; 1280px (3-Col Grid)</span>
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#202124;">Simulasi Multi-Device (Laptop &rarr; iPad &rarr; Mobile)</span>
+            <div style="display:flex; align-items:center; gap:5px;">
+              <span class="pill green" style="font-size:9.2px; padding:2px 8px;">PWA Ready</span>
+              <span id="rp-pill" class="pill blue" style="font-size:9.8px; padding:2px 9px;">Laptop &middot; 1280px (3-Col Grid)</span>
+            </div>
           </div>
           <div style="flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:10px; background:#EDF0F5; border-radius:11px; padding:14px 12px 10px;">
             <div style="flex:1; width:100%; display:flex; align-items:center; justify-content:center;">
@@ -948,12 +999,12 @@ def build_teori_slides(footer: str) -> list[str]:
                 </div>
               </div>
             </div>
-            <div style="width:100%; background:#202124; color:#E8EAED; border-radius:8px; padding:6px 11px; display:flex; align-items:center; justify-content:space-between; font-family:var(--font-code); font-size:9.8px;">
-              <span><strong style="color:#8AB4F8;">DevTools F12</strong> &rsaquo; Console</span>
-              <span id="rp-console" style="color:#81C995; font-weight:700;">&#10003; 0 Errors &middot; Overflow: 0px &middot; Viewport 1280px</span>
+            <div style="width:100%; background:#202124; color:#E8EAED; border-radius:8px; padding:6px 11px; display:flex; align-items:center; justify-content:space-between; font-family:var(--font-code); font-size:9.6px;">
+              <span><strong style="color:#8AB4F8;">DevTools F12</strong> &rsaquo; Console &amp; PWA</span>
+              <span id="rp-console" style="color:#81C995; font-weight:700;">&#10003; 0 Errors &middot; Overflow: 0px &middot; Laptop 1280px</span>
             </div>
           </div>
-          <div id="rp-note" style="font-size:11.2px; color:#137333; font-weight:600;">&#10003; Di layar 1280px, 3 project card berjajar lapang dalam 3-column grid.</div>
+          <div id="rp-note" style="font-size:11.2px; color:#137333; font-weight:600;">&#10003; Di Laptop 1280px, 3 project card berjajar lapang dalam 3-column grid dengan header navbar lengkap.</div>
         </div>
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
@@ -1092,53 +1143,119 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S19 · PHASE 6 GITHUB -> PHASE 7 VERCEL LIVE (2.5m)
+    # S19 · PHASE 6 — UPLOAD & SIMPAN AMAN KE GITHUB (1.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bab 2 — Phase 6 GitHub &amp; Phase 7 Vercel Live" data-notes="Alokasi waktu: 2.5 menit. Jelaskan Phase 6 &amp; Phase 7 menuju link online: Phase 6 simpan aman ke GitHub -> Phase 7 deploy gratis ke Vercel (Preset Other, Build Command kosong, Output ./) + aturan anti-404 huruf kecil Linux.">
-      <div class="kicker">BAB 2 &middot; PHASE 6 (GITHUB) &rarr; PHASE 7 (VERCEL LIVE)</div>
-      <h2>Phase 6 <span class="hl-blue">GitHub Push</span> &rarr; Phase 7 <span class="hl-green">Vercel Live!</span></h2>
-      <p class="subtitle">Dua langkah terakhir yang bikin file <code>index.html</code> di laptopmu resmi online 24 jam via <strong>HTTPS gratis</strong>!</p>
-      <div class="grid-2" style="align-items:stretch; flex:1; min-height:0;">
+    <section class="slide" data-title="Bab 2 — Phase 6: Upload &amp; Simpan Aman ke GitHub" data-notes="Alokasi waktu: 1.0 menit. Fokus penuh ke Phase 6: jelaskan 2 cara upload kode ke GitHub (Drag &amp; Drop web untuk pemula atau git push opsional) serta cek penting agar index.html berada langsung di root repo (bukan di dalam subfolder lagi).">
+      <div class="kicker">BAB 2 &middot; PHASE 6 — VERSION CONTROL &amp; GITHUB UPLOAD</div>
+      <h2>Phase 6: <span class="hl-blue">Upload &amp; Simpan Aman</span> ke GitHub</h2>
+      <p class="subtitle">Simpan seluruh file portfoliomu di cloud gratis agar aman, punya riwayat versi, &amp; siap dihubungkan ke Vercel!</p>
+      <div class="grid-2" style="align-items:stretch; gap:15px;">
+        <div class="card surface" style="padding:14px 16px; gap:10px; justify-content:space-between;">
+          <div class="card-top-bar bar-blue"></div>
+          <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:space-evenly;">
+            <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; padding:11px 13px; font-size:12px; line-height:1.5;">
+              <strong style="color:#174EA6;">Opsi 1 &middot; Drag &amp; Drop di Web GitHub (Pemula &#9733;):</strong><br/>
+              1. Login <code>github.com</code> &rarr; buat <strong>Public Repo</strong> baru (mis. <code>portfolio</code>).<br/>
+              2. Klik <em>Add file &rarr; Upload files</em>.<br/>
+              3. <strong>Drag-and-drop</strong> isi folder <code>portfolio/</code> &rarr; klik <strong>Commit changes</strong>!
+            </div>
+            <div>
+              <span class="pill dark" style="font-size:9px; padding:2px 8px;">OPSI 2 &middot; VIA GIT CLI (OPSIONAL)</span>
+              <div style="font-family:var(--font-code); font-size:10.6px; line-height:1.58; background:#202124; color:#E8EAED; border-radius:9px; padding:10px 12px; margin-top:7px;">
+                <span style="color:#8AB4F8;">git init</span><br/>
+                <span style="color:#81C995;">git add</span> index.html style.css script.js assets/<br/>
+                <span style="color:#FDD663;">git commit</span> -m &quot;Initial personal portfolio&quot;<br/>
+                <span style="color:#F28B82;">git push</span> -u origin main
+              </div>
+            </div>
+          </div>
+          <div class="callout green" style="font-size:11.3px; padding:8px 11px; margin-top:0;">
+            <strong>&#10003; Aman &amp; Gratis:</strong> Riwayat update v1.0 &rarr; v1.2 tersimpan otomatis &amp; bebas ganti laptop kapan saja!
+          </div>
+        </div>
         <div class="card tint-blue" style="padding:14px 16px; gap:10px; justify-content:space-between;">
           <div class="card-top-bar bar-blue"></div>
           <div>
-            <span class="pill blue">PHASE 6 &middot; SIMPAN DI GITHUB</span>
-            <div class="card-title" style="font-size:14.5px; margin-top:6px;">Upload Kode dengan Aman</div>
-            <div class="card-body" style="font-size:11.9px; margin-top:4px;">
-              <ul>
-                <li>Buat repo publik baru di <code>github.com</code> (mis. <code>portfolio</code>).</li>
-                <li><strong>Cara paling mudah (tanpa terminal):</strong> klik <em>Add file &rarr; Upload files</em> lalu <strong>drag-and-drop</strong> isi folder <code>portfolio/</code> (atau via <code>git push</code>).</li>
-              </ul>
+            <span class="pill blue">ALUR PHASE 6 &rarr; REPO GITHUB</span>
+            <div style="margin-top:9px;">{SVG_S30_GITHUB}</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; padding:9px 12px; font-size:11.6px;">
+              <strong style="color:#137333;">&#10003; BENAR (Langsung di Root Repo):</strong><br/>
+              <code>github.com/yourname/portfolio/</code> &rarr; langsung terlihat <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code>.
+            </div>
+            <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; padding:9px 12px; font-size:11.6px;">
+              <strong style="color:#C5221F;">&#10005; SALAH (Ketumpuk Subfolder):</strong><br/>
+              <code>portfolio/portfolio/index.html</code> &rarr; saat deploy ke Vercel nanti bakal kena <strong>Error 404</strong>!
             </div>
           </div>
-          {SVG_S30_GITHUB}
-          <div class="mini-box" style="background:#FFFFFF; border-color:#C6DAFC; font-size:11px; padding:7px 10px;"><strong style="color:#174EA6;">Cek Root Repo:</strong> Pastikan <code>index.html</code> langsung terlihat di halaman depan repo (bukan di dalam subfolder lagi!).</div>
-        </div>
-        <div class="card tint-green" style="padding:14px 16px; gap:10px; justify-content:space-between;">
-          <div class="card-top-bar bar-green"></div>
-          <div>
-            <span class="pill green">PHASE 7 &middot; ONLINE DI VERCEL</span>
-            <div class="card-title" style="font-size:14.5px; margin-top:6px;">3 Setting Wajib di Vercel (Anti Gagal!)</div>
+          <div class="callout yellow" style="font-size:11.2px; padding:7.5px 11px; margin-top:0;">
+            <strong>Cek Sebelum Commit:</strong> Pastikan 0 file rahasia (password / <code>.env</code> / API key) ikut ter-upload!
           </div>
-          {SVG_S30_VERCEL_UI}
-          <div class="mini-box" style="background:#FFFFFF; border-color:#A8DAB5; font-size:11px; padding:7px 10px;"><strong style="color:#137333;">Tip URL Bersih &amp; Auto-Deploy:</strong> Ubah <strong>Project Name</strong> di Vercel jadi <code>yourname</code> agar URL-nya <code>https://yourname.vercel.app</code> &mdash; tiap update GitHub otomatis live!</div>
         </div>
-      </div>
-      <div class="callout red" style="margin-top:8px; font-size:11.6px; padding:7px 12px;">
-        <strong>Anti Error 404 di Vercel:</strong> File utama wajib bernama <code>index.html</code> di folder utama, &amp; nama file foto wajib huruf kecil semua (<code>assets/foto.jpg</code>, bukan <code>Foto.JPG</code>)!
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
     </section>
 """)
 
     # =========================================================================
-    # S20 · CHECKLIST SIAP RILIS (6 POIN INTERAKTIF · 2.0m)
+    # S20 · PHASE 7 — DEPLOY GRATIS & LIVE DI VERCEL (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bab 2 — Phase 7: Launch Checklist (6 Poin Wajib)" data-notes="Alokasi waktu: 2.0 menit. Penutup Phase 7: sederhanakan pengecekan akhir menjadi 6 poin interaktif yang sangat mudah diingat peserta sebelum memasang link di CV dan LinkedIn.">
-      <div class="kicker">BAB 2 &middot; PHASE 7 — LAUNCH CHECKLIST</div>
-      <h2>Phase 7: <span class="hl-green">6 Poin Wajib Cek</span> Sebelum Share Link</h2>
+    <section class="slide" data-title="Bab 2 — Phase 7: Deploy Gratis &amp; Live di Vercel" data-notes="Alokasi waktu: 1.5 menit. Fokus penuh ke Phase 7: jelaskan 4 langkah deploy 30 detik di Vercel, 3 setting wajib anti-gagal (Preset Other, Build Command kosong, Output Directory ./), tip ubah Project Name jadi yourname.vercel.app, Auto-Deploy otomatis saat update GitHub, serta aturan anti-404 huruf kecil Linux.">
+      <div class="kicker">BAB 2 &middot; PHASE 7 — FREE HTTPS DEPLOYMENT (VERCEL)</div>
+      <h2>Phase 7: <span class="hl-green">Deploy Gratis &amp; Live</span> di Vercel!</h2>
+      <p class="subtitle">Hubungkan repo GitHub ke Vercel dalam <strong>30 detik</strong> &mdash; langsung dapat link HTTPS aktif 24 jam + auto-deploy!</p>
+      <div class="split-60-40" style="align-items:stretch; gap:15px;">
+        <div class="card tint-green" style="padding:14px 16px; gap:10px; justify-content:space-between;">
+          <div class="card-top-bar bar-green"></div>
+          <div>
+            <span class="pill green">3 SETTING WAJIB DI VERCEL (ANTI GAGAL!)</span>
+            <div style="margin-top:10px;">{SVG_S30_VERCEL_UI}</div>
+          </div>
+          <div class="mini-box" style="background:#FFFFFF; border-color:#A8DAB5; font-size:11.8px; padding:9px 12px;">
+            <strong style="color:#137333;">&#128274; Gratis SSL HTTPS &amp; Auto-Deploy:</strong> Tiap kamu tambah proyek baru dan upload ke GitHub, <strong>Vercel otomatis memperbarui</strong> website live-mu dalam hitungan detik!
+          </div>
+          <div class="callout red" style="font-size:11.4px; padding:8px 11px; margin-top:0;">
+            <strong>Anti Error 404 di Vercel:</strong> File utama wajib <code>index.html</code> di root repo &amp; nama file foto wajib <strong>huruf kecil semua</strong> (<code>assets/foto.jpg</code>, bukan <code>Foto.JPG</code>)!
+          </div>
+        </div>
+        <div class="card surface" style="padding:14px 16px; gap:10px; justify-content:space-between;">
+          <div class="card-top-bar bar-blue"></div>
+          <div style="flex:1; display:flex; flex-direction:column;">
+            <span class="pill blue">4 LANGKAH DEPLOY (30 DETIK)</span>
+            <div style="display:flex; flex-direction:column; gap:9px; margin-top:10px; flex:1; justify-content:space-evenly;">
+              <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:11.8px; padding:9px 11px;">
+                <strong style="color:#174EA6;">1. Login Vercel:</strong> Buka <code>vercel.com</code> &rarr; pilih <em>Continue with GitHub</em>.
+              </div>
+              <div class="mini-box" style="background:#F8F9FA; border-color:#DADCE0; font-size:11.8px; padding:9px 11px;">
+                <strong style="color:#174EA6;">2. Import Repo:</strong> Klik <em>Add New Project</em> &rarr; pilih repo <code>portfolio</code>.
+              </div>
+              <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.8px; padding:9px 11px;">
+                <strong style="color:#174EA6;">3. Ubah Project Name:</strong> Ganti jadi <code>yourname</code> supaya URL bersih: <code>https://yourname.vercel.app</code>.
+              </div>
+              <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11.8px; padding:9px 11px;">
+                <strong style="color:#137333;">4. Klik Deploy:</strong> Pastikan Preset <code>Other</code>, Build kosong, Output <code>./</code> &rarr; <strong>LIVE!</strong>
+              </div>
+            </div>
+          </div>
+          <div class="callout" style="font-size:11.2px; padding:8px 11px; margin-top:0;">
+            <strong>Custom Domain (Opsional):</strong> Nanti bisa sambungkan domain pribadi (mis. <code>.com</code> / <code>.tech</code>) langsung di menu Settings Vercel!
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
+    </section>
+""")
+
+    # =========================================================================
+    # S21 · CHECKLIST WEB PORTFOLIO (6 POIN INTERAKTIF · 2.0m)
+    # =========================================================================
+    slides.append(f"""
+    <section class="slide" data-title="Bab 2 — Checklist Web Portfolio (6 Poin Wajib)" data-notes="Alokasi waktu: 2.0 menit. Penutup Bab 2: Checklist Web Portfolio dalam 6 poin interaktif yang sangat mudah diingat peserta sebelum memasang link di CV dan LinkedIn.">
+      <div class="kicker">BAB 2 &middot; FINAL QUALITY CHECK</div>
+      <h2><span class="hl-green">Checklist Web Portfolio</span> Sebelum Share Link</h2>
       <p class="subtitle">Jangan langsung share sebelum dicek sendiri! Klik tiap baris untuk simulasi pengecekan akhir:</p>
 
       <div style="display:flex; align-items:center; gap:10px; background:#F4FBF6; border:1.2px solid #A8DAB5; border-radius:10px; padding:8px 13px; margin-bottom:10px;">

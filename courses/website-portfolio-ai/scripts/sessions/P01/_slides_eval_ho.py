@@ -33,23 +33,44 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides: list[str] = []
 
     # =========================================================================
-    # S21–S23 · QUICK QUIZ 1–3 (4 OPTIONS EACH · 3 × 1.5m = 4.5m)
+    # S22 · COVER QUICK QUIZ — CEK PEMAHAMAN CEPAT (0.0m TRANSITION)
+    # =========================================================================
+    slides.append(
+        make_cover_roadmap_slide(
+            bg_class="bg-yellow",
+            kicker="QUICK QUIZ &middot; 3 SOAL (4.5 MENIT) &middot; PEMANASAN SEBELUM HANDS-ON",
+            title="Quiz Time: Cek Pemahaman!",
+            description="Uji 3 konsep kunci Bab 1 &amp; Bab 2 (Phase 1–7) secara santai sebelum masuk 75 menit Live Hands-On.",
+            chips=[
+                ("Q1", "HTML, CSS &amp; JS", "Bedakan peran 3 file inti website"),
+                ("Q2", "Phase 1 &rarr; Phase 4", "Urutan wajib Design Wizard &amp; APPROVE"),
+                ("Q3", "Vercel Static Deploy", "Setting anti-gagal agar 30 detik Live"),
+            ],
+            env_strip="&#9889; 3 Soal Pilihan Ganda (A/B/C/D) &nbsp;|&nbsp; &#128172; Jawab santai di chat / langsung &nbsp;|&nbsp; &#127919; Pemanasan menuju Live Hands-On!",
+            footer_label=footer,
+            data_title="Cover Quick Quiz — Cek Pemahaman Cepat (3 Soal)",
+            notes="Alokasi waktu: 0.0 menit. Cover pembatas Quick Quiz: transisi cepat (~10 detik) dari akhir Bab 2 menuju 3 soal kuis ringan (4 opsi A/B/C/D) sebelum masuk 75 menit Live Hands-On.",
+        )
+    )
+
+    # =========================================================================
+    # S23–S25 · QUICK QUIZ 1–3 (4 OPTIONS EACH · 3 × 1.5m = 4.5m)
     # =========================================================================
     quizzes = [
         {
             "id": "quiz1", "idx": 1, "bar": "blue", "ok": "C",
             "kicker": "QUIZ 1/3 (4 OPTIONS) &middot; BAB 1: HTML, CSS &amp; JS",
             "title": 'Membedakan <span class="hl-blue">HTML, CSS &amp; JavaScript</span>',
-            "q": "Kamu ingin menambahkan tombol <strong>'Salin Email'</strong> yang saat diklik memunculkan notif <em>'Email Disalin!'</em> selama 2 detik. File mana yang menjalankan aksi klik tersebut?",
+            "q": "Kamu ingin menambahkan button <strong>'Copy Email'</strong> yang saat diklik memunculkan notif <em>'Email Copied!'</em> selama 2 detik. File mana yang menjalankan aksi klik tersebut?",
             "choices": [
                 "A. index.html",
                 "B. style.css",
                 "C. script.js",
                 "D. assets/foto.jpg",
             ],
-            "ans": "<strong>Jawaban: C (<code>script.js</code>).</strong> HTML menyiapkan tombolnya, CSS mengatur warna &amp; bentuknya, sedangkan <strong>JavaScript (<code>script.js</code>)</strong> menjalankan aksi salin email &amp; notifikasinya saat diklik!",
-            "vq": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:10px;">Klik <code>Salin Email</code> &rarr; notif <strong>&ldquo;Email Disalin!&rdquo;</strong><br/><span style="color:#5F6368; font-size:10.6px;">File mana yang bertugas?</span></div>',
-            "va": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; JavaScript (script.js)!</strong> Menangani semua aksi klik: Dark Mode, Salin Email, &amp; filter proyek.</div>',
+            "ans": "<strong>Jawaban: C (<code>script.js</code>).</strong> HTML menyiapkan button-nya, CSS mengatur color &amp; styling-nya, sedangkan <strong>JavaScript (<code>script.js</code>)</strong> menjalankan aksi copy email &amp; notifikasinya saat diklik!",
+            "vq": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.6px; padding:10px;">Klik <code>Copy Email</code> &rarr; notif <strong>&ldquo;Email Copied!&rdquo;</strong><br/><span style="color:#5F6368; font-size:10.6px;">File mana yang bertugas?</span></div>',
+            "va": SVG_QUIZ1_JS + '<div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; text-align:left; font-size:11.6px;"><strong>&#10003; JavaScript (script.js)!</strong> Menangani semua interactions: Dark Mode toggle, Copy Email, &amp; project filter.</div>',
             "dt": "Quiz 1/3 — HTML, CSS & JavaScript",
         },
         {
@@ -70,9 +91,9 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         },
         {
             "id": "quiz3", "idx": 3, "bar": "green", "ok": "A",
-            "kicker": "QUIZ 3/3 (4 OPTIONS) &middot; BAB 2: PHASE 5–7 (MOBILE &amp; VERCEL LIVE)",
+            "kicker": "QUIZ 3/3 (4 OPTIONS) &middot; BAB 2: PHASE 5–7 (RESPONSIVE, PWA &amp; VERCEL LIVE)",
             "title": 'Setting Wajib <span class="hl-green">Vercel Static Deploy</span>',
-            "q": "Setelah lolos uji HP <code>375px</code> (<code>F12</code>) dan upload ke GitHub, setting mana yang BENAR saat deploy ke <strong>Vercel (Phase 7)</strong>?",
+            "q": "Setelah lolos uji <strong>Responsive Multi-Device</strong> (Laptop, iPad, Mobile <code>375px</code>) di <code>F12</code> dan upload ke GitHub, setting mana yang BENAR saat deploy ke <strong>Vercel (Phase 7)</strong>?",
             "choices": [
                 "A. Framework Preset: Other, Build Command: kosong, Output Directory: ./ (berisi index.html)",
                 "B. Framework Preset: Next.js, Build Command: npm run build, Output Directory: .next",
@@ -99,7 +120,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         )
 
     # =========================================================================
-    # S23 · COVER BAB 3 — LIVE HANDS-ON 7 PHASES (1.0m)
+    # S26 · COVER BAB 3 — LIVE HANDS-ON 7 PHASES (1.0m)
     # =========================================================================
     slides.append(
         make_cover_roadmap_slide(
@@ -108,28 +129,28 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             title="Hands-On Time: 7-Phase End-to-End Build!",
             description="Siapkan 5 tools gratis lalu jalankan 7 langkah praktik sampai portfolio live di Vercel.",
             chips=[
-                ("P1", "Pilih Desain (10m)", "Paste prompt &rarr; pilih style, color &amp; layout"),
-                ("P2", "Isi Data Asli (10m)", "Isi Formulir A–C &amp; taruh foto di assets/"),
-                ("P3", "APPROVE (8m)", "Cek ringkasan desain &rarr; ketik APPROVE"),
+                ("P1", "Design Selection (10m)", "Paste Master Prompt &rarr; pilih style, color &amp; layout"),
+                ("P2", "Isi Data Asli A–D (10m)", "Isi Formulir 7 Sections &amp; foto di assets/"),
+                ("P3", "APPROVE Gate (8m)", "Cek ringkasan desain &rarr; ketik APPROVE"),
                 ("P4", "Static Build (12m)", "AI build HTML, CSS, &amp; JS + preview lokal"),
-                ("P5", "Cek HP &amp; Fix (12m)", "F12 375px, 0 error Console &amp; poles rapi"),
+                ("P5", "Responsive, PWA &amp; Fix (12m)", "Laptop/iPad/Mobile, PWA &amp; 0 Console error"),
                 ("6–7", "GitHub &rarr; Vercel (17m)", "Upload GitHub (9m) &rarr; Vercel Live (8m)"),
             ],
             grid_3x2=True,
-            env_strip="&#128214; Prompt_Playbook_Portfolio_AI.pdf &nbsp;|&nbsp; &#129302; ChatGPT / Gemini / Claude &nbsp;|&nbsp; &#9989; Target: Live HTTPS!",
+            env_strip="&#128214; Guideline PDF &amp; Formulir MD &nbsp;|&nbsp; &#129302; ChatGPT / Gemini / Claude &nbsp;|&nbsp; &#9989; Target: Live HTTPS!",
             footer_label=footer,
             data_title="Cover Bab 3 — Live Hands-On 7 Phases",
-            notes="Alokasi waktu: 1.0 menit. Masuk Bab 3 Live Hands-On! Sampaikan gambaran 75 menit praktik: mulai dari mengecek 5 tools gratis di slide berikutnya, lalu lanjut Step 1–7 sampai website portfolio live.",
+            notes="Alokasi waktu: 1.0 menit. Masuk Bab 3 Live Hands-On! Sampaikan gambaran 75 menit praktik: mulai dari mengecek 5 tools gratis (termasuk Guideline PDF & Formulir Data Portfolio), lalu lanjut Step 1–7 (Phase 1 sampai Phase 7) sampai website portfolio live.",
         )
     )
 
     # =========================================================================
-    # S24 · HANDS-ON PREP — 5 TOOLS & TECH STACK YANG KITA PAKAI (2.0m)
+    # S27 · HANDS-ON PREP — 5 TOOLS & TECH STACK YANG KITA PAKAI (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Hands-On Persiapan — 5 Tools &amp; Tech Stack" data-notes="Alokasi waktu: 2.0 menit. Sebelum mulai Step 1, pastikan peserta sudah membuka 5 tools/bahan utama: (1) muhammadhaerul.tech sebagai referensi, (2) Prompt Playbook, (3) salah satu Aplikasi Gen AI (ChatGPT, Gemini, atau Claude), (4) akun GitHub, dan (5) akun Vercel.">
+    <section class="slide" data-title="Hands-On Persiapan — 5 Tools &amp; Tech Stack" data-notes="Alokasi waktu: 2.0 menit. Sebelum mulai Step 1, pastikan peserta sudah membuka 5 tools/bahan utama: (1) muhammadhaerul.tech sebagai referensi, (2) Guideline - Web Portfolio with AI.pdf &amp; Formulir - Data Portfolio.md, (3) salah satu Aplikasi Gen AI (ChatGPT, Gemini, atau Claude), (4) akun GitHub, dan (5) akun Vercel.">
       <div class="kicker">BAB 3 &middot; PERSIAPAN LIVE HANDS-ON (5 TOOLS &amp; TECH STACK)</div>
-      <h2>5 Tools &amp; Tech Stack yang <span class="hl-green">Kita Pakai Hari Ini</span></h2>
+      <h2>5 Tools &amp; Tech Stack yang <span class="hl-green">Kita Pakai</span></h2>
       <p class="subtitle">Semua gratis &amp; bisa langsung dibuka lewat browser &mdash; pastikan <strong>5 alat ini siap</strong> sebelum masuk Step 1:</p>
 
       <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;">
@@ -144,7 +165,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
               </div>
             </div>
             <div style="font-size:11.6px; color:#3C4043; line-height:1.45;">
-              <strong>Fungsi:</strong> Contoh benchmark portfolio live (Hero 10 detik pertama jelas, kategori Skills rapi, Dark Mode, &amp; tampilan HP mulus) sebagai acuan desain.
+              <strong>Fungsi:</strong> Contoh benchmark portfolio live (Hero 10 detik, <strong>7 Essential Sections</strong>, Dark Mode, &amp; responsive multi-device) sebagai acuan visual.
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.6px; color:#1A73E8; border-top:1px dashed #E0E3E7; padding-top:6px;">
               <span>www.muhammadhaerul.tech &#8599;</span>
@@ -156,15 +177,15 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             <div style="display:flex; align-items:center; gap:10px;">
               {SVG_LOGO_PLAYBOOK}
               <div style="min-width:0;">
-                <span class="pill green" style="font-size:8.6px; padding:1.5px 7px;">2. PANDUAN PROMPT</span>
-                <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#202124; margin-top:3px;">Prompt Playbook</div>
+                <span class="pill green" style="font-size:8.6px; padding:1.5px 7px;">2. GUIDELINE &amp; FORMULIR</span>
+                <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#202124; margin-top:3px;">Guideline &amp; Formulir</div>
               </div>
             </div>
             <div style="font-size:11.6px; color:#3C4043; line-height:1.45;">
-              <strong>Fungsi:</strong> Sumber <strong>Master Wizard Prompt (Phase 1–7)</strong> siap salin, Formulir Data Portofolio, 6 prompt perbaikan bug, &amp; checklist rilis.
+              <strong>Fungsi:</strong> Sumber <strong>Master Prompt (Phase 1–7)</strong>, <code>Formulir - Data Portfolio.md</code> (A–D), 6 debugging prompts, &amp; Checklist Web Portfolio.
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.4px; color:#137333; border-top:1px dashed #E0E3E7; padding-top:6px;">
-              <span>Prompt_Playbook_Portfolio_AI.pdf</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.1px; color:#137333; border-top:1px dashed #E0E3E7; padding-top:6px;">
+              <span>Guideline PDF + Formulir MD</span>
               <span style="background:#E6F4EA; color:#137333; padding:1.5px 7px; border-radius:999px; font-weight:700;">Step 1–7</span>
             </div>
           </div>
@@ -181,7 +202,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
               </div>
             </div>
             <div style="font-size:11.6px; color:#3C4043; line-height:1.45;">
-              <strong>Fungsi:</strong> Menjalankan <strong>Interactive Design Wizard</strong> untuk memilih desain, membuat kode <code>HTML/CSS/JS</code> bersih, &amp; merapikan bug tanpa coding.
+              <strong>Fungsi:</strong> Menjalankan <strong>Interactive Design Wizard</strong> untuk memilih desain, membangun <code>HTML/CSS/JS</code> + PWA-ready, &amp; fix bug tanpa coding.
             </div>
             <div style="display:flex; gap:5px; flex-wrap:wrap; border-top:1px dashed #E0E3E7; padding-top:6px; font-family:var(--font-code); font-size:9.2px;">
               <span style="background:#E6F4EA; color:#137333; padding:1.5px 7px; border-radius:999px; font-weight:700;">ChatGPT</span>
@@ -206,10 +227,10 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
               <span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8; font-weight:700;">github.com &#8599;</span>
             </div>
             <div style="font-size:11.8px; color:#3C4043; line-height:1.45;">
-              <strong>Fungsi:</strong> Menyimpan folder <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> secara aman di cloud (bisa upload langsung lewat browser tanpa install Git!).
+              <strong>Fungsi:</strong> Menyimpan <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> di root Public Repo (cukup drag-and-drop lewat web tanpa install Git!).
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.4px; color:#3C4043; border-top:1px dashed #E0E3E7; padding-top:6px;">
-              <span>Public Repo &middot; 0 Password / API Key</span>
+              <span>Public Repo &middot; index.html di Root &middot; 0 Secrets</span>
               <span style="background:#E8EAED; color:#202124; padding:1.5px 7px; border-radius:999px; font-weight:700;">Step 6 (Phase 6)</span>
             </div>
           </a>
@@ -226,7 +247,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
               <span style="font-family:var(--font-code); font-size:9.8px; color:#137333; font-weight:700;">vercel.com &#8599;</span>
             </div>
             <div style="font-size:11.8px; color:#3C4043; line-height:1.45;">
-              <strong>Fungsi:</strong> Mengubah repo GitHub menjadi link live <code>https://yourname.vercel.app</code> dalam 30 detik (Preset <code>Other</code>, Build kosong) &amp; otomatis update tiap ada proyek baru!
+              <strong>Fungsi:</strong> Mengubah repo GitHub menjadi link live <code>https://yourname.vercel.app</code> dalam 30 detik (Preset <code>Other</code>, Build kosong, Output <code>./</code>) + Auto-Deploy!
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.4px; color:#137333; border-top:1px dashed #A8DAB5; padding-top:6px;">
               <span>Preset: Other &middot; Build Kosong &middot; Auto-Deploy</span>
@@ -237,7 +258,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
 
         <!-- BOTTOM QUICK PREP STRIP -->
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:9px;">
-          <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11px; padding:6.5px 10px;"><strong style="color:#174EA6;">Cek 1 (#1 &amp; #2):</strong> Buka <code>muhammadhaerul.tech</code> &amp; file <code>Prompt Playbook</code>.</div>
+          <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11px; padding:6.5px 10px;"><strong style="color:#174EA6;">Cek 1 (#1 &amp; #2):</strong> Buka <code>muhammadhaerul.tech</code>, <code>Guideline PDF</code>, &amp; <code>Formulir MD</code>.</div>
           <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:11px; padding:6.5px 10px;"><strong style="color:#C5221F;">Cek 2 (#3):</strong> Login ke <strong>ChatGPT, Gemini, atau Claude</strong> pilihanmu.</div>
           <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11px; padding:6.5px 10px;"><strong style="color:#137333;">Cek 3 (#4 &amp; #5):</strong> Login akun gratis <strong>GitHub</strong> &amp; <strong>Vercel</strong>.</div>
         </div>
@@ -247,169 +268,168 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S29–S35 · HANDS-ON STEPS 1–7 (EXACT 7 PHASES = 69.0m; + S27 1m + S28 2m = 72.0m!)
+    # S28–S34 · HANDS-ON STEPS 1–7 (EXACT 7 PHASES = 69.0m; + S26 1m + S27 2m = 72.0m!)
     # =========================================================================
-    step_labels = ["P1 Design", "P2 Form", "P3 Approve", "P4 Build", "P5 QA", "P6 GitHub", "P7 Vercel"]
-    pb_name = "Prompt_Playbook_Portfolio_AI.pdf"
+    step_labels = ["P1 Design", "P2 Form", "P3 Approve", "P4 Build", "P5 PWA+QA", "P6 GitHub", "P7 Vercel"]
+    pb_name = "Guideline - Web Portfolio with AI.pdf"
 
     ho_steps = [
         {
             "num": 1, "stage": "Step 1 (Phase 1)", "mins": 10.0, "color": "blue",
-            "title": "Start Wizard &amp; Pilih Desain",
-            "goal": "Mengaktifkan <strong>Interactive Design Wizard</strong> dan menjawab pilihan desain bersama AI.",
+            "title": "Start Wizard &amp; Design Selection",
+            "goal": "Mengaktifkan <strong>Interactive Design Wizard</strong> dan menjawab 3 kelompok pilihan desain bersama AI.",
             "bullets": (
                 '<li><span class="ho-sub-tag">Folder</span><span>Buat folder baru <code>portfolio/</code> &amp; subfolder <code>assets/</code>, lalu buka aplikasi Gen AI pilihanmu (<strong>ChatGPT / Gemini / Claude</strong>).</span></li>'
-                '<li><span class="ho-sub-tag">Paste</span><span>Copy seluruh <strong>Interactive Design Wizard Prompt</strong> dari <code>Prompt Playbook</code> (bagian 1) dan kirim ke Gen AI.</span></li>'
-                '<li><span class="ho-sub-tag">Pilih</span><span>Jawab pertanyaan AI satu per satu (Gaya, Warna, Font, Layout, Kartu/Foto, &amp; Mode/Bahasa).</span></li>'
+                '<li><span class="ho-sub-tag">Paste</span><span>Copy seluruh <strong>Master Prompt (Phase 1–7)</strong> dari <code>Guideline - Web Portfolio with AI.pdf</code> (Hal. 2) dan kirim ke Gen AI.</span></li>'
+                '<li><span class="ho-sub-tag">Pilih</span><span>Jawab 3 kelompok pertanyaan AI: (1) Style/Color/Font/Layout, (2) Card/Avatar/Hover Animation, &amp; (3) Theme/Language/Sticky Header.</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 12): Phase 1 Pilih Desain Bareng AI (3 Kelompok Simpel)",
-            "check": "AI merespons secara interaktif (belum menulis file kode!) &middot; Pilihan desain selesai ditentukan.",
+            "theory": "Sesuai Bab 2 (Slide 12): Phase 1 Design Selection (3 Kelompok)",
+            "check": "AI merespons secara interaktif (belum menulis file kode!) &middot; 3 kelompok desain selesai dipilih.",
             "callout": "<strong>Bingung pilih?</strong> Pakai preset benchmark <code>muhammadhaerul.tech</code>: <em>Clean Minimal + Ocean Blue + Modern Sans + Split Hero</em>!",
             "code": (
-                "# Kirim Master Wizard Prompt (versi lengkap di Playbook PDF):\n"
-                "AI PORTFOLIO BUILDER — INTERACTIVE DESIGN WIZARD\n"
+                "# Kirim Master Prompt (versi lengkap di Guideline PDF Hal. 2):\n"
+                "AI PORTFOLIO BUILDER — INTERACTIVE DESIGN WIZARD (PHASE 1-7)\n"
                 "ROLE: AI Web Designer, UI/UX Specialist & Frontend Dev (HTML/CSS/JS).\n"
                 "ATURAN: Wajib urut Phase 1->7. DILARANG buat file sebelum APPROVE!\n"
-                "--> Mulai sekarang dengan PHASE 1 — DESIGN SELECTION (A. Style)."
+                "--> Mulai sekarang dengan PHASE 1 (Style, Color Palette, Font, Layout)."
             ),
             "img": "assets/P01/ho_step1_wizard.png",
-            "cap": "Target Step 1 (Phase 1): Semua pilihan desain terkumpul secara interaktif sebelum lanjut ke data.",
+            "cap": "Target Step 1 (Phase 1): Semua pilihan desain (3 kelompok) terkumpul interaktif sebelum masuk Phase 2.",
         },
         {
             "num": 2, "stage": "Step 2 (Phase 2)", "mins": 10.0, "color": "red",
-            "title": "Isi Formulir Data Portofolio (A–D)",
-            "goal": "Mengirim <strong>data asli dari Formulir</strong> (profile, proyek, &amp; awards) agar AI tidak mengarang <em>Lorem Ipsum</em>.",
+            "title": "Isi Formulir Data Portfolio (A–D)",
+            "goal": "Mengirim <strong>data asli A–D untuk 7 Essential Sections</strong> agar AI tidak mengarang <em>Lorem Ipsum</em>.",
             "bullets": (
-                '<li><span class="ho-sub-tag red">Foto</span><span>Masukkan foto profil ke <code>portfolio/assets/foto.jpg</code> (huruf kecil! Jika belum ada, pilih <em>initial avatar</em>).</span></li>'
-                '<li><span class="ho-sub-tag red">Isi Form</span><span>Buka <code>Formulir_Data_Portofolio.md</code>, isi <strong>A. Profile</strong>, <strong>B. Projects</strong>, <strong>C. Awards &amp; Certs</strong>, &amp; <strong>D. Target</strong>.</span></li>'
-                '<li><span class="ho-sub-tag red">Cek Aman</span><span>Pastikan 0 password/API key &amp; pakai data dummy untuk proyek kantor ber-NDA, lalu kirim ke AI!</span></li>'
+                '<li><span class="ho-sub-tag red">Foto</span><span>Simpan foto profil di <code>portfolio/assets/foto.jpg</code> (huruf kecil! Jika belum ada, pilih <em>Initial Avatar</em>).</span></li>'
+                '<li><span class="ho-sub-tag red">Isi Form</span><span>Buka <code>Formulir - Data Portfolio.md</code>, isi <strong>A. Profile &amp; Educations</strong>, <strong>B. Experiences &amp; Skills</strong>, <strong>C. Projects</strong>, &amp; <strong>D. Awards &amp; Target</strong>.</span></li>'
+                '<li><span class="ho-sub-tag red">Cek Aman</span><span>Pastikan 0 password/API key &amp; pakai data dummy untuk proyek kantor ber-NDA, lalu tempel ke chat AI!</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 13): Phase 2 Formulir Data Asli (A–D)",
-            "check": "Seluruh data A–C terkirim jujur &middot; 0 field sensitif &middot; Foto (jika ada) rapi di <code>assets/</code>.",
-            "callout": "<strong>Ada contoh lengkap!</strong> Cek contoh terisi di <code>Prompt_Playbook_Portfolio_AI.md</code> sebagai panduan.",
+            "theory": "Sesuai Bab 2 (Slide 13): Phase 2 Formulir Data Asli (Bagian A–D · 7 Sections)",
+            "check": "Bagian A–D (7 Essential Sections) terkirim jujur &middot; 0 secrets &middot; Foto (jika ada) rapi di <code>assets/</code>.",
+            "callout": "<strong>Ada contoh lengkap!</strong> Lihat referensi gaya isian profesional di bagian bawah <code>Formulir - Data Portfolio.md</code>.",
             "code": (
-                "FORMULIR DATA PORTOFOLIO (Phase 2)\n"
-                "A. PERSONAL : Nama | Profesi/Target | Tagline | Bio | Edu | Exp | Skills\n"
-                "   KONTAK   : Email | LinkedIn | GitHub | Foto: assets/foto.jpg\n"
-                "B. PROYEK 1 : Nama | Masalah | Solusi | Tools | Hasil | Link Demo/Repo\n"
-                "   PROYEK 2 : Nama | Masalah | Solusi | Tools | Hasil | (Data dummy jika NDA)\n"
-                "C. TAMBAHAN : Target portofolio & target audiens (HR / klien)"
+                "FORMULIR - DATA PORTFOLIO (Phase 2 · 7 Essential Sections)\n"
+                "A. PROFILE & EDU : Nama, Role, Tagline, Bio, Kontak, Kampus/Jurusan\n"
+                "B. EXP & SKILLS  : Timeline pengalaman (terbaru di atas) + Skills/kategori\n"
+                "C. PROJECTS (2+) : Nama, Masalah, Solusi, Tech Stack, Hasil, Link/Dummy\n"
+                "D. AWARDS & FOTO : Awards/Certs relevan, Target Audiens, assets/foto.jpg"
             ),
             "img": "assets/P01/ho_step2_form.png",
-            "cap": "Target Step 2 (Phase 2): Biodata personal, 2–3 proyek P-A-R, & target audiens terkumpul sebagai sumber fakta utama.",
+            "cap": "Target Step 2 (Phase 2): Bagian A–D untuk 7 Essential Sections terkumpul jujur sebagai sumber fakta utama.",
         },
         {
             "num": 3, "stage": "Step 3 (Phase 3)", "mins": 8.0, "color": "yellow",
-            "title": "Review Ringkasan Desain &amp; Ketik APPROVE",
-            "goal": "Memeriksa <strong>ringkasan rancangan desain</strong> dari AI dan menyetujuinya sebelum mulai coding.",
+            "title": "Cek Ringkasan Desain &amp; Ketik APPROVE",
+            "goal": "Memeriksa <strong>ringkasan rancangan desain</strong> dari AI dan menyetujuinya lewat <code>APPROVE</code> sebelum coding.",
             "bullets": (
-                '<li><span class="ho-sub-tag yellow">Cek Warna</span><span>Periksa kombinasi warna utama, latar, &amp; pasangan font yang diusulkan AI.</span></li>'
-                '<li><span class="ho-sub-tag yellow">Cek Section</span><span>Pastikan urutan section (Hero &rarr; Contact) &amp; interactive button sudah pas.</span></li>'
-                '<li><span class="ho-sub-tag yellow">Putuskan</span><span>Jika ada 1 detail kurang cocok ketik <code>REVISE: ...</code>; jika semua pas ketik <strong><code>APPROVE</code></strong>!</span></li>'
+                '<li><span class="ho-sub-tag yellow">Cek Visual</span><span>Periksa <strong>Color Palette</strong>, background, &amp; pasangan <strong>Font</strong> yang diusulkan AI.</span></li>'
+                '<li><span class="ho-sub-tag yellow">Cek 7 Sec</span><span>Pastikan urutan <strong>7 Essential Sections</strong> (Hero &rarr; Contact) &amp; Interactive Features (Dark Mode, Copy Email) pas.</span></li>'
+                '<li><span class="ho-sub-tag yellow">Putuskan</span><span>Ingin ubah 1 poin? Ketik <code>REVISE: ...</code> (atau <code>RESET</code> untuk ulang). Jika semua pas, ketik <strong><code>APPROVE</code></strong>!</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 13): Phase 3 Persetujuan Desain (APPROVE / REVISE / RESET)",
-            "check": "Ringkasan desain lengkap tampil &middot; Kamu sudah mengetik <code>APPROVE</code> untuk membuka Phase 4!",
-            "callout": "<strong>Kenapa langkah ini penting?</strong> Mengubah warna di Phase 3 cuma butuh 10 detik &mdash; jauh lebih cepat daripada rombak kode!",
+            "theory": "Sesuai Bab 2 (Slide 14): Phase 3 Persetujuan Desain (APPROVE / REVISE / RESET)",
+            "check": "Ringkasan Color, Font, 7 Sections &amp; Data Asli lengkap &middot; Kamu sudah mengetik <code>APPROVE</code>!",
+            "callout": "<strong>Kenapa gate ini penting?</strong> Mengubah color/layout di Phase 3 cuma butuh 10 detik &mdash; jauh lebih cepat daripada rombak kode!",
             "code": (
-                "# Cek ringkasan Phase 3 dari AI:\n"
-                "  Warna & Font + Urutan Seksi + Fitur Tombol Interaktif\n\n"
+                "# Cek 4 hal di ringkasan Phase 3 dari AI:\n"
+                "  Color & Font + Urutan 7 Sections + Interactive Features + 100% Data Asli\n\n"
                 "# Balasan kamu ke AI:\n"
-                "  REVISE: ganti warna utama ke hijau hutan   (jika ingin revisi kecil)\n"
-                "  APPROVE                                    (jika siap lanjut Phase 4!)"
+                "  REVISE: ganti primary color ke Emerald Green   (ubah 1 poin saja)\n"
+                "  APPROVE                                        (buka Phase 4 Build!)"
             ),
             "img": "assets/P01/ho_step3_approve.png",
-            "cap": "Target Step 3 (Phase 3): Seluruh warna, font, & urutan seksi disepakati lewat perintah APPROVE.",
+            "cap": "Target Step 3 (Phase 3): Color, Font, 7 Sections, & Interactive Features disepakati lewat APPROVE.",
         },
         {
             "num": 4, "stage": "Step 4 (Phase 4)", "mins": 12.0, "color": "blue",
-            "title": "Build Static &amp; Preview Lokal",
-            "goal": "<strong>Gen AI (ChatGPT / Gemini / Claude)</strong> menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni sesuai rancangan.",
+            "title": "Pure Static Build &amp; Preview Lokal",
+            "goal": "<strong>Gen AI</strong> menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni sesuai rancangan Phase 1–3.",
             "bullets": (
-                '<li><span class="ho-sub-tag">Generate</span><span>Setelah <code>APPROVE</code>, biarkan Gen AI menulis 3 file lalu simpan ke dalam folder <code>portfolio/</code>.</span></li>'
-                '<li><span class="ho-sub-tag">Cek File</span><span>Pastikan hanya <strong>HTML + CSS + JS</strong> (0 <code>package.json</code>, 0 React/Tailwind/npm!).</span></li>'
-                '<li><span class="ho-sub-tag">Preview</span><span>Klik-ganda <code>index.html</code> di browser &mdash; pastikan semua data aslimu muncul &amp; 0 <em>Lorem Ipsum</em>!</span></li>'
+                '<li><span class="ho-sub-tag">Simpan</span><span>Setelah <code>APPROVE</code>, klik <em>Download</em> di Canvas/Artifacts AI (atau Copy-Paste ke Notepad/VS Code) ke folder <code>portfolio/</code>.</span></li>'
+                '<li><span class="ho-sub-tag">Cek File</span><span>Pastikan hanya <strong>HTML5 + CSS3 + Vanilla JS</strong> (0 <code>package.json</code>, 0 React/Next.js/Tailwind/npm!).</span></li>'
+                '<li><span class="ho-sub-tag">Preview</span><span>Klik-ganda <code>index.html</code> di browser &mdash; pastikan semua 7 sections &amp; data aslimu tampil bersih (0 <em>Lorem Ipsum</em>)!</span></li>'
             ),
-            "theory": "Sesuai Bab 1–2 (Slide 08 &amp; 14): Arsitektur Web &amp; Phase 4 Static Build",
+            "theory": "Sesuai Bab 1–2 (Slide 08 &amp; 15): Arsitektur Static Web &amp; Phase 4 Pure Static Build",
             "check": "File <code>index.html</code>, <code>style.css</code>, <code>script.js</code> terbentuk &middot; Website v1 terbuka normal di browser.",
-            "callout": "<strong>Aha Moment:</strong> Dalam hitungan menit, website portfolio dengan desain pilihanmu &amp; konten aslimu sudah berdiri!",
+            "callout": "<strong>Aha Moment:</strong> Dalam hitungan menit, website portfolio dengan desain pilihanmu &amp; 100% data aslimu sudah berdiri!",
             "code": (
                 "# Verifikasi struktur folder hasil Phase 4:\n"
                 "portfolio/\n"
-                "├── index.html   (Struktur & 100% data asli dari Phase 2)\n"
-                "├── style.css    (Warna, font, & layout responsif HP)\n"
-                "├── script.js    (Interaksi: Dark Mode / Salin Email / Filter)\n"
-                "└── assets/      (foto.jpg huruf kecil)"
+                "├── index.html   (Struktur 7 Sections & 100% data asli Phase 2)\n"
+                "├── style.css    (Color, font, & Responsive Laptop/iPad/Mobile)\n"
+                "├── script.js    (Interactions: Dark Mode / Copy Email / Filter)\n"
+                "└── assets/      (foto.jpg — huruf kecil semua!)"
             ),
             "img": "assets/P01/ho_step4_build.png",
             "cap": "Target Step 4 (Phase 4): Folder static bersih terbentuk & halaman v1 menyala langsung di browser lokal.",
         },
         {
             "num": 5, "stage": "Step 5 (Phase 5)", "mins": 12.0, "color": "green",
-            "title": "Cek HP 375px, Fix Bug &amp; Poles Visual",
-            "goal": "Menguji layar HP <code>375px</code> + Console (<code>F12</code>) &amp; memperbaiki bug pakai aturan <code>1 Prompt = 1 Fokus</code>.",
+            "title": "Responsive, PWA &amp; Fix Bug",
+            "goal": "Menguji <strong>Laptop (1280px), iPad (768px), &amp; Mobile (375px)</strong>, standar <strong>PWA</strong>, + Console (<code>F12</code>), lalu fix bug pakai <code>1 Prompt = 1 Fokus</code>.",
             "bullets": (
-                '<li><span class="ho-sub-tag green">Uji F12</span><span>Tekan <code>F12</code> &rarr; <strong>Device Mode 375px</strong> (0 geser samping) &amp; cek tab <strong>Console</strong> (0 error merah).</span></li>'
-                '<li><span class="ho-sub-tag green">Polish</span><span>Cek foto (tidak gepeng), kontras teks Light/Dark Mode, &amp; semua JS button berfungsi.</span></li>'
-                '<li><span class="ho-sub-tag green">Revisi 1-1</span><span>Jika ada bug, ambil <strong>screenshot</strong> &rarr; kirim fix prompt 1 fokus + kunci bagian yang sudah rapi!</span></li>'
+                '<li><span class="ho-sub-tag green">Uji F12</span><span>Tekan <code>F12</code> &rarr; cek tab <strong>Console</strong> (0 error merah) &rarr; uji berurutan <strong>1280px</strong>, <strong>768px</strong>, &amp; <strong>375px</strong> (0 horizontal overflow).</span></li>'
+                '<li><span class="ho-sub-tag green">PWA+UI</span><span>Cek foto (<code>object-fit: cover</code>), kontras Light/Dark Mode, Copy Email, &amp; opsional <code>manifest.json</code> agar <strong>PWA-ready</strong>.</span></li>'
+                '<li><span class="ho-sub-tag green">Revisi 1-1</span><span>Jika ada bug, kirim <strong>screenshot</strong> + fix prompt 1 fokus &amp; kunci bagian yang sudah rapi!</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 15–16): Phase 5 Cek Mobile 375px &amp; Debugging Lab",
-            "check": "Desktop &amp; HP 375px mulus (0 overflow) &middot; 0 Console error &middot; Semua tombol &amp; link berjalan normal.",
-            "callout": "<strong>Tips Cepat:</strong> Gunakan 6 Debugging Prompts siap copy di <code>Prompt_Playbook_Portfolio_AI.pdf</code> halaman 2!",
+            "theory": "Sesuai Bab 2 (Slide 16–17): Phase 5 Responsive Multi-Device (PWA) &amp; Debugging Lab",
+            "check": "Laptop, iPad &amp; Mobile 375px mulus (0 overflow) &middot; 0 Console error &middot; PWA-ready &amp; semua button aktif.",
+            "callout": "<strong>Tips Cepat:</strong> Gunakan 6 Debugging &amp; Polish Prompts siap copy di <code>Guideline - Web Portfolio with AI.pdf</code> halaman 3!",
             "code": (
-                "# Prompt Phase 5 Cek & Perbaikan:\n"
+                "# Prompt Phase 5 Responsive Multi-Device, PWA & Polish:\n"
                 "Tolong cek proyek ini:\n"
-                "1) Pastikan link CSS/JS/assets relatif & huruf kecil semua.\n"
-                "2) Pada layar HP 375px semua card jadi 1-column grid (0 horizontal overflow).\n"
-                "3) Pastikan kontras teks terbaca jelas & foto pakai object-fit: cover.\n"
-                "Jangan ubah Hero section dan warna yang sudah disetujui."
+                "1) Laptop 1280px (3-col), iPad 768px (2-col), Mobile 375px (1-col, 0 overflow).\n"
+                "2) Pastikan path CSS/JS/assets relatif & huruf kecil semua (0 Console error).\n"
+                "3) Kontras Light/Dark Mode tajam (WCAG AA) + manifest.json agar PWA-ready.\n"
+                "Jangan ubah Hero section dan color palette yang sudah disetujui."
             ),
             "img": "assets/P01/ho_step5_qa.png",
-            "cap": "Target Step 5 (Phase 5): Lolos cek tampilan di Laptop sekaligus HP 375px (0 error).",
+            "cap": "Target Step 5 (Phase 5): Lolos cek tampilan di Laptop, iPad, & Mobile 375px (0 error & PWA-ready).",
         },
         {
             "num": 6, "stage": "Step 6 (Phase 6)", "mins": 9.0, "color": "blue",
             "title": "Upload Aman ke GitHub",
-            "goal": "Menyimpan seluruh file static portfolio secara aman ke repositori <strong>GitHub</strong>.",
+            "goal": "Memastikan privasi/NDA aman lalu menyimpan seluruh file portfolio ke root <strong>Public Repo GitHub</strong>.",
             "bullets": (
-                '<li><span class="ho-sub-tag">Cek Aman</span><span>Pastikan 0 file rahasia/password/API key ikut masuk folder proyek.</span></li>'
-                '<li><span class="ho-sub-tag">Buat Repo</span><span>Buat repo publik baru di <code>github.com</code> (mis. <code>my-portfolio</code>).</span></li>'
-                '<li><span class="ho-sub-tag">Upload</span><span>Cara tercepat: klik <em>Add file &rarr; Upload files</em> di web GitHub lalu drag isi folder <code>portfolio/</code> (atau via <code>git push</code>).</span></li>'
+                '<li><span class="ho-sub-tag">Cek Aman</span><span>Pastikan 0 password/API key/<code>.env</code>, proyek NDA pakai dummy, &amp; aset legal (foto sendiri / Unsplash / Lucide).</span></li>'
+                '<li><span class="ho-sub-tag">Buat Repo</span><span>Buat <strong>Public Repo</strong> baru di <code>github.com</code> (mis. <code>portfolio</code>) &mdash; pastikan <code>index.html</code> langsung di root repo!</span></li>'
+                '<li><span class="ho-sub-tag">Upload</span><span>Opsi 1 (Pemula): klik <em>Add file &rarr; Upload files</em> &rarr; drag-and-drop isi folder <code>portfolio/</code> (atau Opsi 2 via <code>git push</code>).</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 17–18): Phase 6 Privasi &amp; Upload GitHub",
-            "check": "Repo GitHub publik terbentuk &middot; <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terlihat di root repo.",
-            "callout": "<strong>Belum install Git di laptop?</strong> Alternatif 1 menit: buka repo baru di <code>github.com</code> &rarr; klik <em>uploading an existing file</em> &rarr; drag folder &rarr; Commit!",
+            "theory": "Sesuai Bab 2 (Slide 18–19): Privasi/NDA &amp; Phase 6 Upload GitHub",
+            "check": "Public Repo GitHub terbentuk &middot; <code>index.html</code> terlihat langsung di root repo (bukan subfolder ganda!) &middot; 0 secrets.",
+            "callout": "<strong>Anti Error 404:</strong> Benar: <code>github.com/yourname/portfolio/index.html</code> &mdash; jangan sampai ketumpuk jadi <code>portfolio/portfolio/index.html</code>!",
             "code": (
-                "# Perintah Git standar Phase 6 (atau upload langsung di web GitHub):\n"
-                "git init\n"
-                "git status                      # Pastikan 0 file rahasia!\n"
+                "# Opsi 1 (Pemula): Drag & drop isi folder portfolio/ di web GitHub\n"
+                "# Opsi 2 (Git CLI Opsional):\n"
+                "git init && git status          # Pastikan 0 file rahasia!\n"
                 "git add index.html style.css script.js assets/\n"
                 "git commit -m \"Initial personal portfolio website\"\n"
                 "git branch -M main && git push -u origin main"
             ),
             "img": "assets/P01/ho_step6_github.png",
-            "cap": "Target Step 6 (Phase 6): Seluruh file website tersimpan aman dan rapi di repositori GitHub.",
+            "cap": "Target Step 6 (Phase 6): Seluruh file website tersimpan aman dan rapi di root repositori GitHub.",
         },
         {
             "num": 7, "stage": "Step 7 (Phase 7)", "mins": 8.0, "color": "green",
-            "title": "Vercel Deploy &amp; Cek Akhir",
-            "goal": "Meng-online-kan repo GitHub ke <strong>Vercel (HTTPS Gratis)</strong>, cek langsung di HP sendiri, &amp; share link!",
+            "title": "Vercel Live &amp; Checklist",
+            "goal": "Meng-online-kan repo GitHub ke <strong>Vercel (HTTPS Gratis)</strong>, lolos <strong>Checklist Web Portfolio (6 Poin)</strong>, &amp; share link!",
             "bullets": (
-                '<li><span class="ho-sub-tag green">Import</span><span>Login <code>vercel.com</code> (Continue with GitHub) &rarr; <em>Add New Project</em> &rarr; Import repo portfoliomu.</span></li>'
-                '<li><span class="ho-sub-tag green">Setting</span><span>Pilih Preset <strong><code>Other</code></strong>, kosongkan <strong>Build Command</strong>, Output Directory = <code>./</code> &rarr; klik <strong>Deploy</strong>!</span></li>'
-                '<li><span class="ho-sub-tag green">Verify</span><span>Buka URL <code>https://...vercel.app</code> di HP sendiri &rarr; cek <strong>6 Poin Wajib</strong> (atau 10-Point Playbook) &rarr; share link!</span></li>'
+                '<li><span class="ho-sub-tag green">Import</span><span>Login <code>vercel.com</code> (Continue with GitHub) &rarr; <em>Add New Project</em> &rarr; Import repo <code>portfolio</code> &amp; ubah <strong>Project Name</strong> jadi <code>yourname</code>.</span></li>'
+                '<li><span class="ho-sub-tag green">Setting</span><span>Preset <strong><code>Other</code></strong>, kosongkan <strong>Build Command</strong>, Output Directory = <code>./</code> &rarr; klik <strong>Deploy</strong>!</span></li>'
+                '<li><span class="ho-sub-tag green">Checklist</span><span>Buka <code>https://yourname.vercel.app</code> di Incognito HP &rarr; cek <strong>6 Poin Checklist Web Portfolio</strong> &rarr; share di chat!</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 18–19): Phase 7 Vercel Settings &amp; 6 Poin Wajib Cek",
-            "check": "URL publik <code>https://...vercel.app</code> terbuka mulus di HP &middot; Checklist lulus &middot; Siap taruh di CV/LinkedIn!",
-            "callout": "<strong>Congrats!</strong> Simpan link GitHub &amp; link live Vercel-mu, lalu tempel langsung di bagian profil LinkedIn &amp; CV!",
+            "theory": "Sesuai Bab 2 (Slide 20–21): Phase 7 Vercel Live &amp; Checklist Web Portfolio",
+            "check": "URL <code>https://yourname.vercel.app</code> mulus di HP &middot; Checklist 6/6 lulus &middot; Siap taruh di CV &amp; LinkedIn!",
+            "callout": "<strong>Congrats!</strong> Simpan link GitHub &amp; link live Vercel-mu, lalu tempel langsung di <strong>Header CV</strong>, <strong>LinkedIn Featured</strong>, &amp; <strong>Bio</strong>!",
             "code": (
-                "# Checklist Phase 7 — Vercel Deployment:\n"
-                "[v] Framework Preset : Other (Static Website)\n"
-                "[v] Build Command    : (kosongkan / empty)\n"
-                "[v] Output Directory : ./ (folder berisi index.html)\n"
-                "--> Klik Deploy -> Buka https://yourname.vercel.app di HP -> LIVE!"
+                "# 3 Setting Wajib Phase 7 — Vercel Deployment:\n"
+                "[v] Framework Preset : Other (Static HTML/CSS/JS)\n"
+                "[v] Build Command    : (kosongkan / leave empty)\n"
+                "[v] Output Directory : ./ (root berisi index.html)\n"
+                "--> Deploy -> Cek 6 Poin di https://yourname.vercel.app -> LIVE!"
             ),
             "img": "assets/P01/ho_step7_vercel.png",
-            "cap": "Target Step 7 (Phase 7): Website portfolio resmi online 24 jam via HTTPS & siap dipajang di CV & LinkedIn!",
+            "cap": "Target Step 7 (Phase 7): Website portfolio resmi online 24 jam via HTTPS & lolos Checklist Web Portfolio!",
         },
     ]
 
@@ -432,55 +452,55 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         )
 
     # =========================================================================
-    # S33 · 3 KEY TAKEAWAYS TODAY (WHITE GOOGLE I/O · 2.0m)
+    # S35 · 3 KEY TAKEAWAYS (WHITE GOOGLE I/O · 2.0m)
     # =========================================================================
     slides.append(
         make_summary_3pillars_slide(
             session_id="P01",
             kicker="WORKSHOP RECAP &middot; BUILDING WEBSITE PORTFOLIO WITH AI",
-            title_html='3 Poin Utama <span class="hl-green">Hari Ini</span>',
+            title_html='3 Poin Utama <span class="hl-green">Workshop Ini</span>',
             pillars=[
                 {
-                    "bar": "blue", "pill_cls": "blue", "badge": "PHASE 1–3 · DESAIN &amp; DATA",
+                    "bar": "blue", "pill_cls": "blue", "badge": "PHASE 1–3 · DESIGN &amp; DATA",
                     "title": "Desain &amp; Data Dulu, Baru Coding",
                     "bullets": [
-                        "Pilih <strong>gaya, warna, &amp; layout</strong> lalu kirim <strong>data asli</strong> sebelum AI mulai coding.",
+                        "Pilih <strong>Style, Color Palette, &amp; Layout</strong> lalu kirim <strong>Formulir A–D</strong> sebelum AI coding.",
                         "Sepakati rancangan lewat <strong><code>APPROVE / REVISE / RESET</code></strong>.",
-                        "Menangkan <strong>10 detik pertama</strong> &amp; tulis proyek dengan rumus <strong>P-A-R</strong>.",
+                        "Menangkan <strong>10 detik pertama</strong> &amp; lengkapi <strong>7 Essential Sections</strong> (0 <em>Lorem Ipsum</em>).",
                     ],
-                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (Desain) &rarr; Phase 2 (Data) &rarr; Phase 3 (APPROVE)</span>',
+                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Phase 1 (Design) &rarr; Phase 2 (Data A–D) &rarr; Phase 3 (APPROVE)</span>',
                     "foot_cls": "blue",
                     "foot_html": "<strong>Kunci:</strong> Kamu menentukan arah desain; data aslimu menjadi satu-satunya acuan isi.",
                 },
                 {
-                    "bar": "red", "pill_cls": "red", "badge": "PHASE 4–5 · STATIC &amp; CEK HP",
-                    "title": "3 File Static + Cek HP 375px",
+                    "bar": "red", "pill_cls": "red", "badge": "PHASE 4–5 · STATIC, PWA &amp; QA",
+                    "title": "3 File Static + Responsive &amp; PWA",
                     "bullets": [
-                        "Cukup <strong>HTML + CSS + JS</strong> murni (tanpa framework rumit atau database).",
-                        "Perbaiki bug dengan <strong>1 Prompt = 1 Fokus</strong> + screenshot + uji HP <strong>375px</strong> (<code>F12</code>).",
+                        "Cukup <strong>HTML5 + CSS3 + Vanilla JS</strong> murni (tanpa framework rumit atau database).",
+                        "Uji <strong>Laptop (1280px), iPad (768px), Mobile (375px)</strong> &amp; <strong>PWA</strong> + fix pakai <code>1 Prompt = 1 Fokus</code>.",
                         "Jaga <strong>privasi &amp; NDA</strong>: 0 data rahasia, pakai data dummy jika proyek kantor.",
                     ],
-                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#C5221F;">HTML/CSS/JS &rarr; F12 375px &rarr; Screenshot Fix</span>',
+                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#C5221F;">HTML/CSS/JS &rarr; Laptop/iPad/Mobile + PWA &rarr; 1 Fokus Fix</span>',
                     "foot_cls": "yellow",
-                    "foot_html": "<strong>Kunci:</strong> Selalu cek sendiri di browser &amp; HP sebelum dibagikan!",
+                    "foot_html": "<strong>Kunci:</strong> Selalu cek sendiri di browser multi-device &amp; Console sebelum dibagikan!",
                 },
                 {
-                    "bar": "green", "pill_cls": "green", "badge": "PHASE 6–7 · ONLINE GRATIS",
+                    "bar": "green", "pill_cls": "green", "badge": "PHASE 6–7 · GITHUB &amp; VERCEL LIVE",
                     "title": "GitHub &rarr; Vercel HTTPS Live",
                     "bullets": [
-                        "Simpan file dengan aman di <strong>GitHub</strong> (0 password/API key, nama file huruf kecil).",
-                        "Deploy gratis di <strong>Vercel</strong>: Preset <code>Other</code>, Build kosong, <code>index.html</code> di root.",
-                        "Lulus <strong>6 Poin Wajib Cek</strong> &rarr; pasang langsung di CV &amp; LinkedIn!",
+                        "Upload aman ke root repo <strong>GitHub</strong> (0 password/API key, nama file huruf kecil semua).",
+                        "Deploy gratis di <strong>Vercel</strong>: Preset <code>Other</code>, Build kosong, Output <code>./</code> &rarr; <code>yourname.vercel.app</code>.",
+                        "Lulus <strong>Checklist Web Portfolio (6 Poin)</strong> &rarr; pasang langsung di CV &amp; LinkedIn!",
                     ],
-                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#137333;">GitHub Repo &rarr; Vercel (Other) &rarr; HTTPS Live!</span>',
+                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#137333;">GitHub Root &rarr; Vercel (Other) &rarr; Checklist 6/6 LIVE!</span>',
                     "foot_cls": "green",
-                    "foot_html": "<strong>Kunci:</strong> Terus tambahkan proyek barumu ke GitHub &rarr; link otomatis ikut ter-update!",
+                    "foot_html": "<strong>Kunci:</strong> Tiap selesai proyek baru, update GitHub &rarr; link Vercel otomatis ikut ter-update!",
                 },
             ],
-            banner_left_html='<strong>Next Action:</strong> Simpan Playbook &amp; Formulir ini — setiap kali selesai membuat proyek baru, tinggal update GitHub &rarr; link Vercel otomatis ikut ter-update!',
+            banner_left_html='<strong>Next Action:</strong> Simpan <code>Guideline PDF</code> &amp; <code>Formulir Data Portfolio</code> &mdash; setiap selesai proyek baru, tinggal update GitHub &rarr; link Vercel otomatis ter-update!',
             banner_quote="Clear design &middot; Real proof &middot; Live HTTPS.",
             footer_label=footer,
-            notes="Alokasi waktu: 2.0 menit. Rangkum 3 poin utama hari ini dan pastikan peserta menyimpan Playbook & Formulir untuk update portfolionya ke depan.",
+            notes="Alokasi waktu: 2.0 menit. Rangkum 3 poin utama workshop (Phase 1–3, Phase 4–5 Responsive+PWA, Phase 6–7 GitHub+Vercel+Checklist) dan ingatkan peserta menyimpan Guideline PDF & Formulir Data Portfolio.",
         )
     )
 

@@ -172,7 +172,7 @@ FORMULIR_SAMPLE_MD = """### Contoh Formulir Terisi (Referensi Gaya Profesional: 
   - *Data Analytics:* Marketing Analytics, E-commerce Analytics, BI, KPI Monitoring, Revenue & ROAS Analysis
   - *Database & Programming:* PostgreSQL, MySQL, BigQuery, SQL Optimization, Python, Go, JavaScript
   - *Automation & BI:* n8n, Webhook, REST API Integration, Metabase, Looker Studio, LLM Workflow Automation
-- **Contoh 3 Proyek (Format P → A → R + Catatan NDA):**
+- **Contoh 3 Proyek (Masalah → Solusi → Dampak + Catatan NDA):**
   1. **E-commerce BI & Revenue Dashboard:** Masalah data multi-brand tersebar → Solusi konsolidasi SQL + Metabase + REST API (net sales, marketing spend, ROAS) → Dampak pemantauan KPI terpusat & evaluasi efisiensi marketing lebih cepat *(Catatan NDA: gunakan data dummy/agregat untuk demo publik)*.
   2. **Automated Data Pipeline & OCR Processing Workflow:** Masalah input dokumen manual berulang → Solusi workflow n8n + Webhook + OCR + validasi JS/LLM ke PostgreSQL → Dampak mengurangi input manual & menstandarkan format data *(Catatan: pakai dokumen sampel sintetis)*.
   3. **Multi-Platform Marketing Analytics & API Integration:** Masalah struktur data ads berbeda antar platform → Solusi integrasi API (Meta/Google/TikTok/Shopee Ads) memakai Python, Go, SQL & n8n → Dampak konsolidasi spend, ROAS, CPM & conversion lebih cepat dan konsisten.
@@ -213,31 +213,31 @@ Lihat juga file terpisah `Formulir_Data_Portofolio.md` untuk langsung diedit!
 
 ## 4. 6 Zero-Coding Iteration & Debugging Prompts (Phase 5 QA · 1 Prompt = 1 Focus!)
 
-1. **Perbaiki Layout HP Berantakan (375px):**
-   `Pada layar HP (375px), bagian Hero/kartu masih mepet atau scroll ke samping. Perbaiki style.css media query di bawah 768px agar semua grid menjadi 1 kolom rapi dengan padding 16px dan 0 horizontal overflow. Jangan ubah CSS tokens yang sudah disetujui.`
+1. **Perbaiki Responsive Multi-Device (Laptop 1280px, iPad 768px, Mobile 375px):**
+   `Pada layar Mobile (375px), bagian Hero/card masih mepet atau horizontal overflow. Perbaiki style.css agar Laptop 1280px = 3 kolom, iPad 768px = 2 kolom, dan Mobile 375px = 1 kolom rapi dengan padding 16px dan 0 horizontal overflow. Jangan ubah CSS tokens yang sudah disetujui.`
 2. **Foto Profil Tidak Muncul atau Gepeng:**
-   `Pastikan foto memakai path relatif "assets/foto.jpg" (huruf kecil semua), ukuran 220x220px, object-fit: cover, object-position: top, serta fallback initial avatar jika gambar gagal dimuat.`
+   `Pastikan foto memakai path relatif "assets/foto.jpg" (huruf kecil semua), ukuran 220x220px, object-fit: cover, object-position: top, serta fallback Initial Avatar jika gambar gagal dimuat.`
 3. **Tingkatkan Kontras & Aksesibilitas (WCAG AA):**
-   `Perbaiki token --color-text dan --color-muted di style.css agar memenuhi rasio kontras WCAG AA (min. 4.5:1) di mode terang maupun gelap tanpa mengubah struktur HTML.`
-4. **Tambah Tombol "Salin Email" (Vanilla JS):**
-   `Tambahkan tombol "Salin Email" di seksi Kontak memakai navigator.clipboard.writeText. Saat diklik, ubah label tombol menjadi "Email Disalin!" selama 2 detik.`
-5. **Tambah Dark Mode Switcher (Vanilla JS):**
-   `Tambahkan toggle tema Terang/Gelap di navbar memakai CSS variables dan simpan pilihan di localStorage agar tidak ter-reset saat halaman di-refresh.`
-6. **Rapikan SEO, Judul Tab & Preview Link (Open Graph):**
-   `Tambahkan <title>, <meta name="description">, favicon SVG sederhana, serta Open Graph tags (og:title, og:description) di dalam <head> index.html agar preview link rapi di WhatsApp & LinkedIn.`
+   `Perbaiki token --color-text dan --color-muted di style.css agar memenuhi rasio kontras WCAG AA (min. 4.5:1) di Light maupun Dark Mode tanpa mengubah struktur HTML.`
+4. **Tambah Button "Copy Email" (Vanilla JS):**
+   `Tambahkan button "Copy Email" di section Contact memakai navigator.clipboard.writeText. Saat diklik, ubah label button menjadi "Email Copied!" selama 2 detik.`
+5. **Tambah Dark / Light Mode Toggle (Vanilla JS):**
+   `Tambahkan Dark/Light Mode toggle di Header Navbar memakai CSS variables dan simpan pilihan di localStorage agar tidak ter-reset saat halaman di-refresh.`
+6. **Rapikan Tab Title, Open Graph & PWA Ready (`manifest.json`):**
+   `Tambahkan <title> namamu, <meta name="description">, favicon SVG, Open Graph tags (og:title, og:description), serta manifest.json sederhana agar portfolio ini PWA-ready (bisa Add to Home Screen di HP/iPad).`
 """
 
-CHECKLIST_MD = """# 10-Point Launch Checklist — Before Sharing Your Portfolio Link
+CHECKLIST_MD = """# Checklist Web Portfolio — Before Sharing Your Portfolio Link
 
-Pakai daftar ini untuk mengaudit website portfolio kamu setelah **Phase 7 (Vercel Deploy)** sebelum ditaruh di **CV, LinkedIn, atau Bio**:
+Pakai daftar ini untuk mengaudit website portfolio kamu setelah **Phase 7 (Vercel Deploy)** sebelum ditaruh di **Header CV, LinkedIn Featured, atau Bio**:
 
-- [ ] **1. Live HTTPS Verified:** URL `https://...vercel.app` (Preset `Other`, Build Command kosong, `index.html` di root) terbuka normal di mode *Incognito* tanpa error 404.
-- [ ] **2. Aturan 10 Detik Pertama Pass:** Begitu halaman terbuka (*Above the Fold*), nama, profesi/target karier, tagline nilai jual, dan CTA utama langsung jelas.
+- [ ] **1. Live HTTPS Verified:** URL `https://yourname.vercel.app` (Preset `Other`, Build Command kosong, `index.html` di root) terbuka normal di mode *Incognito* tanpa error 404.
+- [ ] **2. Aturan 10 Detik Pertama Pass:** Begitu halaman terbuka (*Above the Fold*), nama, role/target karier, tagline nilai jual, dan CTA button langsung jelas.
 - [ ] **3. Zero Dummy / Fake Stats:** Tidak ada *Lorem Ipsum*, nama contoh, atau angka pencapaian fiktif hasil karangan AI.
-- [ ] **4. All Assets & Fallbacks OK:** Foto memakai path relatif huruf kecil (`assets/foto.jpg`), `object-fit: cover`, dan fallback font/avatar rapi.
-- [ ] **5. Real Mobile Test (375px):** Dicek di `F12` sekaligus langsung di HP sendiri — 0 horizontal scroll & menu berfungsi.
-- [ ] **6. Projects in P-A-R Format:** Minimal 2–3 proyek menjelaskan *Problem → Action → Result* (proyek kantor NDA memakai data dummy/agregat).
-- [ ] **7. All Links & JS Working:** Uji klik LinkedIn, GitHub, email/Salin Email, Dark Mode, dan pastikan 0 Console JS errors.
+- [ ] **4. All Assets & Fallbacks OK:** Foto memakai path relatif huruf kecil (`assets/foto.jpg`), `object-fit: cover`, dan fallback font/Initial Avatar rapi.
+- [ ] **5. Responsive Multi-Device & PWA:** Dicek di `F12` (Laptop 1280px, iPad 768px, Mobile 375px) & langsung di Incognito HP sendiri — 0 horizontal overflow & PWA-ready (`manifest.json`).
+- [ ] **6. 7 Essential Sections Lengkap:** Hero, Profile, Educations, Experiences, Skills & Projects (min. 2–3 proyek nyata; proyek NDA pakai data dummy), Awards & Certifications, & Contact.
+- [ ] **7. All Links & JS Working:** Uji klik LinkedIn, GitHub, button Copy Email, Dark/Light Mode toggle, dan pastikan 0 Console JS errors.
 - [ ] **8. WCAG Contrast & Reduced Motion:** Kontras nyaman dibaca + menghormati `prefers-reduced-motion`.
 - [ ] **9. Tab Title & Open Graph Rapi:** Judul tab browser sudah bertuliskan namamu (bukan `Document`) + meta deskripsi rapi.
 - [ ] **10. Safe Privacy & Final Report Saved:** 0 password/API key/alamat pribadi; simpan URL GitHub Repo & URL Vercel Live dari Final Report!
@@ -368,6 +368,13 @@ def main() -> None:
         tmp_pdf.unlink(missing_ok=True)
 
     print(f"Playbook, Formulir & Checklist siap: {pb_md.name}, {out_pdf.name}, {fm_md.name}, {ck_md.name}")
+
+    # Also build synced Guideline - Web Portfolio with AI.pdf & Formulir - Data Portfolio.md
+    this_dir = str(Path(__file__).resolve().parent)
+    if this_dir not in sys.path:
+        sys.path.insert(0, this_dir)
+    from build_guideline import main as build_guideline_main
+    build_guideline_main()
 
 
 if __name__ == "__main__":

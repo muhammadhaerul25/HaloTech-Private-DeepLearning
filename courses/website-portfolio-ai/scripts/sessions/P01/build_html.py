@@ -148,6 +148,10 @@ EXTRA_CSS = """
       padding: 1.5px 6px; border-radius: 5px; flex-shrink: 0;
     }
 
+    .bg-yellow .cover-env-strip, .bg-green .cover-env-strip {
+      background: #202124; color: #FFFFFF; border-color: rgba(32,33,36,0.25);
+    }
+
     @media print {
       .anim-flow { animation: none !important; }
     }

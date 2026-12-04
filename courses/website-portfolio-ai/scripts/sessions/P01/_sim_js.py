@@ -689,28 +689,28 @@ function setRespMode(mode) {
     grid.style.gridTemplateColumns = 'repeat(3, 1fr)';
     nav.textContent = 'Profile · Skills · Projects · Contact';
     pill.className = 'pill blue';
-    pill.textContent = 'Desktop · 1280px (3-Col Grid)';
-    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; Viewport 1280px';
+    pill.textContent = 'Laptop · 1280px (3-Col Grid)';
+    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; Laptop 1280px';
     note.style.color = '#1A73E8';
-    note.innerHTML = '&#10003; Di layar Laptop 1280px, 3 project card berjajar lapang dalam 3-column grid dengan header navbar lengkap.';
+    note.innerHTML = '&#10003; Di Laptop 1280px, 3 project card berjajar lapang dalam 3-column grid dengan header navbar lengkap.';
   } else if (mode === 'tab') {
     frame.style.maxWidth = '360px';
     grid.style.gridTemplateColumns = 'repeat(2, 1fr)';
     nav.textContent = 'Profile · Projects · Contact';
     pill.className = 'pill yellow';
-    pill.textContent = 'Tablet · 768px (2-Col Grid)';
-    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; Viewport 768px';
+    pill.textContent = 'iPad · 768px (2-Col Grid)';
+    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; iPad 768px';
     note.style.color = '#B06000';
-    note.innerHTML = '&#10003; Di layar Tablet 768px, card otomatis menyusun ulang menjadi 2-column grid agar tetap lega.';
+    note.innerHTML = '&#10003; Di iPad 768px, card otomatis menyusun ulang menjadi 2-column grid agar tetap nyaman disentuh &amp; dibaca.';
   } else {
     frame.style.maxWidth = '215px';
     grid.style.gridTemplateColumns = '1fr';
     nav.textContent = '☰ Menu';
     pill.className = 'pill green';
-    pill.textContent = 'Mobile · 375px (1-Col · 0 Overflow)';
-    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; iPhone SE 375px';
+    pill.textContent = 'Mobile · 375px (PWA App-Like)';
+    if (cons) cons.innerHTML = '&#10003; 0 Errors &middot; Overflow: 0px &middot; Mobile 375px · PWA OK';
     note.style.color = '#137333';
-    note.innerHTML = '&#10003; Di layar HP 375px, header jadi ringkas &amp; card menumpuk 1-column tanpa horizontal scroll!';
+    note.innerHTML = '&#10003; Di Mobile 375px, header jadi ringkas, card menumpuk 1-column, &amp; siap Add to Home Screen (PWA)!';
   }
 }
 
@@ -774,7 +774,7 @@ const ARCH_STEPS = [
     tip: '<strong>2. Browser Lokal:</strong> Cukup klik-ganda <code>index.html</code> — Chrome/Edge langsung merender tampilan Laptop &amp; HP 375px tanpa perlu install server!',
   },
   {
-    url: 'github.com/kamu/portfolio (main)',
+    url: 'github.com/yourname/portfolio (main)',
     urlBg: '#FEF7E0', urlCol: '#B06000', urlBd: '#FDE293',
     calloutCls: 'callout yellow', badgeCls: 'pill yellow', badge: 'TAHAP 3 / 4 · GITHUB',
     btnCls: '',

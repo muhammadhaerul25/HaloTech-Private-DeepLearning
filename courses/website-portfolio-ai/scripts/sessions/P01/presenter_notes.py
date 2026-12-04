@@ -1,4 +1,4 @@
-"""Detailed 33-slide Presenter Notes (3-Part Standard) for Building Website Portfolio with AI (45m Clear Theory + 3 Bab Dividers + 75m Live Hands-On)."""
+"""Detailed 36-slide Presenter Notes (3-Part Standard) for Building Website Portfolio with AI (45m Clear Theory + Bab & Quiz Covers + 75m Live Hands-On)."""
 
 from __future__ import annotations
 
@@ -55,115 +55,130 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     11: [
         'Tujuan Slide (0.0 menit — Cover Pembatas Bab 2): Penanda visual masuk Bab 2 (7-Phase Building Web Portfolio with AI · 22 menit · Phase 1–7).',
-        'Naskah Pengajar: Perkenalkan cepat alur lengkap 7 fase di Bab 2 (~10 detik): Phase 1–3 (Design, Data & APPROVE), Phase 4–5 (Build Static, Fix Bug & Mobile 375px), dan Phase 6–7 (Privacy, GitHub & Vercel Live).',
+        'Naskah Pengajar: Perkenalkan cepat alur lengkap 7 fase di Bab 2 (~10 detik): Phase 1–3 (Design, Data & APPROVE), Phase 4–5 (Build Static, Responsive PWA & Fix Bug), dan Phase 6–7 (Privacy, GitHub & Vercel Live).',
         'Transisi: Mari mulai dari Phase 1 — memilih style, color, layout, card, dan header bareng AI!',
     ],
     12: [
         'Tujuan Slide (3.5 menit): Phase 1 — Design Selection yang diringkas jadi 3 kelompok mudah (Style/Color/Layout, Card/Avatar/Motion, Theme/Language/Header).',
-        'Naskah Pengajar: Tenangkan peserta bahwa mereka tidak perlu menghafal 10 pilihan A–J — AI Wizard akan menanyakannya santai satu per satu saat praktik! Jika bingung, cukup pakai preset benchmark di kotak biru bawah.',
-        'Transisi: Setelah memilih desain di Phase 1, kita lanjut ke Phase 2 (isi data asli) dan Phase 3 (persetujuan APPROVE).',
+        'Naskah Pengajar: Tunjuk strip Cara Mulai di atas (copy Master Prompt dari Playbook ke ChatGPT/Gemini/Claude). Tenangkan peserta bahwa mereka tidak perlu menghafal A–J — AI akan mewawancarai santai satu per satu!',
+        'Transisi: Setelah memilih desain di Phase 1, kita lanjut ke Phase 2 — mengisi Formulir Data Asli (A–D)!',
     ],
     13: [
-        'Tujuan Slide (4.5 menit): Phase 2 (Formulir Data Portofolio A–C) dan Phase 3 (simulasi button APPROVE / REVISE / RESET).',
-        'Naskah Pengajar: Jelaskan 3 bagian Formulir di kiri (0 secrets!). Lalu klik bergantian button REVISE, RESET, dan APPROVE di kanan agar peserta paham: REVISE cukup ubah 1 poin saja, APPROVE baru membuka tahap build!',
-        'Transisi: Begitu kita mengetik APPROVE, apa persisnya hasil yang dibuat AI di Phase 4?',
+        'Tujuan Slide (2.5 menit): Phase 2 — Isi Formulir Data Asli (Bagian A–D: Profile & Educations, Experiences & Skills, Featured Projects, Awards/Certs & Foto).',
+        'Naskah Pengajar: Tunjuk 4 blok A–D di kiri yang selaras 100% dengan 7 Essential Sections, lalu tunjuk alur data & contoh isian singkat di kanan. Tegaskan: 0 password, 0 API key, 0 Lorem Ipsum, dan pakai data dummy jika proyek kantor ber-NDA!',
+        'Transisi: Setelah data asli terkirim di Phase 2, apakah AI langsung coding? Belum! Masuk Phase 3 dulu: Cek Ringkasan & APPROVE Gate!',
     ],
     14: [
-        'Tujuan Slide (3.0 menit): Phase 4 — Pure Static Build (3 file utama + folder assets/ tanpa framework rumit).',
-        'Naskah Pengajar: Tunjuk strip Dipakai vs Tidak Perlu dan isi folder portfolio/ di kanan. Ingatkan aturan nama file: huruf kecil semua tanpa spasi!',
-        'Transisi: Website versi 1 sudah jadi di Phase 4! Lanjut Phase 5: cara fix bug tanpa coding & cek tampilan HP 375px!',
+        'Tujuan Slide (2.0 menit): Phase 3 — Cek Ringkasan Desain & Simulasi APPROVE / REVISE / RESET Gate sebelum AI menulis 1 baris kode pun.',
+        'Naskah Pengajar: Jelaskan 4 hal wajib cek di kiri, lalu klik bergantian button APPROVE, REVISE, dan RESET di kanan agar peserta melihat alur diagram & chat preview-nya berubah langsung!',
+        'Transisi: Begitu kita mengetik APPROVE di Phase 3, apa persisnya hasil yang dibuat AI di Phase 4?',
     ],
     15: [
-        'Tujuan Slide (2.0 menit): Phase 5 (Demo Interaktif #3) — Uji Mobile Layout 375px & Tab Console lewat F12 di Chrome/Edge sebelum mulai debugging.',
-        'Naskah Pengajar: Klik Desktop -> Tablet -> Mobile 375px untuk menunjukkan project card berubah jadi 1-column grid rapi dan bar DevTools Console di bawah tetap 0 Errors. Ingatkan 3 langkah di kiri: tekan F12, cek Console, lalu pilih iPhone SE (375px)!',
-        'Transisi: Kalau saat cek F12 atau Mobile 375px ditemukan bug, bagaimana cara memperbaikinya tanpa jago coding? Ini Demo #4!',
+        'Tujuan Slide (3.0 menit): Phase 4 — Pure Static Build (3 file utama + folder assets/ tanpa framework rumit).',
+        'Naskah Pengajar: Tunjuk strip Dipakai vs Tidak Perlu dan isi folder portfolio/ di kanan beserta 2 cara simpan file dari chat AI (Canvas/Artifacts Download atau Notepad/VS Code). Ingatkan aturan nama file: huruf kecil semua tanpa spasi!',
+        'Transisi: Website versi 1 sudah jadi di Phase 4! Lanjut Phase 5: cek tampilan Responsive Multi-Device (Laptop, iPad, Mobile) & standar PWA!',
     ],
     16: [
+        'Tujuan Slide (2.0 menit): Phase 5 (Demo Interaktif #3) — Uji Responsive Multi-Device (Laptop 1280px, iPad 768px, Mobile 375px) & standar PWA (Progressive Web App) lewat F12 DevTools.',
+        'Naskah Pengajar: Klik bergantian Laptop 1280px -> iPad 768px -> Mobile 375px untuk menunjukkan project card beradaptasi mulus (3-col -> 2-col -> 1-col) dan bar DevTools Console tetap 0 Errors. Jelaskan singkat konsep PWA: cukup tambah manifest.json + icon, portfoliomu bisa Add to Home Screen layaknya aplikasi!',
+        'Transisi: Kalau saat cek Laptop, iPad, atau Mobile ditemukan bug layout/foto, bagaimana cara memperbaikinya tanpa jago coding? Ini Demo #4!',
+    ],
+    17: [
         'Tujuan Slide (3.0 menit): Phase 5 (Demo Interaktif #4) — Aturan 1 Prompt = 1 Fokus + 4 Kasus Debugging Tanpa Coding.',
         'Naskah Pengajar: Bacakan cepat 4 langkah di strip atas (Cek Browser -> Tunjuk 1 Bagian -> Tempel Screenshot -> Kunci Bagian Bagus), lalu klik 4 kasus bug tersering di kiri dan tunjukkan contoh prompt, File Target, & Locked Section di kanan!',
         'Transisi: Phase 5 beres! Sebelum masuk Phase 6 (upload ke GitHub publik), pastikan 3 aturan keamanan ini aman!',
     ],
-    17: [
-        'Tujuan Slide (1.5 menit): Phase 6 Prep — 3 pilar keamanan sebelum online: Privasi (0 password/API key/NIK), NDA (pakai data dummy untuk proyek kantor), & Aset Legal (Unsplash, Lucide, Initial Avatar).',
-        'Naskah Pengajar: Tunjuk 3 ilustrasi di bagian bawah card sebagai pengingat visual yang cepat dicerna sebelum upload ke GitHub.',
-        'Transisi: Kalau sudah aman, saatnya Phase 6 (GitHub) & Phase 7 (Vercel Live) agar portfoliomu online 24 jam!',
-    ],
     18: [
-        'Tujuan Slide (2.5 menit): Phase 6 (Upload ke GitHub) dan Phase 7 (Deploy Gratis di Vercel) beserta aturan anti error 404.',
-        'Naskah Pengajar: Tunjuk diagram GitHub di kiri dan mockup Vercel di kanan (Framework Preset: Other, Build Command: kosong, Output Directory: ./). Tekankan kotak merah bawah: file utama wajib index.html dan nama foto wajib huruf kecil!',
-        'Transisi: Begitu link live menyala di Phase 7, lakukan 6 pengecekan cepat ini sebelum dipasang di CV & LinkedIn.',
+        'Tujuan Slide (1.5 menit): Phase 6 Prep — 3 pilar keamanan sebelum online: Privasi (0 password/API key/NIK), NDA (pakai data dummy untuk proyek kantor), & Aset Legal (Unsplash, Lucide, Initial Avatar).',
+        'Naskah Pengajar: Tunjuk contoh Before -> After konkret & 3 ilustrasi di bagian bawah card sebelum upload ke GitHub.',
+        'Transisi: Kalau sudah aman, saatnya Phase 6: meng-upload seluruh file portfoliomu ke GitHub!',
     ],
     19: [
-        'Tujuan Slide (2.0 menit): Phase 7 — Launch Checklist (6 Poin Wajib Cek Interaktif) sebelum membagikan link portfolio ke publik.',
-        'Naskah Pengajar: Klik beberapa baris untuk memperlihatkan progress bar kesiapannya. Tekankan poin 5 & 6: wajib buka sendiri di HP untuk memastikan semua button & link berjalan mulus!',
-        'Transisi: Seluruh materi teori Bab 1 & Bab 2 (Phase 1–7) tuntas! Yuk cek pemahaman cepat lewat 3 soal kuis ringan (4 opsi) sebelum 75 menit praktik!',
+        'Tujuan Slide (1.0 menit): Phase 6 — Upload & Simpan Aman ke GitHub (Opsi 1 Drag & Drop Web untuk pemula atau Opsi 2 git push).',
+        'Naskah Pengajar: Tunjuk perbandingan struktur BENAR vs SALAH di sisi kanan: pastikan index.html berada langsung di halaman depan root repo (bukan ketumpuk di dalam subfolder lagi) agar tidak Error 404 saat deploy!',
+        'Transisi: Kode sudah tersimpan aman di GitHub — langkah terakhir Phase 7: Deploy gratis & live 24 jam di Vercel!',
     ],
     20: [
+        'Tujuan Slide (1.5 menit): Phase 7 — Deploy Gratis & Live di Vercel dalam 30 detik (Preset Other, Build Command kosong, Output Directory ./).',
+        'Naskah Pengajar: Tunjuk mockup 3 setting wajib di kiri dan 4 langkah cepat di kanan. Tekankan 3 hal: ubah Project Name jadi yourname agar URL bersih (yourname.vercel.app), Auto-Deploy otomatis tiap update GitHub, dan aturan anti-404 huruf kecil Linux!',
+        'Transisi: Begitu link live menyala di Phase 7, lakukan 6 pengecekan cepat ini sebelum dipasang di CV & LinkedIn.',
+    ],
+    21: [
+        'Tujuan Slide (2.0 menit): Checklist Web Portfolio (6 Poin Wajib Cek Interaktif) sebagai final quality check sebelum membagikan link portfolio ke publik.',
+        'Naskah Pengajar: Klik beberapa baris untuk memperlihatkan progress bar kesiapannya. Tekankan poin 4–6: cek Tab Title, buka di Incognito HP sendiri, dan pastikan semua button & link berjalan mulus!',
+        'Transisi: Seluruh materi teori Bab 1 & Bab 2 (Phase 1–7) tuntas! Yuk cek pemahaman cepat lewat 3 soal kuis ringan (4 opsi) sebelum 75 menit praktik!',
+    ],
+    22: [
+        'Tujuan Slide (0.0 menit — Cover Pembatas Quick Quiz): Penanda visual masuk sesi Quick Quiz (3 soal pilihan ganda A/B/C/D · 4.5 menit) sebagai pemanasan sebelum Live Hands-On.',
+        'Naskah Pengajar: Perkenalkan cepat 3 topik kuis (~10 detik): Q1 HTML/CSS/JS, Q2 Urutan Phase 1–4 & APPROVE, dan Q3 Setting Vercel Static Deploy. Ajak peserta jawab santai di chat atau langsung bersuara!',
+        'Transisi: Siap? Mari masuk ke Quiz 1/3!',
+    ],
+    23: [
         'Tujuan Slide (1.5 menit): Quick Quiz 1/3 (4 opsi) — menguji pemahaman fungsi HTML, CSS, & JavaScript.',
         'Naskah Pengajar: Ajak peserta pilih A/B/C/D lalu buka jawaban C (script.js).',
         'Transisi: Lanjut Quiz 2/3 tentang urutan Phase 1–4.',
     ],
-    21: [
+    24: [
         'Tujuan Slide (1.5 menit): Quick Quiz 2/3 (4 opsi) — menguji urutan wajib Phase 1 -> Phase 2 -> Phase 3 APPROVE sebelum Phase 4.',
         'Naskah Pengajar: Buka jawaban B dan ingatkan fungsi REVISE bila hanya ingin mengganti 1 detail seperti color.',
         'Transisi: Terakhir, Quiz 3/3 tentang setting deploy gratis di Vercel (Phase 7).',
     ],
-    22: [
+    25: [
         'Tujuan Slide (1.5 menit): Quick Quiz 3/3 (4 opsi) — menguji konfigurasi wajib Vercel Static Deploy (Preset Other, Build Command kosong, index.html di root).',
         'Naskah Pengajar: Buka jawaban A! Selamat — seluruh materi teori 45 menit selesai tepat waktu!',
         'Transisi: Saatnya masuk Bab 3 (75 menit Live Hands-On) untuk langsung membangun dan meng-online-kan website portfoliomu!',
     ],
-    23: [
+    26: [
         'Tujuan Slide (1.0 menit): Cover Bab 3 Live Hands-On 7 Phases (persiapan 5 tools + 7 step praktik + 3m penutup = 75 menit).',
         'Naskah Pengajar: Bangkitkan semangat peserta — dalam 75 menit ke depan kita akan menjalankan Phase 1 sampai Phase 7 secara nyata sampai live HTTPS gratis!',
         'Transisi: Sebelum masuk Step 1, mari cek dulu 5 tools & bahan utama yang kita pakai hari ini.',
     ],
-    24: [
+    27: [
         'Tujuan Slide (2.0 menit): Memperkenalkan 5 Tools & Tech Stack Live Hands-On beserta fungsi masing-masing.',
-        'Naskah Pengajar: Pastikan 5 tools ini sudah siap di layar peserta: (1) muhammadhaerul.tech untuk referensi visual, (2) Prompt Playbook, (3) pilih 1 Aplikasi Gen AI (ChatGPT, Gemini, atau Claude), (4) akun GitHub, dan (5) akun Vercel.',
-        'Transisi: Kelima tools sudah siap? Yuk langsung eksekusi Step 1 — mulai Phase 1 Design Wizard (10 menit)!',
+        'Naskah Pengajar: Pastikan 5 tools ini sudah siap di layar peserta: (1) muhammadhaerul.tech untuk referensi visual 7 Essential Sections, (2) Guideline - Web Portfolio with AI.pdf & Formulir - Data Portfolio.md, (3) pilih 1 Aplikasi Gen AI (ChatGPT, Gemini, atau Claude), (4) akun GitHub, dan (5) akun Vercel.',
+        'Transisi: Kelima tools sudah siap? Yuk langsung eksekusi Step 1 — mulai Phase 1 Design Selection (10 menit)!',
     ],
-    25: [
-        'Tujuan Slide (10.0 menit): Hands-On Step 1 (Phase 1) — Mengaktifkan Interactive Design Wizard dan menjawab pilihan style, color, layout, card, & header.',
+    28: [
+        'Tujuan Slide (10.0 menit): Hands-On Step 1 (Phase 1) — Mengaktifkan Interactive Design Wizard dari Guideline PDF Hal. 2 dan menjawab 3 kelompok pilihan desain (Style/Color/Font/Layout, Card/Avatar/Hover Animation, Theme/Language/Sticky Header).',
         'Naskah Pengajar: Pastikan AI bertanya bertahap (belum menulis file kode). Sarankan preset Clean Minimal + Ocean Blue jika peserta bingung.',
-        'Transisi: Pilihan desain selesai — lanjut Step 2 (Phase 2): isi & kirim Formulir Data Portofolio (10 menit)!',
+        'Transisi: Pilihan desain selesai — lanjut Step 2 (Phase 2): isi & kirim Formulir - Data Portfolio.md (A–D) (10 menit)!',
     ],
-    26: [
-        'Tujuan Slide (10.0 menit): Hands-On Step 2 (Phase 2) — Mengisi Formulir Data Portofolio (A Personal, B Proyek, C Target) & menyiapkan foto di assets/.',
+    29: [
+        'Tujuan Slide (10.0 menit): Hands-On Step 2 (Phase 2) — Mengisi Formulir - Data Portfolio.md (A. Profile & Educations, B. Experiences & Skills, C. Featured Projects, D. Awards/Certs & Target untuk 7 Essential Sections) & menyiapkan foto di assets/.',
         'Naskah Pengajar: Ingatkan 0 password/API key dan pakai data dummy untuk proyek kantor ber-NDA.',
         'Transisi: Data asli terkirim — lanjut Step 3 (Phase 3): cek ringkasan desain & ketik APPROVE (8 menit)!',
     ],
-    27: [
-        'Tujuan Slide (8.0 menit): Hands-On Step 3 (Phase 3) — Mengecek ringkasan color, font, & urutan section dari AI lalu mengetik APPROVE atau REVISE.',
-        'Naskah Pengajar: Dampingi peserta mengecek ringkasan sebelum mengetik APPROVE.',
-        'Transisi: APPROVE beres — masuk Step 4 (Phase 4): AI membangun 3 file static & preview lokal (12 menit)!',
-    ],
-    28: [
-        'Tujuan Slide (12.0 menit): Hands-On Step 4 (Phase 4) — AI membangun index.html, style.css, script.js, & assets/ lalu klik-ganda index.html di browser.',
-        'Naskah Pengajar: Pastikan 0 framework rumit (tanpa package.json/React) dan semua biodata asli peserta tampil bersih.',
-        'Transisi: Web v1 sudah menyala — lanjut Step 5 (Phase 5): uji HP 375px & poles tampilan (12 menit)!',
-    ],
-    29: [
-        'Tujuan Slide (12.0 menit): Hands-On Step 5 (Phase 5) — Tekan F12 cek HP 375px + Console 0 error, lalu perbaiki bug dengan screenshot & 1 Prompt = 1 Fokus.',
-        'Naskah Pengajar: Arahkan peserta memakai contoh prompt perbaikan di Playbook halaman 2 bila ada kendala.',
-        'Transisi: Laptop & HP sudah mulus — lanjut Step 6 (Phase 6): upload aman ke GitHub (9 menit)!',
-    ],
     30: [
-        'Tujuan Slide (9.0 menit): Hands-On Step 6 (Phase 6) — Membuat repo publik GitHub dan meng-upload seluruh file (via Git CLI atau drag-and-drop web GitHub).',
-        'Naskah Pengajar: Pastikan index.html berada langsung di folder utama repo dan 0 file rahasia ikut ter-upload.',
-        'Transisi: Kode sudah aman di GitHub — langkah terakhir Step 7 (Phase 7): Deploy gratis ke Vercel & cek 6 poin akhir (8 menit)!',
+        'Tujuan Slide (8.0 menit): Hands-On Step 3 (Phase 3) — Mengecek ringkasan Color, Font, 7 Essential Sections, & Interactive Features dari AI lalu mengetik APPROVE, REVISE, atau RESET.',
+        'Naskah Pengajar: Dampingi peserta mengecek 4 poin ringkasan sebelum mengetik APPROVE.',
+        'Transisi: APPROVE beres — masuk Step 4 (Phase 4): AI membangun 3 file pure static & preview lokal (12 menit)!',
     ],
     31: [
-        'Tujuan Slide (8.0 menit): Hands-On Step 7 (Phase 7) — Import repo di vercel.com (Preset Other, Build Command kosong, Output ./) -> Deploy -> cek di HP sendiri & share di chat!',
-        'Naskah Pengajar: Rayakan setiap link live yang masuk di chat kelas dan minta peserta cek langsung di HP masing-masing!',
-        'Transisi: Selamat semuanya! Mari tutup dengan 3 Poin Utama Hari Ini.',
+        'Tujuan Slide (12.0 menit): Hands-On Step 4 (Phase 4) — AI membangun index.html, style.css, script.js, & assets/ lalu klik-ganda index.html di browser.',
+        'Naskah Pengajar: Pastikan 0 framework rumit (tanpa package.json/React) dan semua 7 Essential Sections berisi data asli peserta.',
+        'Transisi: Web v1 sudah menyala — lanjut Step 5 (Phase 5): uji Responsive Multi-Device (Laptop/iPad/Mobile), PWA & fix bug (12 menit)!',
     ],
     32: [
-        'Tujuan Slide (2.0 menit): Rangkuman 3 Poin Utama Hari Ini (Desain & Data dulu -> 3 File Static & Cek HP -> GitHub ke Vercel Live).',
-        'Naskah Pengajar: Ingatkan peserta menyimpan Playbook & Formulir agar bisa terus meng-update proyek baru kapan saja.',
-        'Transisi: Masuk slide penutup dan apresiasi bersama.',
+        'Tujuan Slide (12.0 menit): Hands-On Step 5 (Phase 5) — Tekan F12 cek Console 0 error & uji Laptop 1280px, iPad 768px, Mobile 375px + standar PWA (manifest.json), lalu fix bug dengan screenshot & 1 Prompt = 1 Fokus.',
+        'Naskah Pengajar: Arahkan peserta memakai 6 Debugging & Polish Prompts di Guideline - Web Portfolio with AI.pdf halaman 3 bila ada kendala.',
+        'Transisi: Laptop, iPad, & HP sudah mulus — lanjut Step 6 (Phase 6): upload aman ke root Public Repo GitHub (9 menit)!',
     ],
     33: [
+        'Tujuan Slide (9.0 menit): Hands-On Step 6 (Phase 6) — Cek privasi/NDA/aset legal lalu upload seluruh file ke root Public Repo GitHub (via Drag & Drop web GitHub atau git push).',
+        'Naskah Pengajar: Pastikan index.html berada langsung di root repo (bukan ketumpuk di subfolder ganda) dan 0 file rahasia ikut ter-upload.',
+        'Transisi: Kode sudah aman di GitHub — langkah terakhir Step 7 (Phase 7): Deploy gratis ke Vercel & lolos Checklist Web Portfolio (8 menit)!',
+    ],
+    34: [
+        'Tujuan Slide (8.0 menit): Hands-On Step 7 (Phase 7) — Import repo di vercel.com (Project Name: yourname, Preset Other, Build Command kosong, Output ./) -> Deploy -> cek 6 Poin Checklist Web Portfolio di Incognito HP & share di chat!',
+        'Naskah Pengajar: Rayakan setiap link live yourname.vercel.app yang masuk di chat kelas dan minta peserta cek langsung di HP masing-masing!',
+        'Transisi: Selamat semuanya! Mari tutup dengan 3 Poin Utama Workshop Ini.',
+    ],
+    35: [
+        'Tujuan Slide (2.0 menit): Rangkuman 3 Poin Utama Workshop (Phase 1–3 Design & Data A–D -> Phase 4–5 Static, Responsive & PWA -> Phase 6–7 GitHub, Vercel & Checklist Web Portfolio).',
+        'Naskah Pengajar: Ingatkan peserta menyimpan Guideline - Web Portfolio with AI.pdf & Formulir - Data Portfolio.md agar bisa terus meng-update proyek baru kapan saja.',
+        'Transisi: Masuk slide penutup dan apresiasi bersama.',
+    ],
+    36: [
         'Tujuan Slide (1.0 menit): Closing — Pesan penutup hangat & sesi foto bersama.',
         'Naskah Pengajar: Bacakan pesan penutup: AI menulis kode dalam hitungan detik, tapi cerita asli, rasa desain, dan konsistensimu merilis karya yang bikin portfoliomu berkesan.',
         'Transisi: Selesai — seluruh peserta pulang membawa link website portfolio live!',

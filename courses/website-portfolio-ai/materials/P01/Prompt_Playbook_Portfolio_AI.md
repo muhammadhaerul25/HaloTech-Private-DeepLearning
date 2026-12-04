@@ -172,7 +172,7 @@ Lihat juga file terpisah `Formulir_Data_Portofolio.md` untuk langsung diedit!
   - *Data Analytics:* Marketing Analytics, E-commerce Analytics, BI, KPI Monitoring, Revenue & ROAS Analysis
   - *Database & Programming:* PostgreSQL, MySQL, BigQuery, SQL Optimization, Python, Go, JavaScript
   - *Automation & BI:* n8n, Webhook, REST API Integration, Metabase, Looker Studio, LLM Workflow Automation
-- **Contoh 3 Proyek (Format P → A → R + Catatan NDA):**
+- **Contoh 3 Proyek (Masalah → Solusi → Dampak + Catatan NDA):**
   1. **E-commerce BI & Revenue Dashboard:** Masalah data multi-brand tersebar → Solusi konsolidasi SQL + Metabase + REST API (net sales, marketing spend, ROAS) → Dampak pemantauan KPI terpusat & evaluasi efisiensi marketing lebih cepat *(Catatan NDA: gunakan data dummy/agregat untuk demo publik)*.
   2. **Automated Data Pipeline & OCR Processing Workflow:** Masalah input dokumen manual berulang → Solusi workflow n8n + Webhook + OCR + validasi JS/LLM ke PostgreSQL → Dampak mengurangi input manual & menstandarkan format data *(Catatan: pakai dokumen sampel sintetis)*.
   3. **Multi-Platform Marketing Analytics & API Integration:** Masalah struktur data ads berbeda antar platform → Solusi integrasi API (Meta/Google/TikTok/Shopee Ads) memakai Python, Go, SQL & n8n → Dampak konsolidasi spend, ROAS, CPM & conversion lebih cepat dan konsisten.
@@ -181,15 +181,15 @@ Lihat juga file terpisah `Formulir_Data_Portofolio.md` untuk langsung diedit!
 
 ## 4. 6 Zero-Coding Iteration & Debugging Prompts (Phase 5 QA · 1 Prompt = 1 Focus!)
 
-1. **Perbaiki Layout HP Berantakan (375px):**
-   `Pada layar HP (375px), bagian Hero/kartu masih mepet atau scroll ke samping. Perbaiki style.css media query di bawah 768px agar semua grid menjadi 1 kolom rapi dengan padding 16px dan 0 horizontal overflow. Jangan ubah CSS tokens yang sudah disetujui.`
+1. **Perbaiki Responsive Multi-Device (Laptop 1280px, iPad 768px, Mobile 375px):**
+   `Pada layar Mobile (375px), bagian Hero/card masih mepet atau horizontal overflow. Perbaiki style.css agar Laptop 1280px = 3 kolom, iPad 768px = 2 kolom, dan Mobile 375px = 1 kolom rapi dengan padding 16px dan 0 horizontal overflow. Jangan ubah CSS tokens yang sudah disetujui.`
 2. **Foto Profil Tidak Muncul atau Gepeng:**
-   `Pastikan foto memakai path relatif "assets/foto.jpg" (huruf kecil semua), ukuran 220x220px, object-fit: cover, object-position: top, serta fallback initial avatar jika gambar gagal dimuat.`
+   `Pastikan foto memakai path relatif "assets/foto.jpg" (huruf kecil semua), ukuran 220x220px, object-fit: cover, object-position: top, serta fallback Initial Avatar jika gambar gagal dimuat.`
 3. **Tingkatkan Kontras & Aksesibilitas (WCAG AA):**
-   `Perbaiki token --color-text dan --color-muted di style.css agar memenuhi rasio kontras WCAG AA (min. 4.5:1) di mode terang maupun gelap tanpa mengubah struktur HTML.`
-4. **Tambah Tombol "Salin Email" (Vanilla JS):**
-   `Tambahkan tombol "Salin Email" di seksi Kontak memakai navigator.clipboard.writeText. Saat diklik, ubah label tombol menjadi "Email Disalin!" selama 2 detik.`
-5. **Tambah Dark Mode Switcher (Vanilla JS):**
-   `Tambahkan toggle tema Terang/Gelap di navbar memakai CSS variables dan simpan pilihan di localStorage agar tidak ter-reset saat halaman di-refresh.`
-6. **Rapikan SEO, Judul Tab & Preview Link (Open Graph):**
-   `Tambahkan <title>, <meta name="description">, favicon SVG sederhana, serta Open Graph tags (og:title, og:description) di dalam <head> index.html agar preview link rapi di WhatsApp & LinkedIn.`
+   `Perbaiki token --color-text dan --color-muted di style.css agar memenuhi rasio kontras WCAG AA (min. 4.5:1) di Light maupun Dark Mode tanpa mengubah struktur HTML.`
+4. **Tambah Button "Copy Email" (Vanilla JS):**
+   `Tambahkan button "Copy Email" di section Contact memakai navigator.clipboard.writeText. Saat diklik, ubah label button menjadi "Email Copied!" selama 2 detik.`
+5. **Tambah Dark / Light Mode Toggle (Vanilla JS):**
+   `Tambahkan Dark/Light Mode toggle di Header Navbar memakai CSS variables dan simpan pilihan di localStorage agar tidak ter-reset saat halaman di-refresh.`
+6. **Rapikan Tab Title, Open Graph & PWA Ready (`manifest.json`):**
+   `Tambahkan <title> namamu, <meta name="description">, favicon SVG, Open Graph tags (og:title, og:description), serta manifest.json sederhana agar portfolio ini PWA-ready (bisa Add to Home Screen di HP/iPad).`
