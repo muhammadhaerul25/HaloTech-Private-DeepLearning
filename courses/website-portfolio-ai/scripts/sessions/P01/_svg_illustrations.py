@@ -66,72 +66,152 @@ SVG_S03_CONTROLLED = """
 """
 
 # =============================================================================
-# S05 · 3 CORE LAYERS MINI UI DIAGRAMS
+# S06 · 3 CORE LAYERS RICH PORTFOLIO TRANSFORMATION ILLUSTRATIONS
 # =============================================================================
 
 SVG_S06_HTML = """
-<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:150px; display:block;" role="img" aria-label="Diagram struktur HTML5">
-  <rect x="4" y="4" width="272" height="110" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.6"/>
-  <rect x="14" y="13" width="252" height="18" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
-  <text x="22" y="25" font-family="Roboto Mono, monospace" font-size="8.6" font-weight="700" fill="#174EA6">&lt;header&gt;</text>
-  <text x="258" y="25" text-anchor="end" font-family="Roboto, sans-serif" font-size="8.2" fill="#5F6368">Menu Atas</text>
-  <rect x="14" y="36" width="252" height="32" rx="5" fill="#F8FAFF" stroke="#4285F4" stroke-dasharray="3 2"/>
-  <circle cx="34" cy="52" r="10" fill="#D2E3FC" stroke="#4285F4"/>
-  <text x="52" y="49" font-family="Roboto Mono, monospace" font-size="8.6" font-weight="700" fill="#1A73E8">&lt;h1&gt; Nama &amp; Profesi</text>
-  <text x="52" y="61" font-family="Roboto Mono, monospace" font-size="8" fill="#5F6368">&lt;p&gt; Bio Singkat + Tombol Proyek</text>
-  <rect x="14" y="73" width="122" height="22" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
-  <text x="75" y="87" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#174EA6">Proyek 1</text>
-  <rect x="144" y="73" width="122" height="22" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
-  <text x="205" y="87" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#174EA6">Proyek 2</text>
-  <text x="140" y="107" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#5F6368">Kontak: Email · LinkedIn · GitHub</text>
+<svg viewBox="0 0 280 156" style="width:100%; height:auto; max-height:196px; display:block;" role="img" aria-label="Ilustrasi kerangka struktur HTML5 halaman portfolio">
+  <!-- Browser window frame -->
+  <rect x="4" y="4" width="272" height="148" rx="11" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.6"/>
+  <rect x="4" y="4" width="272" height="22" rx="11" fill="#E8F0FE"/>
+  <rect x="4" y="16" width="272" height="10" fill="#E8F0FE"/>
+  <circle cx="16" cy="15" r="3" fill="#EA4335"/><circle cx="26" cy="15" r="3" fill="#FBBC04"/><circle cx="36" cy="15" r="3" fill="#34A853"/>
+  <text x="148" y="18.2" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#174EA6">index.html &middot; Kerangka Isi</text>
+
+  <!-- Header / Nav skeleton -->
+  <rect x="14" y="33" width="252" height="19" rx="5" fill="#F8FAFF" stroke="#C6DAFC"/>
+  <rect x="20" y="37" width="44" height="11" rx="3" fill="#D2E3FC"/>
+  <text x="42" y="45" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" font-weight="700" fill="#174EA6">&lt;nav&gt;</text>
+  <text x="258" y="45.5" text-anchor="end" font-family="Roboto, sans-serif" font-size="7.6" fill="#5F6368">About &middot; Projects &middot; Contact</text>
+
+  <!-- Hero skeleton -->
+  <rect x="14" y="57" width="252" height="44" rx="6" fill="#F8FAFF" stroke="#4285F4" stroke-dasharray="3 2"/>
+  <circle cx="36" cy="79" r="13" fill="#E8F0FE" stroke="#4285F4" stroke-dasharray="2.5 2"/>
+  <text x="36" y="82" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7" font-weight="700" fill="#1A73E8">&lt;img&gt;</text>
+  <text x="58" y="71" font-family="Roboto Mono, monospace" font-size="8.5" font-weight="700" fill="#174EA6">&lt;h1&gt; Nama &amp; Profesi</text>
+  <text x="58" y="83" font-family="Roboto Mono, monospace" font-size="7.6" fill="#5F6368">&lt;p&gt; Tagline &amp; Bio Singkat</text>
+  <rect x="58" y="87" width="76" height="10" rx="3" fill="#FFFFFF" stroke="#4285F4"/>
+  <text x="96" y="94.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#1A73E8">&lt;button&gt; Proyek</text>
+
+  <!-- 2 Project cards skeleton -->
+  <rect x="14" y="106" width="122" height="24" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <text x="75" y="121" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#174EA6">&lt;article&gt; Proyek 1</text>
+  <rect x="144" y="106" width="122" height="24" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
+  <text x="205" y="121" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#174EA6">&lt;article&gt; Proyek 2</text>
+
+  <!-- Footer skeleton -->
+  <text x="140" y="144" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" fill="#5F6368">&lt;footer&gt; Email &middot; LinkedIn &middot; GitHub</text>
 </svg>
 """
 
 SVG_S06_CSS = """
-<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:150px; display:block;" role="img" aria-label="Diagram CSS3 warna, font, dan layout responsif">
-  <rect x="4" y="4" width="272" height="110" rx="10" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.6"/>
-  <text x="16" y="21" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#C5221F">Warna &amp; Font</text>
-  <rect x="16" y="27" width="38" height="14" rx="4" fill="#1A73E8"/>
-  <rect x="59" y="27" width="38" height="14" rx="4" fill="#34A853"/>
-  <rect x="102" y="27" width="38" height="14" rx="4" fill="#202124"/>
-  <rect x="145" y="27" width="38" height="14" rx="4" fill="#F8F9FA" stroke="#DADCE0"/>
-  <text x="192" y="37" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#202124">Aa Modern</text>
+<svg viewBox="0 0 280 156" style="width:100%; height:auto; max-height:196px; display:block;" role="img" aria-label="Ilustrasi CSS3 styling warna, tipografi, dan layout responsif laptop ke HP">
+  <defs>
+    <linearGradient id="cssAv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="272" height="148" rx="11" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.6"/>
+  <!-- Top style token bar -->
+  <rect x="4" y="4" width="272" height="28" rx="11" fill="#FCE8E6"/>
+  <rect x="4" y="20" width="272" height="12" fill="#FCE8E6"/>
+  <circle cx="20" cy="18" r="6" fill="#1A73E8" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="35" cy="18" r="6" fill="#34A853" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="50" cy="18" r="6" fill="#202124" stroke="#FFFFFF" stroke-width="1.4"/>
+  <circle cx="65" cy="18" r="6" fill="#FBBC04" stroke="#FFFFFF" stroke-width="1.4"/>
+  <rect x="82" y="10" width="66" height="16" rx="8" fill="#FFFFFF" stroke="#F6AEA9"/>
+  <text x="115" y="20.8" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#202124">Aa Poppins</text>
+  <rect x="155" y="10" width="110" height="16" rx="8" fill="#FFFFFF" stroke="#F6AEA9"/>
+  <text x="210" y="20.8" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#C5221F">style.css &middot; Layout</text>
 
-  <rect x="16" y="50" width="138" height="56" rx="7" fill="#FFF8F7" stroke="#F6AEA9" stroke-width="1.3"/>
-  <text x="85" y="63" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">Laptop (3 Kolom)</text>
-  <rect x="24" y="69" width="36" height="29" rx="4" fill="#FFFFFF" stroke="#EA4335"/>
-  <rect x="67" y="69" width="36" height="29" rx="4" fill="#FFFFFF" stroke="#EA4335"/>
-  <rect x="110" y="69" width="36" height="29" rx="4" fill="#FFFFFF" stroke="#EA4335"/>
+  <!-- Left: Styled Laptop Preview -->
+  <rect x="13" y="41" width="146" height="101" rx="8" fill="#F8FAFF" stroke="#C6DAFC" stroke-width="1.4"/>
+  <text x="86" y="54" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#174EA6">Laptop &middot; 3 Kolom Rapi</text>
+  <!-- Styled mini hero inside laptop -->
+  <rect x="20" y="60" width="132" height="32" rx="6" fill="#FFFFFF" stroke="#D2E3FC"/>
+  <circle cx="35" cy="76" r="9" fill="url(#cssAv)"/>
+  <rect x="49" y="69" width="54" height="5.5" rx="2.5" fill="#202124"/>
+  <rect x="49" y="78" width="38" height="4" rx="2" fill="#8AB4F8"/>
+  <rect x="112" y="70" width="34" height="12" rx="6" fill="#1A73E8"/>
+  <!-- 3 styled project cards -->
+  <rect x="20" y="98" width="40" height="36" rx="5" fill="#E8F0FE" stroke="#4285F4"/>
+  <rect x="25" y="104" width="24" height="4" rx="2" fill="#1A73E8"/>
+  <rect x="25" y="112" width="30" height="3.5" rx="1.5" fill="#8AB4F8"/>
+  <rect x="66" y="98" width="40" height="36" rx="5" fill="#E6F4EA" stroke="#34A853"/>
+  <rect x="71" y="104" width="24" height="4" rx="2" fill="#137333"/>
+  <rect x="71" y="112" width="30" height="3.5" rx="1.5" fill="#81C995"/>
+  <rect x="112" y="98" width="40" height="36" rx="5" fill="#FEF7E0" stroke="#FBBC04"/>
+  <rect x="117" y="104" width="24" height="4" rx="2" fill="#B06000"/>
+  <rect x="117" y="112" width="30" height="3.5" rx="1.5" fill="#FDE293"/>
 
-  <path d="M 160 78 L 184 78" stroke="#EA4335" stroke-width="1.8" stroke-dasharray="4 2" class="anim-flow"/>
-  <polygon points="183,74 191,78 183,82" fill="#EA4335"/>
+  <!-- Responsive arrow -->
+  <path d="M 164 91 L 185 91" stroke="#EA4335" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="184,86.5 192,91 184,95.5" fill="#EA4335"/>
 
-  <rect x="196" y="48" width="68" height="60" rx="9" fill="#202124"/>
-  <rect x="201" y="55" width="58" height="46" rx="5" fill="#FFFFFF"/>
-  <text x="230" y="66" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#137333">HP (1 Kolom)</text>
-  <rect x="207" y="71" width="46" height="11" rx="3" fill="#FCE8E6" stroke="#EA4335"/>
-  <rect x="207" y="85" width="46" height="11" rx="3" fill="#FCE8E6" stroke="#EA4335"/>
+  <!-- Right: Sleek Smartphone Mockup -->
+  <rect x="196" y="39" width="70" height="105" rx="12" fill="#202124"/>
+  <rect x="220" y="43" width="22" height="3" rx="1.5" fill="#5F6368"/>
+  <rect x="201" y="49" width="60" height="89" rx="7" fill="#FFFFFF"/>
+  <text x="231" y="61" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.2" font-weight="700" fill="#137333">HP 375px &#10003;</text>
+  <rect x="206" y="66" width="50" height="18" rx="4" fill="#F8FAFF" stroke="#C6DAFC"/>
+  <circle cx="215" cy="75" r="5" fill="url(#cssAv)"/>
+  <rect x="223" y="71.5" width="26" height="3.5" rx="1.5" fill="#202124"/>
+  <rect x="223" y="77" width="18" height="2.8" rx="1.4" fill="#8AB4F8"/>
+  <rect x="206" y="88" width="50" height="13" rx="4" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="231" y="97" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.6" font-weight="700" fill="#174EA6">Proyek 1</text>
+  <rect x="206" y="104" width="50" height="13" rx="4" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="231" y="113" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.6" font-weight="700" fill="#137333">Proyek 2</text>
+  <rect x="206" y="120" width="50" height="13" rx="4" fill="#FEF7E0" stroke="#FBBC04"/>
+  <text x="231" y="129" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.6" font-weight="700" fill="#B06000">1 Kolom</text>
 </svg>
 """
 
 SVG_S06_JS = """
-<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:150px; display:block;" role="img" aria-label="Diagram interaksi JavaScript saat tombol diklik">
-  <rect x="4" y="4" width="272" height="110" rx="10" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.6"/>
-  <text x="16" y="21" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#B06000">Klik Tombol &rarr; Halaman Bereaksi</text>
+<svg viewBox="0 0 280 156" style="width:100%; height:auto; max-height:196px; display:block;" role="img" aria-label="Ilustrasi interaksi JavaScript: toggle Dark Mode dan tombol Salin Email">
+  <rect x="4" y="4" width="272" height="148" rx="11" fill="#FFFFFF" stroke="#FBBC04" stroke-width="1.6"/>
+  <rect x="4" y="4" width="272" height="24" rx="11" fill="#FEF7E0"/>
+  <rect x="4" y="17" width="272" height="11" fill="#FEF7E0"/>
+  <text x="140" y="19.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#B06000">script.js &middot; Klik &rarr; Halaman Bereaksi!</text>
 
-  <rect x="16" y="30" width="96" height="31" rx="7" fill="#FEF7E0" stroke="#FBBC04"/>
-  <text x="64" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#202124">&#9790; Dark Mode</text>
-  <path d="M 116 45 L 144 45" stroke="#B06000" stroke-width="1.8" stroke-dasharray="4 2" class="anim-flow"/>
-  <polygon points="143,41 151,45 143,49" fill="#B06000"/>
-  <rect x="155" y="30" width="110" height="31" rx="7" fill="#202124" stroke="#5F6368"/>
-  <text x="210" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#FDD663">Tema Gelap &#10003;</text>
+  <!-- ACTION 1: DARK MODE SWITCH -->
+  <rect x="13" y="36" width="102" height="48" rx="8" fill="#FFFDF5" stroke="#FDE293" stroke-width="1.3"/>
+  <text x="64" y="50" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#5F6368">1. Klik Toggle</text>
+  <!-- Toggle Pill -->
+  <rect x="29" y="56" width="62" height="20" rx="10" fill="#202124"/>
+  <circle cx="41" cy="66" r="7" fill="#FBBC04"/>
+  <text x="72" y="69.5" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#FFFFFF">&#9790;</text>
+  <!-- Little click cursor -->
+  <polygon points="88,71 88,82 92,79 96,83 98,81 94,77 98,75" fill="#1A73E8" stroke="#FFFFFF" stroke-width="0.9"/>
 
-  <rect x="16" y="71" width="96" height="31" rx="7" fill="#E8F0FE" stroke="#4285F4"/>
-  <text x="64" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#174EA6">&#128203; Salin Email</text>
-  <path d="M 116 86 L 144 86" stroke="#137333" stroke-width="1.8" stroke-dasharray="4 2" class="anim-flow"/>
-  <polygon points="143,82 151,86 143,90" fill="#137333"/>
-  <rect x="155" y="71" width="110" height="31" rx="7" fill="#E6F4EA" stroke="#34A853"/>
-  <text x="210" y="90" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#137333">&#10003; Email Disalin!</text>
+  <path d="M 120 60 L 144 60" stroke="#B06000" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="143,55.5 151,60 143,64.5" fill="#B06000"/>
+
+  <!-- Dark Mode Result Card -->
+  <rect x="155" y="36" width="112" height="48" rx="8" fill="#202124" stroke="#5F6368" stroke-width="1.5"/>
+  <circle cx="171" cy="52" r="7" fill="#4285F4"/>
+  <rect x="183" y="47" width="48" height="4.5" rx="2" fill="#FFFFFF"/>
+  <rect x="183" y="54" width="34" height="3.5" rx="1.5" fill="#8AB4F8"/>
+  <rect x="165" y="65" width="92" height="13" rx="6.5" fill="#303134" stroke="#FBBC04" stroke-width="0.9"/>
+  <text x="211" y="74" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.4" font-weight="700" fill="#FDD663">&#9790; Tema Gelap Aktif &#10003;</text>
+
+  <!-- ACTION 2: COPY EMAIL BUTTON -->
+  <rect x="13" y="94" width="102" height="48" rx="8" fill="#F8FAFF" stroke="#C6DAFC" stroke-width="1.3"/>
+  <text x="64" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#5F6368">2. Klik Tombol</text>
+  <rect x="23" y="114" width="80" height="20" rx="7" fill="#1A73E8"/>
+  <text x="63" y="127" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#FFFFFF">&#128203; Salin Email</text>
+  <polygon points="94,129 94,140 98,137 102,141 104,139 100,135 104,133" fill="#202124" stroke="#FFFFFF" stroke-width="0.9"/>
+
+  <path d="M 120 118 L 144 118" stroke="#137333" stroke-width="2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="143,113.5 151,118 143,122.5" fill="#137333"/>
+
+  <!-- Toast Notification Result -->
+  <rect x="155" y="94" width="112" height="48" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+  <circle cx="171" cy="112" r="8" fill="#34A853"/>
+  <text x="171" y="115.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">&#10003;</text>
+  <text x="184" y="112" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">Email Disalin!</text>
+  <text x="184" y="123" font-family="Roboto, sans-serif" font-size="7.2" fill="#3C4043">Siap di-paste 1 klik</text>
+  <rect x="165" y="130" width="92" height="5" rx="2.5" fill="#A8DAB5"/>
+  <rect x="165" y="130" width="64" height="5" rx="2.5" fill="#34A853"/>
 </svg>
 """
 
