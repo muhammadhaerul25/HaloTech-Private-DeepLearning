@@ -256,62 +256,69 @@ function renderWebMode(highlight) {
 }
 
 // ============================================================================
-// SIM #2 (S09): BREAKDOWN 6 ESSENTIAL SECTIONS
+// SIM #2 (S10): BREAKDOWN 6 ESSENTIAL SECTIONS + LIVE SCREENSHOTS
 // ============================================================================
 const SEC_DATA = [
   {
     title: '1. Hero Section (Layar Pembuka)',
     pill: 'Section 1 / 6 · 10 Detik Pertama',
-    why: '<strong>Kenapa penting:</strong> Bagian pertama yang dilihat HR dalam 10 detik pertama. Jika kurang jelas, mereka langsung tutup tab.',
-    doTxt: '<strong>Wajib ada:</strong> Nama lengkap, peran/target karier, tagline singkat, foto/initial avatar, &amp; tombol <em>View Projects</em>.',
-    avoid: '<strong>Hindari:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my website"</em>.',
+    img: 'assets/P01/ref_haerul_hero.png',
+    url: '&#128274; muhammadhaerul.tech/#hero',
+    cropHero: true,
+    why: '<strong>Kenapa penting:</strong> Bagian pertama yang dilihat HR dalam 10 detik pertama — menentukan apakah mereka lanjut scroll.',
+    doTxt: '<strong>Wajib ada:</strong> Nama, peran/target karier, tagline kuat, &amp; tombol <em>View Projects</em>.',
+    avoid: '<strong>Hindari:</strong> Paragraf panjang 10 baris atau salam klise <em>"Welcome to my web"</em>.',
     prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat Hero 1 layar penuh berisi nama, target karier, tagline 1 kalimat, tombol View Projects, &amp; ikon LinkedIn/Email."</em>',
-    ex: '<strong>Contoh (<code>muhammadhaerul.tech</code>):</strong> <em>"AI Full-Stack Specialist — I build, research and teach AI solutions"</em> + <code>View my work</code>!',
   },
   {
     title: '2. About / Profile Summary',
     pill: 'Section 2 / 6 · Singkat & Padat',
-    why: '<strong>Kenapa penting:</strong> Memberi gambaran singkat latar belakang, spesialisasi, dan peluang karier yang kamu tuju.',
-    doTxt: '<strong>Wajib ada:</strong> 3–4 kalimat padat: keahlian inti, pengalaman utama, dan peran yang sedang dicari.',
-    avoid: '<strong>Hindari:</strong> Cerita panjang dari SD sampai sekarang atau menempel seluruh teks CV mentah.',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Ringkas biodata saya menjadi 3 kalimat profesional yang ramah dibaca recruiter di seksi About."</em>',
-    ex: '<strong>Contoh:</strong> <em>"Lulusan/profesional di bidang [bidangmu] yang fokus membangun solusi praktis &amp; kolaborasi proyek nyata."</em>',
+    img: 'assets/P01/ref_haerul_about.png',
+    url: '&#128274; muhammadhaerul.tech/#about',
+    why: '<strong>Kenapa penting:</strong> Memberi gambaran cepat latar belakang, spesialisasi, misi kerja, dan peran yang kamu tuju.',
+    doTxt: '<strong>Wajib ada:</strong> Foto rapi + 2–3 paragraf ringkas (keahlian inti, fokus, &amp; target karier).',
+    avoid: '<strong>Hindari:</strong> Cerita panjang dari SD sampai sekarang atau menempel teks CV mentah.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Ringkas biodata saya menjadi 3 kalimat profesional + kotak misi singkat di seksi About."</em>',
   },
   {
     title: '3. Core Skills & Tools',
     pill: 'Section 3 / 6 · Per Kategori',
-    why: '<strong>Kenapa penting:</strong> HR melakukan scan cepat kata kunci tools yang cocok dengan lowongan.',
-    doTxt: '<strong>Wajib ada:</strong> Dikelompokkan rapi per kategori (Keahlian Inti, Tools, Bahasa) dalam bentuk kartu/badge bersih.',
-    avoid: '<strong>Hindari:</strong> Bar persentase subjektif seperti <em>"Excel 95%"</em> atau <em>"Figma 82%"</em> tanpa tolok ukur!',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Kelompokkan skill saya ke 3 kartu kategori bersih (tanpa progress bar persentase)."</em>',
-    ex: '<strong>Contoh (<code>muhammadhaerul.tech</code>):</strong> Kartu kategori bertopi warna + tab filter tanpa persen palsu!',
+    img: 'assets/P01/ref_haerul_skills.png',
+    url: '&#128274; muhammadhaerul.tech/#skills',
+    why: '<strong>Kenapa penting:</strong> HR melakukan scan cepat kata kunci tools &amp; spesialisasi yang cocok dengan posisi lowongan.',
+    doTxt: '<strong>Wajib ada:</strong> Kelompokkan ke kartu per kategori + filter/badge bersih tanpa persen.',
+    avoid: '<strong>Hindari:</strong> Progress bar persentase subjektif seperti <em>"Excel 95%"</em> atau <em>"Figma 82%"</em>!',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Kelompokkan skill saya ke 3 kartu kategori bersih bertopi warna (tanpa progress bar persentase)."</em>',
   },
   {
     title: '4. Featured Projects (★ Bukti Utama)',
     pill: 'Section 4 / 6 · Paling Berdampak',
-    why: '<strong>Kenapa penting:</strong> Bukti paling kuat bahwa kamu benar-benar bisa mengeksekusi solusi, bukan cuma teori.',
-    doTxt: '<strong>Wajib ada:</strong> Min. 2–3 proyek terbaik: Masalah &rarr; Solusi &rarr; Tools &rarr; Hasil nyata &rarr; Link demo/preview.',
-    avoid: '<strong>Hindari:</strong> Mengarang angka palsu atau membocorkan data rahasia klien/perusahaan.',
+    img: 'assets/P01/ref_haerul_projects.png',
+    url: '&#128274; muhammadhaerul.tech/#projects',
+    why: '<strong>Kenapa penting:</strong> Bukti paling kuat bahwa kamu benar-benar bisa mengeksekusi solusi nyata, bukan cuma teori.',
+    doTxt: '<strong>Wajib ada:</strong> Min. 2–3 proyek terbaik: Masalah &rarr; Solusi &rarr; Tools &rarr; Hasil + Preview/Demo.',
+    avoid: '<strong>Hindari:</strong> Mengarang angka palsu atau membocorkan data rahasia kantor/klien.',
     prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Tampilkan 3 kartu proyek saya dalam format Problem–Action–Result lengkap dengan badge tools &amp; tombol Demo."</em>',
-    ex: '<strong>Contoh:</strong> <em>"Personal Website Portfolio (HTML/CSS/JS + Vercel) — live HTTPS 24 jam &amp; mulus di layar HP 375px."</em>',
   },
   {
-    title: '5. Experience, Education & Certifications',
+    title: '5. Experience, Education & Certs',
     pill: 'Section 5 / 6 · Kredibilitas',
+    img: 'assets/P01/ref_haerul_experience.png',
+    url: '&#128274; muhammadhaerul.tech/#experience',
     why: '<strong>Kenapa penting:</strong> Menunjukkan rekam jejak nyata dari kerja, magang, organisasi kampus, maupun sertifikasi.',
-    doTxt: '<strong>Wajib ada:</strong> Peran, organisasi/perusahaan, periode, tanggung jawab utama, dan pencapaian terverifikasi.',
-    avoid: '<strong>Hindari:</strong> Memajang 20 gambar sertifikat webinar sekaligus yang bikin halaman lambat.',
+    doTxt: '<strong>Wajib ada:</strong> Timeline terbaru di atas: peran, organisasi, periode, &amp; dampak utama.',
+    avoid: '<strong>Hindari:</strong> Memajang 20 gambar sertifikat webinar sekaligus yang bikin web berat.',
     prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Susun pengalaman, pendidikan, &amp; sertifikasi saya dalam timeline vertikal ringkas (terbaru di atas)."</em>',
-    ex: '<strong>Contoh:</strong> <em>"Magang / Organisasi / Proyek Kampus (Periode) · Pendidikan Terakhir · Sertifikasi Relevan."</em>',
   },
   {
     title: '6. Contact & Closing CTA',
-    pill: 'Section 6 / 6 · Konversi',
-    why: '<strong>Kenapa penting:</strong> Memudahkan HR/klien menghubungimu dalam 1 klik begitu mereka tertarik.',
-    doTxt: '<strong>Wajib ada:</strong> Ajakan ramah (<em>Let\'s talk</em>), tombol <strong>Salin Email</strong>, LinkedIn, GitHub, &amp; footer ringkas.',
-    avoid: '<strong>Hindari:</strong> Alamat rumah lengkap, NIK/KTM, password, atau nomor pribadi yang rawan spam.',
-    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat seksi Contact bersih dengan tombol Salin Email otomatis + link LinkedIn &amp; GitHub (tanpa form server)."</em>',
-    ex: '<strong>Contoh:</strong> <em>"Open for collaboration &amp; opportunities — klik Salin Email atau connect via LinkedIn!"</em>',
+    pill: 'Section 6 / 6 · Konversi 1-Klik',
+    img: 'assets/P01/ref_haerul_contact.png',
+    url: '&#128274; muhammadhaerul.tech/#contact',
+    why: '<strong>Kenapa penting:</strong> Memudahkan HR atau klien menghubungimu dalam 1 klik begitu mereka tertarik dengan karyamu.',
+    doTxt: '<strong>Wajib ada:</strong> Ajakan ramah (<em>Let\'s Connect</em>), tombol <strong>Salin Email</strong>, LinkedIn, &amp; GitHub.',
+    avoid: '<strong>Hindari:</strong> Alamat rumah lengkap, NIK/KTM, password, atau nomor pribadi rawan spam.',
+    prompt: '<strong>Contoh Prompt ke AI:</strong> <em>"Buat seksi Contact bersih dengan tombol Salin Email otomatis + link LinkedIn &amp; GitHub."</em>',
   },
 ];
 let secIdx = 0;
@@ -324,12 +331,23 @@ function setSecIdx(i) {
   if (!t) return;
   t.textContent = s.title;
   document.getElementById('sec-pill').textContent = s.pill;
+  const img = document.getElementById('sec-ss-img');
+  const url = document.getElementById('sec-ss-url');
+  if (img && s.img) {
+    img.src = s.img;
+    img.alt = 'Sample nyata ' + s.title + ' dari muhammadhaerul.tech';
+    img.style.width = '100%';
+    img.style.maxWidth = '100%';
+    img.style.objectFit = 'contain';
+    img.style.objectPosition = 'center center';
+    img.style.clipPath = s.cropHero ? 'inset(0 1.2% 0 0)' : 'none';
+  }
+  if (url && s.url) url.innerHTML = s.url;
   document.getElementById('sec-why').innerHTML = s.why;
   document.getElementById('sec-do').innerHTML = s.doTxt;
   document.getElementById('sec-avoid').innerHTML = s.avoid;
   const pr = document.getElementById('sec-prompt');
   if (pr) pr.innerHTML = s.prompt || '';
-  document.getElementById('sec-example').innerHTML = s.ex;
   for (let k = 0; k < 6; k++) {
     const b = document.getElementById('wf-' + k);
     if (b) b.classList.toggle('active', k === secIdx);

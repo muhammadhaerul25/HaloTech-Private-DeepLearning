@@ -531,16 +531,32 @@ def build_teori_slides(footer: str) -> list[str]:
             <button type="button" class="btn-ui outline" onclick="stepSec()" style="padding:5px 10px; font-size:11px;">&#9197; Next</button>
           </div>
         </div>
-        <div class="card surface" style="padding:15px 18px; gap:10px; justify-content:space-between;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span id="sec-title" style="font-family:var(--font-title); font-size:17px; font-weight:700; color:#1A73E8;">1. Hero Section</span>
-            <span id="sec-pill" class="pill blue" style="font-size:10px; padding:2px 9px;">Section 1 / 6</span>
+        <div class="card surface" style="padding:12px 15px; gap:7px; justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span id="sec-title" style="font-family:var(--font-title); font-size:15.5px; font-weight:700; color:#1A73E8;">1. Hero Section</span>
+            <span id="sec-pill" class="pill blue" style="font-size:9.8px; padding:2px 9px;">Section 1 / 6</span>
           </div>
-          <div id="sec-why" class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:12.6px; padding:10px 13px;"></div>
-          <div id="sec-do" class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:12.5px; padding:10px 13px;"></div>
-          <div id="sec-avoid" class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:12.5px; padding:10px 13px;"></div>
-          <div id="sec-prompt" class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:12.2px; padding:10px 13px;"></div>
-          <div id="sec-example" class="callout" style="font-size:12px; margin-top:0; padding:9px 12px;"></div>
+          <!-- Live Screenshot Sample from muhammadhaerul.tech -->
+          <div style="border:1.5px solid #C6DAFC; border-radius:10px; overflow:hidden; background:#FFFFFF; display:flex; flex-direction:column; flex-shrink:0;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 10px; background:#F1F3F4; border-bottom:1px solid #E0E3E7;">
+              <div style="display:flex; align-items:center; gap:4px;">
+                <span style="width:7px; height:7px; border-radius:50%; background:#EA4335; display:inline-block;"></span>
+                <span style="width:7px; height:7px; border-radius:50%; background:#FBBC04; display:inline-block;"></span>
+                <span style="width:7px; height:7px; border-radius:50%; background:#34A853; display:inline-block;"></span>
+              </div>
+              <span id="sec-ss-url" style="font-family:var(--font-code); font-size:9.4px; font-weight:700; color:#137333; background:#FFFFFF; border:1px solid #DADCE0; border-radius:999px; padding:1px 10px;">&#128274; muhammadhaerul.tech/#hero</span>
+              <span style="font-size:9px; font-weight:700; color:#174EA6; background:#E8F0FE; border-radius:999px; padding:1px 7px;">Sample Nyata</span>
+            </div>
+            <div style="height:234px; overflow:hidden; background:#FFFFFF; position:relative; display:flex; align-items:center; justify-content:center;">
+              <img id="sec-ss-img" src="assets/P01/ref_haerul_hero.png" alt="Sample nyata seksi Hero dari muhammadhaerul.tech" style="width:100%; height:100%; object-fit:contain; object-position:center center; display:block;" />
+            </div>
+          </div>
+          <div id="sec-why" class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC; font-size:11.2px; padding:6px 10px; line-height:1.38;"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+            <div id="sec-do" class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5; font-size:11px; padding:6px 9px; line-height:1.38;"></div>
+            <div id="sec-avoid" class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:11px; padding:6px 9px; line-height:1.38;"></div>
+          </div>
+          <div id="sec-prompt" class="mini-box" style="background:#FEF7E0; border-color:#FDE293; font-size:11.1px; padding:6px 10px; line-height:1.38;"></div>
         </div>
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
