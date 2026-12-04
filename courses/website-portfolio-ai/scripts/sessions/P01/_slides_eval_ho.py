@@ -249,13 +249,13 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     # =========================================================================
     # S29–S35 · HANDS-ON STEPS 1–7 (EXACT 7 PHASES = 69.0m; + S27 1m + S28 2m = 72.0m!)
     # =========================================================================
-    step_labels = ["P1 Design", "P2 Form", "P3 Gate", "P4 Build", "P5 QA", "P6 GitHub", "P7 Vercel"]
+    step_labels = ["P1 Design", "P2 Form", "P3 Approve", "P4 Build", "P5 QA", "P6 GitHub", "P7 Vercel"]
     pb_name = "Prompt_Playbook_Portfolio_AI.pdf"
 
     ho_steps = [
         {
             "num": 1, "stage": "Step 1 (Phase 1)", "mins": 10.0, "color": "blue",
-            "title": "Start Design Wizard &amp; Pilih Desain (A–J)",
+            "title": "Start Wizard &amp; Pilih Desain",
             "goal": "Mengaktifkan <strong>Interactive Design Wizard</strong> dan menjawab pilihan desain bersama AI.",
             "bullets": (
                 '<li><span class="ho-sub-tag">Folder</span><span>Buat folder baru <code>portfolio/</code> &amp; subfolder <code>assets/</code>, lalu buka aplikasi Gen AI pilihanmu (<strong>ChatGPT / Gemini / Claude</strong>).</span></li>'
@@ -322,10 +322,10 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         },
         {
             "num": 4, "stage": "Step 4 (Phase 4)", "mins": 12.0, "color": "blue",
-            "title": "Build Static Website &amp; Preview Lokal",
-            "goal": "AI Coding Agent menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni sesuai rancangan.",
+            "title": "Build Static &amp; Preview Lokal",
+            "goal": "<strong>Gen AI (ChatGPT / Gemini / Claude)</strong> menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni sesuai rancangan.",
             "bullets": (
-                '<li><span class="ho-sub-tag">Generate</span><span>Setelah <code>APPROVE</code>, biarkan AI Agent membangun 3 file utama di folder <code>portfolio/</code>.</span></li>'
+                '<li><span class="ho-sub-tag">Generate</span><span>Setelah <code>APPROVE</code>, biarkan Gen AI menulis 3 file lalu simpan ke dalam folder <code>portfolio/</code>.</span></li>'
                 '<li><span class="ho-sub-tag">Cek File</span><span>Pastikan hanya <strong>HTML + CSS + JS</strong> (0 <code>package.json</code>, 0 React/Tailwind/npm!).</span></li>'
                 '<li><span class="ho-sub-tag">Preview</span><span>Klik-ganda <code>index.html</code> di browser &mdash; pastikan semua data aslimu muncul &amp; 0 <em>Lorem Ipsum</em>!</span></li>'
             ),
@@ -373,7 +373,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
             "bullets": (
                 '<li><span class="ho-sub-tag">Cek Aman</span><span>Pastikan 0 file rahasia/password/API key ikut masuk folder proyek.</span></li>'
                 '<li><span class="ho-sub-tag">Buat Repo</span><span>Buat repo publik baru di <code>github.com</code> (mis. <code>my-portfolio</code>).</span></li>'
-                '<li><span class="ho-sub-tag">Upload</span><span>Push via Git (<code>git push -u origin main</code>) atau drag-and-drop langsung di web GitHub!</span></li>'
+                '<li><span class="ho-sub-tag">Upload</span><span>Cara tercepat: klik <em>Add file &rarr; Upload files</em> di web GitHub lalu drag isi folder <code>portfolio/</code> (atau via <code>git push</code>).</span></li>'
             ),
             "theory": "Sesuai Bab 3 (Slide 21–22): Keamanan Privasi &amp; Phase 6 GitHub Push",
             "check": "Repo GitHub publik terbentuk &middot; <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terlihat di root repo.",
@@ -391,15 +391,15 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         },
         {
             "num": 7, "stage": "Step 7 (Phase 7)", "mins": 8.0, "color": "green",
-            "title": "Vercel Free Deploy &amp; Cek 6 Poin Akhir",
+            "title": "Vercel Deploy &amp; Cek Akhir",
             "goal": "Meng-online-kan repo GitHub ke <strong>Vercel (HTTPS Gratis)</strong>, cek langsung di HP sendiri, &amp; share link!",
             "bullets": (
                 '<li><span class="ho-sub-tag green">Import</span><span>Login <code>vercel.com</code> (Continue with GitHub) &rarr; <em>Add New Project</em> &rarr; Import repo portfoliomu.</span></li>'
                 '<li><span class="ho-sub-tag green">Setting</span><span>Pilih Preset <strong><code>Other</code></strong>, kosongkan <strong>Build Command</strong>, Output Directory = <code>./</code> &rarr; klik <strong>Deploy</strong>!</span></li>'
-                '<li><span class="ho-sub-tag green">Verify</span><span>Buka URL <code>https://...vercel.app</code> di HP sendiri &rarr; cek 6 poin akhir &rarr; bagikan link-mu di chat kelas!</span></li>'
+                '<li><span class="ho-sub-tag green">Verify</span><span>Buka URL <code>https://...vercel.app</code> di HP sendiri &rarr; cek <strong>6 Poin Wajib</strong> (atau 10-Point Playbook) &rarr; share link!</span></li>'
             ),
             "theory": "Sesuai Bab 3 (Slide 22–23): Phase 7 Vercel Settings &amp; 6 Poin Wajib Cek",
-            "check": "URL publik <code>https://...vercel.app</code> terbuka mulus di HP &middot; 6/6 Checklist lulus &middot; Siap taruh di CV/LinkedIn!",
+            "check": "URL publik <code>https://...vercel.app</code> terbuka mulus di HP &middot; Checklist lulus &middot; Siap taruh di CV/LinkedIn!",
             "callout": "<strong>Congrats!</strong> Simpan link GitHub &amp; link live Vercel-mu, lalu tempel langsung di bagian profil LinkedIn &amp; CV!",
             "code": (
                 "# Checklist Phase 7 — Vercel Deployment:\n"
@@ -426,7 +426,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 checklist_html=st["check"], session_badge="WIZARD",
                 output_badge="● VISUAL TARGET PHASE INI",
                 output_sub="Expected output preview",
-                code_hint="Copy to AI Agent",
+                code_hint="Copy to Gen AI",
                 highlight_code=False,
             )
         )
