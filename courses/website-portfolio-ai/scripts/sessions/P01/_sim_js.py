@@ -468,12 +468,20 @@ function selectIntroPhase(idx, highlightSvg = true) {
     const c = document.getElementById('s03-p' + i);
     if (c) c.classList.toggle('is-active', i === idx);
   }
-  // Sync highlight inside right Design Wizard SVG diagram
+  // Sync highlight inside right Design Wizard SVG diagram (per-group + per-phase 1..7!)
   for (let g = 1; g <= 3; g++) {
     const el = document.getElementById('s04-svg-g' + g);
     if (!el) continue;
-    el.style.opacity = (!highlightSvg || g === d.grp) ? '1' : '0.42';
+    el.style.opacity = (!highlightSvg || g === d.grp) ? '1' : '0.38';
   }
+  const subIds = ['s04-svg-p1', 's04-svg-p2', null, 's04-svg-p4', 's04-svg-p5', 's04-svg-p6', 's04-svg-p7'];
+  subIds.forEach((id, sIdx) => {
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (!el) return;
+    const sameGroup = INTRO_PHASE_DATA[sIdx].grp === d.grp;
+    el.style.opacity = (!highlightSvg || !sameGroup || sIdx === idx) ? '1' : '0.42';
+  });
 }
 
 function stepIntroPhase() {

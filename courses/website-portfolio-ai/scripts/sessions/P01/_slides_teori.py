@@ -236,7 +236,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card-top-bar bar-green"></div>
           <div>
             <div style="font-family:var(--font-title); font-size:13.2px; font-weight:700; color:#137333;">&#10003; Aturan Emas Design Wizard</div>
-            <div style="font-size:11.6px; color:#3C4043; margin-top:3px; line-height:1.42;">AI <strong>belum boleh membuat file</strong> sebelum kamu selesai memilih desain (Phase 1), mengisi data asli (Phase 2), &amp; ketik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
+            <div style="font-size:11.6px; color:#3C4043; margin-top:3px; line-height:1.42;">AI <strong>belum boleh masuk tahap Build &amp; Publish (Phase 4–7)</strong> sebelum kamu memilih desain (Phase 1), mengisi data asli (Phase 2), &amp; ketik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
           </div>
           {SVG_S03_CONTROLLED}
         </div>

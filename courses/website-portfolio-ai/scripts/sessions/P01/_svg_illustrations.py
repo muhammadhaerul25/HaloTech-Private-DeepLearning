@@ -53,79 +53,102 @@ SVG_S03_CHAOS = """
 """
 
 SVG_S03_CONTROLLED = """
-<svg viewBox="0 0 440 156" style="width:100%; height:auto; max-height:185px; display:block;" role="img" aria-label="Ilustrasi hasil 7-Phase Wizard: terkontrol dari desain, persetujuan, hingga live HTTPS">
+<svg viewBox="0 0 440 156" style="width:100%; height:auto; max-height:185px; display:block;" role="img" aria-label="Ilustrasi 7 langkah Design Wizard lengkap dari Phase 1 sampai Phase 7 Live HTTPS">
   <defs>
     <linearGradient id="s04Av" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#34A853"/>
     </linearGradient>
   </defs>
 
-  <!-- Stage Group 1: P1-P2 (sync highlight id="s04-svg-g1") -->
+  <!-- Stage Group 1: PHASE 1–2 (sync highlight id="s04-svg-g1") -->
   <g id="s04-svg-g1" style="transition:opacity 0.25s ease;">
-    <rect x="4" y="10" width="84" height="136" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="2"/>
-    <rect x="4" y="10" width="84" height="22" rx="10" fill="#E8F0FE"/><rect x="4" y="22" width="84" height="10" fill="#E8F0FE"/>
-    <text x="46" y="24.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#174EA6">PHASE 1–2</text>
-    <circle cx="28" cy="48" r="5.5" fill="#1A73E8"/><circle cx="46" cy="48" r="5.5" fill="#34A853"/><circle cx="64" cy="48" r="5.5" fill="#FBBC04"/>
-    <text x="46" y="66" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#202124">Pilih Gaya</text>
-    <rect x="13" y="75" width="66" height="34" rx="6" fill="#F8FAFF" stroke="#C6DAFC"/>
-    <rect x="20" y="83" width="44" height="4" rx="2" fill="#4285F4"/>
-    <rect x="20" y="91" width="52" height="3.5" rx="1.5" fill="#9AA0A6"/>
-    <rect x="20" y="98" width="38" height="3.5" rx="1.5" fill="#34A853"/>
-    <text x="46" y="124" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#137333">+ Data Asli &#10003;</text>
-    <text x="46" y="137" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.2" fill="#5F6368">0 Lorem Ipsum</text>
+    <rect x="4" y="6" width="84" height="144" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="2"/>
+    <rect x="4" y="6" width="84" height="22" rx="10" fill="#E8F0FE"/><rect x="4" y="18" width="84" height="10" fill="#E8F0FE"/>
+    <text x="46" y="20.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#174EA6">PHASE 1–2</text>
+
+    <!-- Sub-phase P1 -->
+    <g id="s04-svg-p1" style="transition:opacity 0.25s ease;">
+      <rect x="11" y="34" width="70" height="48" rx="7" fill="#F8FAFF" stroke="#C6DAFC"/>
+      <circle cx="29" cy="48" r="4.8" fill="#1A73E8"/><circle cx="46" cy="48" r="4.8" fill="#34A853"/><circle cx="63" cy="48" r="4.8" fill="#FBBC04"/>
+      <text x="46" y="64" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.4" font-weight="700" fill="#174EA6">P1 · Desain</text>
+      <text x="46" y="75" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.6" fill="#5F6368">Gaya &amp; Warna</text>
+    </g>
+
+    <!-- Sub-phase P2 -->
+    <g id="s04-svg-p2" style="transition:opacity 0.25s ease;">
+      <rect x="11" y="88" width="70" height="54" rx="7" fill="#FCE8E6" stroke="#F6AEA9"/>
+      <rect x="19" y="96" width="38" height="3.5" rx="1.8" fill="#EA4335"/>
+      <rect x="19" y="103" width="52" height="3" rx="1.5" fill="#9AA0A6"/>
+      <text x="46" y="121" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.4" font-weight="700" fill="#C5221F">P2 · Data Asli</text>
+      <text x="46" y="133" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.6" fill="#5F6368">0 Lorem Ipsum</text>
+    </g>
   </g>
 
-  <path d="M 92 78 L 108 78" stroke="#1A73E8" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
-  <polygon points="107,73.5 115,78 107,82.5" fill="#1A73E8"/>
+  <path d="M 91 78 L 106 78" stroke="#1A73E8" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="105,73.5 113,78 105,82.5" fill="#1A73E8"/>
 
   <!-- Stage Group 2: PHASE 3 APPROVE (sync highlight id="s04-svg-g2") -->
   <g id="s04-svg-g2" style="transition:opacity 0.25s ease;">
-    <rect x="118" y="22" width="84" height="112" rx="10" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
-    <text x="160" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#B06000">PHASE 3</text>
-    <rect x="128" y="50" width="64" height="28" rx="6" fill="#FFFFFF" stroke="#FDE293"/>
-    <text x="160" y="62.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#5F6368">Cek Ringkasan</text>
-    <text x="160" y="72.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#202124" font-weight="700">Desain &amp; Seksi</text>
-    <rect x="126" y="88" width="68" height="22" rx="11" fill="#137333"/>
-    <text x="160" y="102" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#FFFFFF">APPROVE &#10003;</text>
-    <text x="160" y="124" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#B06000" font-weight="700">Baru Mulai Build!</text>
+    <rect x="115" y="18" width="80" height="120" rx="10" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+    <text x="155" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#B06000">PHASE 3</text>
+    <rect x="123" y="47" width="64" height="30" rx="6" fill="#FFFFFF" stroke="#FDE293"/>
+    <text x="155" y="60" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.1" fill="#5F6368">Cek Ringkasan</text>
+    <text x="155" y="70.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.1" fill="#202124" font-weight="700">Desain &amp; Seksi</text>
+    <rect x="122" y="86" width="66" height="22" rx="11" fill="#137333"/>
+    <text x="155" y="100" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#FFFFFF">APPROVE &#10003;</text>
+    <text x="155" y="124" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.1" fill="#B06000" font-weight="700">Baru Mulai Build!</text>
   </g>
 
-  <path d="M 206 78 L 222 78" stroke="#34A853" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
-  <polygon points="221,73.5 229,78 221,82.5" fill="#34A853"/>
+  <path d="M 198 78 L 213 78" stroke="#34A853" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="212,73.5 220,78 212,82.5" fill="#34A853"/>
 
-  <!-- Stage Group 3: P4-P7 LIVE PORTFOLIO BROWSER (sync highlight id="s04-svg-g3") -->
+  <!-- Stage Group 3: PHASE 4–7 LIVE PORTFOLIO BROWSER (sync highlight id="s04-svg-g3") -->
   <g id="s04-svg-g3" style="transition:opacity 0.25s ease;">
-    <rect x="232" y="6" width="204" height="144" rx="11" fill="#FFFFFF" stroke="#34A853" stroke-width="2"/>
-    <rect x="232" y="6" width="204" height="22" rx="11" fill="#E6F4EA"/>
-    <rect x="232" y="18" width="204" height="10" fill="#E6F4EA"/>
-    <circle cx="244" cy="17" r="2.8" fill="#EA4335"/><circle cx="253" cy="17" r="2.8" fill="#FBBC04"/><circle cx="262" cy="17" r="2.8" fill="#34A853"/>
-    <text x="346" y="20" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#137333">&#128274; namamu.vercel.app</text>
+    <rect x="222" y="6" width="214" height="144" rx="11" fill="#FFFFFF" stroke="#34A853" stroke-width="2"/>
+    <rect x="222" y="6" width="214" height="22" rx="11" fill="#E6F4EA"/>
+    <rect x="222" y="18" width="214" height="10" fill="#E6F4EA"/>
+    <circle cx="233" cy="17" r="2.7" fill="#EA4335"/><circle cx="241.5" cy="17" r="2.7" fill="#FBBC04"/><circle cx="250" cy="17" r="2.7" fill="#34A853"/>
+    <rect x="259" y="10.5" width="54" height="13" rx="6.5" fill="#137333"/>
+    <text x="286" y="19.3" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6.8" font-weight="700" fill="#FFFFFF">PHASE 4–7</text>
+    <text x="373" y="19.8" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.2" font-weight="700" fill="#137333">&#128274; namamu.vercel.app</text>
 
     <!-- Crisp mini Hero inside live portfolio -->
-    <rect x="242" y="34" width="184" height="36" rx="7" fill="#F8FAFF" stroke="#C6DAFC"/>
-    <circle cx="260" cy="52" r="11" fill="url(#s04Av)"/>
-    <text x="260" y="55" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#FFFFFF">NP</text>
-    <rect x="277" y="43" width="76" height="6" rx="3" fill="#202124"/>
-    <rect x="277" y="53" width="54" height="4.5" rx="2" fill="#1A73E8"/>
-    <rect x="366" y="45" width="52" height="14" rx="7" fill="#137333"/>
-    <text x="392" y="54.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6.8" font-weight="700" fill="#FFFFFF">Projects</text>
+    <rect x="231" y="33" width="196" height="28" rx="6.5" fill="#F8FAFF" stroke="#C6DAFC"/>
+    <circle cx="247" cy="47" r="9.5" fill="url(#s04Av)"/>
+    <text x="247" y="49.8" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7" font-weight="700" fill="#FFFFFF">NP</text>
+    <rect x="262" y="40" width="76" height="5" rx="2.5" fill="#202124"/>
+    <rect x="262" y="49" width="52" height="4" rx="2" fill="#1A73E8"/>
+    <rect x="368" y="40" width="50" height="14" rx="7" fill="#137333"/>
+    <text x="393" y="49.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6.8" font-weight="700" fill="#FFFFFF">Projects</text>
 
-    <!-- 2 clean project cards + HP badge -->
-    <rect x="242" y="76" width="58" height="30" rx="5" fill="#E8F0FE" stroke="#4285F4"/>
-    <text x="271" y="90" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#174EA6">HTML/CSS</text>
-    <text x="271" y="100.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.8" fill="#5F6368">Pure Static</text>
+    <!-- 2x2 Explicit Phase 4, 5, 6, 7 Tiles (individually synced!) -->
+    <g id="s04-svg-p4" style="transition:opacity 0.25s ease;">
+      <rect x="231" y="66" width="95" height="26" rx="5.5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/>
+      <text x="278.5" y="77" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.2" font-weight="700" fill="#174EA6">PHASE 4 · AI Build</text>
+      <text x="278.5" y="87" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.4" fill="#5F6368">HTML, CSS &amp; JS</text>
+    </g>
 
-    <rect x="305" y="76" width="58" height="30" rx="5" fill="#FEF7E0" stroke="#FBBC04"/>
-    <text x="334" y="90" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#B06000">HP 375px</text>
-    <text x="334" y="100.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.8" fill="#5F6368">Mulus &#10003;</text>
+    <g id="s04-svg-p5" style="transition:opacity 0.25s ease;">
+      <rect x="332" y="66" width="95" height="26" rx="5.5" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.2"/>
+      <text x="379.5" y="77" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.2" font-weight="700" fill="#B06000">PHASE 5 · Cek HP</text>
+      <text x="379.5" y="87" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.5" fill="#5F6368">375px &amp; 0 Error &#10003;</text>
+    </g>
 
-    <rect x="368" y="76" width="58" height="30" rx="5" fill="#E6F4EA" stroke="#34A853"/>
-    <text x="397" y="90" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#137333">Live 24/7</text>
-    <text x="397" y="100.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.8" fill="#137333">Gratis &#10003;</text>
+    <g id="s04-svg-p6" style="transition:opacity 0.25s ease;">
+      <rect x="231" y="96" width="95" height="26" rx="5.5" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+      <text x="278.5" y="107" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.2" font-weight="700" fill="#202124">PHASE 6 · GitHub</text>
+      <text x="278.5" y="117" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.5" fill="#5F6368">Upload Kode Aman</text>
+    </g>
+
+    <g id="s04-svg-p7" style="transition:opacity 0.25s ease;">
+      <rect x="332" y="96" width="95" height="26" rx="5.5" fill="#E6F4EA" stroke="#34A853" stroke-width="1.2"/>
+      <text x="379.5" y="107" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.2" font-weight="700" fill="#137333">PHASE 7 · Vercel</text>
+      <text x="379.5" y="117" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.5" fill="#137333">Live HTTPS Gratis &#10003;</text>
+    </g>
 
     <!-- Bottom success strip -->
-    <rect x="242" y="113" width="184" height="26" rx="7" fill="#E6F4EA"/>
-    <text x="334" y="129.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">&#10003; Rapi, 100% Data Asli, &amp; Siap Pajang</text>
+    <rect x="231" y="126" width="196" height="19" rx="6" fill="#E6F4EA"/>
+    <text x="329" y="138.3" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#137333">&#10003; Rapi, 100% Data Asli, &amp; Siap Pajang</text>
   </g>
 </svg>
 """
