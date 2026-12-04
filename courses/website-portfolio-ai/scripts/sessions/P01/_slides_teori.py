@@ -31,7 +31,7 @@ from _svg_illustrations import (  # noqa: E402
     SVG_S30_GITHUB,
     SVG_S30_VERCEL_UI,
 )
-from core.html_shell import make_agenda_goals_slide, make_qa_slide  # noqa: E402
+from core.html_shell import make_agenda_goals_slide, make_cover_roadmap_slide, make_qa_slide  # noqa: E402
 
 
 def build_teori_slides(footer: str) -> list[str]:
@@ -93,14 +93,14 @@ def build_teori_slides(footer: str) -> list[str]:
     slides.append(
         make_agenda_goals_slide(
             footer_label=footer,
-            notes="Alokasi waktu: 1.0 menit. Tunjukkan alur 2 jam yang sangat jelas & ringan: 45 menit konsep inti berurutan (Pembukaan + Bagian 1–3 + 3 kuis singkat), lalu 75 menit langsung praktik membangun dan mempublikasikan portfoliomu sendiri!",
+            notes="Alokasi waktu: 1.0 menit. Tunjukkan alur 2 jam yang sangat jelas & ringan: 45 menit konsep inti berurutan (Pembukaan + Bab 1–3 + 3 kuis singkat), lalu 75 menit langsung praktik membangun dan mempublikasikan portfoliomu sendiri!",
             steps=[
                 ("1", "blue", "Pembukaan & Peta 7 Langkah", "5.5m", "Alasan punya portfolio & gambaran utuh dari nol sampai live."),
-                ("2", "blue", "Bagian 1: Cara Kerja Web & Isi Portfolio", "13.0m", "HTML/CSS/JS, arsitektur web, bedah muhammadhaerul.tech, & cara menulis proyek."),
-                ("3", "red", "Bagian 2: Arahkan AI dengan Design Wizard", "11.0m", "Design Thinking × Prompt, pilih desain, isi data asli, setujui, & build."),
-                ("4", "yellow", "Bagian 3: Fix Bug, Cek HP & Publish Live", "11.0m", "Revisi tanpa coding, uji tampilan HP, keamanan data, GitHub → Vercel."),
-                ("5", "green", "Quick Quiz (3 Soal · 4 Opsi)", "4.5m", "Cek pemahaman inti sebelum langsung praktik."),
-                ("6", "green", "Live Hands-On 7 Langkah & Penutup", "75.0m", "72m bangun & online-kan web portfoliomu + 3m penutup!"),
+                ("2", "blue", "Bab 1: Cara Kerja Web & Isi Portfolio", "13.0m", "HTML/CSS/JS, arsitektur web, bedah muhammadhaerul.tech, & cara menulis proyek."),
+                ("3", "red", "Bab 2: Arahkan AI dengan Design Wizard", "11.0m", "Design Thinking × Prompt, pilih desain, isi data asli, setujui, & build."),
+                ("4", "yellow", "Bab 3: Fix Bug, Cek HP & Publish Live", "11.0m", "Revisi tanpa coding, uji tampilan HP, keamanan data, GitHub → Vercel."),
+                ("5", "green", "Quick Quiz (3 Soal · 4 Opsi)", "4.5m", "Cek pemahaman inti tiap bab sebelum langsung praktik."),
+                ("6", "green", "Bab 4: Live Hands-On 7 Langkah & Penutup", "75.0m", "72m bangun & online-kan web portfoliomu + 3m penutup!"),
             ],
             goals=[
                 ("Paham Alurnya dari Awal–Akhir", "Tahu urutan jelas dari pilih desain, isi data asli, cek HP, sampai publish gratis."),
@@ -239,11 +239,31 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S05 · BAGIAN 1 — 3 KOMPONEN INTI WEBSITE: HTML, CSS, JS (2.0m)
+    # S05 · COVER BAB 1 — CARA KERJA WEB & ISI PORTFOLIO (0.0m TRANSITION)
+    # =========================================================================
+    slides.append(
+        make_cover_roadmap_slide(
+            bg_class="bg-blue",
+            kicker="BAB 1 &middot; 13 MENIT &middot; 2 DEMO INTERAKTIF",
+            title="Cara Kerja Web &amp; Isi Portfolio",
+            description="Pahami 3 file dasar website (HTML, CSS, JS), alurnya dari laptop sampai online, serta isi portfolio yang langsung memikat HR dalam 6 detik.",
+            chips=[
+                ("1.1", "HTML, CSS, JS + Demo", "Tahu peran 3 file tanpa hafal kode"),
+                ("1.2", "Arsitektur Web 4-Kotak", "Laptop &rarr; Browser &rarr; GitHub &rarr; Vercel"),
+                ("1.3", "6 Detik, 6 Seksi &amp; P-A-R", "Bedah muhammadhaerul.tech &amp; proyek"),
+            ],
+            footer_label=footer,
+            data_title="Cover Bab 1 — Cara Kerja Web & Isi Portfolio",
+            notes="Alokasi waktu: 0.0 menit. Pembatas Bab 1: perkenalkan singkat 3 topik inti Bab 1 selama ~10 detik lalu langsung masuk ke slide HTML, CSS, & JavaScript.",
+        )
+    )
+
+    # =========================================================================
+    # S06 · BAB 1 — 3 KOMPONEN INTI WEBSITE: HTML, CSS, JS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 1 — 3 Komponen Inti Website (HTML, CSS, JavaScript)" data-notes="Alokasi waktu: 2.0 menit. Masuk Bagian 1 (Cara Kerja Web & Isi Portfolio): kenalkan fungsi 3 file utama tanpa perlu hafal kode, plus contoh perintah ke AI untuk tiap file.">
-      <div class="kicker">BAGIAN 1 &middot; CARA KERJA WEB &amp; ISI PORTFOLIO</div>
+    <section class="slide" data-title="Bab 1 — 3 Komponen Inti Website (HTML, CSS, JavaScript)" data-notes="Alokasi waktu: 2.0 menit. Masuk Bab 1 (Cara Kerja Web & Isi Portfolio): kenalkan fungsi 3 file utama tanpa perlu hafal kode, plus contoh perintah ke AI untuk tiap file.">
+      <div class="kicker">BAB 1 &middot; CARA KERJA WEB &amp; ISI PORTFOLIO</div>
       <h2>3 Komponen Inti Website: <span class="hl-blue">HTML</span>, <span class="hl-red">CSS</span>, &amp; <span class="hl-yellow">JavaScript</span></h2>
       <p class="subtitle">Kamu nggak perlu hafal kodenya &mdash; cukup tahu tugas 3 file ini supaya tahu file mana yang perlu diperbaiki AI.</p>
       <div class="grid-3" style="align-items:stretch;">
@@ -304,8 +324,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S06 · SIM #1 LIVE TOGGLE HTML / CSS / JS (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-web-slide" data-title="Bagian 1 — Demo #1: Live Toggle HTML / CSS / JavaScript" data-notes="Alokasi waktu: 2.5 menit. Demo interaktif #1 langsung setelah pengenalan HTML/CSS/JS: klik HTML Only -> +CSS -> +JS Full, lalu klik langsung tombol Try Dark Mode &amp; Salin Email di kanan agar peserta merasakan perbedaannya.">
-      <div class="kicker">BAGIAN 1 &middot; DEMO INTERAKTIF #1</div>
+    <section class="slide" id="sim-web-slide" data-title="Bab 1 — Demo #1: Live Toggle HTML / CSS / JavaScript" data-notes="Alokasi waktu: 2.5 menit. Demo interaktif #1 langsung setelah pengenalan HTML/CSS/JS: klik HTML Only -> +CSS -> +JS Full, lalu klik langsung tombol Try Dark Mode &amp; Salin Email di kanan agar peserta merasakan perbedaannya.">
+      <div class="kicker">BAB 1 &middot; DEMO INTERAKTIF #1</div>
       <h2>Lihat Bedanya: <span class="hl-blue">HTML</span> + <span class="hl-red">CSS</span> + <span class="hl-yellow">JavaScript</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:8px;">
@@ -356,8 +376,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S07 · ★ ARSITEKTUR WEB PORTFOLIO (VERSI RINGKAS & JELAS · 2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 1 — Arsitektur Web Portfolio (Laptop ke Internet Live)" data-notes="Alokasi waktu: 2.5 menit. Setelah peserta melihat langsung cara kerja HTML/CSS/JS, jelaskan arsitektur website statis secara ringkas dari kiri ke kanan dalam 4 kotak besar: File di Laptop -> Langsung Dibuka Browser -> Simpan di GitHub -> Online Gratis di Vercel.">
-      <div class="kicker">BAGIAN 1 &middot; ARSITEKTUR WEB PORTFOLIO (RINGKAS)</div>
+    <section class="slide" data-title="Bab 1 — Arsitektur Web Portfolio (Laptop ke Internet Live)" data-notes="Alokasi waktu: 2.5 menit. Setelah peserta melihat langsung cara kerja HTML/CSS/JS, jelaskan arsitektur website statis secara ringkas dari kiri ke kanan dalam 4 kotak besar: File di Laptop -> Langsung Dibuka Browser -> Simpan di GitHub -> Online Gratis di Vercel.">
+      <div class="kicker">BAB 1 &middot; ARSITEKTUR WEB PORTFOLIO (RINGKAS)</div>
       <h2>Arsitektur Web Portfolio: <span class="hl-blue">File Laptop</span> &rarr; <span class="hl-green">Live di Internet</span></h2>
       <p class="subtitle">Begitu 3 file tadi jadi, begini alur perjalanannya &mdash; <strong>tanpa server rumit, tanpa database, &amp; tanpa biaya bulanan!</strong></p>
 
@@ -378,8 +398,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S08 · THE 6-SECOND RULE (muhammadhaerul.tech) (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 1 — Aturan 6 Detik Pertama (Bedah muhammadhaerul.tech)" data-notes="Alokasi waktu: 2.0 menit. Bedah contoh nyata Hero muhammadhaerul.tech: apa 4 hal yang wajib langsung kebaca HR dalam 6 detik pertama sebelum scroll.">
-      <div class="kicker">BAGIAN 1 &middot; KESAN PERTAMA RECRUITER</div>
+    <section class="slide" data-title="Bab 1 — Aturan 6 Detik Pertama (Bedah muhammadhaerul.tech)" data-notes="Alokasi waktu: 2.0 menit. Bedah contoh nyata Hero muhammadhaerul.tech: apa 4 hal yang wajib langsung kebaca HR dalam 6 detik pertama sebelum scroll.">
+      <div class="kicker">BAB 1 &middot; KESAN PERTAMA RECRUITER</div>
       <h2>Aturan <span class="hl-blue">6 Detik Pertama</span> (Layar Pembuka)</h2>
       <p class="subtitle">HR memutuskan lanjut baca atau tutup tab dalam beberapa detik awal. Pastikan <strong>4 hal ini</strong> langsung jelas di atas!</p>
       <div class="split-60-40" style="align-items:stretch;">
@@ -420,8 +440,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S09 · SIM #2 BREAKDOWN 6 ESSENTIAL SECTIONS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-sec-slide" data-title="Bagian 1 — Demo #2: 6 Seksi Penting Portfolio" data-notes="Alokasi waktu: 2.0 menit. Demo #2: klik cepat 6 seksi penting di 1 halaman portfolio (Hero, About, Skills, Projects, Experience, Contact) lengkap dengan contoh prompt ke AI untuk tiap seksi.">
-      <div class="kicker">BAGIAN 1 &middot; DEMO INTERAKTIF #2</div>
+    <section class="slide" id="sim-sec-slide" data-title="Bab 1 — Demo #2: 6 Seksi Penting Portfolio" data-notes="Alokasi waktu: 2.0 menit. Demo #2: klik cepat 6 seksi penting di 1 halaman portfolio (Hero, About, Skills, Projects, Experience, Contact) lengkap dengan contoh prompt ke AI untuk tiap seksi.">
+      <div class="kicker">BAB 1 &middot; DEMO INTERAKTIF #2</div>
       <h2><span class="hl-blue">6 Seksi Penting</span> dalam 1 Halaman Portfolio</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div class="card surface" style="padding:13px 14px; gap:10px; justify-content:space-between;">
@@ -459,8 +479,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S10 · PROJECT STORYTELLING P-A-R + NDA DUMMY DATA (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 1 — Cara Menulis Proyek (Rumus P-A-R) &amp; NDA" data-notes="Alokasi waktu: 2.0 menit. Ajarkan rumus Problem -> Action -> Result lewat perbandingan kartu proyek Website Portfolio Before vs After, plus solusi aman untuk proyek kantor yang rahasia (pakai data dummy).">
-      <div class="kicker">BAGIAN 1 &middot; MENULIS PROYEK YANG MENARIK HR</div>
+    <section class="slide" data-title="Bab 1 — Cara Menulis Proyek (Rumus P-A-R) &amp; NDA" data-notes="Alokasi waktu: 2.0 menit. Ajarkan rumus Problem -> Action -> Result lewat perbandingan kartu proyek Website Portfolio Before vs After, plus solusi aman untuk proyek kantor yang rahasia (pakai data dummy).">
+      <div class="kicker">BAB 1 &middot; MENULIS PROYEK YANG MENARIK HR</div>
       <h2>Cara Menulis Proyek: Rumus <span class="hl-green">P &rarr; A &rarr; R</span></h2>
       <p class="subtitle">Jangan cuma taruh judul! Pakai 3 kalimat ringkas: <strong>Problem</strong> (masalah), <strong>Action</strong> (solusi &amp; tools), &amp; <strong>Result</strong> (dampak nyata).</p>
       <div class="grid-2" style="align-items:stretch;">
@@ -486,11 +506,31 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S11 · ★ ARSITEKTUR DESIGN THINKING × PROMPT (VERSI RINGKAS · 2.5m)
+    # S12 · COVER BAB 2 — ARAHKAN AI DENGAN DESIGN WIZARD (0.0m TRANSITION)
+    # =========================================================================
+    slides.append(
+        make_cover_roadmap_slide(
+            bg_class="bg-red",
+            kicker="BAB 2 &middot; 11 MENIT &middot; 1 DEMO INTERAKTIF",
+            title="Arahkan AI dengan Design Wizard",
+            description="Gabungkan cara berpikir Design Thinking dengan 4 blok prompt terstruktur agar AI mengikuti pilihan desain &amp; data aslimu sebelum mulai coding.",
+            chips=[
+                ("2.1", "Design Thinking &times; Prompt", "Kenapa prompt terstruktur hasilnya rapi"),
+                ("2.2", "Demo Asal vs Wizard", "Bandingkan hasil AI secara langsung"),
+                ("2.3", "Phase 1–4 Berurutan", "Pilih desain &rarr; Data &rarr; APPROVE &rarr; Build"),
+            ],
+            footer_label=footer,
+            data_title="Cover Bab 2 — Arahkan AI dengan Design Wizard",
+            notes="Alokasi waktu: 0.0 menit. Pembatas Bab 2: transisi cepat (~10 detik) dari cara kerja & isi website menuju cara mengarahkan AI dengan Design Wizard.",
+        )
+    )
+
+    # =========================================================================
+    # S13 · ★ ARSITEKTUR DESIGN THINKING × PROMPT (VERSI RINGKAS · 2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 2 — Arsitektur Design Thinking &times; Prompt Wizard" data-notes="Alokasi waktu: 2.5 menit. Masuk Bagian 2 (Arahkan AI dengan Design Wizard): tunjukkan secara sederhana kenapa prompt kita terstruktur rapi — menggabungkan 5 langkah Design Thinking di atas dengan 4 blok utama Prompt Wizard di bawah.">
-      <div class="kicker">BAGIAN 2 &middot; ARAHKAN AI DENGAN DESIGN THINKING &amp; WIZARD</div>
+    <section class="slide" data-title="Bab 2 — Arsitektur Design Thinking &times; Prompt Wizard" data-notes="Alokasi waktu: 2.5 menit. Masuk Bab 2 (Arahkan AI dengan Design Wizard): tunjukkan secara sederhana kenapa prompt kita terstruktur rapi — menggabungkan 5 langkah Design Thinking di atas dengan 4 blok utama Prompt Wizard di bawah.">
+      <div class="kicker">BAB 2 &middot; ARAHKAN AI DENGAN DESIGN THINKING &amp; WIZARD</div>
       <h2>Arsitektur <span class="hl-red">Design Thinking</span> &times; <span class="hl-blue">4 Blok Prompt Wizard</span></h2>
       <p class="subtitle">Kenapa hasil AI dari metode kita jauh lebih rapi? Karena cara berpikir desain manusia di atas diterjemahkan jadi <strong>4 blok instruksi jelas</strong> di bawah:</p>
 
@@ -505,8 +545,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S12 · SIM #3 PROMPT LAB: PROMPT ASAL VS WIZARD (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-prompt-slide" data-title="Bagian 2 — Demo #3: Prompt Asal vs Interactive Wizard" data-notes="Alokasi waktu: 2.0 menit. Demo #3: bandingkan langsung hasil AI dari prompt 1 kalimat singkat vs 7-Phase Interactive Design Wizard.">
-      <div class="kicker">BAGIAN 2 &middot; DEMO INTERAKTIF #3</div>
+    <section class="slide" id="sim-prompt-slide" data-title="Bab 2 — Demo #3: Prompt Asal vs Interactive Wizard" data-notes="Alokasi waktu: 2.0 menit. Demo #3: bandingkan langsung hasil AI dari prompt 1 kalimat singkat vs 7-Phase Interactive Design Wizard.">
+      <div class="kicker">BAB 2 &middot; DEMO INTERAKTIF #3</div>
       <h2>Bandingkan Hasil: <span class="hl-red">Prompt Asal</span> vs <span class="hl-green">Design Wizard</span></h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:9px;">
@@ -548,8 +588,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S13 · PHASE 1: PILIH DESAIN BARENG AI (3 KELOMPOK SIMPEL · 2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 2 — Phase 1: Pilih Desain Bareng AI (3 Kelompok Simpel)" data-notes="Alokasi waktu: 2.0 menit. Sederhanakan 10 dimensi Phase 1 (A–J) menjadi 3 kelompok mudah: Gaya &amp; Warna, Komponen &amp; Foto, serta Pengaturan Tambahan. Sampaikan bahwa peserta tidak perlu menghafalnya karena AI akan menanyakan satu per satu saat praktik.">
-      <div class="kicker">BAGIAN 2 &middot; PHASE 1 — DESIGN SELECTION</div>
+    <section class="slide" data-title="Bab 2 — Phase 1: Pilih Desain Bareng AI (3 Kelompok Simpel)" data-notes="Alokasi waktu: 2.0 menit. Sederhanakan 10 dimensi Phase 1 (A–J) menjadi 3 kelompok mudah: Gaya &amp; Warna, Komponen &amp; Foto, serta Pengaturan Tambahan. Sampaikan bahwa peserta tidak perlu menghafalnya karena AI akan menanyakan satu per satu saat praktik.">
+      <div class="kicker">BAB 2 &middot; PHASE 1 — DESIGN SELECTION</div>
       <h2>Phase 1: <span class="hl-blue">Pilih Desain Bareng AI</span> (Cukup 3 Kelompok!)</h2>
       <p class="subtitle">Nggak perlu hafal 10 pilihan desain (<code>A–J</code>) sekarang &mdash; AI Wizard akan mewawancaraimu satu per satu secara santai dalam 3 kelompok ini:</p>
       <div class="grid-3" style="align-items:stretch;">
@@ -610,8 +650,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S14 · PHASE 2 FORMULIR DATA -> PHASE 3 APPROVE GATE (3.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 2 — Phase 2 Formulir Data &amp; Phase 3 APPROVE Gate" data-notes="Alokasi waktu: 3.0 menit. Jelaskan isi Formulir Data Portofolio Phase 2 (A Personal, B Proyek, C Target) lalu demo klik tombol APPROVE, REVISE, dan RESET di Phase 3 agar peserta paham penuh mekanisme persetujuan sebelum AI mulai coding.">
-      <div class="kicker">BAGIAN 2 &middot; PHASE 2 (DATA ASLI) &amp; PHASE 3 (PERSETUJUAN)</div>
+    <section class="slide" data-title="Bab 2 — Phase 2 Formulir Data &amp; Phase 3 APPROVE Gate" data-notes="Alokasi waktu: 3.0 menit. Jelaskan isi Formulir Data Portofolio Phase 2 (A Personal, B Proyek, C Target) lalu demo klik tombol APPROVE, REVISE, dan RESET di Phase 3 agar peserta paham penuh mekanisme persetujuan sebelum AI mulai coding.">
+      <div class="kicker">BAB 2 &middot; PHASE 2 (DATA ASLI) &amp; PHASE 3 (PERSETUJUAN)</div>
       <h2>Phase 2 <span class="hl-blue">Isi Data Asli</span> &rarr; Phase 3 <span class="hl-green">Cek &amp; APPROVE</span></h2>
       <div class="grid-2" style="align-items:stretch;">
         <div class="card surface" style="padding:15px 17px; gap:11px; justify-content:center;">
@@ -660,8 +700,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S15 · PHASE 4: PURE STATIC BUILD & CLEAN FOLDER (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 2 — Phase 4: Build Static Bersih (3 File Saja)" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan hasil Phase 4 yang sangat bersih: hanya 3 file utama + folder assets/, tanpa framework berat agar 0 error saat dibuka di laptop maupun saat deploy ke Vercel.">
-      <div class="kicker">BAGIAN 2 &middot; PHASE 4 — WEBSITE DEVELOPMENT</div>
+    <section class="slide" data-title="Bab 2 — Phase 4: Build Static Bersih (3 File Saja)" data-notes="Alokasi waktu: 1.5 menit. Tunjukkan hasil Phase 4 yang sangat bersih: hanya 3 file utama + folder assets/, tanpa framework berat agar 0 error saat dibuka di laptop maupun saat deploy ke Vercel.">
+      <div class="kicker">BAB 2 &middot; PHASE 4 — WEBSITE DEVELOPMENT</div>
       <h2>Phase 4: <span class="hl-blue">Build Static Bersih</span> (Cukup 3 File + Folder Foto!)</h2>
       <div class="split-60-40" style="align-items:stretch;">
         <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
@@ -707,11 +747,31 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S16 · BAGIAN 3 — PHASE 5 REVISI 1 FOKUS + SIM #4 DEBUGGING LAB (3.0m)
+    # S18 · COVER BAB 3 — FIX BUG, CEK HP & PUBLISH LIVE (0.0m TRANSITION)
+    # =========================================================================
+    slides.append(
+        make_cover_roadmap_slide(
+            bg_class="bg-yellow",
+            kicker="BAB 3 &middot; 11 MENIT &middot; 2 DEMO INTERAKTIF",
+            title="Fix Bug, Cek HP &amp; Publish Live",
+            description="Kuasai cara merapikan tampilan tanpa coding, uji layar HP 375px, jaga privasi &amp; NDA, lalu online-kan portfoliomu gratis via GitHub dan Vercel.",
+            chips=[
+                ("3.1", "Revisi &amp; Cek HP 375px", "1 Prompt = 1 Fokus + tes F12"),
+                ("3.2", "Privasi, NDA &amp; Legal", "Aman sebelum dibuka ke publik"),
+                ("3.3", "GitHub &rarr; Vercel Live", "Online gratis + 6 poin wajib cek"),
+            ],
+            footer_label=footer,
+            data_title="Cover Bab 3 — Fix Bug, Cek HP & Publish Live",
+            notes="Alokasi waktu: 0.0 menit. Pembatas Bab 3: transisi cepat (~10 detik) dari Phase 4 Build menuju tahap akhir QA, keamanan data, & publish gratis.",
+        )
+    )
+
+    # =========================================================================
+    # S19 · BAB 3 — PHASE 5 REVISI 1 FOKUS + SIM #4 DEBUGGING LAB (3.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-dbg-slide" data-title="Bagian 3 — Demo #4: Cara Revisi &amp; Debugging Tanpa Coding" data-notes="Alokasi waktu: 3.0 menit. Masuk Bagian 3 (Fix Bug, Cek HP &amp; Publish): jelaskan aturan emas 4 langkah di strip atas (Cek Browser -> Tunjuk 1 Bagian -> Kirim Screenshot -> Kunci Bagian Bagus), lalu demo 4 kasus bug tersering lengkap dengan prompt siap salin.">
-      <div class="kicker">BAGIAN 3 &middot; PHASE 5 — REVISI &amp; DEBUGGING TANPA CODING (DEMO #4)</div>
+    <section class="slide" id="sim-dbg-slide" data-title="Bab 3 — Demo #4: Cara Revisi &amp; Debugging Tanpa Coding" data-notes="Alokasi waktu: 3.0 menit. Masuk Bab 3 (Fix Bug, Cek HP &amp; Publish): jelaskan aturan emas 4 langkah di strip atas (Cek Browser -> Tunjuk 1 Bagian -> Kirim Screenshot -> Kunci Bagian Bagus), lalu demo 4 kasus bug tersering lengkap dengan prompt siap salin.">
+      <div class="kicker">BAB 3 &middot; PHASE 5 — REVISI &amp; DEBUGGING TANPA CODING (DEMO #4)</div>
       <h2>Cara Fix Bug Tanpa Coding: <span class="hl-green">1 Prompt = 1 Fokus</span></h2>
 
       <!-- Compact 4-step Golden Rule banner merged cleanly -->
@@ -778,8 +838,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S17 · SIM #5 MOBILE-FIRST RESPONSIVE CHECK (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" id="sim-resp-slide" data-title="Bagian 3 — Demo #5: Cek Tampilan HP 375px (F12)" data-notes="Alokasi waktu: 2.0 menit. Demo #5: klik Desktop 1280px, Tablet 768px, dan HP 375px + ajarkan cara 3 detik menekan F12 di Chrome/Edge untuk cek layar HP dan memastikan 0 error merah di tab Console.">
-      <div class="kicker">BAGIAN 3 &middot; DEMO INTERAKTIF #5</div>
+    <section class="slide" id="sim-resp-slide" data-title="Bab 3 — Demo #5: Cek Tampilan HP 375px (F12)" data-notes="Alokasi waktu: 2.0 menit. Demo #5: klik Desktop 1280px, Tablet 768px, dan HP 375px + ajarkan cara 3 detik menekan F12 di Chrome/Edge untuk cek layar HP dan memastikan 0 error merah di tab Console.">
+      <div class="kicker">BAB 3 &middot; DEMO INTERAKTIF #5</div>
       <h2>Wajib Cek <span class="hl-blue">Tampilan HP (375px)</span> di Laptop!</h2>
       <div class="split-40-60" style="align-items:stretch; gap:15px;">
         <div style="display:flex; flex-direction:column; gap:9px;">
@@ -836,8 +896,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S18 · BEFORE YOU GO LIVE: PRIVACY, NDA & ASSETS (1.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 3 — Wajib Cek: Privasi, NDA &amp; Aset Legal" data-notes="Alokasi waktu: 1.5 menit. Ingatkan 3 aturan aman sebelum website dan GitHub dibuka ke publik: 0 password/API key, pakai data dummy untuk proyek kantor ber-NDA, &amp; pakai foto/ikon legal.">
-      <div class="kicker">BAGIAN 3 &middot; KEAMANAN DATA &amp; ETIKA PUBLIK</div>
+    <section class="slide" data-title="Bab 3 — Wajib Cek: Privasi, NDA &amp; Aset Legal" data-notes="Alokasi waktu: 1.5 menit. Ingatkan 3 aturan aman sebelum website dan GitHub dibuka ke publik: 0 password/API key, pakai data dummy untuk proyek kantor ber-NDA, &amp; pakai foto/ikon legal.">
+      <div class="kicker">BAB 3 &middot; KEAMANAN DATA &amp; ETIKA PUBLIK</div>
       <h2>Wajib Cek Sebelum Online: <span class="hl-red">Privasi</span>, <span class="hl-yellow">NDA</span> &amp; <span class="hl-green">Aset Legal</span></h2>
       <p class="subtitle">Website portfolio &amp; repo GitHub bisa dilihat siapa saja di internet. Pastikan 3 hal ini 100% aman!</p>
       <div class="grid-3" style="align-items:stretch;">
@@ -892,8 +952,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S19 · PHASE 6 GITHUB -> PHASE 7 VERCEL LIVE (2.5m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 3 — Phase 6 GitHub &amp; Phase 7 Vercel Live" data-notes="Alokasi waktu: 2.5 menit. Jelaskan langkah terakhir menuju link online: Phase 6 simpan aman ke GitHub -> Phase 7 deploy gratis ke Vercel (Preset Other, Build Command kosong, Output ./) + aturan anti-404 huruf kecil Linux.">
-      <div class="kicker">BAGIAN 3 &middot; PHASE 6 GITHUB &rarr; PHASE 7 VERCEL LIVE</div>
+    <section class="slide" data-title="Bab 3 — Phase 6 GitHub &amp; Phase 7 Vercel Live" data-notes="Alokasi waktu: 2.5 menit. Jelaskan langkah terakhir menuju link online: Phase 6 simpan aman ke GitHub -> Phase 7 deploy gratis ke Vercel (Preset Other, Build Command kosong, Output ./) + aturan anti-404 huruf kecil Linux.">
+      <div class="kicker">BAB 3 &middot; PHASE 6 GITHUB &rarr; PHASE 7 VERCEL LIVE</div>
       <h2>Publish Gratis: <span class="hl-blue">GitHub Push</span> &rarr; <span class="hl-green">Vercel Live!</span></h2>
       <p class="subtitle">Dua langkah terakhir yang bikin file <code>index.html</code> di laptopmu resmi online 24 jam via <strong>HTTPS gratis</strong>!</p>
       <div class="grid-2" style="align-items:stretch; flex:1; min-height:0;">
@@ -932,8 +992,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S20 · CHECKLIST SIAP RILIS (6 POIN INTERAKTIF · 2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bagian 3 — Checklist Siap Rilis (6 Poin Wajib)" data-notes="Alokasi waktu: 2.0 menit. Sederhanakan pengecekan akhir menjadi 6 poin interaktif yang sangat mudah diingat peserta sebelum memasang link di CV dan LinkedIn.">
-      <div class="kicker">BAGIAN 3 &middot; CEK AKHIR SEBELUM DIBAGIKAN</div>
+    <section class="slide" data-title="Bab 3 — Checklist Siap Rilis (6 Poin Wajib)" data-notes="Alokasi waktu: 2.0 menit. Sederhanakan pengecekan akhir menjadi 6 poin interaktif yang sangat mudah diingat peserta sebelum memasang link di CV dan LinkedIn.">
+      <div class="kicker">BAB 3 &middot; CEK AKHIR SEBELUM DIBAGIKAN</div>
       <h2><span class="hl-green">6 Poin Wajib Cek</span> Sebelum Taruh Link di CV &amp; LinkedIn</h2>
       <p class="subtitle">Jangan langsung share sebelum dicek sendiri! Klik tiap baris untuk simulasi pengecekan akhir:</p>
 

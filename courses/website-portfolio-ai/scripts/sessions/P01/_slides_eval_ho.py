@@ -32,7 +32,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     quizzes = [
         {
             "id": "quiz1", "idx": 1, "bar": "blue", "ok": "C",
-            "kicker": "QUIZ 1/3 (4 OPTIONS) &middot; BAGIAN 1: HTML, CSS &amp; JS",
+            "kicker": "QUIZ 1/3 (4 OPTIONS) &middot; BAB 1: HTML, CSS &amp; JS",
             "title": 'Membedakan <span class="hl-blue">HTML, CSS &amp; JavaScript</span>',
             "q": "Kamu ingin menambahkan tombol <strong>'Salin Email'</strong> yang saat diklik memunculkan notif <em>'Email Disalin!'</em> selama 2 detik. File mana yang menjalankan aksi klik tersebut?",
             "choices": [
@@ -48,7 +48,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         },
         {
             "id": "quiz2", "idx": 2, "bar": "red", "ok": "B",
-            "kicker": "QUIZ 2/3 (4 OPTIONS) &middot; BAGIAN 2: DESIGN WIZARD",
+            "kicker": "QUIZ 2/3 (4 OPTIONS) &middot; BAB 2: DESIGN WIZARD",
             "title": 'Urutan Wajib <span class="hl-red">Phase 1 &rarr; Phase 4</span>',
             "q": "Dalam <strong>Interactive Design Wizard</strong>, urutan yang BENAR sebelum AI mulai membuat file website (Phase 4) adalah...",
             "choices": [
@@ -64,7 +64,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
         },
         {
             "id": "quiz3", "idx": 3, "bar": "green", "ok": "A",
-            "kicker": "QUIZ 3/3 (4 OPTIONS) &middot; BAGIAN 3: CEK HP &amp; VERCEL LIVE",
+            "kicker": "QUIZ 3/3 (4 OPTIONS) &middot; BAB 3: CEK HP &amp; VERCEL LIVE",
             "title": 'Setting Wajib <span class="hl-green">Vercel Static Deploy</span>',
             "q": "Setelah lolos uji HP <code>375px</code> (<code>F12</code>) dan push ke GitHub, setting mana yang BENAR saat deploy ke <strong>Vercel (Phase 7)</strong>?",
             "choices": [
@@ -105,7 +105,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://www.muhammadhaerul.tech/",
                     "tag": "Referensi Utama ★", "tag_cls": "must", "featured": True,
                     "desc": "Contoh portfolio live standar industri: Hero 6 detik jelas, kategori Skills rapi, Dark Mode, &amp; mulus di HP.",
-                    "ctx": "Slide 01 &amp; 08", "accent": "acc-blue",
+                    "ctx": "Slide 01 &amp; 09", "accent": "acc-blue",
                 },
                 {
                     "num": "2", "title": "Cursor — AI Coding Agent",
@@ -119,28 +119,28 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                     "url": "https://docs.github.com/en/pages/quickstart",
                     "tag": "Phase 6", "tag_cls": "code",
                     "desc": "Tempat menyimpan folder index.html, style.css, script.js, &amp; assets/ secara aman dan gratis.",
-                    "ctx": "Slide 19 &amp; Step 6", "accent": "acc-yellow",
+                    "ctx": "Slide 22 &amp; Step 6", "accent": "acc-yellow",
                 },
                 {
                     "num": "4", "title": "Vercel — Online-kan Website Gratis",
                     "url": "https://vercel.com/docs/deployments/overview",
                     "tag": "Phase 7 Utama ★", "tag_cls": "must", "featured": True,
                     "desc": "Import repo GitHub (Preset Other, Build kosong) &rarr; langsung dapat link https:// gratis dalam 30 detik!",
-                    "ctx": "Slide 19 &amp; Step 7", "accent": "acc-green",
+                    "ctx": "Slide 22 &amp; Step 7", "accent": "acc-green",
                 },
                 {
                     "num": "5", "title": "Google Fonts &amp; Lucide Icons",
                     "url": "https://fonts.google.com/",
                     "tag": "Font &amp; Ikon", "tag_cls": "doc",
                     "desc": "Pilihan font modern gratis (Inter, Poppins, Sora) &amp; ikon ringan (lucide.dev) bebas lisensi.",
-                    "ctx": "Slide 13 &amp; 18", "accent": "acc-red",
+                    "ctx": "Slide 15 &amp; 21", "accent": "acc-red",
                 },
                 {
                     "num": "6", "title": "Chrome DevTools (F12) — Cek HP 375px",
                     "url": "https://developer.chrome.com/docs/devtools/device-mode",
                     "tag": "Phase 5 Cek HP", "tag_cls": "doc",
                     "desc": "Panduan cepat menguji tampilan layar HP 375px &amp; cek 0 error Console di Chrome/Edge.",
-                    "ctx": "Slide 17 &amp; Step 5", "accent": "acc-green",
+                    "ctx": "Slide 20 &amp; Step 5", "accent": "acc-green",
                 },
             ],
             route_title="&#128640; Alur Cepat Praktik 75 Menit Hari Ini",
@@ -161,7 +161,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-blue",
-            kicker="LIVE HANDS-ON SESSION &middot; 75 MINS TO BUILD &amp; PUBLISH (+ CLOSING)",
+            kicker="BAB 4 &middot; LIVE HANDS-ON SESSION &middot; 75 MENIT (+ PENUTUP)",
             title="Hands-On Time: 7-Phase End-to-End Build!",
             description="Saatnya praktik! Kita eksekusi 7 langkah secara berurutan (72m build + 3m closing) — dari folder kosong sampai link HTTPS aktif di Vercel!",
             chips=[
@@ -196,7 +196,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Paste</span><span>Copy seluruh <strong>Interactive Design Wizard Prompt</strong> dari Playbook (bagian 1) dan kirim ke AI Agent.</span></li>'
                 '<li><span class="ho-sub-tag">Pilih</span><span>Jawab pertanyaan AI satu per satu (Gaya, Warna, Font, Layout, Kartu/Foto, &amp; Mode/Bahasa).</span></li>'
             ),
-            "theory": "Sesuai Bagian 2 (Slide 11–13): Design Thinking &times; Wizard &amp; 3 Kelompok Desain",
+            "theory": "Sesuai Bab 2 (Slide 13–15): Design Thinking &times; Wizard &amp; 3 Kelompok Desain",
             "check": "AI merespons secara interaktif (belum menulis file kode!) &middot; Pilihan desain selesai ditentukan.",
             "callout": "<strong>Bingung pilih?</strong> Pakai preset benchmark <code>muhammadhaerul.tech</code>: <em>Clean Minimal + Ocean Blue + Modern Sans + Split Hero</em>!",
             "code": (
@@ -218,7 +218,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag red">Isi Form</span><span>Buka <code>Formulir_Data_Portofolio.md</code>, isi <strong>A. Personal</strong>, <strong>B. Min 2–3 Proyek (P-A-R)</strong>, &amp; <strong>C. Target</strong>.</span></li>'
                 '<li><span class="ho-sub-tag red">Cek Aman</span><span>Pastikan 0 password/API key &amp; pakai data dummy untuk proyek kantor ber-NDA, lalu kirim ke AI!</span></li>'
             ),
-            "theory": "Sesuai Bagian 1–2 (Slide 10 &amp; 14): Rumus P-A-R &amp; Formulir Data Asli",
+            "theory": "Sesuai Bab 1–2 (Slide 11 &amp; 16): Rumus P-A-R &amp; Formulir Data Asli",
             "check": "Seluruh data A–C terkirim jujur &middot; 0 field sensitif &middot; Foto (jika ada) rapi di <code>assets/</code>.",
             "callout": "<strong>Ada contoh lengkap!</strong> Cek contoh terisi di <code>Prompt_Playbook_Portfolio_AI.md</code> sebagai panduan.",
             "code": (
@@ -241,7 +241,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag yellow">Cek Seksi</span><span>Pastikan urutan seksi (Hero &rarr; Contact) &amp; fitur tombol interaktif sudah pas.</span></li>'
                 '<li><span class="ho-sub-tag yellow">Putuskan</span><span>Jika ada 1 detail kurang cocok ketik <code>REVISE: ...</code>; jika semua pas ketik <strong><code>APPROVE</code></strong>!</span></li>'
             ),
-            "theory": "Sesuai Bagian 2 (Slide 14): Phase 3 Persetujuan Desain (APPROVE / REVISE / RESET)",
+            "theory": "Sesuai Bab 2 (Slide 16): Phase 3 Persetujuan Desain (APPROVE / REVISE / RESET)",
             "check": "Ringkasan desain lengkap tampil &middot; Kamu sudah mengetik <code>APPROVE</code> untuk membuka Phase 4!",
             "callout": "<strong>Kenapa langkah ini penting?</strong> Mengubah warna di Phase 3 cuma butuh 10 detik &mdash; jauh lebih cepat daripada rombak kode!",
             "code": (
@@ -263,7 +263,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Cek File</span><span>Pastikan hanya <strong>HTML + CSS + JS</strong> (0 <code>package.json</code>, 0 React/Tailwind/npm!).</span></li>'
                 '<li><span class="ho-sub-tag">Preview</span><span>Klik-ganda <code>index.html</code> di browser &mdash; pastikan semua data aslimu muncul &amp; 0 <em>Lorem Ipsum</em>!</span></li>'
             ),
-            "theory": "Sesuai Bagian 1–2 (Slide 07 &amp; 15): Arsitektur Web &amp; Phase 4 Static Build",
+            "theory": "Sesuai Bab 1–2 (Slide 08 &amp; 17): Arsitektur Web &amp; Phase 4 Static Build",
             "check": "File <code>index.html</code>, <code>style.css</code>, <code>script.js</code> terbentuk &middot; Website v1 terbuka normal di browser.",
             "callout": "<strong>Aha Moment:</strong> Dalam hitungan menit, website portfolio dengan desain pilihanmu &amp; konten aslimu sudah berdiri!",
             "code": (
@@ -286,7 +286,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag green">Polish</span><span>Cek foto (tidak gepeng), kontras teks terang/gelap, &amp; semua tombol JS berfungsi.</span></li>'
                 '<li><span class="ho-sub-tag green">Revisi 1-1</span><span>Jika ada bug, ambil <strong>screenshot</strong> &rarr; kirim fix prompt 1 fokus + kunci bagian yang sudah rapi!</span></li>'
             ),
-            "theory": "Sesuai Bagian 3 (Slide 16–17): Debugging Lab Tanpa Coding &amp; Cek HP 375px",
+            "theory": "Sesuai Bab 3 (Slide 19–20): Debugging Lab Tanpa Coding &amp; Cek HP 375px",
             "check": "Desktop &amp; HP 375px mulus (0 overflow) &middot; 0 Console error &middot; Semua tombol &amp; link berjalan normal.",
             "callout": "<strong>Tips Cepat:</strong> Gunakan 6 Debugging Prompts siap copy di <code>Prompt_Playbook_Portfolio_AI.pdf</code> halaman 2!",
             "code": (
@@ -309,7 +309,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag">Buat Repo</span><span>Buat repo publik baru di <code>github.com</code> (mis. <code>my-portfolio</code>).</span></li>'
                 '<li><span class="ho-sub-tag">Upload</span><span>Push via Git (<code>git push -u origin main</code>) atau drag-and-drop langsung di web GitHub!</span></li>'
             ),
-            "theory": "Sesuai Bagian 3 (Slide 18–19): Keamanan Privasi &amp; Phase 6 GitHub Push",
+            "theory": "Sesuai Bab 3 (Slide 21–22): Keamanan Privasi &amp; Phase 6 GitHub Push",
             "check": "Repo GitHub publik terbentuk &middot; <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, &amp; <code>assets/</code> terlihat di root repo.",
             "callout": "<strong>Belum install Git di laptop?</strong> Alternatif 1 menit: buka repo baru di <code>github.com</code> &rarr; klik <em>uploading an existing file</em> &rarr; drag folder &rarr; Commit!",
             "code": (
@@ -332,7 +332,7 @@ def build_eval_and_ho_slides(footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag green">Setting</span><span>Pilih Preset <strong><code>Other</code></strong>, kosongkan <strong>Build Command</strong>, Output Directory = <code>./</code> &rarr; klik <strong>Deploy</strong>!</span></li>'
                 '<li><span class="ho-sub-tag green">Verify</span><span>Buka URL <code>https://...vercel.app</code> di HP sendiri &rarr; cek 6 poin akhir &rarr; bagikan link-mu di chat kelas!</span></li>'
             ),
-            "theory": "Sesuai Bagian 3 (Slide 19–20): Phase 7 Vercel Settings &amp; 6 Poin Wajib Cek",
+            "theory": "Sesuai Bab 3 (Slide 22–23): Phase 7 Vercel Settings &amp; 6 Poin Wajib Cek",
             "check": "URL publik <code>https://...vercel.app</code> terbuka mulus di HP &middot; 6/6 Checklist lulus &middot; Siap taruh di CV/LinkedIn!",
             "callout": "<strong>Congrats!</strong> Simpan link GitHub &amp; link live Vercel-mu, lalu tempel langsung di bagian profil LinkedIn &amp; CV!",
             "code": (
