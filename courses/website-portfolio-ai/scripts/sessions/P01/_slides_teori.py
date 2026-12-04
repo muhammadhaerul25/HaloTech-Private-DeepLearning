@@ -49,11 +49,11 @@ def build_teori_slides(footer: str) -> list[str]:
             <span>HALOTECH WORKSHOP &middot; AI PORTFOLIO SERIES &middot; 120 MENIT</span>
           </div>
           <h1 style="font-size:clamp(28px,3.1vw,38px); line-height:1.15; letter-spacing:-0.6px; margin:0; color:#202124;">
-            <span style="background:linear-gradient(90deg,#1A73E8 0%,#0F9D58 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Building Website Portfolio</span><br/>with AI (Zero Coding to Live!)
+            <span style="background:linear-gradient(90deg,#1A73E8 0%,#0F9D58 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Building Website Portfolio</span><br/>with AI (Zero Coding to Live)
           </h1>
           <div style="height:4px; width:190px; border-radius:999px; background:linear-gradient(90deg,#4285F4 0%,#EA4335 35%,#FBBC04 70%,#34A853 100%);"></div>
           <p style="font-size:14.4px; color:#3C4043; line-height:1.55; margin:0; max-width:535px;">
-            Practical workshop 2 jam untuk membangun <strong>website portfolio profesional</strong> pakai AI &mdash; mulai dari menentukan desain &amp; isi, merapikan tampilan di HP, sampai <strong>live gratis di internet</strong>!
+            Workshop praktik 2 jam membuat <strong>website portfolio</strong> dengan AI &mdash; dari menyusun desain dan konten, mengecek tampilan HP, hingga <strong>publikasi gratis di Vercel</strong>.
           </p>
           <div style="display:flex; align-items:center; gap:10px; margin-top:4px; flex-wrap:wrap;">
             <div style="display:inline-flex; align-items:center; gap:9px; background:#F8F9FA; border:1.4px solid #DADCE0; border-radius:999px; padding:5px 14px 5px 6px;">
@@ -80,7 +80,7 @@ def build_teori_slides(footer: str) -> list[str]:
             </div>
           </div>
           <div style="font-family:var(--font-code); font-size:9.4px; color:#202124; background:#FFF; border:1px solid #E0E3E7; border-radius:8px; padding:6px 9px; text-align:center;">
-            Pilih Desain &rarr; Isi Data Asli &rarr; Build &amp; Cek HP &rarr; <strong style="color:#137333;">Live HTTPS!</strong>
+            Pilih Desain &rarr; Isi Data Asli &rarr; Build &amp; Cek HP &rarr; <strong style="color:#137333;">Live HTTPS</strong>
           </div>
         </div>
       </div>
