@@ -285,19 +285,27 @@ function setPromptLab(mode, highlight = true) {
     pv.style.borderColor = '#F6AEA9';
     pv.style.background = '#FFF8F7';
     pv.innerHTML = `
-      <div style="background:#3B0764; color:#F5D0FE; border-radius:9px; padding:10px 13px; text-align:center;">
-        <div style="font-size:14px; font-weight:700;">WELCOME TO JOHN DOE PORTFOLIO!!</div>
-        <div style="font-size:10.5px; opacity:0.85;">Lorem ipsum dolor sit amet &middot; 999+ Happy Clients (Palsu!)</div>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-        <div style="background:#FFF; border:1px dashed #EA4335; border-radius:8px; padding:8px; font-size:10.5px; color:#5F6368;">
-          <strong style="color:#C5221F;">Tanpa Persetujuan</strong><br/>AI langsung menebak warna &amp; menulis teks palsu!
+      <div style="border:1.5px solid #F6AEA9; border-radius:10px; overflow:hidden; background:#FFFFFF;">
+        <div style="background:#FCE8E6; padding:5px 10px; display:flex; align-items:center; justify-content:space-between; font-family:var(--font-code); font-size:9.5px; color:#C5221F; font-weight:700;">
+          <span>&#9888; preview-asal.html (Tanpa Persetujuan)</span>
+          <span>Status: Perlu Rombak!</span>
         </div>
-        <div style="background:#FFF; border:1px dashed #EA4335; border-radius:8px; padding:8px; font-size:10.5px; color:#5F6368;">
-          <strong style="color:#C5221F;">Sulit Online</strong><br/>Sering install React/npm sehingga pemula bingung deploy!
+        <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#3B0764; color:#F5D0FE; border-radius:9px; padding:12px 14px; text-align:center;">
+            <div style="font-size:14.5px; font-weight:700;">WELCOME TO JOHN DOE PORTFOLIO!!</div>
+            <div style="font-size:11px; opacity:0.88; margin-top:3px;">Lorem ipsum dolor sit amet &middot; 999+ Happy Clients (Data Palsu!)</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="background:#FFF8F7; border:1px dashed #EA4335; border-radius:8px; padding:9px 10px; font-size:11px; color:#5F6368;">
+              <strong style="color:#C5221F;">Tanpa Cek Desain</strong><br/>AI menebak warna acak &amp; menulis teks karangan!
+            </div>
+            <div style="background:#FFF8F7; border:1px dashed #EA4335; border-radius:8px; padding:9px 10px; font-size:11px; color:#5F6368;">
+              <strong style="color:#C5221F;">Sulit Online</strong><br/>Sering memakai React/npm sehingga pemula bingung deploy!
+            </div>
+          </div>
+          <div style="font-size:11.4px; color:#C5221F; font-weight:600;">&#10005; Banyak buang waktu revisi ulang karena melewatkan Phase 1–3!</div>
         </div>
-      </div>
-      <div style="font-size:11.3px; color:#C5221F; font-weight:600;">&#10005; Banyak buang waktu rombak ulang karena skip Phase 1–3!</div>`;
+      </div>`;
     ['20%', '40%', '30%', '35%'].forEach((v, i) => {
       const k = document.getElementById('pl-k' + (i + 1));
       if (k) { k.textContent = v; k.style.color = '#C5221F'; }
@@ -307,25 +315,29 @@ function setPromptLab(mode, highlight = true) {
     pill.className = 'pill green';
     pill.textContent = 'Quality Score: 96 / 100';
     pv.style.borderColor = '#A8DAB5';
-    pv.style.background = '#FFFFFF';
+    pv.style.background = '#F8FBF9';
     pv.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #E8EAED; padding-bottom:6px;">
-        <strong style="font-family:var(--font-title); font-size:12px; color:#1A73E8;">Desain Disetujui (APPROVE) &#10003;</strong>
-        <span style="font-size:10px; color:#5F6368;">Profile &middot; Skills &middot; Projects &middot; Contact</span>
-      </div>
-      <div style="background:#E8F0FE; border-radius:9px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <div>
-          <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124;">Data Analyst &amp; Automation Specialist</div>
-          <div style="font-size:10.5px; color:#3C4043;">SQL, Python, BI Dashboard &amp; Workflow Automation (100% Data Asli!)</div>
+      <div style="border:1.5px solid #A8DAB5; border-radius:10px; overflow:hidden; background:#FFFFFF;">
+        <div style="background:#E6F4EA; padding:5px 10px; display:flex; align-items:center; justify-content:space-between; font-family:var(--font-code); font-size:9.5px; color:#137333; font-weight:700;">
+          <span>&#128274; https://namamu.vercel.app</span>
+          <span>Desain Disetujui (APPROVE) &#10003;</span>
         </div>
-        <span style="background:#202124; color:#FFF; font-size:9.5px; font-weight:700; padding:5px 9px; border-radius:999px; white-space:nowrap;">View Projects</span>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
-        <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:7px; font-size:9.8px;"><strong>BI Dashboard</strong><br/>SQL + Metabase</div>
-        <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:7px; font-size:9.8px;"><strong>OCR Pipeline</strong><br/>n8n + LLM + API</div>
-        <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:7px; font-size:9.8px;"><strong>Ads Analytics</strong><br/>Multi-Platform API</div>
-      </div>
-      <div style="font-size:11.3px; color:#137333; font-weight:600;">&#10003; Pure HTML/CSS/JS, 0 Lorem Ipsum, &amp; langsung siap deploy Vercel!</div>`;
+        <div style="padding:12px 14px; display:flex; flex-direction:column; gap:10px;">
+          <div style="background:#E8F0FE; border-radius:9px; padding:11px 13px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#202124;">Nadia Putri &mdash; Digital Product &amp; Analytics</div>
+              <div style="font-size:11px; color:#3C4043; margin-top:2px;">100% Data Asli dari Formulir Phase 2 &middot; Tanpa Lorem Ipsum!</div>
+            </div>
+            <span style="background:#202124; color:#FFF; font-size:10px; font-weight:700; padding:6px 10px; border-radius:999px; white-space:nowrap;">View Projects</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px;">
+            <div style="background:#F8F9FA; border:1px solid #C6DAFC; border-radius:8px; padding:8px 9px; font-size:10.3px;"><strong style="color:#174EA6;">Website Portfolio</strong><br/>HTML/CSS/JS + Vercel</div>
+            <div style="background:#F8F9FA; border:1px solid #A8DAB5; border-radius:8px; padding:8px 9px; font-size:10.3px;"><strong style="color:#137333;">Studi Kasus</strong><br/>Format P &rarr; A &rarr; R</div>
+            <div style="background:#F8F9FA; border:1px solid #FDE293; border-radius:8px; padding:8px 9px; font-size:10.3px;"><strong style="color:#B06000;">Proyek &amp; Riset</strong><br/>Link Demo + HP 375px</div>
+          </div>
+          <div style="font-size:11.4px; color:#137333; font-weight:600;">&#10003; Pure HTML/CSS/JS, rapi di HP, &amp; langsung siap publish di GitHub + Vercel!</div>
+        </div>
+      </div>`;
     ['98%', '95%', '96%', '95%'].forEach((v, i) => {
       const k = document.getElementById('pl-k' + (i + 1));
       if (k) { k.textContent = v; k.style.color = '#137333'; }
@@ -452,7 +464,7 @@ function selectIntroPhase(idx) {
 const GATE_SIM_STATES = {
   approve: {
     cls: 'callout green',
-    html: '<strong>&#10003; APPROVE Dipilih:</strong> Rancangan disetujui! AI Coding Agent resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.',
+    html: '<strong>&#10003; APPROVE Dipilih:</strong> Rancangan disetujui! AI (ChatGPT / Gemini / Claude) resmi membuka <strong>Phase 4</strong> dan mulai membuat <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code>.',
   },
   revise: {
     cls: 'callout yellow',

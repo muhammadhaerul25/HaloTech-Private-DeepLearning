@@ -303,16 +303,16 @@ SVG_ARCH_DT_SIMPLE = """
   <text x="24" y="28" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#174EA6">ATAS &middot; ALUR DESIGN THINKING (CARA BERPIKIR MANUSIA)</text>
 
   <rect x="24" y="42" width="178" height="78" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.8"/>
-  <text x="113" y="66" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#174EA6">1. EMPATHIZE</text>
-  <text x="113" y="86" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.2" fill="#3C4043">Pahami HR &amp; target</text>
-  <text x="113" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#1A73E8">Phase 2: Form Data</text>
+  <text x="113" y="66" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.2" font-weight="700" fill="#174EA6">1. DEFINE STYLE</text>
+  <text x="113" y="86" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.2" fill="#3C4043">Pilih gaya &amp; warna</text>
+  <text x="113" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#1A73E8">Phase 1: Desain</text>
 
   <path d="M 206 81 L 222 81" stroke="#5F6368" stroke-width="2" class="anim-flow" stroke-dasharray="4 2"/><polygon points="220,76 229,81 220,86" fill="#5F6368"/>
 
   <rect x="232" y="42" width="178" height="78" rx="10" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.8"/>
-  <text x="321" y="66" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.5" font-weight="700" fill="#C5221F">2. DEFINE</text>
-  <text x="321" y="86" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.2" fill="#3C4043">Pilih gaya &amp; warna</text>
-  <text x="321" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#C5221F">Phase 1: Desain</text>
+  <text x="321" y="66" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11.2" font-weight="700" fill="#C5221F">2. EMPATHIZE &amp; DATA</text>
+  <text x="321" y="86" text-anchor="middle" font-family="Roboto, sans-serif" font-size="10.2" fill="#3C4043">Pahami HR &amp; biodata</text>
+  <text x="321" y="106" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#C5221F">Phase 2: Form Data</text>
 
   <path d="M 414 81 L 430 81" stroke="#5F6368" stroke-width="2" class="anim-flow" stroke-dasharray="4 2"/><polygon points="428,76 437,81 428,86" fill="#5F6368"/>
 
