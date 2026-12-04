@@ -96,7 +96,7 @@ def build_teori_slides(footer: str) -> list[str]:
             notes="Alokasi waktu: 1.0 menit. Tunjukkan alur 2 jam yang sangat jelas & ringan: 45 menit konsep inti berurutan (Pembukaan + Bab 1–3 + 3 kuis singkat), lalu 75 menit langsung praktik membangun dan mempublikasikan portfoliomu sendiri!",
             steps=[
                 ("1", "blue", "Pembukaan & Peta 7 Langkah", "5.5m", "Alasan punya portfolio & gambaran utuh dari nol sampai live."),
-                ("2", "blue", "Bab 1: Cara Kerja Web & Isi Portfolio", "13.0m", "HTML/CSS/JS, arsitektur web, bedah muhammadhaerul.tech, & cara menulis proyek."),
+                ("2", "blue", "Bab 1: Web Fundamental & Isi Portfolio", "13.0m", "HTML/CSS/JS, arsitektur web, bedah muhammadhaerul.tech, & cara menulis proyek."),
                 ("3", "red", "Bab 2: Arahkan AI dengan Design Wizard", "11.0m", "Design Thinking × Prompt, pilih desain, isi data asli, setujui, & build."),
                 ("4", "yellow", "Bab 3: Fix Bug, Cek HP & Publish Live", "11.0m", "Revisi tanpa coding, uji tampilan HP, keamanan data, GitHub → Vercel."),
                 ("5", "green", "Quick Quiz (3 Soal · 4 Opsi)", "4.5m", "Cek pemahaman inti tiap bab sebelum langsung praktik."),
@@ -246,13 +246,13 @@ def build_teori_slides(footer: str) -> list[str]:
 """)
 
     # =========================================================================
-    # S05 · COVER BAB 1 — CARA KERJA WEB & ISI PORTFOLIO (0.0m TRANSITION)
+    # S05 · COVER BAB 1 — WEB FUNDAMENTAL & ISI PORTFOLIO (0.0m TRANSITION)
     # =========================================================================
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-blue",
             kicker="BAB 1 &middot; 13 MENIT &middot; 2 DEMO INTERAKTIF",
-            title="Cara Kerja Web &amp; Isi Portfolio",
+            title="Web Fundamental &amp; Isi Portfolio",
             description="Pahami 3 file dasar website (HTML, CSS, JS), alurnya dari laptop sampai online, serta isi portfolio yang langsung memikat HR dalam 10 detik.",
             chips=[
                 ("1.1", "HTML, CSS, JS + Demo", "Tahu peran 3 file tanpa hafal kode"),
@@ -260,7 +260,7 @@ def build_teori_slides(footer: str) -> list[str]:
                 ("1.3", "10 Detik, 6 Seksi &amp; P-A-R", "Bedah muhammadhaerul.tech &amp; proyek"),
             ],
             footer_label=footer,
-            data_title="Cover Bab 1 — Cara Kerja Web & Isi Portfolio",
+            data_title="Cover Bab 1 — Web Fundamental & Isi Portfolio",
             notes="Alokasi waktu: 0.0 menit. Pembatas Bab 1: perkenalkan singkat 3 topik inti Bab 1 selama ~10 detik lalu langsung masuk ke slide HTML, CSS, & JavaScript.",
         )
     )
@@ -269,8 +269,8 @@ def build_teori_slides(footer: str) -> list[str]:
     # S06 · BAB 1 — 3 KOMPONEN INTI WEBSITE: HTML, CSS, JS (2.0m)
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Bab 1 — 3 Komponen Inti Website (HTML, CSS, JavaScript)" data-notes="Alokasi waktu: 2.0 menit. Masuk Bab 1 (Cara Kerja Web & Isi Portfolio): kenalkan fungsi 3 file utama tanpa perlu hafal kode, plus contoh perintah ke AI untuk tiap file.">
-      <div class="kicker">BAB 1 &middot; CARA KERJA WEB &amp; ISI PORTFOLIO</div>
+    <section class="slide" data-title="Bab 1 — 3 Komponen Inti Website (HTML, CSS, JavaScript)" data-notes="Alokasi waktu: 2.0 menit. Masuk Bab 1 (Web Fundamental &amp; Isi Portfolio): kenalkan fungsi 3 file utama tanpa perlu hafal kode, plus contoh perintah ke AI untuk tiap file.">
+      <div class="kicker">BAB 1 &middot; WEB FUNDAMENTAL &amp; ISI PORTFOLIO</div>
       <h2>3 Komponen Inti Website: <span class="hl-blue">HTML</span>, <span class="hl-red">CSS</span>, &amp; <span class="hl-yellow">JavaScript</span></h2>
       <p class="subtitle">Kamu nggak perlu hafal kodenya &mdash; cukup tahu tugas 3 file ini supaya tahu file mana yang perlu diperbaiki AI.</p>
       <div class="grid-3" style="align-items:stretch;">

@@ -24,7 +24,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         'Transisi: Sekarang masuk Bab 1 — bagaimana cara kerja website dan apa saja isi portfolio yang menarik HR?',
     ],
     5: [
-        'Tujuan Slide (0.0 menit — Cover Pembatas Bab 1): Penanda visual masuk Bab 1 (Cara Kerja Web & Isi Portfolio · 13 menit).',
+        'Tujuan Slide (0.0 menit — Cover Pembatas Bab 1): Penanda visual masuk Bab 1 (Web Fundamental & Isi Portfolio · 13 menit).',
         'Naskah Pengajar: Perkenalkan cepat 3 sub-topik Bab 1 selama ~10 detik: HTML/CSS/JS + Demo, Arsitektur Web 4-Kotak, serta Aturan 10 Detik Pertama, 6 Seksi, & Rumus P-A-R.',
         'Transisi: Mari mulai dari 3 komponen inti setiap website!',
     ],
