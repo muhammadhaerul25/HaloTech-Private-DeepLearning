@@ -211,25 +211,32 @@ def build_teori_slides(footer: str) -> list[str]:
         </div>
       </div>
 
-      <div style="display:flex; align-items:center; gap:10px; background:#F8FAFF; border:1.2px solid #C6DAFC; border-radius:9px; padding:6px 12px; margin-top:7px;">
-        <span class="pill blue" style="font-size:9px; padding:2px 8px; flex-shrink:0;">KLIK LANGKAH DI ATAS</span>
-        <div id="s03-phase-tip" style="font-size:11.5px; color:#202124; line-height:1.35;"><strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F8FAFF; border:1.4px solid #C6DAFC; border-radius:10px; padding:7px 12px; margin-top:7px;">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+          <span id="s03-role-pill" class="pill blue" style="font-size:9px; padding:2px 8px; flex-shrink:0;">KAMU MEMILIH</span>
+          <div id="s03-phase-tip" style="font-size:11.4px; color:#202124; line-height:1.35;"><strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span id="s03-out-pill" style="font-family:var(--font-code); font-size:9.3px; font-weight:700; color:#137333; background:#E6F4EA; border:1px solid #A8DAB5; padding:2.5px 8px; border-radius:999px;">Output: Pilihan Desain</span>
+          <button type="button" class="btn-ui green" id="s03-play-btn" onclick="toggleIntroTour()" style="padding:4px 10px; font-size:10.5px;">&#9654; Play Tour</button>
+          <button type="button" class="btn-ui outline" onclick="stepIntroPhase()" style="padding:4px 9px; font-size:10.5px;">&#9197; Next</button>
+        </div>
       </div>
 
       <div class="grid-2" style="margin-top:8px; align-items:stretch; flex:1; min-height:0;">
-        <div class="card tint-red" style="padding:14px 16px; gap:18px; justify-content:center;">
+        <div class="card tint-red" style="padding:13px 15px; gap:10px; justify-content:space-between;">
           <div class="card-top-bar bar-red"></div>
           <div>
-            <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#C5221F;">&#10005; Kalau Langsung Suruh AI Coding</div>
-            <div style="font-size:12px; color:#3C4043; margin-top:4px; line-height:1.45;">AI menebak warna acak, mengarang proyek palsu (<em>Lorem Ipsum</em>), atau memakai framework rumit yang bikin pemula bingung!</div>
+            <div style="font-family:var(--font-title); font-size:13.2px; font-weight:700; color:#C5221F;">&#10005; Kalau Langsung Suruh AI Coding</div>
+            <div style="font-size:11.6px; color:#3C4043; margin-top:3px; line-height:1.42;">AI menebak warna acak, mengarang proyek palsu (<em>Lorem Ipsum</em>), atau memakai framework rumit yang bikin pemula bingung!</div>
           </div>
           {SVG_S03_CHAOS}
         </div>
-        <div class="card tint-green" style="padding:14px 16px; gap:18px; justify-content:center;">
+        <div class="card tint-green" style="padding:13px 15px; gap:10px; justify-content:space-between;">
           <div class="card-top-bar bar-green"></div>
           <div>
-            <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#137333;">&#10003; Aturan Emas Design Wizard</div>
-            <div style="font-size:12px; color:#3C4043; margin-top:4px; line-height:1.45;">AI <strong>belum boleh membuat file</strong> sebelum kamu selesai memilih desain (Phase 1), mengisi data asli (Phase 2), &amp; ketik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
+            <div style="font-family:var(--font-title); font-size:13.2px; font-weight:700; color:#137333;">&#10003; Aturan Emas Design Wizard</div>
+            <div style="font-size:11.6px; color:#3C4043; margin-top:3px; line-height:1.42;">AI <strong>belum boleh membuat file</strong> sebelum kamu selesai memilih desain (Phase 1), mengisi data asli (Phase 2), &amp; ketik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
           </div>
           {SVG_S03_CONTROLLED}
         </div>

@@ -934,78 +934,150 @@
         </div>
       </div>
 
-      <div style="display:flex; align-items:center; gap:10px; background:#F8FAFF; border:1.2px solid #C6DAFC; border-radius:9px; padding:6px 12px; margin-top:7px;">
-        <span class="pill blue" style="font-size:9px; padding:2px 8px; flex-shrink:0;">KLIK LANGKAH DI ATAS</span>
-        <div id="s03-phase-tip" style="font-size:11.5px; color:#202124; line-height:1.35;"><strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.</div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#F8FAFF; border:1.4px solid #C6DAFC; border-radius:10px; padding:7px 12px; margin-top:7px;">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0; flex:1;">
+          <span id="s03-role-pill" class="pill blue" style="font-size:9px; padding:2px 8px; flex-shrink:0;">KAMU MEMILIH</span>
+          <div id="s03-phase-tip" style="font-size:11.4px; color:#202124; line-height:1.35;"><strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <span id="s03-out-pill" style="font-family:var(--font-code); font-size:9.3px; font-weight:700; color:#137333; background:#E6F4EA; border:1px solid #A8DAB5; padding:2.5px 8px; border-radius:999px;">Output: Pilihan Desain</span>
+          <button type="button" class="btn-ui green" id="s03-play-btn" onclick="toggleIntroTour()" style="padding:4px 10px; font-size:10.5px;">&#9654; Play Tour</button>
+          <button type="button" class="btn-ui outline" onclick="stepIntroPhase()" style="padding:4px 9px; font-size:10.5px;">&#9197; Next</button>
+        </div>
       </div>
 
       <div class="grid-2" style="margin-top:8px; align-items:stretch; flex:1; min-height:0;">
-        <div class="card tint-red" style="padding:14px 16px; gap:18px; justify-content:center;">
+        <div class="card tint-red" style="padding:13px 15px; gap:10px; justify-content:space-between;">
           <div class="card-top-bar bar-red"></div>
           <div>
-            <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#C5221F;">&#10005; Kalau Langsung Suruh AI Coding</div>
-            <div style="font-size:12px; color:#3C4043; margin-top:4px; line-height:1.45;">AI menebak warna acak, mengarang proyek palsu (<em>Lorem Ipsum</em>), atau memakai framework rumit yang bikin pemula bingung!</div>
+            <div style="font-family:var(--font-title); font-size:13.2px; font-weight:700; color:#C5221F;">&#10005; Kalau Langsung Suruh AI Coding</div>
+            <div style="font-size:11.6px; color:#3C4043; margin-top:3px; line-height:1.42;">AI menebak warna acak, mengarang proyek palsu (<em>Lorem Ipsum</em>), atau memakai framework rumit yang bikin pemula bingung!</div>
           </div>
           
-<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:165px; display:block;" role="img" aria-label="Ilustrasi hasil tanpa alur: prompt acak menghasilkan layout berantakan">
-  <rect x="2" y="6" width="128" height="84" rx="10" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.5"/>
-  <rect x="12" y="16" width="108" height="18" rx="6" fill="#FCE8E6"/>
-  <text x="66" y="28.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.5" font-weight="700" fill="#C5221F">"Buatin web keren"</text>
-  <rect x="12" y="42" width="76" height="8" rx="4" fill="#F1F3F4"/>
-  <rect x="12" y="55" width="96" height="8" rx="4" fill="#F1F3F4"/>
-  <text x="66" y="80" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#C5221F">Skip Phase 1–3</text>
+<svg viewBox="0 0 440 156" style="width:100%; height:auto; max-height:185px; display:block;" role="img" aria-label="Ilustrasi hasil tanpa alur: prompt 1 kalimat menghasilkan website berantakan dan data palsu">
+  <!-- Left: Vague 1-line chat bubble -->
+  <rect x="4" y="16" width="136" height="124" rx="11" fill="#FFFFFF" stroke="#F6AEA9" stroke-width="1.6"/>
+  <rect x="14" y="26" width="116" height="18" rx="9" fill="#FCE8E6"/>
+  <text x="72" y="38" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#C5221F">&#9888; PROMPT 1 KALIMAT</text>
+  <rect x="14" y="52" width="116" height="36" rx="8" fill="#FFF8F7" stroke="#FAD2CF"/>
+  <text x="72" y="67" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#202124">"Buatin website</text>
+  <text x="72" y="80" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#202124">portfolio keren"</text>
+  <rect x="20" y="96" width="104" height="15" rx="7.5" fill="#FCE8E6"/>
+  <text x="72" y="106.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.8" font-weight="700" fill="#C5221F">&#10005; Tanpa Pilihan Desain</text>
+  <text x="72" y="129" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#C5221F">Skip Phase 1–3</text>
 
-  <path d="M 136 48 L 178 48" stroke="#EA4335" stroke-width="2" stroke-dasharray="5 3" class="anim-flow"/>
-  <polygon points="178,43 188,48 178,53" fill="#EA4335"/>
+  <!-- Animated red arrow -->
+  <path d="M 146 78 L 176 78" stroke="#EA4335" stroke-width="2.4" stroke-dasharray="5 3" class="anim-flow"/>
+  <polygon points="175,72.5 186,78 175,83.5" fill="#EA4335"/>
 
-  <rect x="194" y="6" width="224" height="84" rx="10" fill="#FFF8F7" stroke="#EA4335" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <rect x="204" y="15" width="204" height="18" rx="5" fill="#4A148C"/>
-  <text x="306" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#F3E5F5">WELCOME JOHN DOE · LOREM IPSUM</text>
-  <rect x="204" y="40" width="96" height="22" rx="5" fill="#FFFFFF" stroke="#F6AEA9"/>
-  <text x="252" y="54" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" fill="#C5221F">Fake: 999+ Clients</text>
-  <rect x="308" y="40" width="100" height="22" rx="5" fill="#FCE8E6" stroke="#EA4335"/>
-  <text x="358" y="54" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8" font-weight="700" fill="#C5221F">Setup Error!</text>
-  <text x="306" y="80" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.8" font-weight="700" fill="#C5221F">&#10005; Generik, Data Palsu, &amp; Sulit Online</text>
+  <!-- Right: Realistic broken/generic browser output -->
+  <rect x="190" y="6" width="246" height="144" rx="11" fill="#FFFFFF" stroke="#EA4335" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <rect x="190" y="6" width="246" height="22" rx="11" fill="#FCE8E6"/>
+  <rect x="190" y="18" width="246" height="10" fill="#FCE8E6"/>
+  <circle cx="203" cy="17" r="3" fill="#EA4335"/><circle cx="213" cy="17" r="3" fill="#FBBC04"/><circle cx="223" cy="17" r="3" fill="#9AA0A6"/>
+  <text x="322" y="20" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">localhost:3000 &middot; Error!</text>
+
+  <!-- Clashing purple banner -->
+  <rect x="200" y="35" width="226" height="28" rx="6" fill="#4A148C"/>
+  <text x="313" y="47.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#F3E5F5">WELCOME JOHN DOE PORTFOLIO!!</text>
+  <text x="313" y="58.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.1" fill="#E1BEE7">Lorem ipsum dolor sit amet...</text>
+
+  <!-- Broken / Fake boxes -->
+  <rect x="200" y="70" width="108" height="32" rx="6" fill="#FFF8F7" stroke="#F6AEA9"/>
+  <text x="254" y="83" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" font-weight="700" fill="#C5221F">999+ Happy Clients</text>
+  <text x="254" y="95" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#80868B">(Angka karangan AI!)</text>
+
+  <rect x="316" y="70" width="110" height="32" rx="6" fill="#FCE8E6" stroke="#EA4335"/>
+  <text x="371" y="83" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#C5221F">&#10005; npm ERR! 404</text>
+  <text x="371" y="95" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#C5221F">Foto pecah &amp; gagal deploy</text>
+
+  <!-- Bottom verdict strip -->
+  <rect x="200" y="110" width="226" height="28" rx="7" fill="#FCE8E6"/>
+  <text x="313" y="127.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#C5221F">&#10005; Generik, Data Palsu, &amp; Buang Waktu Rombak</text>
 </svg>
 
         </div>
-        <div class="card tint-green" style="padding:14px 16px; gap:18px; justify-content:center;">
+        <div class="card tint-green" style="padding:13px 15px; gap:10px; justify-content:space-between;">
           <div class="card-top-bar bar-green"></div>
           <div>
-            <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#137333;">&#10003; Aturan Emas Design Wizard</div>
-            <div style="font-size:12px; color:#3C4043; margin-top:4px; line-height:1.45;">AI <strong>belum boleh membuat file</strong> sebelum kamu selesai memilih desain (Phase 1), mengisi data asli (Phase 2), &amp; ketik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
+            <div style="font-family:var(--font-title); font-size:13.2px; font-weight:700; color:#137333;">&#10003; Aturan Emas Design Wizard</div>
+            <div style="font-size:11.6px; color:#3C4043; margin-top:3px; line-height:1.42;">AI <strong>belum boleh membuat file</strong> sebelum kamu selesai memilih desain (Phase 1), mengisi data asli (Phase 2), &amp; ketik <strong><code>APPROVE</code></strong> (Phase 3)!</div>
           </div>
           
-<svg viewBox="0 0 420 96" style="width:100%; height:auto; max-height:165px; display:block;" role="img" aria-label="Ilustrasi hasil 7-Phase Wizard: terkontrol dari desain hingga live HTTPS">
-  <rect x="2" y="10" width="70" height="76" rx="9" fill="#FFFFFF" stroke="#4285F4" stroke-width="1.5"/>
-  <text x="37" y="27" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#174EA6">P1–P2</text>
-  <circle cx="24" cy="44" r="5" fill="#4285F4"/><circle cx="37" cy="44" r="5" fill="#34A853"/><circle cx="50" cy="44" r="5" fill="#FBBC04"/>
-  <text x="37" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#3C4043">Pilih Gaya</text>
-  <text x="37" y="76" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#3C4043">+ Data Asli</text>
+<svg viewBox="0 0 440 156" style="width:100%; height:auto; max-height:185px; display:block;" role="img" aria-label="Ilustrasi hasil 7-Phase Wizard: terkontrol dari desain, persetujuan, hingga live HTTPS">
+  <defs>
+    <linearGradient id="s04Av" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A73E8"/><stop offset="100%" stop-color="#34A853"/>
+    </linearGradient>
+  </defs>
 
-  <path d="M 76 48 L 96 48" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
-  <polygon points="95,44 103,48 95,52" fill="#1A73E8"/>
+  <!-- Stage Group 1: P1-P2 (sync highlight id="s04-svg-g1") -->
+  <g id="s04-svg-g1" style="transition:opacity 0.25s ease;">
+    <rect x="4" y="10" width="84" height="136" rx="10" fill="#FFFFFF" stroke="#4285F4" stroke-width="2"/>
+    <rect x="4" y="10" width="84" height="22" rx="10" fill="#E8F0FE"/><rect x="4" y="22" width="84" height="10" fill="#E8F0FE"/>
+    <text x="46" y="24.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#174EA6">PHASE 1–2</text>
+    <circle cx="28" cy="48" r="5.5" fill="#1A73E8"/><circle cx="46" cy="48" r="5.5" fill="#34A853"/><circle cx="64" cy="48" r="5.5" fill="#FBBC04"/>
+    <text x="46" y="66" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#202124">Pilih Gaya</text>
+    <rect x="13" y="75" width="66" height="34" rx="6" fill="#F8FAFF" stroke="#C6DAFC"/>
+    <rect x="20" y="83" width="44" height="4" rx="2" fill="#4285F4"/>
+    <rect x="20" y="91" width="52" height="3.5" rx="1.5" fill="#9AA0A6"/>
+    <rect x="20" y="98" width="38" height="3.5" rx="1.5" fill="#34A853"/>
+    <text x="46" y="124" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.8" font-weight="700" fill="#137333">+ Data Asli &#10003;</text>
+    <text x="46" y="137" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.2" fill="#5F6368">0 Lorem Ipsum</text>
+  </g>
 
-  <rect x="105" y="16" width="84" height="64" rx="9" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>
-  <text x="147" y="34" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.5" font-weight="700" fill="#B06000">PHASE 3</text>
-  <rect x="116" y="42" width="62" height="19" rx="9" fill="#137333"/>
-  <text x="147" y="54.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.2" font-weight="700" fill="#FFFFFF">APPROVE &#10003;</text>
-  <text x="147" y="73" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.6" fill="#5F6368">Cek &amp; Setujui</text>
+  <path d="M 92 78 L 108 78" stroke="#1A73E8" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="107,73.5 115,78 107,82.5" fill="#1A73E8"/>
 
-  <path d="M 193 48 L 213 48" stroke="#34A853" stroke-width="2" stroke-dasharray="4 3" class="anim-flow"/>
-  <polygon points="212,44 220,48 212,52" fill="#34A853"/>
+  <!-- Stage Group 2: PHASE 3 APPROVE (sync highlight id="s04-svg-g2") -->
+  <g id="s04-svg-g2" style="transition:opacity 0.25s ease;">
+    <rect x="118" y="22" width="84" height="112" rx="10" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+    <text x="160" y="42" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#B06000">PHASE 3</text>
+    <rect x="128" y="50" width="64" height="28" rx="6" fill="#FFFFFF" stroke="#FDE293"/>
+    <text x="160" y="62.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#5F6368">Cek Ringkasan</text>
+    <text x="160" y="72.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#202124" font-weight="700">Desain &amp; Seksi</text>
+    <rect x="126" y="88" width="68" height="22" rx="11" fill="#137333"/>
+    <text x="160" y="102" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#FFFFFF">APPROVE &#10003;</text>
+    <text x="160" y="124" text-anchor="middle" font-family="Roboto, sans-serif" font-size="7.3" fill="#B06000" font-weight="700">Baru Mulai Build!</text>
+  </g>
 
-  <rect x="222" y="6" width="196" height="84" rx="10" fill="#FFFFFF" stroke="#34A853" stroke-width="1.8"/>
-  <rect x="222" y="6" width="196" height="20" rx="10" fill="#E6F4EA"/>
-  <rect x="222" y="18" width="196" height="8" fill="#E6F4EA"/>
-  <text x="320" y="20" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.3" font-weight="700" fill="#137333">&#128274; namamu.vercel.app (Live)</text>
-  <rect x="233" y="34" width="56" height="26" rx="5" fill="#E8F0FE" stroke="#C6DAFC"/>
-  <text x="261" y="50" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#174EA6">HTML/CSS</text>
-  <rect x="295" y="34" width="54" height="26" rx="5" fill="#FEF7E0" stroke="#FDE293"/>
-  <text x="322" y="50" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#B06000">HP 375px</text>
-  <rect x="355" y="34" width="54" height="26" rx="5" fill="#E6F4EA" stroke="#A8DAB5"/>
-  <text x="382" y="50" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.8" font-weight="700" fill="#137333">Live &#10003;</text>
-  <text x="320" y="79" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8.8" font-weight="700" fill="#137333">&#10003; Rapi, 100% Data Asli, &amp; Siap Pajang</text>
+  <path d="M 206 78 L 222 78" stroke="#34A853" stroke-width="2.2" stroke-dasharray="4 2" class="anim-flow"/>
+  <polygon points="221,73.5 229,78 221,82.5" fill="#34A853"/>
+
+  <!-- Stage Group 3: P4-P7 LIVE PORTFOLIO BROWSER (sync highlight id="s04-svg-g3") -->
+  <g id="s04-svg-g3" style="transition:opacity 0.25s ease;">
+    <rect x="232" y="6" width="204" height="144" rx="11" fill="#FFFFFF" stroke="#34A853" stroke-width="2"/>
+    <rect x="232" y="6" width="204" height="22" rx="11" fill="#E6F4EA"/>
+    <rect x="232" y="18" width="204" height="10" fill="#E6F4EA"/>
+    <circle cx="244" cy="17" r="2.8" fill="#EA4335"/><circle cx="253" cy="17" r="2.8" fill="#FBBC04"/><circle cx="262" cy="17" r="2.8" fill="#34A853"/>
+    <text x="346" y="20" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.6" font-weight="700" fill="#137333">&#128274; namamu.vercel.app</text>
+
+    <!-- Crisp mini Hero inside live portfolio -->
+    <rect x="242" y="34" width="184" height="36" rx="7" fill="#F8FAFF" stroke="#C6DAFC"/>
+    <circle cx="260" cy="52" r="11" fill="url(#s04Av)"/>
+    <text x="260" y="55" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.6" font-weight="700" fill="#FFFFFF">NP</text>
+    <rect x="277" y="43" width="76" height="6" rx="3" fill="#202124"/>
+    <rect x="277" y="53" width="54" height="4.5" rx="2" fill="#1A73E8"/>
+    <rect x="366" y="45" width="52" height="14" rx="7" fill="#137333"/>
+    <text x="392" y="54.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="6.8" font-weight="700" fill="#FFFFFF">Projects</text>
+
+    <!-- 2 clean project cards + HP badge -->
+    <rect x="242" y="76" width="58" height="30" rx="5" fill="#E8F0FE" stroke="#4285F4"/>
+    <text x="271" y="90" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#174EA6">HTML/CSS</text>
+    <text x="271" y="100.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.8" fill="#5F6368">Pure Static</text>
+
+    <rect x="305" y="76" width="58" height="30" rx="5" fill="#FEF7E0" stroke="#FBBC04"/>
+    <text x="334" y="90" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#B06000">HP 375px</text>
+    <text x="334" y="100.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.8" fill="#5F6368">Mulus &#10003;</text>
+
+    <rect x="368" y="76" width="58" height="30" rx="5" fill="#E6F4EA" stroke="#34A853"/>
+    <text x="397" y="90" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.4" font-weight="700" fill="#137333">Live 24/7</text>
+    <text x="397" y="100.5" text-anchor="middle" font-family="Roboto, sans-serif" font-size="6.8" fill="#137333">Gratis &#10003;</text>
+
+    <!-- Bottom success strip -->
+    <rect x="242" y="113" width="184" height="26" rx="7" fill="#E6F4EA"/>
+    <text x="334" y="129.5" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8.4" font-weight="700" fill="#137333">&#10003; Rapi, 100% Data Asli, &amp; Siap Pajang</text>
+  </g>
 </svg>
 
         </div>
@@ -3715,25 +3787,65 @@ function setRespMode(mode) {
 }
 
 // ============================================================================
-// MICRO-INTERACTIONS (S04 7-Phase Map, S14 APPROVE Gate, S20 6-Point Checklist)
+// MICRO-INTERACTIONS (S04 7-Phase Interactive Tour, S16 APPROVE Gate, S23 6-Point Checklist)
 // ============================================================================
-const INTRO_PHASE_TIPS = [
-  '<strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.',
-  '<strong>Phase 2 — Isi Data Asli:</strong> Isi Formulir Data Portofolio dengan biodata &amp; proyek asli — 0 Lorem Ipsum!',
-  '<strong>Phase 3 — APPROVE Gate:</strong> Cek ringkasan rancangan AI. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!',
-  '<strong>Phase 4 — AI Build:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa framework rumit.',
-  '<strong>Phase 5 — Cek &amp; Rapikan:</strong> Uji layar HP <code>375px</code> + Console 0 error &amp; perbaiki 1 fokus per prompt.',
-  '<strong>Phase 6 — Simpan GitHub:</strong> Pastikan 0 data rahasia, lalu upload file proyek aman ke repositori GitHub.',
-  '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset: <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24/7!',
+const INTRO_PHASE_DATA = [
+  { role: 'KAMU MEMILIH', cls: 'pill blue', out: 'Output: Gaya & Warna', grp: 1, tip: '<strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.' },
+  { role: 'DATA ASLIMU', cls: 'pill red', out: 'Output: Formulir A–C', grp: 1, tip: '<strong>Phase 2 — Isi Data Asli:</strong> Isi Formulir Data Portofolio dengan biodata &amp; proyek asli — 0 Lorem Ipsum!' },
+  { role: 'CEK & SETUJUI', cls: 'pill yellow', out: 'Output: APPROVE ✓', grp: 2, tip: '<strong>Phase 3 — APPROVE:</strong> Cek ringkasan rancangan AI. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!' },
+  { role: 'GEN AI BUILD', cls: 'pill blue', out: 'Output: 3 File Static', grp: 3, tip: '<strong>Phase 4 — AI Build:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa framework rumit.' },
+  { role: 'CEK DI BROWSER', cls: 'pill green', out: 'Output: Mulus HP 375px', grp: 3, tip: '<strong>Phase 5 — Cek &amp; Rapikan:</strong> Uji layar HP <code>375px</code> + Console 0 error &amp; perbaiki 1 fokus per prompt.' },
+  { role: 'SIMPAN CLOUD', cls: 'pill dark', out: 'Output: Repo GitHub', grp: 3, tip: '<strong>Phase 6 — Simpan GitHub:</strong> Pastikan 0 data rahasia, lalu upload file proyek aman ke repositori GitHub.' },
+  { role: 'ONLINE GRATIS', cls: 'pill green', out: 'Output: Live HTTPS ✓', grp: 3, tip: '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24 jam!' },
 ];
+let introPhaseIdx = 0;
+let introTourTimer = null;
 
-function selectIntroPhase(idx) {
+function selectIntroPhase(idx, highlightSvg = true) {
+  introPhaseIdx = idx;
+  const d = INTRO_PHASE_DATA[idx];
+  if (!d) return;
   const tip = document.getElementById('s03-phase-tip');
-  if (tip && INTRO_PHASE_TIPS[idx]) tip.innerHTML = INTRO_PHASE_TIPS[idx];
+  const rp = document.getElementById('s03-role-pill');
+  const op = document.getElementById('s03-out-pill');
+  if (tip) tip.innerHTML = d.tip;
+  if (rp) { rp.className = d.cls; rp.textContent = d.role; }
+  if (op) op.textContent = d.out;
   for (let i = 0; i < 7; i++) {
     const c = document.getElementById('s03-p' + i);
     if (c) c.classList.toggle('is-active', i === idx);
   }
+  // Sync highlight inside right Design Wizard SVG diagram
+  for (let g = 1; g <= 3; g++) {
+    const el = document.getElementById('s04-svg-g' + g);
+    if (!el) continue;
+    el.style.opacity = (!highlightSvg || g === d.grp) ? '1' : '0.42';
+  }
+}
+
+function stepIntroPhase() {
+  selectIntroPhase((introPhaseIdx + 1) % 7, true);
+}
+
+function toggleIntroTour() {
+  const btn = document.getElementById('s03-play-btn');
+  if (introTourTimer) {
+    clearInterval(introTourTimer);
+    introTourTimer = null;
+    if (btn) btn.innerHTML = '&#9654; Play Tour';
+    return;
+  }
+  if (btn) btn.innerHTML = '&#9632; Stop';
+  selectIntroPhase(0, true);
+  introTourTimer = setInterval(() => {
+    if (introPhaseIdx >= 6) {
+      clearInterval(introTourTimer);
+      introTourTimer = null;
+      if (btn) btn.innerHTML = '&#9654; Play Tour';
+      return;
+    }
+    selectIntroPhase(introPhaseIdx + 1, true);
+  }, 1500);
 }
 
 const GATE_SIM_STATES = {
@@ -3788,7 +3900,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setPromptLab('strong', false);
   setDbgCase(0, false);
   setRespMode('desk');
-  selectIntroPhase(0);
+  selectIntroPhase(0, false);
   setGateSim('approve');
   renderLaunchChk();
 });

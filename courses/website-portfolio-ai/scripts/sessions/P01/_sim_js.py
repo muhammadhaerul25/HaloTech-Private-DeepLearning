@@ -440,25 +440,65 @@ function setRespMode(mode) {
 }
 
 // ============================================================================
-// MICRO-INTERACTIONS (S04 7-Phase Map, S14 APPROVE Gate, S20 6-Point Checklist)
+// MICRO-INTERACTIONS (S04 7-Phase Interactive Tour, S16 APPROVE Gate, S23 6-Point Checklist)
 // ============================================================================
-const INTRO_PHASE_TIPS = [
-  '<strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.',
-  '<strong>Phase 2 — Isi Data Asli:</strong> Isi Formulir Data Portofolio dengan biodata &amp; proyek asli — 0 Lorem Ipsum!',
-  '<strong>Phase 3 — APPROVE Gate:</strong> Cek ringkasan rancangan AI. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!',
-  '<strong>Phase 4 — AI Build:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa framework rumit.',
-  '<strong>Phase 5 — Cek &amp; Rapikan:</strong> Uji layar HP <code>375px</code> + Console 0 error &amp; perbaiki 1 fokus per prompt.',
-  '<strong>Phase 6 — Simpan GitHub:</strong> Pastikan 0 data rahasia, lalu upload file proyek aman ke repositori GitHub.',
-  '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset: <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24/7!',
+const INTRO_PHASE_DATA = [
+  { role: 'KAMU MEMILIH', cls: 'pill blue', out: 'Output: Gaya & Warna', grp: 1, tip: '<strong>Phase 1 — Pilih Desain:</strong> AI menuntunmu memilih gaya, warna, &amp; layout bertahap sebelum menulis kode.' },
+  { role: 'DATA ASLIMU', cls: 'pill red', out: 'Output: Formulir A–C', grp: 1, tip: '<strong>Phase 2 — Isi Data Asli:</strong> Isi Formulir Data Portofolio dengan biodata &amp; proyek asli — 0 Lorem Ipsum!' },
+  { role: 'CEK & SETUJUI', cls: 'pill yellow', out: 'Output: APPROVE ✓', grp: 2, tip: '<strong>Phase 3 — APPROVE:</strong> Cek ringkasan rancangan AI. Ketik <code>APPROVE</code> untuk lanjut atau <code>REVISE</code>!' },
+  { role: 'GEN AI BUILD', cls: 'pill blue', out: 'Output: 3 File Static', grp: 3, tip: '<strong>Phase 4 — AI Build:</strong> AI menulis <code>index.html</code>, <code>style.css</code>, &amp; <code>script.js</code> murni tanpa framework rumit.' },
+  { role: 'CEK DI BROWSER', cls: 'pill green', out: 'Output: Mulus HP 375px', grp: 3, tip: '<strong>Phase 5 — Cek &amp; Rapikan:</strong> Uji layar HP <code>375px</code> + Console 0 error &amp; perbaiki 1 fokus per prompt.' },
+  { role: 'SIMPAN CLOUD', cls: 'pill dark', out: 'Output: Repo GitHub', grp: 3, tip: '<strong>Phase 6 — Simpan GitHub:</strong> Pastikan 0 data rahasia, lalu upload file proyek aman ke repositori GitHub.' },
+  { role: 'ONLINE GRATIS', cls: 'pill green', out: 'Output: Live HTTPS ✓', grp: 3, tip: '<strong>Phase 7 — Vercel Live:</strong> Import repo GitHub (Preset <code>Other</code>, Build kosong) &rarr; URL HTTPS aktif 24 jam!' },
 ];
+let introPhaseIdx = 0;
+let introTourTimer = null;
 
-function selectIntroPhase(idx) {
+function selectIntroPhase(idx, highlightSvg = true) {
+  introPhaseIdx = idx;
+  const d = INTRO_PHASE_DATA[idx];
+  if (!d) return;
   const tip = document.getElementById('s03-phase-tip');
-  if (tip && INTRO_PHASE_TIPS[idx]) tip.innerHTML = INTRO_PHASE_TIPS[idx];
+  const rp = document.getElementById('s03-role-pill');
+  const op = document.getElementById('s03-out-pill');
+  if (tip) tip.innerHTML = d.tip;
+  if (rp) { rp.className = d.cls; rp.textContent = d.role; }
+  if (op) op.textContent = d.out;
   for (let i = 0; i < 7; i++) {
     const c = document.getElementById('s03-p' + i);
     if (c) c.classList.toggle('is-active', i === idx);
   }
+  // Sync highlight inside right Design Wizard SVG diagram
+  for (let g = 1; g <= 3; g++) {
+    const el = document.getElementById('s04-svg-g' + g);
+    if (!el) continue;
+    el.style.opacity = (!highlightSvg || g === d.grp) ? '1' : '0.42';
+  }
+}
+
+function stepIntroPhase() {
+  selectIntroPhase((introPhaseIdx + 1) % 7, true);
+}
+
+function toggleIntroTour() {
+  const btn = document.getElementById('s03-play-btn');
+  if (introTourTimer) {
+    clearInterval(introTourTimer);
+    introTourTimer = null;
+    if (btn) btn.innerHTML = '&#9654; Play Tour';
+    return;
+  }
+  if (btn) btn.innerHTML = '&#9632; Stop';
+  selectIntroPhase(0, true);
+  introTourTimer = setInterval(() => {
+    if (introPhaseIdx >= 6) {
+      clearInterval(introTourTimer);
+      introTourTimer = null;
+      if (btn) btn.innerHTML = '&#9654; Play Tour';
+      return;
+    }
+    selectIntroPhase(introPhaseIdx + 1, true);
+  }, 1500);
 }
 
 const GATE_SIM_STATES = {
@@ -513,7 +553,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setPromptLab('strong', false);
   setDbgCase(0, false);
   setRespMode('desk');
-  selectIntroPhase(0);
+  selectIntroPhase(0, false);
   setGateSim('approve');
   renderLaunchChk();
 });
