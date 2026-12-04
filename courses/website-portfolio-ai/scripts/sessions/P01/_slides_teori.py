@@ -840,14 +840,14 @@ def build_teori_slides(footer: str) -> list[str]:
               <div id="dbg-after" style="font-size:11.2px; margin-top:3px;"></div>
             </div>
           </div>
-          <div class="card ho-code-card" style="padding:9px 12px !important; gap:5px;">
+          <div class="card ho-code-card" style="padding:11px 14px !important; gap:7px; flex:1; justify-content:center;">
             <div class="ho-win-bar">
-              <span style="font-family:var(--font-title); font-size:10px; font-weight:700; color:#FDD663;">CONTOH PROMPT PERBAIKAN</span>
+              <span style="font-family:var(--font-title); font-size:10.5px; font-weight:700; color:#FDD663;">CONTOH PROMPT PERBAIKAN</span>
               <button type="button" class="ho-copy-btn" onclick="copyTextById('dbg-prompt', this)">Copy</button>
             </div>
-            <pre class="code" id="dbg-prompt" style="margin:0; font-size:10.4px; padding:2px; border:none; background:transparent;"></pre>
+            <pre class="code" id="dbg-prompt" style="margin:0; font-size:11.2px; line-height:1.52; padding:4px 2px; border:none; background:transparent; white-space:pre-wrap;"></pre>
           </div>
-          <div id="dbg-tip" class="callout" style="font-size:11.2px; padding:6px 10px;"></div>
+          <div id="dbg-tip" class="callout" style="font-size:11.4px; padding:7px 11px; margin-top:0;"></div>
         </div>
       </div>
       <div class="slide-footer"><span>{footer}</span><span>__NUM__</span></div>
@@ -868,14 +868,15 @@ def build_teori_slides(footer: str) -> list[str]:
             <div class="card-title" style="font-size:14px;">Kenapa Wajib Cek Mode HP?</div>
             <div class="card-body" style="font-size:12.2px;">Mayoritas HR &amp; klien membuka link pertama kali dari <strong>HP (WhatsApp / LinkedIn)</strong>! Kalau tampilan HP berantakan, mereka langsung tutup.</div>
           </div>
-          <div class="card surface" style="padding:12px 15px; gap:5px; flex:1; justify-content:center;">
+          <div class="card surface" style="padding:12px 15px; gap:6px; flex:1; justify-content:center;">
             <div class="card-top-bar bar-green"></div>
             <div class="card-title" style="font-size:14px;">Cara Cek 3 Detik di Chrome / Edge</div>
-            <div class="card-body" style="font-size:12.2px;">
+            <div class="card-body" style="font-size:12px; line-height:1.48;">
               1. Buka <code>index.html</code> di browser.<br/>
               2. Tekan <code>F12</code> &rarr; cek tab <strong>Console</strong> (0 error merah!).<br/>
               3. Klik ikon <strong>HP/Tablet</strong> &rarr; pilih <code>iPhone SE (375px)</code>!
             </div>
+            <div class="mini-box" style="margin-top:4px; padding:6px 9px; font-size:10.8px; background:#E6F4EA; border-color:#A8DAB5; color:#137333;"><strong>Target Lolos:</strong> 0 geser samping, 0 teks kepotong, &amp; 0 error Console!</div>
           </div>
           <div class="sim-bar">
             <button type="button" class="btn-ui" id="rp-btn-desk" onclick="setRespMode('desk')" style="padding:5px 10px; font-size:11px;">Desktop 1280px</button>
@@ -895,13 +896,13 @@ def build_teori_slides(footer: str) -> list[str]:
                 <span id="rp-nav" style="font-size:10px; color:#5F6368;">Profile &middot; Skills &middot; Projects &middot; Contact</span>
               </div>
               <div style="background:#E8F0FE; border-radius:8px; padding:9px 11px; margin-bottom:9px;">
-                <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#1A73E8;">Data Analyst &amp; Automation Specialist</div>
-                <div style="font-size:10px; color:#3C4043;">SQL &middot; Python &middot; BI Dashboard &middot; Workflow Automation</div>
+                <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#1A73E8;">Nadia Putri &mdash; Digital Product &amp; Analytics</div>
+                <div style="font-size:10px; color:#3C4043;">Personal Portfolio &middot; Studi Kasus &middot; Proyek Nyata</div>
               </div>
               <div id="rp-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:7px;">
-                <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:8px; font-size:10px;"><strong>Project 1</strong><br/>BI Dashboard</div>
-                <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:8px; font-size:10px;"><strong>Project 2</strong><br/>OCR Pipeline</div>
-                <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:8px; font-size:10px;"><strong>Project 3</strong><br/>Ads API Sync</div>
+                <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:8px; font-size:10px;"><strong>Project 1</strong><br/>Website Portfolio</div>
+                <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:8px; font-size:10px;"><strong>Project 2</strong><br/>Studi Kasus Utama</div>
+                <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:7px; padding:8px; font-size:10px;"><strong>Project 3</strong><br/>Proyek &amp; Riset</div>
               </div>
             </div>
           </div>
@@ -932,6 +933,7 @@ def build_teori_slides(footer: str) -> list[str]:
                 <li><strong>Aman:</strong> Email kerja, LinkedIn, GitHub, &amp; nama kota saja.</li>
               </ul>
             </div>
+            <div class="mini-box" style="margin-top:7px; padding:6px 9px; font-size:10.6px; background:#FFFFFF; border-color:#F6AEA9;"><strong style="color:#C5221F;">Cek Cepat:</strong> Pastikan tidak ada nomor WA pribadi / API key di <code>index.html</code>.</div>
           </div>
           {SVG_S27_PRIVACY}
         </div>
@@ -946,6 +948,7 @@ def build_teori_slides(footer: str) -> list[str]:
                 <li>Hapus angka atau testimoni karangan AI yang tidak nyata.</li>
               </ul>
             </div>
+            <div class="mini-box" style="margin-top:7px; padding:6px 9px; font-size:10.6px; background:#FFFFFF; border-color:#FDE293;"><strong style="color:#B06000;">Cek Cepat:</strong> Ganti nama klien &amp; angka rahasia kantor jadi contoh simulasi.</div>
           </div>
           {SVG_S27_NDA}
         </div>
@@ -960,6 +963,7 @@ def build_teori_slides(footer: str) -> list[str]:
                 <li>Belum ada foto? Gunakan <em>Initial Avatar</em> bersih!</li>
               </ul>
             </div>
+            <div class="mini-box" style="margin-top:7px; padding:6px 9px; font-size:10.6px; background:#FFFFFF; border-color:#A8DAB5;"><strong style="color:#137333;">Cek Cepat:</strong> Pastikan semua foto bersih tanpa watermark &amp; jelas sumbernya.</div>
           </div>
           {SVG_S27_ASSETS}
         </div>
@@ -985,7 +989,7 @@ def build_teori_slides(footer: str) -> list[str]:
             <div class="card-body" style="font-size:12px; margin-top:4px;">
               <ul>
                 <li>Buat repo publik baru di <code>github.com</code> (mis. <code>portfolio</code>).</li>
-                <li>Pastikan 0 file rahasia &rarr; <strong>commit</strong> &amp; <code>git push</code> (bisa juga upload drag-and-drop).</li>
+                <li><strong>Cara paling mudah (tanpa terminal):</strong> klik <em>Add file &rarr; Upload files</em> lalu drag-and-drop isi folder <code>portfolio/</code> (atau via <code>git push</code>).</li>
               </ul>
             </div>
           </div>
@@ -995,7 +999,7 @@ def build_teori_slides(footer: str) -> list[str]:
           <div class="card-top-bar bar-green"></div>
           <div>
             <span class="pill green">PHASE 7 &middot; ONLINE DI VERCEL</span>
-            <div class="card-title" style="font-size:14.5px; margin-top:6px;">4 Setting Wajib di Vercel (Anti Gagal!)</div>
+            <div class="card-title" style="font-size:14.5px; margin-top:6px;">3 Setting Wajib di Vercel (Anti Gagal!)</div>
           </div>
           {SVG_S30_VERCEL_UI}
           <div style="font-size:11.5px; color:#137333; font-weight:600;">&#128274; Gratis SSL HTTPS + otomatis update tiap kamu push proyek baru!</div>

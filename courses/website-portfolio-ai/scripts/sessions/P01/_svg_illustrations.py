@@ -648,6 +648,26 @@ SVG_QUIZ1_JS = """
 </svg>
 """
 
+SVG_QUIZ2_ORDER_Q = """
+<svg viewBox="0 0 280 108" style="width:100%; height:auto; max-height:170px; display:block; margin-bottom:12px;" role="img" aria-label="Tantangan urutan Phase 1 hingga Phase 4">
+  <rect x="6" y="24" width="58" height="58" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="35" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#174EA6">P1</text>
+  <text x="35" y="65" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#1A73E8">?</text>
+  <polygon points="67,50 74,53 67,56" fill="#5F6368"/>
+  <rect x="76" y="24" width="58" height="58" rx="8" fill="#FCE8E6" stroke="#EA4335" stroke-width="1.5"/>
+  <text x="105" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#C5221F">P2</text>
+  <text x="105" y="65" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#C5221F">?</text>
+  <polygon points="137,50 144,53 137,56" fill="#5F6368"/>
+  <rect x="146" y="24" width="58" height="58" rx="8" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.8"/>
+  <text x="175" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#B06000">P3</text>
+  <text x="175" y="65" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="700" fill="#B06000">?</text>
+  <polygon points="207,50 214,53 207,56" fill="#137333"/>
+  <rect x="216" y="24" width="58" height="58" rx="8" fill="#E6F4EA" stroke="#34A853" stroke-width="1.5"/>
+  <text x="245" y="48" text-anchor="middle" font-family="Poppins, sans-serif" font-size="9" font-weight="700" fill="#137333">P4</text>
+  <text x="245" y="64" text-anchor="middle" font-family="Roboto, sans-serif" font-size="8" fill="#202124">Build</text>
+</svg>
+"""
+
 SVG_QUIZ2_ORDER = """
 <svg viewBox="0 0 280 108" style="width:100%; height:auto; max-height:170px; display:block; margin-bottom:12px;" role="img" aria-label="Urutan Phase 1 hingga Phase 4">
   <rect x="6" y="24" width="58" height="58" rx="8" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.5"/>
@@ -668,8 +688,8 @@ SVG_QUIZ2_ORDER = """
 </svg>
 """
 
-SVG_QUIZ3_DEPLOY = """
-<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Ilustrasi konfigurasi Vercel Static Deploy">
+SVG_QUIZ3_DEPLOY_Q = """
+<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Tantangan konfigurasi Vercel Static Deploy">
   <rect x="12" y="8" width="256" height="102" rx="10" fill="#FFFFFF" stroke="#34A853" stroke-width="1.6"/>
   <rect x="12" y="8" width="256" height="22" rx="10" fill="#202124"/><rect x="12" y="22" width="256" height="8" fill="#202124"/>
   <polygon points="24,23 29,14 34,23" fill="#FFFFFF"/>
@@ -677,15 +697,36 @@ SVG_QUIZ3_DEPLOY = """
 
   <text x="24" y="48" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Preset :</text>
   <rect x="92" y="37" width="162" height="16" rx="4" fill="#FEF7E0" stroke="#FBBC04"/>
-  <text x="173" y="48.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#B06000">? (Static Website)</text>
+  <text x="173" y="48.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#B06000">?</text>
 
   <text x="24" y="70" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Build  :</text>
   <rect x="92" y="59" width="162" height="16" rx="4" fill="#F8F9FA" stroke="#DADCE0"/>
-  <text x="173" y="70.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" fill="#5F6368">?</text>
+  <text x="173" y="70.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#5F6368">?</text>
+
+  <text x="24" y="92" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Output :</text>
+  <rect x="92" y="81" width="162" height="16" rx="4" fill="#E8F0FE" stroke="#4285F4"/>
+  <text x="173" y="92.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#174EA6">?</text>
+</svg>
+"""
+
+SVG_QUIZ3_DEPLOY = """
+<svg viewBox="0 0 280 118" style="width:100%; height:auto; max-height:180px; display:block; margin-bottom:12px;" role="img" aria-label="Jawaban konfigurasi Vercel Static Deploy">
+  <rect x="12" y="8" width="256" height="102" rx="10" fill="#FFFFFF" stroke="#34A853" stroke-width="1.6"/>
+  <rect x="12" y="8" width="256" height="22" rx="10" fill="#202124"/><rect x="12" y="22" width="256" height="8" fill="#202124"/>
+  <polygon points="24,23 29,14 34,23" fill="#FFFFFF"/>
+  <text x="42" y="22" font-family="Poppins, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF">Vercel Static Import &#10003;</text>
+
+  <text x="24" y="48" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Preset :</text>
+  <rect x="92" y="37" width="162" height="16" rx="4" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="173" y="48.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#137333">Other (Static HTML)</text>
+
+  <text x="24" y="70" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Build  :</text>
+  <rect x="92" y="59" width="162" height="16" rx="4" fill="#E6F4EA" stroke="#34A853"/>
+  <text x="173" y="70.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#137333">(kosongkan / empty)</text>
 
   <text x="24" y="92" font-family="Roboto Mono, monospace" font-size="8.4" fill="#5F6368">Output :</text>
   <rect x="92" y="81" width="162" height="16" rx="4" fill="#E6F4EA" stroke="#34A853"/>
-  <text x="173" y="92.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#137333">root (index.html)</text>
+  <text x="173" y="92.5" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.2" font-weight="700" fill="#137333">./ (berisi index.html)</text>
 </svg>
 """
 
