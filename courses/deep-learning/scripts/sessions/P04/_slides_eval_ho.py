@@ -1,4 +1,4 @@
-"""Slides 40–57 for P04: Evaluasi (Kuis 5 Soal, Kamus 16 Istilah, 2 Referensi) + Hands-On 6 Langkah + Penutup Putih Google I/O."""
+"""Slides 31–48 for P04: Evaluasi (Kuis 5 Soal, Kamus 12 Istilah Esensial, 2 Referensi) + Hands-On 6 Langkah + Penutup Putih Google I/O."""
 
 from __future__ import annotations
 
@@ -19,6 +19,10 @@ from core.html_shell import (  # noqa: E402
 )
 
 
+def _id_int(n: float | int) -> str:
+    return f"{int(round(n)):,}".replace(",", ".")
+
+
 def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
     n_tot = d["total_images"]
     e2 = d["e2_arch"]
@@ -36,34 +40,39 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
     slides: list[str] = []
 
     # =========================================================================
-    # S40 · COVER EVALUASI (0.5m)
+    # S31 · COVER EVALUASI (0.5m)
     # =========================================================================
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-yellow",
             kicker="EVALUASI &amp; REFERENSI &middot; PEMANTAPAN TEORI",
             title="Kuis 5 Soal, Kamus &amp; Referensi",
-            description="Kita cek pemahaman CNN &amp; Transfer Learning dulu sebelum membuka notebook hands-on di Google Colab / lokal.",
+            description="Kita cek pemahaman inti CNN &amp; Transfer Learning dulu sebelum membuka notebook praktik.",
             chips=[
                 ("1", "Kuis Interaktif 5 Soal", "5.0m &middot; Klik A/B/C langsung cek jawaban"),
-                ("2", "Kamus 16 Istilah Kunci", "2.0m &middot; Cari, filter Bab 1–4, &amp; lompat slide"),
+                ("2", "Kamus 12 Istilah Esensial", "1.5m &middot; Cari istilah inti &amp; lompat ke slide"),
                 ("3", "12 Referensi Materi", "0.0m &middot; Tautan belajar mandiri terkurasi"),
             ],
             footer_label=footer,
             data_title="Cover — Kuis, Kamus &amp; Referensi P04",
-            notes="Alokasi waktu: 0.5 menit. Transisi dari teori Bab 1–4 ke blok Evaluasi 7.5 menit sebelum mulai praktik Hands-On.",
+            notes="Alokasi waktu: 0.5 menit. Transisi dari teori Bab 1–4 ke blok Evaluasi 7.0 menit sebelum mulai praktik Hands-On.",
         )
     )
 
     # =========================================================================
-    # S41–S45 · KUIS 1–5 (5 × 1.0m = 5.0m)
+    # S32–S36 · KUIS 1–5 (5 × 1.0m = 5.0m)
     # =========================================================================
+    ft_quiz_line = (
+        f"Val Acc naik ke <strong>{ft['final_val_acc']}%</strong> dengan <code>LR=2e-5</code>!"
+        if ft["final_val_acc"] > fe["final_val_acc"]
+        else f"Val Acc bertahan <strong>{ft['final_val_acc']}%</strong> (21/23 val polos; manfaat lanjutan terasa di P07)!"
+    )
     quiz_specs = [
         {
             "id": "quiz1",
             "idx": 1,
             "kicker": "KUIS 1/5 &middot; KONVOLUSI, STRIDE &amp; PADDING",
-            "title": 'Menghitung Ukuran Output <span class="hl-blue">Conv2D</span>',
+            "title": 'Memprediksi Ukuran Output <span class="hl-blue">Conv2D</span>',
             "q": "Sebuah foto berukuran <code>64&times;64&times;3</code> melewati <code>Conv2D(16, kernel=3, strides=2, padding='same')</code>. Berapa ukuran Feature Map keluarannya?",
             "choices": [
                 "A. 64 &times; 64 &times; 16",
@@ -72,10 +81,10 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             ],
             "ok": "B",
             "bar": "blue",
-            "ans": "<strong>Jawaban: B (32 &times; 32 &times; 16).</strong> <code>strides=2</code> dengan <code>padding='same'</code> membelah tinggi dan lebar jadi separuh (<code>64/2 = 32</code>), sementara jumlah channel selalu mengikuti jumlah filter (<code>16</code>).",
+            "ans": "<strong>Jawaban: B (32 &times; 32 &times; 16).</strong> <code>strides=2</code> dengan <code>padding='same'</code> membelah tinggi dan lebar jadi separuh (<code>64 / 2 = 32</code>), sementara jumlah channel selalu mengikuti jumlah filter (<code>16</code>).",
             "vq": """
-              <img src="assets/P04/thumb_elsa.jpg" alt="Elsa" style="width:110px; height:110px; object-fit:cover; border-radius:10px; border:1.5px solid #4285F4; margin-bottom:8px;"/>
-              <div class="mini-box" style="font-family:var(--font-code); font-size:11.5px; background:#E8F0FE; border-color:#C6DAFC;">64&times;64&times;3 &rarr; Conv2D(16, K=3, S=2, Same)</div>
+              <img src="assets/P04/thumb_elsa.jpg" alt="Elsa" style="width:94px; height:94px; object-fit:cover; border-radius:10px; border:1.5px solid #4285F4; margin-bottom:6px;"/>
+              <div class="mini-box" style="font-family:var(--font-code); font-size:11px; background:#E8F0FE; border-color:#C6DAFC; padding:5px 8px;">64&times;64&times;3 &rarr; Conv2D(16, K=3, S=2, Same)</div>
             """,
             "va": """
               <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; 32 &times; 32 &times; 16</div>
@@ -89,54 +98,54 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
         {
             "id": "quiz2",
             "idx": 2,
-            "kicker": "KUIS 2/5 &middot; POOLING &amp; PARAMETER SHARING",
+            "kicker": "KUIS 2/5 &middot; PARAMETER SHARING",
             "title": 'Mengapa CNN Jauh Lebih Hemat dari <span class="hl-blue">Dense</span>?',
             "q": "Mengapa 1 layer <code>Conv2D(32, 3&times;3)</code> hanya butuh <code>896</code> parameter, sedangkan <code>Dense(32)</code> pada foto <code>224&times;224&times;3</code> meledak ke <code>4,8 juta</code> parameter?",
             "choices": [
                 "A. Karena Conv2D menghapus 90% piksel foto sebelum dihitung",
-                "B. Karena bobot kernel 3&times;3 yang sama dipakai ulang menggeser seluruh foto (Parameter Sharing)",
+                "B. Karena kernel weights 3&times;3 yang sama dipakai ulang menggeser seluruh foto (Parameter Sharing)",
                 "C. Karena Conv2D tidak punya bias maupun fungsi aktivasi ReLU",
             ],
             "ok": "B",
             "bar": "blue",
-            "ans": f"<strong>Jawaban: B.</strong> <em>Parameter Sharing</em> memakai ulang 1 set bobot <code>3&times;3&times;3</code> di semua posisi gambar sehingga <strong>{e2['param_sharing_ratio']:,.0f}&times; lebih hemat</strong> daripada Dense yang memasang bobot terpisah untuk setiap piksel.",
+            "ans": f"<strong>Jawaban: B.</strong> <em>Parameter Sharing</em> memakai ulang 1 set weights <code>3&times;3&times;3</code> di semua posisi gambar sehingga <strong>{_id_int(e2['param_sharing_ratio'])}&times; lebih hemat</strong> daripada Dense yang memasang weights terpisah untuk setiap piksel.",
             "vq": f"""
               <div style="display:flex; flex-direction:column; gap:8px;">
-                <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9;"><strong>Dense(32):</strong> <code>{e2['single_dense32_params']:,}</code> param</div>
-                <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC;"><strong>Conv2D(32):</strong> <code>{e2['single_conv32_params']:,}</code> param</div>
-                <div style="font-size:11.5px; color:#5F6368;">Apa rahasia penghematan {e2['param_sharing_ratio']:,.0f}&times; ini?</div>
+                <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9;"><strong>Dense(32):</strong> <code>{_id_int(e2['single_dense32_params'])}</code> params</div>
+                <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC;"><strong>Conv2D(32):</strong> <code>{_id_int(e2['single_conv32_params'])}</code> params</div>
+                <div style="font-size:11.5px; color:#5F6368;">Apa rahasia penghematan {_id_int(e2['param_sharing_ratio'])}&times; ini?</div>
               </div>
             """,
             "va": """
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Parameter Sharing + Pooling</div>
+              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Parameter Sharing</div>
               <div class="mini-box" style="text-align:left; font-size:12px; background:#E6F4EA; border-color:#A8DAB5;">
-                1 filter 3&times;3 punya bobot tetap <code>3&times;3&times;3 + 1 = 28</code> angka dan digeser ke seluruh foto. Ditambah MaxPooling 2&times;2 (0 param) untuk meringkas ukuran peta!
+                1 filter 3&times;3 punya weights tetap <code>3&times;3&times;3 + 1 = 28</code> angka dan digeser ke seluruh foto, bukan membuat jutaan weights per piksel!
               </div>
             """,
-            "dt": "Kuis 2/5 — Parameter Sharing &amp; Pooling",
+            "dt": "Kuis 2/5 — Parameter Sharing",
         },
         {
             "id": "quiz3",
             "idx": 3,
             "kicker": "KUIS 3/5 &middot; PRETRAINED WEIGHTS &amp; ZERO-SHOT",
-            "title": 'Makna <span class="hl-red">Zero-Shot</span> &amp; Bobot ImageNet',
+            "title": 'Makna <span class="hl-red">Zero-Shot</span> &amp; ImageNet Weights',
             "q": "Saat menguji foto Frozen dengan MobileNetV2 ImageNet (<code>include_top=True</code>), label keluarannya meleset (mis. <em>hammer</em> atau <em>Band_Aid</em>). Langkah perbaikan yang paling tepat adalah...",
             "choices": [
-                "A. Membuang seluruh bobot ImageNet dan melatih dari weights=None",
-                "B. Melepas classifier 1.000 kelas (include_top=False), membekukan Base CNN, lalu memasang Head 5 kelas baru",
+                "A. Membuang seluruh ImageNet weights dan melatih dari weights=None",
+                "B. Melepas classifier 1.000 kelas (include_top=False), freeze Base Model, lalu pasang New Classifier Head 5 kelas",
                 "C. Mengubah nama kelas Frozen mengikuti label ImageNet",
             ],
             "ok": "B",
             "bar": "red",
-            "ans": f"<strong>Jawaban: B.</strong> Fitur dari Base Pretrained CNN sudah mengelompokkan 5 karakter dengan skor 1-NN <strong>{e5['feat_1nn_acc']}%</strong> tanpa training! Cukup lepas classifier 1.000 kelasnya dan latih head 5 kelas.",
+            "ans": f"<strong>Jawaban: B.</strong> Fitur dari Pretrained Base Model sudah mampu membedakan tepi, tekstur, &amp; bentuk figurin! Cukup lepas Old Classifier Head 1.000 kelas dan latih New Classifier Head 5 kelas.",
             "vq": """
-              <img src="assets/P04/thumb_olaf.jpg" alt="Olaf" style="width:112px; height:112px; object-fit:cover; border-radius:10px; border:1.5px solid #EA4335; margin-bottom:8px;"/>
-              <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:11.5px;">ImageNet menebak Olaf bukan 'olaf'. Apa yang perlu diganti?</div>
+              <img src="assets/P04/thumb_olaf.jpg" alt="Olaf" style="width:94px; height:94px; object-fit:cover; border-radius:10px; border:1.5px solid #EA4335; margin-bottom:6px;"/>
+              <div class="mini-box" style="background:#FCE8E6; border-color:#F6AEA9; font-size:11px; padding:5px 8px;">ImageNet menebak Olaf bukan 'olaf'. Apa yang perlu diganti?</div>
             """,
             "va": """
-              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Simpan Base, Ganti Head!</div>
+              <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Keep Base Model, Replace Head!</div>
               <div class="mini-box" style="text-align:left; font-size:12px; background:#E6F4EA; border-color:#A8DAB5;">
-                <code>include_top=False</code> melepas classifier 1.000 kelas sambil mempertahankan 154 layer ekstraktor fitur tepi, tekstur, &amp; bentuk.
+                <code>include_top=False</code> melepas classifier 1.000 kelas sambil mempertahankan 154 layers Feature Extractor tepi, tekstur, &amp; bentuk.
               </div>
             """,
             "dt": "Kuis 3/5 — Pretrained Weights &amp; Zero-Shot",
@@ -148,24 +157,24 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             "title": 'Membedakan <span class="hl-green">Tahap 1</span> &amp; <span class="hl-green">Tahap 2</span>',
             "q": "Apa perbedaan utama antara <strong>Feature Extraction</strong> dan <strong>Fine-Tuning</strong> dalam Transfer Learning 2 tahap?",
             "choices": [
-                "A. Feature Extraction membekukan base &amp; melatih head saja; Fine-Tuning membuka sebagian layer atas dengan LR kecil",
-                "B. Feature Extraction melatih dari bobot acak; Fine-Tuning memakai bobot ImageNet",
+                "A. Feature Extraction mem-freeze Base Model &amp; melatih Head saja; Fine-Tuning meng-unfreeze sebagian Top Layers dengan LR kecil",
+                "B. Feature Extraction melatih dari random weights; Fine-Tuning memakai ImageNet weights",
                 "C. Fine-Tuning selalu memakai Learning Rate besar (1e-1) agar cepat selesai",
             ],
             "ok": "A",
             "bar": "green",
-            "ans": f"<strong>Jawaban: A.</strong> Tahap 1 membekukan base (hanya melatih <code>{fe['trainable_params']:,}</code> param head, <code>LR=1e-3</code>). Tahap 2 membuka sebagian layer atas dengan LR sangat kecil (<code>~2e-5</code>) agar bobot ImageNet tidak rusak.",
+            "ans": f"<strong>Jawaban: A.</strong> Tahap 1 melakukan <em>freeze</em> Base Model (hanya melatih <code>{_id_int(fe['trainable_params'])}</code> Head params, <code>LR=1e-3</code>). Tahap 2 meng-<em>unfreeze</em> sebagian Top Layers dengan LR sangat kecil (<code>~2e-5</code>) agar pretrained weights tidak rusak.",
             "vq": """
               <div style="display:flex; flex-direction:column; gap:8px;">
-                <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC;"><strong>Tahap 1:</strong> Feature Extraction (&#128274; Base Beku)</div>
-                <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5;"><strong>Tahap 2:</strong> Fine-Tuning (&#128275; Buka Top Layers)</div>
+                <div class="mini-box" style="background:#E8F0FE; border-color:#C6DAFC;"><strong>Tahap 1:</strong> Feature Extraction (&#128274; Frozen Base)</div>
+                <div class="mini-box" style="background:#E6F4EA; border-color:#A8DAB5;"><strong>Tahap 2:</strong> Fine-Tuning (&#128275; Unfreeze Top Layers)</div>
               </div>
             """,
             "va": f"""
               <div style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#137333; margin-bottom:8px;">&#10003; Hasil Nyata 2 Tahap di Frozen v1</div>
               <div class="mini-box" style="text-align:left; font-size:12px; background:#E6F4EA; border-color:#A8DAB5;">
-                &bull; <strong>Tahap 1:</strong> Val Acc <code>{fe['final_val_acc']}%</code> (head matang dulu).<br/>
-                &bull; <strong>Tahap 2:</strong> Val Acc naik ke <strong>{ft['final_val_acc']}%</strong> dengan <code>LR=2e-5</code>!
+                &bull; <strong>Tahap 1:</strong> Val Acc <code>{fe['final_val_acc']}%</code> (Head matang dulu).<br/>
+                &bull; <strong>Tahap 2:</strong> {ft_quiz_line}
               </div>
             """,
             "dt": "Kuis 4/5 — Feature Extraction vs Fine-Tuning",
@@ -178,8 +187,8 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             "q": "Saat melatih MobileNetV2 pada foto Frozen, mengapa kita wajib memakai <code>preprocess_input</code> (<code>[-1, +1]</code>) DAN memanggil <code>base_model(x, training=False)</code>?",
             "choices": [
                 "A. Hanya agar kode terlihat rapi tanpa pengaruh ke akurasi",
-                "B. Agar skala piksel cocok dengan bobot ImageNet &amp; statistik BatchNorm tidak dirusak batch kecil",
-                "C. Agar seluruh layer base tetap ikut mengubah statistik rata-rata di setiap foto",
+                "B. Agar skala piksel cocok dengan ImageNet weights &amp; BatchNorm running statistics tidak dirusak batch kecil",
+                "C. Agar seluruh base layers tetap ikut mengubah BatchNorm statistics di setiap foto",
             ],
             "ok": "B",
             "bar": "yellow",
@@ -220,29 +229,29 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                 data_title=q["dt"],
                 quiz_progress_idx=q["idx"],
                 quiz_total=5,
+                keep_vis_q=True,
             )
         )
 
     # =========================================================================
-    # S46 · KAMUS ISTILAH (16 ISTILAH · 4 BAB · 2.0m)
+    # S37 · KAMUS ISTILAH (12 ISTILAH ESENSIAL · 4 BAB · 1.5m)
     # =========================================================================
     slides.append(
         make_glossary_slide(
             kicker="KAMUS ISTILAH KUNCI &middot; P04 ARSITEKTUR CNN DAN TRANSFER LEARNING",
-            title_html='Kamus <span class="hl-blue">16 Istilah Kunci</span> Hari Ini',
+            title_html='Kamus <span class="hl-blue">12 Istilah Esensial</span> Hari Ini',
             groups=[
                 {
                     "ch": "b1",
                     "color": "b1",
                     "label": "Bab 1",
-                    "heading": "Bab 1 &middot; Fondasi CNN",
+                    "heading": "Bab 1 &middot; Cara Kerja CNN",
                     "col": "left",
                     "grow": True,
                     "items": [
-                        ("Kernel / Filter", "Matriks bobot kecil (mis. 3&times;3) yang digeser untuk mencari pola lokal pada foto.", 7, "kernel filter konvolusi"),
-                        ("Stride &amp; Padding", "Besar langkah geser kernel (Stride) &amp; bingkai nol di tepi foto (Padding).", 11, "stride padding same valid"),
-                        ("Feature Map", "Peta hasil penyaringan 1 kernel yang menandai lokasi pola cocok (+ ReLU).", 9, "feature map relu aktivasi"),
-                        ("MaxPooling &amp; Sharing", "Meringkas blok 2&times;2 jadi nilai terbesar; bobot kernel dipakai ulang seluruh gambar.", 13, "maxpooling parameter sharing"),
+                        ("Patch &amp; Kernel", "Receptive field piksel foto (3&times;3) dan matriks weights pencari pola.", 7, "patch kernel filter konvolusi"),
+                        ("Feature Map &amp; ReLU", "Matriks skor hasil 1 Kernel; ReLU mengubah nilai negatif jadi 0.", 9, "feature map relu aktivasi"),
+                        ("Stride, Padding &amp; Pooling", "Langkah geser (Stride), padding 0 di tepi, &amp; downsampling MaxPool 2&times;2.", 11, "stride padding maxpooling"),
                     ],
                 },
                 {
@@ -253,10 +262,9 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "col": "left",
                     "grow": True,
                     "items": [
-                        ("ImageNet", "Dataset &gt;1 juta foto 1.000 kelas tempat Pretrained CNN belajar pola visual dasar.", 19, "imagenet dataset"),
-                        ("Pretrained Weights", "File bobot W &amp; b matang hasil training sebelumnya (weights='imagenet').", 19, "pretrained weights bobot"),
-                        ("Zero-Shot", "Menguji model langsung tanpa melatih ulang — label meleset tapi fitur sudah kaya.", 21, "zero shot prediksi"),
-                        ("Feature Embedding", "Vektor ringkas (1.280 angka) yang mengelompokkan karakter serupa secara alami.", 22, "embedding pca ruang fitur"),
+                        ("Pretrained CNN &amp; ImageNet", "Model CNN dengan pretrained weights dari &gt;1 juta foto ImageNet.", 17, "imagenet pretrained weights"),
+                        ("Feature Hierarchy", "Early layer menangkap garis tepi; Deep/Final layer menangkap bentuk utuh.", 18, "feature map layer hierarchy"),
+                        ("Zero-Shot Inference", "Uji langsung sebelum training ulang &mdash; label meleset karena Old Head.", 19, "zero shot prediksi"),
                     ],
                 },
                 {
@@ -267,35 +275,33 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "col": "right",
                     "grow": True,
                     "items": [
-                        ("Base Beku (Frozen)", "Base CNN dikunci (base.trainable=False) agar bobot ImageNet tidak berubah.", 27, "base beku frozen trainable"),
-                        ("include_top=False", "Melepas classifier 1.000 kelas ImageNet agar kita bisa memasang Head 5 kelas baru.", 27, "include_top lepas classifier head"),
-                        ("GAP &amp; Dropout", "GAP merata-ratakan peta 7&times;7 jadi 1 angka; Dropout mematikan neuron acak saat latih.", 28, "gap dropout head"),
-                        ("Feature Ext. vs Fine-Tune", "Tahap 1 latih head saja; Tahap 2 buka sebagian layer atas dengan LR sangat kecil.", 32, "feature extraction fine tuning"),
+                        ("Frozen Base &amp; include_top=False", "Melepas Old Head 1.000 kelas lalu freeze weights Base Model.", 22, "frozen base freeze include_top"),
+                        ("GAP &amp; Dropout", "GAP meringkas Feature Map jadi vektor 1D; Dropout mencegah overfitting.", 23, "gap dropout head"),
+                        ("Feature Ext. vs Fine-Tune", "Tahap 1 latih Classifier Head saja; Tahap 2 unfreeze Top Layers + LR kecil.", 24, "feature extraction fine tuning"),
                     ],
                 },
                 {
                     "ch": "b4",
                     "color": "b4",
                     "label": "Bab 4",
-                    "heading": "Bab 4 &middot; Penskalaan &amp; BatchNorm",
+                    "heading": "Bab 4 &middot; Praktik Aman &amp; Alur Utuh",
                     "col": "right",
                     "grow": True,
                     "items": [
-                        ("preprocess_input", "Fungsi penskalaan wajib MobileNetV2 untuk mengubah piksel 0–255 jadi [-1, +1].", 36, "preprocess_input skala -1 1"),
-                        ("BatchNormalization", "Layer penormalisasi internal CNN yang menyimpan statistik rata-rata &amp; variasi.", 37, "batchnorm batch normalization"),
-                        ("training=False", "Wajib dipasang saat memanggil base_model agar statistik BatchNorm tetap beku.", 37, "training false inferensi"),
-                        ("Test Set Terkunci", "Data ujian akhir tidak disentuh di P04; hanya dievaluasi sekali di P08.", 38, "test set evaluasi p08"),
+                        ("preprocess_input", "Menyamakan skala warna foto 0–255 menjadi rentang [-1, +1].", 28, "preprocess_input skala -1 1"),
+                        ("training=False", "Menjaga BatchNorm running statistics Base Model tidak berubah saat training.", 29, "training false batchnorm"),
+                        ("Locked Test Set", "Data ujian akhir tetap dikunci di P04; baru dibuka sekali di P08.", 30, "test set evaluasi p08"),
                     ],
                 },
             ],
             footer_label=footer,
-            notes="Alokasi waktu: 2.0 menit. Tunjukkan cara mencari istilah dan klik tombol SXX untuk melompat balik ke slide asalnya kapan saja saat mengerjakan notebook.",
-            data_title="Kamus Istilah P04 (16 Istilah)",
+            notes="Alokasi waktu: 1.5 menit. Tunjukkan cara mencari istilah esensial dan melompat ke slide penjelasannya.",
+            data_title="Kamus Istilah P04 (12 Istilah Esensial)",
         )
     )
 
     # =========================================================================
-    # S47–S48 · REFERENSI MATERI 1/2 & 2/2 (0.0m · URL STRICTLY FROM PLAN.md)
+    # S38–S39 · REFERENSI MATERI 1/2 & 2/2 (0.0m · URL STRICTLY FROM PLAN.md)
     # =========================================================================
     slides.append(
         make_references_slide(
@@ -304,69 +310,70 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             cards=[
                 {
                     "num": "1",
-                    "title": "Coursera — Convolutional Neural Networks (DeepLearning.AI)",
-                    "url": "https://www.coursera.org/learn/convolutional-neural-networks",
-                    "tag": "Kursus Utama",
+                    "title": "Video Intro CNN (TikTok) &amp; Kernels 101 (YouTube)",
+                    "url": "https://vt.tiktok.com/ZSs7trNre/",
+                    "tag": "Video Intro",
                     "tag_cls": "must",
-                    "desc": "Week 1 membahas deteksi tepi, konvolusi, stride, padding, dan pooling secara visual langkah demi langkah.",
-                    "ctx": "Bab 1 (S06–S15)",
+                    "desc": "Klip TikTok Pengantar CNN (S05), JS Verse Manim CNN Animation (watch?v=LRzpDGVWaTg), &amp; MyEncyclopedia 3D CNN Manim (watch?v=D0VoQDDe5zI).",
+                    "ctx": "Bab 1 (S05–S08)",
                     "accent": "acc-blue",
                     "featured": True,
                 },
                 {
                     "num": "2",
-                    "title": "CNN Explainer — Visualisasi Interaktif [CEK LINK]",
-                    "url": "https://poloclub.github.io/cnn-explainer/",
-                    "tag": "Interaktif",
+                    "title": "Visualizing Max Pooling &amp; 3D Pooling Layer (Manim/Visual)",
+                    "url": "https://www.youtube.com/watch?v=Qv_qrwZ-WpY",
+                    "tag": "Visual Pooling",
                     "tag_cls": "code",
-                    "desc": "Eksplorasi langsung aliran 1 gambar melewati Conv2D, ReLU, MaxPool hingga Softmax di browser.",
-                    "ctx": "Bab 1 (S10–S16)",
-                    "accent": "acc-green",
+                    "desc": "Animasi visual perhitungan Max Pooling (Learning with Rev) &amp; Max-Pooling Layer 3D Visualization (henrysdev: watch?v=mW3KyFZDNIQ) melengkapi S12.",
+                    "ctx": "Bab 1 (S12)",
+                    "accent": "acc-red",
                 },
                 {
                     "num": "3",
-                    "title": "Dumoulin &amp; Visin — Convolution Arithmetic [CEK LINK]",
-                    "url": "https://arxiv.org/abs/1603.07285",
-                    "tag": "Panduan Teknis",
-                    "tag_cls": "doc",
-                    "desc": "Referensi lengkap rumus ukuran output konvolusi untuk berbagai kombinasi kernel, stride, dan padding.",
-                    "ctx": "Bab 1 (S11)",
-                    "accent": "acc-blue",
+                    "title": "ByteQuest — CNN Explained Visually (Padding, Stride, Pooling)",
+                    "url": "https://www.youtube.com/watch?v=jL2G8DG-qmI",
+                    "tag": "Atribut Visual",
+                    "tag_cls": "code",
+                    "desc": "Animasi grafis 100% visual untuk Padding, Stride, Pooling, Receptive Fields, &amp; Layer Architecture (melengkapi Demo S11–S12).",
+                    "ctx": "Bab 1 (S11–S12)",
+                    "accent": "acc-green",
                 },
                 {
                     "num": "4",
-                    "title": "Stanford CS231n — Convolutional Networks [CEK LINK]",
-                    "url": "https://cs231n.github.io/convolutional-networks/",
-                    "tag": "Catatan Kuliah",
-                    "tag_cls": "doc",
-                    "desc": "Penjelasan sistematis parameter sharing, receptive field, dan penyusunan blok CNN (opsional).",
-                    "ctx": "Bab 1 (S06–S15)",
-                    "accent": "acc-yellow",
+                    "title": "Manim Convolution Animation &amp; 3Blue1Brown Visual",
+                    "url": "https://www.youtube.com/watch?v=xjqCTp4xAtA",
+                    "tag": "Animasi Manim",
+                    "desc": "Animasi Manim Convolution (mathlive) &amp; 3Blue1Brown visual convolution (watch?v=KuXjwB4LzSA), ditambah StatQuest CNN (watch?v=HGwBXDKFk9I).",
+                    "ctx": "Bab 1 (S08–S13)",
+                    "accent": "acc-red",
                 },
                 {
                     "num": "5",
-                    "title": "3Blue1Brown — But What Is a Neural Network?",
-                    "url": "https://www.youtube.com/watch?v=aircAruvnKk",
-                    "tag": "Video Visual",
-                    "desc": "Pengingat intuitif bagaimana gambar dilihat sebagai grid angka piksel yang diproses berlapis.",
-                    "ctx": "Recap P02–P04",
-                    "accent": "acc-red",
+                    "title": "CNN Explainer &amp; Sesen CNN Layer Visualizer (Web Demo)",
+                    "url": "https://poloclub.github.io/cnn-explainer/",
+                    "tag": "Demo Interaktif",
+                    "tag_cls": "doc",
+                    "desc": "Simulasi live di browser untuk Kernel, Padding, Stride, ReLU, Pooling &amp; Softmax (plus sesen.ai/cnn-layer-visualizer).",
+                    "ctx": "Bab 1 (S10–S14)",
+                    "accent": "acc-yellow",
                 },
                 {
                     "num": "6",
-                    "title": "3Blue1Brown — Playlist Neural Networks (Bab 1–4)",
-                    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
-                    "tag": "Video Visual",
-                    "desc": "Seri lengkap gradient descent &amp; backpropagation sebagai bekal membaca kurva training di Hands-On.",
-                    "ctx": "Bab 1 &amp; 3 (S17, S34)",
-                    "accent": "acc-red",
+                    "title": "Coursera — Convolutional Neural Networks (DeepLearning.AI)",
+                    "url": "https://www.coursera.org/learn/convolutional-neural-networks",
+                    "tag": "Kursus Utama",
+                    "tag_cls": "doc",
+                    "desc": "Week 1 membahas edge detection, konvolusi, stride, padding, dan pooling secara sistematis.",
+                    "ctx": "Bab 1 (S06–S13)",
+                    "accent": "acc-blue",
                 },
             ],
             route_title="&#128218; Rute Belajar Mandiri Bagian 1 (Fondasi CNN)",
             route_steps=[
-                ("#1A73E8", "1. Lihat Visual (#2):", "Buka CNN Explainer 10 menit untuk melihat ulang gerak kernel &amp; pooling."),
-                ("#137333", "2. Pahami Tepi (#1):", "Tonton video Week 1 Coursera tentang edge detection &amp; stride/padding."),
-                ("#B06000", "3. Cek Rumus (#3):", "Simpan panduan Dumoulin &amp; Visin bila ingin mengecek hitung dimensi manual."),
+                ("#1A73E8", "1. Tonton Animasi Visual (#1–#3):", "Putar klip visual inline di S05/S08/S11/S12 lalu eksplorasi Manim CNN &amp; ByteQuest."),
+                ("#C5221F", "2. Dalami Konvolusi (#4):", "Tonton animasi Manim &amp; 3Blue1Brown untuk memperjelas Simulator #1."),
+                ("#137333", "3. Coba Interaktif (#5–#6):", "Eksplorasi langsung CNN Explainer &amp; materi Week 1 DeepLearning.AI."),
             ],
             footer_label=footer,
             notes="Alokasi waktu: 0.0 menit. Referensi opsional Bagian 1 khusus Fondasi CNN; seluruh tautan berasal dari docs/PLAN.md.",
@@ -385,8 +392,8 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "url": "https://www.tensorflow.org/tutorials/images/transfer_learning?hl=id",
                     "tag": "Wajib Baca ★",
                     "tag_cls": "must",
-                    "desc": "Tutorial resmi berbahasa Indonesia: base beku, preprocess_input [-1,+1], training=False, &amp; fine-tuning MobileNetV2.",
-                    "ctx": "Bab 3 &amp; 4 (S27–S37)",
+                    "desc": "Tutorial resmi berbahasa Indonesia: Frozen Base, preprocess_input [-1,+1], training=False, &amp; fine-tuning MobileNetV2.",
+                    "ctx": "Bab 3 &amp; 4 (S22–S29)",
                     "accent": "acc-green",
                     "featured": True,
                 },
@@ -407,7 +414,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "tag": "Paper Asli",
                     "tag_cls": "doc",
                     "desc": "Paper resmi Pretrained CNN ringan yang kita jadikan tulang punggung klasifikasi proyek Frozen.",
-                    "ctx": "Bab 2 (S19)",
+                    "ctx": "Bab 2 (S17)",
                     "accent": "acc-yellow",
                 },
                 {
@@ -417,7 +424,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "tag": "Paper Klasik",
                     "tag_cls": "doc",
                     "desc": "Bukti ilmiah mengapa layer awal CNN bersifat umum dan layer akhir bersifat spesifik tugas.",
-                    "ctx": "Bab 2 (S23)",
+                    "ctx": "Bab 2 (S18)",
                     "accent": "acc-red",
                 },
                 {
@@ -427,7 +434,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "tag": "Dokumentasi",
                     "tag_cls": "code",
                     "desc": "Penjelasan resmi perilaku BatchNormalization &amp; base_model(x, training=False) di Keras 3.",
-                    "ctx": "Bab 4 (S37) &amp; P07",
+                    "ctx": "Bab 4 (S29) &amp; P07",
                     "accent": "acc-green",
                 },
                 {
@@ -436,8 +443,8 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "url": "https://keras.io/examples/vision/grad_cam",
                     "tag": "Jembatan P08",
                     "tag_cls": "doc",
-                    "desc": "Pratinjau bagaimana Feature Map out_relu (7&times;7&times;1280) nanti dipakai melihat area perhatian model di P08.",
-                    "ctx": "S20 &rarr; P08",
+                    "desc": "Pratinjau bagaimana Feature Map Final Layer (<code>out_relu</code> 7&times;7&times;1280) nanti dipakai memvisualisasikan area fokus model di P08.",
+                    "ctx": "S18 &rarr; P08",
                     "accent": "acc-blue",
                 },
             ],
@@ -459,7 +466,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
     slides.append(
         make_cover_roadmap_slide(
             bg_class="bg-blue",
-            kicker="HANDS-ON VISUAL-FIRST &middot; 51,0 MENIT PRAKTIK NYATA",
+            kicker="HANDS-ON VISUAL-FIRST &middot; 56,0 MENIT PRAKTIK NYATA",
             title="Praktik Arsitektur CNN &amp; Transfer Learning",
             description="6 langkah mikro di notebook dengan sel pendek (2–14 baris) dan 8 latihan # TODO — setiap langkah langsung menghasilkan visual &amp; angka nyata dari foto Frozen v1.",
             chips=[
@@ -467,7 +474,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                 ("L2", "Muat Pretrained CNN", "Zero-shot ImageNet &amp; model.summary()"),
                 ("L3", "Intip 4 Kedalaman", "Plot Feature Map Conv1 &rarr; out_relu"),
                 ("L4", "Uji preprocess_input", "Verifikasi histogram skala [-1, +1]"),
-                ("L5", "Base Beku + Head Baru", "Latih 6.405 param &amp; plot kurva Val"),
+                ("L5", "Frozen Base + New Head", "Latih 6.405 Head params &amp; plot kurva Val"),
                 ("L6", "Scratch vs Transfer", "Bandingkan + ekspor CSV &amp; paragraf Metode"),
             ],
             grid_3x2=True,
@@ -479,9 +486,9 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
     )
 
     # =========================================================================
-    # S50–S55 · HANDS-ON LANGKAH 1–6 (50.0m)
+    # S41–S46 · HANDS-ON LANGKAH 1–6 (56.0m = 4 × 9.0m + 2 × 10.0m)
     # =========================================================================
-    step_labels = ["L1 Conv", "L2 Zero-Shot", "L3 FMap", "L4 Scale", "L5 Base Beku", "L6 Banding"]
+    step_labels = ["L1 Conv", "L2 Zero-Shot", "L3 FMap", "L4 Scale", "L5 Frozen Base", "L6 Compare"]
     nb_name = "P04_cnn_architectures_transfer_learning.ipynb"
 
     ho_steps = [
@@ -489,20 +496,21 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             "num": 1,
             "stage": "Langkah 1",
             "title": "Konvolusi Manual &amp; Conv2D pada Elsa",
-            "mins": 8.5,
+            "mins": 9.0,
             "color": "blue",
-            "goal": "Melihat sendiri bagaimana kernel Sobel mendeteksi tepi &amp; MaxPool meringkas peta fitur.",
+            "goal": "Melihat sendiri bagaimana kernel Sobel mendeteksi tepi &amp; MaxPool meringkas Feature Map.",
             "bullets": (
-                '<li><span class="ho-sub-tag"># TODO 1</span><span>Hitung rumus ukuran output konvolusi untuk <code>stride=2</code> &amp; <code>padding="same"</code>.</span></li>'
+                '<li><span class="ho-sub-tag"># TODO 1</span><span>Hitung ukuran output saat foto <code>224&times;224</code> memakai <code>strides=2</code> &amp; <code>padding="same"</code>.</span></li>'
                 '<li><span class="ho-sub-tag">Jalankan</span><span>Terapkan kernel Sobel vertikal/horizontal + <code>MaxPool 2&times;2</code> pada foto Elsa <code>64&times;64</code>.</span></li>'
                 '<li><span class="ho-sub-tag"># TODO 2</span><span>Rakit 1 layer <code>Conv2D(32, 3)</code> lalu bandingkan jumlah parameternya dengan <code>Dense(32)</code>.</span></li>'
             ),
-            "theory": "Sesuai Bab 1 (Slide 06–13): Kernel, Stride, Padding, ReLU &amp; Parameter Sharing",
+            "theory": "Sesuai Bab 1 (Slide 06–12): Patch, Kernel, Stride, Padding, ReLU &amp; MaxPooling",
             "check": "<code>assert</code> lolos &middot; Foto tepi Elsa muncul jelas &middot; Terbukti Conv32 (<code>896</code>) vs Dense32 (<code>4.816.928</code>).",
             "callout": "<strong>Momen Aha:</strong> Hanya 9 angka kecil per channel sudah cukup melukis garis tubuh &amp; gaun Elsa dengan tajam!",
             "code": (
-                "# TODO 1: Hitung output Conv2D (224x224, K=3, S=2, P=1)\n"
-                "out_size = (224 - 3 + 2 * 1) // 2 + 1\n"
+                "# TODO 1: Ukuran output saat Stride = 2 & padding='same'\n"
+                "N, S = 224, 2\n"
+                "out_size = N // S\n"
                 "assert out_size == 112\n\n"
                 "# Visualisasi konvolusi Sobel + MaxPool nyata pada Elsa\n"
                 "tampilkan_konvolusi_elsa(foto_elsa_64)"
@@ -514,7 +522,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             "num": 2,
             "stage": "Langkah 2",
             "title": "Muat Pretrained CNN &amp; Uji Zero-Shot",
-            "mins": 8.0,
+            "mins": 9.0,
             "color": "red",
             "goal": "Membuktikan langsung mengapa label ImageNet meleset sekaligus membedah isi <code>model.summary()</code>.",
             "bullets": (
@@ -522,8 +530,8 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag red">Jalankan</span><span>Prediksi 5 foto karakter Frozen secara <em>zero-shot</em> &amp; tampilkan galeri Top-3 ImageNet.</span></li>'
                 '<li><span class="ho-sub-tag red">Amati</span><span>Catat label aneh yang muncul (mis. <code>hammer</code>, <code>Band_Aid</code>) dan hubungkan dengan 1.000 kelas.</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 19 &amp; 21): Pretrained Weights &amp; Uji Zero-Shot",
-            "check": f"Galeri 5 karakter muncul &middot; Total param full = <code>{pre['full_imagenet_params']:,}</code> &middot; Base = <code>{pre['base_layers']}</code> layer.",
+            "theory": "Sesuai Bab 2 (Slide 17 &amp; 19): Pretrained Weights &amp; Uji Zero-Shot",
+            "check": f"Galeri muncul &middot; Full = <code>{_id_int(pre['full_imagenet_params'])}</code> param (Base <code>{_id_int(fe['frozen_params'])}</code> + Top) &middot; Base = <code>{pre['base_layers']}</code> layer.",
             "callout": "<strong>Momen Aha:</strong> Model sama sekali tidak rusak — ia hanya memakai daftar 1.000 kelas bawaan ImageNet yang belum mengenal Frozen!",
             "code": (
                 "# TODO 3: Muat Pretrained CNN ImageNet (utuh 1.000 kelas)\n"
@@ -539,15 +547,15 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             "num": 3,
             "stage": "Langkah 3",
             "title": "Intip Feature Map di 4 Kedalaman",
-            "mins": 8.0,
+            "mins": 9.0,
             "color": "yellow",
             "goal": "Melihat dengan mata sendiri perubahan fitur dari tepi tajam (layer awal) ke konsep abstrak (<code>out_relu</code>).",
             "bullets": (
                 '<li><span class="ho-sub-tag yellow"># TODO 4</span><span>Muat Base CNN tanpa classifier lama (<code>include_top=False</code>) dan verifikasi bentuk output <code>(7, 7, 1280)</code>.</span></li>'
-                '<li><span class="ho-sub-tag yellow">Jalankan</span><span>Ekstrak Feature Map nyata Elsa di 4 kedalaman: <code>Conv1_relu</code>, <code>block_6</code>, <code>block_13</code>, <code>out_relu</code>.</span></li>'
+                '<li><span class="ho-sub-tag yellow">Jalankan</span><span>Ekstrak 4 kedalaman Slide 18 di kode MobileNetV2: <code>Conv1_relu</code> (Awal), <code>block_6</code> (Menengah), <code>block_13</code> (Dalam), <code>out_relu</code> (Ujung).</span></li>'
                 '<li><span class="ho-sub-tag yellow">Amati</span><span>Bandingkan ketajaman bentuk figurin di layer awal vs kepadatan konsep di <code>out_relu</code>.</span></li>'
             ),
-            "theory": "Sesuai Bab 2 (Slide 20 &amp; 23): Hierarki Fitur &amp; Layer Umum vs Spesifik",
+            "theory": "Sesuai Bab 2 (Slide 18): Melihat Feature Map di 4 Kedalaman",
             "check": "<code>assert base_model.output_shape == (None, 7, 7, 1280)</code> lolos &middot; Strip 4 kedalaman tampil rapi.",
             "callout": "<strong>Bekal P08:</strong> Layer <code>out_relu (7&times;7&times;1280)</code> yang baru kita intip inilah yang nanti menjadi bahan baku <strong>Grad-CAM</strong>!",
             "code": (
@@ -565,7 +573,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             "num": 4,
             "stage": "Langkah 4",
             "title": "Verifikasi Skala <code>preprocess_input</code>",
-            "mins": 8.0,
+            "mins": 9.0,
             "color": "green",
             "goal": "Memastikan piksel foto benar-benar berubah dari <code>[0, 255]</code> menjadi <code>[-1.0, +1.0]</code> sebelum masuk ke CNN.",
             "bullets": (
@@ -573,8 +581,8 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                 '<li><span class="ho-sub-tag green">Jalankan</span><span>Plot histogram piksel sebelum vs sesudah agar terlihat pergeseran pusat distribusi ke <code>0.0</code>.</span></li>'
                 '<li><span class="ho-sub-tag green">Cek Bug</span><span>Bandingkan hasil pembagian <code>/ 255.0</code> (salah!) vs <code>preprocess_input</code> (benar!).</span></li>'
             ),
-            "theory": "Sesuai Bab 4 (Slide 36): Penskalaan Input Wajib [-1, +1]",
-            "check": "<code>assert x_prep.min() &gt;= -1.01 and x_prep.max() &lt;= 1.01</code> &amp; ada nilai negatif.",
+            "theory": "Sesuai Bab 4 (Slide 28): Penskalaan Input Wajib [-1, +1]",
+            "check": "<code>assert -1.01 &lt;= x_prep.min() &lt; 0</code> &amp; <code>&lt;= 1.01</code> (batas <code>0.01</code> = toleransi pembulatan desimal komputer; piksel Elsa <code>[4, 215] &rarr; [-0.97, 0.69]</code>).",
             "callout": "<strong>Kebiasaan Emas:</strong> Selalu cetak <code>min/max</code> tensor pertama kali sebelum menjalankan <code>model.fit()</code>!",
             "code": (
                 "from tensorflow.keras.applications.mobilenet_v2 import preprocess_input\n\n"
@@ -589,20 +597,20 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
         {
             "num": 5,
             "stage": "Langkah 5",
-            "title": "Base Beku + Head Baru &amp; Latih Tahap 1",
-            "mins": 9.0,
+            "title": "Frozen Base + New Head &amp; Latih Tahap 1",
+            "mins": 10.0,
             "color": "blue",
-            "goal": "Merakit model Transfer Learning lengkap (<code>training=False</code>) dan melatih Head <code>6.405</code> param pada split sementara.",
+            "goal": "Merakit model Transfer Learning lengkap (<code>training=False</code>) dan melatih New Classifier Head <code>6.405</code> params pada split sementara.",
             "bullets": (
-                '<li><span class="ho-sub-tag"># TODO 6</span><span>Bekukan badan (<code>base_model.trainable = False</code>) dan pastikan <code>base_model(x, training=False)</code>.</span></li>'
-                '<li><span class="ho-sub-tag"># TODO 7</span><span>Pasang Head Baru: <code>GlobalAveragePooling2D &rarr; Dropout(0.25) &rarr; Dense(5, "softmax")</code>.</span></li>'
+                '<li><span class="ho-sub-tag"># TODO 6</span><span>Freeze Base Model (<code>base_model.trainable = False</code>) dan pastikan <code>base_model(x, training=False)</code>.</span></li>'
+                '<li><span class="ho-sub-tag"># TODO 7</span><span>Pasang New Classifier Head: <code>GlobalAveragePooling2D &rarr; Dropout(0.25) &rarr; Dense(5, "softmax")</code>.</span></li>'
                 '<li><span class="ho-sub-tag">Jalankan</span><span>Verifikasi <code>trainable_params == 6.405</code>, jalankan <code>model.fit()</code>, dan plot kurva Train/Val!</span></li>'
             ),
-            "theory": "Sesuai Bab 3 &amp; 4 (Slide 27–31 &amp; 37): Base Beku, GAP, Dropout, Dense(5), &amp; training=False",
-            "check": f"<code>trainable == {fe['trainable_params']:,}</code> &middot; Kurva Loss turun &middot; Val Acc melompat jauh di atas tebakan acak 20%!",
+            "theory": "Sesuai Bab 3 &amp; 4 (Slide 22–24 &amp; 29): Frozen Base, New Classifier Head &amp; training=False",
+            "check": f"<code>trainable == {_id_int(fe['trainable_params'])}</code> &middot; Kurva Loss turun &middot; Val Acc melompat jauh di atas tebakan acak 20%!",
             "callout": "<strong>Pengingat Split:</strong> Split di sel ini bersifat sementara (train/val saja). Split resmi anti-leakage kita bangun di <strong>P05</strong>!",
             "code": (
-                "# TODO 6 & 7: Base Beku + training=False + Head Baru\n"
+                "# TODO 6 & 7: Frozen Base + training=False + New Head\n"
                 "base_model.trainable = False\n"
                 "x = preprocess_input(inputs)\n"
                 "x = base_model(x, training=False)\n"
@@ -617,19 +625,19 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
             "num": 6,
             "stage": "Langkah 6",
             "title": "Scratch vs Transfer &amp; Paragraf Metode",
-            "mins": 8.5,
+            "mins": 10.0,
             "color": "green",
-            "goal": "Membandingkan CNN dari nol vs Transfer Learning dalam 1 tabel + menyusun paragraf alasan kandidat Bab Metode.",
+            "goal": "Membandingkan CNN from Scratch vs Transfer Learning dalam 1 tabel + menyusun paragraf alasan kandidat Bab Metode.",
             "bullets": (
-                '<li><span class="ho-sub-tag green">Jalankan</span><span>Latih pembanding <strong>CNN Klasik (Dari Nol)</strong> (<code>101.829</code> param acak) pada split train/val yang sama persis.</span></li>'
-                '<li><span class="ho-sub-tag green"># TODO 8</span><span>Susun tabel perbandingan (Param Dilatih, Val Acc, Waktu) &amp; simpan ke <code>results/p04_scratch_vs_transfer.csv</code>.</span></li>'
+                '<li><span class="ho-sub-tag green">Jalankan</span><span>Latih pembanding <strong>CNN Klasik (From Scratch)</strong> (<code>101.829</code> random weights) pada split train/val yang sama persis.</span></li>'
+                '<li><span class="ho-sub-tag green"># TODO 8</span><span>Susun tabel perbandingan (Trainable Params, Val Acc, Waktu) &amp; simpan ke <code>results/p04_scratch_vs_transfer.csv</code>.</span></li>'
                 '<li><span class="ho-sub-tag green">Refleksi</span><span>Tulis 1 paragraf "Alasan Memakai Transfer Learning" memakai angka asli dari tabelmu sendiri!</span></li>'
             ),
-            "theory": "Sesuai Bab 3 &amp; 4 (Slide 34 &amp; 38): Bukti Empiris &amp; Kandidat Bab Metode",
+            "theory": "Sesuai Bab 3 &amp; 4 (Slide 25 &amp; 30): Bukti Nyata &amp; Alur Utuh P04",
             "check": "File <code>results/p04_scratch_vs_transfer.csv</code> &amp; grafik <code>.png</code> tersimpan &middot; Paragraf refleksi terisi.",
             "callout": "<strong>Output Wajib Terpenuhi:</strong> Tabel + grafik + draf paragraf ini siap kamu bawa ke Bab Metode laporan akhir!",
             "code": (
-                "# TODO 8: Simpan tabel bukti CNN dari nol vs Transfer Learning\n"
+                "# TODO 8: Simpan tabel bukti CNN from Scratch vs Transfer Learning\n"
                 "df_hasil = pd.DataFrame(ringkasan_eksperimen)\n"
                 "csv_path = RESULTS_DIR / 'p04_scratch_vs_transfer.csv'\n"
                 "df_hasil.to_csv(csv_path, index=False)\n"
@@ -637,7 +645,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                 "tampilkan_grafik_perbandingan(df_hasil)"
             ),
             "img": "assets/P04/ho_step6_scratch_vs_tl.png",
-            "cap": f"Output nyata Langkah 6: Perbandingan Val Acc CNN dari nol ({scr['final_val_acc']}%) vs Base Beku ({fe['final_val_acc']}%) vs Fine-Tune ({ft['final_val_acc']}%).",
+            "cap": f"Output nyata Langkah 6: Perbandingan Val Acc CNN from Scratch ({scr['final_val_acc']}%) vs Frozen Base ({fe['final_val_acc']}%) vs Fine-Tune ({ft['final_val_acc']}%).",
         },
     ]
 
@@ -666,7 +674,7 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
         )
 
     # =========================================================================
-    # S56 · 3 POIN UTAMA HARI INI (WHITE GOOGLE I/O · 2.0m)
+    # S47 · 3 POIN UTAMA HARI INI (WHITE GOOGLE I/O · 2.0m)
     # =========================================================================
     slides.append(
         make_summary_3pillars_slide(
@@ -677,39 +685,39 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                 {
                     "bar": "blue",
                     "pill_cls": "blue",
-                    "badge": "BAB 1 · FONDASI CNN",
-                    "title": "CNN Melihat Lokal &amp; Hemat Bobot",
+                    "badge": "BAB 1 · CARA KERJA CNN",
+                    "title": "CNN Melihat Lokal &amp; Hemat Weights",
                     "bullets": [
-                        "<strong>Kernel 3&times;3</strong> menggeser foto menjaga posisi piksel bertetangga.",
-                        f"<strong>Parameter Sharing</strong> memangkas bobot hingga <code>{e2['param_sharing_ratio']:,.0f}&times;</code> dibanding Dense.",
-                        f"Namun CNN dari nol pada <code>{sp['train']}</code> foto masih mentok di <strong>{scr['final_val_acc']}%</strong>.",
+                        "<strong>Patch &amp; Kernel 3&times;3</strong> menjaga posisi piksel tetangga pada gambar.",
+                        f"<strong>Parameter Sharing</strong> memangkas parameters hingga <code>{_id_int(e2['param_sharing_ratio'])}&times;</code> dibanding Dense.",
+                        f"Namun melatih <em>CNN from Scratch</em> pada <code>{sp['train']}</code> foto masih mentok di <strong>{scr['final_val_acc']}%</strong>.",
                     ],
-                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Foto &rarr; Conv+ReLU &rarr; Pool &rarr; GAP &rarr; Dense(5)</span>',
+                    "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#1A73E8;">Input &rarr; Conv+ReLU &rarr; Pool &rarr; GAP &rarr; Dense(5)</span>',
                     "foot_cls": "blue",
-                    "foot_html": "<strong>Kunci:</strong> CNN punya 2 bagian — Badan (ekstraktor fitur) &amp; Kepala (klasifikasi).",
+                    "foot_html": "<strong>Kunci:</strong> CNN punya 2 bagian &mdash; <em>Base Model</em> (Feature Extractor) &amp; <em>Classifier Head</em>.",
                 },
                 {
                     "bar": "green",
                     "pill_cls": "green",
                     "badge": "BAB 2–3 · TRANSFER LEARNING",
-                    "title": "Gunakan Pretrained Weights ImageNet",
+                    "title": "Pakai Pretrained Weights ImageNet",
                     "bullets": [
-                        f"Fitur 1.280-d Pretrained CNN langsung mengelompokkan 5 karakter (<strong>1-NN {e5['feat_1nn_acc']}%</strong> tanpa training!).",
-                        f"<strong>Tahap 1:</strong> Bekukan base &#128274; + latih head <code>{fe['trainable_params']:,}</code> param &rarr; Val <strong>{fe['final_val_acc']}%</strong>.",
-                        f"<strong>Tahap 2:</strong> Fine-Tuning 30 layer atas (<code>LR=2e-5</code>) &rarr; Val <strong>{ft['final_val_acc']}%</strong>.",
+                        "<strong>Pretrained Base Model</strong> sudah pintar mengenali garis, tekstur, &amp; bentuk dari &gt;1 juta foto.",
+                        f"<strong>Tahap 1 (Feature Extraction):</strong> Freeze Base &#128274; + latih Classifier Head <code>{_id_int(fe['trainable_params'])}</code> params &rarr; Val <strong>{fe['final_val_acc']}%</strong>.",
+                        f"<strong>Tahap 2 (Fine-Tuning):</strong> Unfreeze Top Layers (LR kecil) &rarr; Val <strong>{ft['final_val_acc']}%</strong>.",
                     ],
-                    "strip_html": f'<span style="font-family:var(--font-code); font-size:9.8px; color:#137333;">Scratch {scr["final_val_acc"]}% &rarr; FE {fe["final_val_acc"]}% &rarr; FT {ft["final_val_acc"]}%</span>',
+                    "strip_html": f'<span style="font-family:var(--font-code); font-size:9.8px; color:#137333;">From Scratch {scr["final_val_acc"]}% &rarr; Frozen Base {fe["final_val_acc"]}% &rarr; Fine-Tune {ft["final_val_acc"]}%</span>',
                     "foot_cls": "green",
-                    "foot_html": "<strong>Kunci:</strong> Pertahankan Base yang sudah mengekstrak tepi &amp; tekstur, cukup ganti Classifier Head-nya!",
+                    "foot_html": "<strong>Kunci:</strong> Pertahankan <em>Base Model</em>, cukup ganti <em>Classifier Head</em>-nya!",
                 },
                 {
                     "bar": "yellow",
                     "pill_cls": "yellow",
-                    "badge": "BAB 4 · DISIPLIN PRAKTIK",
-                    "title": "Bebas Jebakan &amp; Siap ke P05",
+                    "badge": "BAB 4 · PRAKTIK AMAN & ALUR UTUH",
+                    "title": "Dua Pelindung Akurasi",
                     "bullets": [
                         f"Wajib <code>preprocess_input</code> <code>[-1,+1]</code> (tanpanya Val jatuh ke <strong>{prep['255']['val_acc']}%</strong>).",
-                        f"Wajib <code>base_model(x, training=False)</code> (tanpanya BatchNorm jatuh ke <strong>{bn['val_acc_training_true_bs4']}%</strong>).",
+                        f"Wajib <code>base_model(x, training=False)</code> (tanpanya Val jatuh ke <strong>{bn['val_acc_training_true_bs4']}%</strong>).",
                         f"Test set (<code>{sp['locked_test_p08']}</code> foto) tetap terkunci sampai evaluasi resmi <strong>P08</strong>.",
                     ],
                     "strip_html": '<span style="font-family:var(--font-code); font-size:9.8px; color:#B06000;">preprocess [-1,+1] + training=False + CSV Metode</span>',
@@ -717,15 +725,15 @@ def build_eval_and_ho_slides(d: dict, footer: str) -> list[str]:
                     "foot_html": "<strong>Output:</strong> <code>results/p04_scratch_vs_transfer.csv</code> &amp; draf paragraf Bab Metode.",
                 },
             ],
-            banner_left_html="<strong>Kembali kapan saja:</strong> Kamus 16 Istilah (<strong>Slide 46</strong>) &middot; 12 Referensi Materi (<strong>Slide 47–48</strong>) &middot; Hasil di <code>results/</code>.",
-            banner_quote="&ldquo;Jangan melatih bobot dari nol bila sudah tersedia pretrained weights dari jutaan foto.&rdquo;",
+            banner_left_html="<strong>Kembali kapan saja:</strong> Kamus 12 Istilah (<strong>Slide 37</strong>) &middot; 12 Referensi Materi (<strong>Slide 38–39</strong>) &middot; Hasil di <code>results/</code>.",
+            banner_quote="&ldquo;Jangan melatih weights from scratch bila sudah tersedia pretrained weights dari jutaan foto.&rdquo;",
             footer_label=footer,
-            notes="Alokasi waktu: 2.0 menit. Rangkum 3 pilar utama P04 dan cek apakah peserta sudah berhasil mengekspor CSV perbandingan serta menulis draf paragraf alasan Transfer Learning.",
+            notes="Alokasi waktu: 2.0 menit. Rangkum 3 pilar utama P04 dengan bahasa sederhana.",
         )
     )
 
     # =========================================================================
-    # S57 · CLOSING & KEY QUOTE (WHITE GOOGLE I/O · 1.0m)
+    # S48 · CLOSING & KEY QUOTE (WHITE GOOGLE I/O · 1.0m)
     # =========================================================================
     slides.append(
         make_closing_slide(

@@ -18,6 +18,7 @@ from pathlib import Path
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
+import cv2
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -98,9 +99,12 @@ def _save_fig(fig: plt.Figure, out_path: Path, dpi: int = 210) -> None:
     tmp.replace(out_path)
 
 
-def _apply_conv2d(img2d: np.ndarray, kernel: np.ndarray, stride: int = 1, padding: int = 0) -> np.ndarray:
+def _apply_conv2d(img2d: np.ndarray, kernel: np.ndarray, stride: int = 1, padding: int = 0, pad_mode: str = "constant") -> np.ndarray:
     if padding > 0:
-        img2d = np.pad(img2d, ((padding, padding), (padding, padding)), mode="constant", constant_values=0.0)
+        if pad_mode == "constant":
+            img2d = np.pad(img2d, ((padding, padding), (padding, padding)), mode="constant", constant_values=0.0)
+        else:
+            img2d = np.pad(img2d, ((padding, padding), (padding, padding)), mode=pad_mode)
     kh, kw = kernel.shape
     h, w = img2d.shape
     oh = (h - kh) // stride + 1
@@ -162,11 +166,13 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
     k_sharp = np.array([[0, -1, 0], [-1, 5, -1], [0, -1, 0]], dtype=np.float32)
     k_diag = np.array([[0, 1, 2], [-1, 0, 1], [-2, -1, 0]], dtype=np.float32)
 
-    fm_v_raw = _apply_conv2d(elsa_64, k_sobel_v, stride=1, padding=1)
+    # Use edge-replicated padding when rendering Same-sized edge maps so borders do not create fake zero-pad lines
+    fm_v_raw = _apply_conv2d(elsa_64, k_sobel_v, stride=1, padding=1, pad_mode="edge")
     fm_v_relu = np.maximum(0.0, fm_v_raw)
-    fm_h_relu = np.maximum(0.0, _apply_conv2d(elsa_64, k_sobel_h, stride=1, padding=1))
-    fm_s_relu = np.maximum(0.0, _apply_conv2d(elsa_64, k_sharp, stride=1, padding=1))
-    fm_d_relu = np.maximum(0.0, _apply_conv2d(elsa_64, k_diag, stride=1, padding=1))
+    fm_h_raw = _apply_conv2d(elsa_64, k_sobel_h, stride=1, padding=1, pad_mode="edge")
+    fm_h_relu = np.maximum(0.0, fm_h_raw)
+    fm_s_relu = np.maximum(0.0, _apply_conv2d(elsa_64, k_sharp, stride=1, padding=1, pad_mode="edge"))
+    fm_d_relu = np.maximum(0.0, _apply_conv2d(elsa_64, k_diag, stride=1, padding=1, pad_mode="edge"))
     fm_v_pool = _apply_maxpool2(fm_v_relu)
 
     neg_pct = round(float((fm_v_raw < 0).mean() * 100.0), 1)
@@ -196,7 +202,7 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
 
     # Figure for S10: Real Elsa Pooling & 1px Shift Stability (01b_pooling_elsa.png)
     elsa_64_shift = np.roll(elsa_64, shift=1, axis=1)
-    fm_v_shift_pool = _apply_maxpool2(np.maximum(0.0, _apply_conv2d(elsa_64_shift, k_sobel_v, stride=1, padding=1)))
+    fm_v_shift_pool = _apply_maxpool2(np.maximum(0.0, _apply_conv2d(elsa_64_shift, k_sobel_v, stride=1, padding=1, pad_mode="edge")))
     fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.25))
     pool_panels = [
         (fm_v_relu, "Sebelum Pool (64×64)\n4.096 sel peta", "viridis"),
@@ -250,24 +256,31 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
     for sp_ax in ax_l.spines.values():
         sp_ax.set_edgecolor(COLORS["red"]); sp_ax.set_linewidth(1.5)
 
-    # Unroll real Elsa rows into multi-segment 1D bar (4 stacked segments representing continuous 1D strip)
-    flat_cols = elsa_24.reshape(1, -1, 3)  # (1, 576, 3)
+    # Unroll real Elsa rows vertically top-to-bottom (matching P02 1D Flatten column vector!)
+    flat_col = elsa_24.reshape(-1, 1, 3)  # (576, 1, 3) row 1 at top -> last row at bottom
     ax_r.set_xlim(0, 100); ax_r.set_ylim(0, 100); ax_r.axis("off")
-    ax_r.set_title("2. Diluruskan (Flatten 1D)", fontsize=8.4, fontweight="bold", color=COLORS["red_dark"], pad=4)
-    seg_len = flat_cols.shape[1] // 3
-    y_bands = [(75, 87, 0), (36, 48, seg_len), (12, 24, 2 * seg_len)]
-    for y0, y1, st in y_bands:
-        seg = flat_cols[:, st : st + seg_len, :]
-        ax_r.imshow(seg, aspect="auto", extent=[4, 96, y0, y1], interpolation="nearest")
-        ax_r.add_patch(patches.Rectangle((4, y0), 92, y1 - y0, fill=False, edgecolor="#DADCE0", lw=1.0))
-    # Show upper & lower neighbors separated far apart across 1D index!
-    ax_r.scatter([46], [42], s=34, color=COLORS["red"], edgecolor="white", lw=1.0, zorder=6)
-    ax_r.scatter([78], [42], s=34, color=COLORS["blue"], edgecolor="white", lw=1.0, zorder=6)
-    ax_r.annotate("", xy=(77, 51), xytext=(47, 51),
-                  arrowprops=dict(arrowstyle="<->", color=COLORS["red_dark"], lw=1.4, connectionstyle="arc3,rad=-0.24"))
-    ax_r.text(62, 57.5, "Terpisah 672 indeks!", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=COLORS["red_dark"])
-    ax_r.text(50, 1.5, "[x₁, x₂, ..., x₁₅₀.₅₂₈] (1 baris lurus)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=COLORS["muted"])
-    fig.text(0.39, 0.48, "Flatten()\n→", ha="center", va="center", fontsize=8.0, fontweight="bold", color=COLORS["red_dark"])
+    ax_r.set_title("2. Diluruskan Vertikal (Flatten 1D)", fontsize=8.2, fontweight="bold", color=COLORS["red_dark"], pad=4)
+    strip_x0, strip_x1 = 14, 34
+    strip_y0, strip_y1 = 10, 90
+    ax_r.imshow(flat_col, aspect="auto", origin="upper", extent=[strip_x0, strip_x1, strip_y0, strip_y1], interpolation="nearest")
+    ax_r.add_patch(patches.Rectangle((strip_x0, strip_y0), strip_x1 - strip_x0, strip_y1 - strip_y0, fill=False, edgecolor="#C5221F", lw=1.3))
+    # Row boundary ticks across vertical column to show rows stacked vertically
+    for y_tick in np.linspace(strip_y0 + 10, strip_y1 - 10, 7):
+        ax_r.plot([strip_x0, strip_x1], [y_tick, y_tick], color="white", lw=0.65, alpha=0.6)
+    # Top & bottom index annotations
+    ax_r.text(38, 88.5, "x₁  (Baris 1 · atas)", ha="left", va="top", fontsize=7.0, fontweight="bold", color=COLORS["dark"])
+    ax_r.text(38, 11.5, "x₁₅₀.₅₂₈  (Baris akhir)", ha="left", va="bottom", fontsize=7.0, fontweight="bold", color=COLORS["dark"])
+    # Show vertically adjacent neighbors in 2D separated vertically along the 1D column!
+    y_red, y_blue = 62, 39
+    ax_r.scatter([24], [y_red], s=36, color=COLORS["red"], edgecolor="white", lw=1.0, zorder=6)
+    ax_r.scatter([24], [y_blue], s=36, color=COLORS["blue"], edgecolor="white", lw=1.0, zorder=6)
+    ax_r.annotate(
+        "", xy=(40, y_blue), xytext=(40, y_red),
+        arrowprops=dict(arrowstyle="<->", color=COLORS["red_dark"], lw=1.5, connectionstyle="arc3,rad=-0.28"),
+    )
+    ax_r.text(46, (y_red + y_blue) / 2 + 2.5, "Terpisah 672\nindeks!", ha="left", va="center", fontsize=7.3, fontweight="bold", color=COLORS["red_dark"])
+    ax_r.text(50, 1.5, "[x₁, x₂, ..., x₁₅₀.₅₂₈]ᵀ (1 kolom vertikal)", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=COLORS["muted"])
+    fig.text(0.40, 0.48, "Flatten()\n→", ha="center", va="center", fontsize=8.0, fontweight="bold", color=COLORS["red_dark"])
     plt.subplots_adjust(left=0.03, right=0.98, top=0.84, bottom=0.06)
     _save_fig(fig, ASSETS_DIR / "00_dense_flatten_elsa.png", dpi=180)
 
@@ -280,17 +293,19 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
     for g in range(28, 220, 28):
         ax_c1.axvline(g, color="white", lw=0.6, alpha=0.45)
         ax_c1.axhline(g, color="white", lw=0.6, alpha=0.45)
-    # Highlight 3x3 sliding window right on Elsa's dress edge + step arrow
-    ax_c1.add_patch(patches.Rectangle((84, 84), 42, 42, fill=True, facecolor=(0.918, 0.263, 0.208, 0.22), edgecolor=COLORS["red"], lw=2.0))
-    ax_c1.add_patch(patches.Rectangle((104, 84), 42, 42, fill=False, edgecolor=COLORS["yellow"], lw=1.4, ls="--"))
-    ax_c1.annotate("", xy=(146, 105), xytext=(126, 105), arrowprops=dict(arrowstyle="->", color=COLORS["yellow"], lw=1.8))
+    # Highlight 3x3 sliding window right on Elsa's torso + step arrow aligned cleanly to grid
+    ax_c1.add_patch(patches.Rectangle((84, 84), 28, 28, fill=True, facecolor=(0.918, 0.263, 0.208, 0.24), edgecolor=COLORS["red"], lw=2.0))
+    ax_c1.add_patch(patches.Rectangle((112, 84), 28, 28, fill=False, edgecolor=COLORS["yellow"], lw=1.5, ls="--"))
+    ax_c1.annotate("", xy=(140, 98), xytext=(112, 98), arrowprops=dict(arrowstyle="->", color=COLORS["yellow"], lw=1.8))
     ax_c1.set_title("1. Foto 2D Utuh + Jendela 3×3", fontsize=8.2, fontweight="bold", color=COLORS["dark"], pad=4)
     ax_c1.set_xticks([]); ax_c1.set_yticks([])
     for sp_ax in ax_c1.spines.values():
         sp_ax.set_edgecolor(COLORS["blue"]); sp_ax.set_linewidth(1.5)
 
-    ax_c2.imshow(fm_v_relu, cmap="viridis", vmin=0.0)
-    ax_c2.add_patch(patches.Rectangle((24, 24), 12, 12, fill=False, edgecolor=COLORS["yellow"], lw=1.8))
+    fm_scan_2d = np.hypot(fm_v_raw, fm_h_raw)
+    vmax_scan = max(0.2, float(np.percentile(fm_scan_2d, 99.0)))
+    ax_c2.imshow(fm_scan_2d, cmap="viridis", vmin=0.0, vmax=vmax_scan)
+    ax_c2.add_patch(patches.Rectangle((24, 24), 9, 9, fill=False, edgecolor=COLORS["yellow"], lw=1.8))
     ax_c2.set_title("2. Feature Map (Pola Utuh)", fontsize=8.2, fontweight="bold", color=COLORS["green_dark"], pad=4)
     ax_c2.set_xticks([]); ax_c2.set_yticks([])
     for sp_ax in ax_c2.spines.values():
@@ -309,10 +324,343 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
     }, sample_paths
 
 
+def _load_pil_font(size: int, bold: bool = False, mono: bool = False):
+    from PIL import ImageFont
+
+    if mono:
+        candidates = ["consolab.ttf" if bold else "consola.ttf", "courbd.ttf" if bold else "cour.ttf"]
+    elif bold:
+        candidates = ["segoeuib.ttf", "arialbd.ttf", "calibrib.ttf"]
+    else:
+        candidates = ["segoeui.ttf", "arial.ttf", "calibri.ttf"]
+    for name in candidates:
+        for base in (Path("C:/Windows/Fonts"), Path(".")):
+            fp = base / name
+            if fp.exists():
+                try:
+                    return ImageFont.truetype(str(fp), size=size)
+                except Exception:
+                    pass
+    return ImageFont.load_default()
+
+
+def _arr_to_cmap_pil(arr: np.ndarray, cmap_name: str, out_wh: tuple[int, int], vmin: float = 0.0, vmax: float | None = None) -> Image.Image:
+    hi = float(arr.max()) if vmax is None else float(vmax)
+    denom = max(1e-6, hi - vmin)
+    norm = np.clip((arr - vmin) / denom, 0.0, 1.0)
+    rgba = (plt.get_cmap(cmap_name)(norm) * 255.0).astype(np.uint8)
+    return Image.fromarray(rgba[:, :, :3], mode="RGB").resize(out_wh, Image.Resampling.NEAREST)
+
+
+def _write_webm(path: Path, frames_rgb: list[np.ndarray], fps: int = 20) -> None:
+    h, w, _ = frames_rgb[0].shape
+    tmp = path.with_name(f"_tmp_{path.name}")
+    writer = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"VP80"), float(fps), (w, h))
+    if not writer.isOpened():
+        raise RuntimeError(f"Gagal membuka cv2.VideoWriter VP80 untuk {path}")
+    try:
+        for rgb in frames_rgb:
+            writer.write(rgb[:, :, ::-1].copy())
+    finally:
+        writer.release()
+    tmp.replace(path)
+
+
+def generate_cnn_illustration_videos(e1: dict) -> None:
+    """Generate 4 tiny offline-ready VP80 .webm visual animations on the Elsa figurine."""
+    from PIL import ImageDraw
+
+    f_hdr = _load_pil_font(11, bold=True)
+    f_sub = _load_pil_font(9, bold=False)
+    f_mono = _load_pil_font(9, bold=True, mono=True)
+
+    elsa_thumb = Image.open(ASSETS_DIR / "thumb_elsa.jpg").convert("RGB")
+    elsa_64 = np.asarray(elsa_thumb.convert("L").resize((64, 64), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
+    k_sv = np.array([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], dtype=np.float32)
+    k_sh = np.array([[-1, -2, -1], [0, 0, 0], [1, 2, 1]], dtype=np.float32)
+    k_sp = np.array([[0, -1, 0], [-1, 5, -1], [0, -1, 0]], dtype=np.float32)
+
+    fm_sv = np.maximum(0.0, _apply_conv2d(elsa_64, k_sv, stride=1, padding=1, pad_mode="edge"))
+    fm_sh = np.maximum(0.0, _apply_conv2d(elsa_64, k_sh, stride=1, padding=1, pad_mode="edge"))
+    fm_sp = np.maximum(0.0, _apply_conv2d(elsa_64, k_sp, stride=1, padding=1, pad_mode="edge"))
+    fm_pool = _apply_maxpool2(fm_sv)
+
+    img_elsa_96 = elsa_thumb.resize((96, 96), Image.Resampling.LANCZOS)
+    img_sv_full = _arr_to_cmap_pil(fm_sv, "viridis", (92, 92))
+    img_pool_full = _arr_to_cmap_pil(fm_pool, "viridis", (60, 60))
+
+    # ------------------------------------------------------------------
+    # 1. vid_intro_cnn.webm (440x272, 120 frames = 6s loop, bottom 28px safe for video controls)
+    # ------------------------------------------------------------------
+    w1, h1 = 440, 272
+    frames1: list[np.ndarray] = []
+    cls_bars = [("Anna", 0.04, "#EA4335"), ("Elsa", 0.91, "#4285F4"), ("Chr.", 0.02, "#FBBC04"), ("Olaf", 0.02, "#34A853"), ("Sven", 0.01, "#8E24AA")]
+    for t in range(120):
+        canvas = Image.new("RGB", (w1, h1), (255, 255, 255))
+        draw = ImageDraw.Draw(canvas)
+        draw.rounded_rectangle([6, 6, w1 - 7, h1 - 7], radius=12, fill=(248, 249, 250), outline=(218, 220, 224), width=1)
+        draw.text((14, 13), "Alur Visual CNN: Foto Elsa -> Feature Map -> MaxPool -> Head", fill=(32, 33, 36), font=f_hdr)
+
+        # Active phase 0..3 over 120 frames
+        scan_prog = min(1.0, max(0.0, (t - 4) / 72.0))
+        pool_prog = min(1.0, max(0.0, (t - 52) / 36.0))
+        head_prog = min(1.0, max(0.0, (t - 82) / 28.0))
+        stage_idx = 0 if t < 24 else (1 if t < 62 else (2 if t < 90 else 3))
+
+        # Box 1: Input + 3x3 sliding window
+        draw.rounded_rectangle([12, 36, 120, 178], radius=9, fill=(232, 240, 254), outline=(66, 133, 244) if stage_idx == 0 else (198, 218, 252), width=2 if stage_idx == 0 else 1)
+        draw.text((18, 41), "1. Input 2D", fill=(26, 115, 232), font=f_sub)
+        canvas.paste(img_elsa_96, (18, 58))
+        grid_step = int(scan_prog * 63.99)
+        sr, sc = grid_step // 8, grid_step % 8
+        px, py = 18 + sc * 11, 58 + sr * 11
+        draw.rectangle([px, py, px + 16, py + 16], outline=(234, 67, 53), width=2)
+        draw.text((18, 159), "Patch 3x3 scan", fill=(95, 99, 104), font=f_mono)
+
+        # Arrow 1->2
+        draw.line([(123, 106), (133, 106)], fill=(26, 115, 232), width=2)
+
+        # Box 2: Conv2D + ReLU Feature Map progressive reveal
+        draw.rounded_rectangle([135, 36, 241, 178], radius=9, fill=(254, 247, 224), outline=(251, 188, 4) if stage_idx == 1 else (253, 226, 147), width=2 if stage_idx == 1 else 1)
+        draw.text((141, 41), "2. Feature Map", fill=(176, 96, 0), font=f_sub)
+        fm_canvas = Image.new("RGB", (92, 92), (32, 33, 36))
+        reveal_h = max(2, int((sr + 1) * (92.0 / 8.0)))
+        if reveal_h > 0:
+            crop_top = img_sv_full.crop((0, 0, 92, reveal_h))
+            fm_canvas.paste(crop_top, (0, 0))
+        canvas.paste(fm_canvas, (142, 60))
+        hx, hy = 142 + min(84, sc * 11), 60 + min(84, sr * 11)
+        draw.rectangle([hx, hy, hx + 8, hy + 8], outline=(251, 188, 4), width=2)
+        draw.text((142, 159), "Conv2D + ReLU", fill=(95, 99, 104), font=f_mono)
+
+        draw.line([(244, 106), (254, 106)], fill=(52, 168, 83), width=2)
+
+        # Box 3: MaxPooling 2x2
+        draw.rounded_rectangle([256, 36, 332, 178], radius=9, fill=(230, 244, 234), outline=(52, 168, 83) if stage_idx == 2 else (168, 218, 181), width=2 if stage_idx == 2 else 1)
+        draw.text((262, 41), "3. Pool 2x2", fill=(19, 115, 51), font=f_sub)
+        p_canvas = Image.new("RGB", (60, 60), (32, 33, 36))
+        pr_h = int(pool_prog * 60)
+        if pr_h > 1:
+            p_canvas.paste(img_pool_full.crop((0, 0, 60, pr_h)), (0, 0))
+        canvas.paste(p_canvas, (264, 76))
+        draw.text((263, 159), "1/2x ukuran", fill=(95, 99, 104), font=f_mono)
+
+        draw.line([(335, 106), (345, 106)], fill=(234, 67, 53), width=2)
+
+        # Box 4: Classifier Head bars
+        draw.rounded_rectangle([347, 36, w1 - 12, 178], radius=9, fill=(255, 255, 255), outline=(234, 67, 53) if stage_idx == 3 else (218, 220, 224), width=2 if stage_idx == 3 else 1)
+        draw.text((353, 41), "4. Prediksi", fill=(197, 34, 31), font=f_sub)
+        for bi, (cname, target_p, hex_c) in enumerate(cls_bars):
+            by = 62 + bi * 21
+            cur_p = 0.20 + (target_p - 0.20) * head_prog
+            rgb_c = tuple(int(hex_c[i : i + 2], 16) for i in (1, 3, 5))
+            draw.text((352, by), cname, fill=(32, 33, 36), font=f_sub)
+            draw.rounded_rectangle([352, by + 11, w1 - 18, by + 17], radius=2, fill=(232, 234, 237))
+            bw = max(4, int(cur_p * ((w1 - 18) - 352)))
+            draw.rounded_rectangle([352, by + 11, 352 + bw, by + 17], radius=2, fill=rgb_c)
+
+        # Bottom step indicator pills
+        step_labels = ["Input Piksel", "Conv + ReLU", "MaxPooling", "Output: Elsa 91%"]
+        sx = 12
+        for si, sl in enumerate(step_labels):
+            active = si == stage_idx
+            fill_bg = (26, 115, 232) if active else (255, 255, 255)
+            txt_c = (255, 255, 255) if active else (95, 99, 104)
+            draw.rounded_rectangle([sx, 192, sx + 99, 218], radius=7, fill=fill_bg, outline=(218, 220, 224))
+            draw.text((sx + 8, 200), sl, fill=txt_c, font=f_sub)
+            sx += 105
+        # Progress bar
+        draw.rounded_rectangle([12, 224, w1 - 12, 231], radius=3, fill=(224, 227, 231))
+        draw.rounded_rectangle([12, 224, 12 + int((w1 - 24) * (t + 1) / 120.0), 231], radius=3, fill=(66, 133, 244))
+        frames1.append(np.asarray(canvas, dtype=np.uint8))
+    _write_webm(ASSETS_DIR / "vid_intro_cnn.webm", frames1, fps=20)
+
+    # ------------------------------------------------------------------
+    # 2. vid_kernel_conv.webm (420x232, 120 frames = 6s loop, bottom 24px safe for video controls)
+    # ------------------------------------------------------------------
+    w2, h2 = 420, 232
+    elsa_112 = elsa_thumb.resize((112, 112), Image.Resampling.LANCZOS)
+    fms = [
+        ("1. Sobel Vertikal", _arr_to_cmap_pil(fm_sv, "viridis", (50, 50)), (26, 115, 232)),
+        ("2. Sobel Datar", _arr_to_cmap_pil(fm_sh, "viridis", (50, 50)), (176, 96, 0)),
+        ("3. Detail Tajam", _arr_to_cmap_pil(fm_sp, "magma", (50, 50)), (197, 34, 31)),
+    ]
+    k_labels = ["-1 0 +1", "-1 -2 -1", " 0 -1  0"]
+    frames2: list[np.ndarray] = []
+    for t in range(120):
+        canvas = Image.new("RGB", (w2, h2), (255, 255, 255))
+        draw = ImageDraw.Draw(canvas)
+        draw.rounded_rectangle([4, 4, w2 - 5, h2 - 5], radius=10, fill=(248, 249, 250), outline=(218, 220, 224))
+        draw.text((12, 10), "1 Foto Elsa -> 3 Kernel Berbeda Menyala Paralel", fill=(32, 33, 36), font=f_hdr)
+
+        canvas.paste(elsa_112, (16, 42))
+        prog = t / 119.0
+        step = int(prog * 48.99)
+        rr, cc = step // 7, step % 7
+        rx, ry = 16 + cc * 14, 42 + rr * 14
+        draw.rectangle([rx, ry, rx + 22, ry + 22], outline=(234, 67, 53), width=2)
+        draw.text((16, 157), "Patch 3x3 Elsa", fill=(95, 99, 104), font=f_mono)
+        draw.rounded_rectangle([16, 175, 16 + int(112 * prog), 181], radius=3, fill=(52, 168, 83))
+
+        # 3 Kernel -> Feature Map rows
+        for idx, (lbl, fmap_img, col_rgb) in enumerate(fms):
+            yy = 34 + idx * 56
+            draw.line([(132, 98), (156, yy + 25)], fill=col_rgb, width=2)
+            draw.rounded_rectangle([158, yy + 4, 244, yy + 46], radius=7, fill=(255, 255, 255), outline=col_rgb, width=1)
+            draw.text((164, yy + 9), lbl, fill=col_rgb, font=f_sub)
+            draw.text((166, yy + 26), k_labels[idx], fill=(60, 64, 67), font=f_mono)
+            draw.line([(246, yy + 25), (274, yy + 25)], fill=col_rgb, width=2)
+
+            fm_box = Image.new("RGB", (50, 50), (32, 33, 36))
+            rh = max(2, int((rr + 1) * (50.0 / 7.0)))
+            fm_box.paste(fmap_img.crop((0, 0, 50, rh)), (0, 0))
+            canvas.paste(fm_box, (278, yy))
+            draw.rectangle([278, yy, 328, yy + 50], outline=col_rgb, width=1)
+            draw.text((336, yy + 18), "Map #" + str(idx + 1), fill=(60, 64, 67), font=f_sub)
+        frames2.append(np.asarray(canvas, dtype=np.uint8))
+    _write_webm(ASSETS_DIR / "vid_kernel_conv.webm", frames2, fps=20)
+
+    # ------------------------------------------------------------------
+    # 3. vid_stride_pad.webm (420x198, 120 frames = 6s loop)
+    # ------------------------------------------------------------------
+    w3, h3 = 420, 198
+    frames3: list[np.ndarray] = []
+    for t in range(120):
+        canvas = Image.new("RGB", (w3, h3), (255, 255, 255))
+        draw = ImageDraw.Draw(canvas)
+        draw.rounded_rectangle([4, 4, w3 - 5, h3 - 5], radius=10, fill=(248, 249, 250), outline=(218, 220, 224))
+        draw.text((12, 10), "Padding (same vs valid), Stride (S=1 vs S=2) & ReLU", fill=(32, 33, 36), font=f_hdr)
+
+        # Top row: same S=1 (5x5 input + 1 pad = 7x7 -> 5x5 output)
+        draw.text((12, 30), 'Padding="same", S=1 (Tetap 5x5)', fill=(26, 115, 232), font=f_sub)
+        c_s1 = 11
+        pos1 = (t // 4) % 25
+        r1, k1 = pos1 // 5, pos1 % 5
+        for rr in range(7):
+            for cc in range(7):
+                is_pad = rr in (0, 6) or cc in (0, 6)
+                x0, y0 = 14 + cc * c_s1, 44 + rr * c_s1
+                fill = (224, 227, 231) if is_pad else (210, 227, 252)
+                draw.rectangle([x0, y0, x0 + c_s1 - 1, y0 + c_s1 - 1], fill=fill, outline=(255, 255, 255))
+        draw.rectangle([14 + k1 * c_s1, 44 + r1 * c_s1, 14 + (k1 + 3) * c_s1 - 1, 44 + (r1 + 3) * c_s1 - 1], outline=(234, 67, 53), width=2)
+        draw.text((98, 76), "->", fill=(26, 115, 232), font=f_hdr)
+        for rr in range(5):
+            for cc in range(5):
+                idx = rr * 5 + cc
+                x0, y0 = 118 + cc * c_s1, 55 + rr * c_s1
+                done = idx <= pos1
+                draw.rectangle([x0, y0, x0 + c_s1 - 1, y0 + c_s1 - 1], fill=(52, 168, 83) if idx == pos1 else ((168, 218, 181) if done else (232, 234, 237)), outline=(255, 255, 255))
+
+        # Bottom row: valid S=2 (5x5 -> 2x2 output)
+        draw.text((12, 128), 'Padding="valid", S=2 (Susut 2x2)', fill=(176, 96, 0), font=f_sub)
+        pos2 = (t // 25) % 4
+        r2, k2 = (pos2 // 2) * 2, (pos2 % 2) * 2
+        for rr in range(5):
+            for cc in range(5):
+                x0, y0 = 25 + cc * c_s1, 142 + rr * c_s1
+                draw.rectangle([x0, y0, x0 + c_s1 - 1, y0 + c_s1 - 1], fill=(254, 247, 224), outline=(240, 210, 140))
+        draw.rectangle([25 + k2 * c_s1, 142 + r2 * c_s1, 25 + (k2 + 3) * c_s1 - 1, 142 + (r2 + 3) * c_s1 - 1], outline=(234, 67, 53), width=2)
+        draw.text((98, 160), "->", fill=(176, 96, 0), font=f_hdr)
+        for rr in range(2):
+            for cc in range(2):
+                idx = rr * 2 + cc
+                x0, y0 = 128 + cc * 16, 152 + rr * 16
+                done = idx <= pos2
+                draw.rectangle([x0, y0, x0 + 15, y0 + 15], fill=(251, 188, 4) if idx == pos2 else ((253, 226, 147) if done else (232, 234, 237)), outline=(255, 255, 255))
+
+        # Right panel: ReLU clipping negative bars -> 0
+        draw.rounded_rectangle([206, 30, w3 - 12, h3 - 14], radius=9, fill=(255, 255, 255), outline=(218, 220, 224))
+        relu_phase = abs((t % 60) - 30) / 30.0  # smooth 0 -> 1 -> 0
+        draw.text((216, 36), "ReLU = max(0, x)", fill=(197, 34, 31), font=f_hdr)
+        draw.text((216, 51), "Negatif dipangkas menjadi 0", fill=(95, 99, 104), font=f_sub)
+        base_y = 126
+        draw.line([(218, base_y), (w3 - 22, base_y)], fill=(95, 99, 104), width=1)
+        bars = [-2.4, +3.1, -1.7, +3.6, -2.9]
+        for bi, val in enumerate(bars):
+            bx = 226 + bi * 35
+            if val < 0:
+                cur_h = int(abs(val) * 14 * (1.0 - relu_phase))
+                if cur_h > 1:
+                    draw.rectangle([bx, base_y, bx + 22, base_y + cur_h], fill=(66, 133, 244))
+                else:
+                    draw.rectangle([bx, base_y - 2, bx + 22, base_y + 1], fill=(234, 67, 53))
+                draw.text((bx + 2, base_y + 42), "0!" if relu_phase > 0.7 else f"{val:+.1f}", fill=(197, 34, 31), font=f_mono)
+            else:
+                cur_h = int(val * 14)
+                draw.rectangle([bx, base_y - cur_h, bx + 22, base_y], fill=(52, 168, 83))
+                draw.text((bx + 2, base_y - cur_h - 12), f"{val:+.1f}", fill=(19, 115, 51), font=f_mono)
+        frames3.append(np.asarray(canvas, dtype=np.uint8))
+    _write_webm(ASSETS_DIR / "vid_stride_pad.webm", frames3, fps=20)
+
+    # ------------------------------------------------------------------
+    # 4. vid_pooling.webm (420x198, 120 frames = 6s loop)
+    # ------------------------------------------------------------------
+    w4, h4 = 420, 198
+    g4 = [[1, 3, 2, 1], [4, 6, 8, 2], [2, 1, 9, 4], [0, 5, 3, 2]]
+    elsa_26 = fm_sv[:26, :26]
+    elsa_max = np.zeros((13, 13), dtype=np.float32)
+    elsa_min = np.zeros((13, 13), dtype=np.float32)
+    elsa_avg = np.zeros((13, 13), dtype=np.float32)
+    for r in range(13):
+        for c in range(13):
+            patch = elsa_26[r * 2 : r * 2 + 2, c * 2 : c * 2 + 2]
+            elsa_max[r, c] = float(patch.max())
+            elsa_min[r, c] = float(patch.min())
+            elsa_avg[r, c] = float(patch.mean())
+    vmax_p = max(1e-3, float(elsa_26.max()))
+    im_max13 = _arr_to_cmap_pil(elsa_max, "viridis", (52, 52), 0.0, vmax_p)
+    im_min13 = _arr_to_cmap_pil(elsa_min, "viridis", (52, 52), 0.0, vmax_p)
+    im_avg13 = _arr_to_cmap_pil(elsa_avg, "viridis", (52, 52), 0.0, vmax_p)
+
+    frames4: list[np.ndarray] = []
+    for t in range(120):
+        canvas = Image.new("RGB", (w4, h4), (255, 255, 255))
+        draw = ImageDraw.Draw(canvas)
+        draw.rounded_rectangle([4, 4, w4 - 5, h4 - 5], radius=10, fill=(248, 249, 250), outline=(218, 220, 224))
+        draw.text((12, 10), "Max Pooling vs Min Pooling vs Average Pooling (2x2)", fill=(32, 33, 36), font=f_hdr)
+
+        q = (t // 30) % 4
+        qr, qc = q // 2, q % 2
+        draw.text((14, 34), "Input 4x4", fill=(26, 115, 232), font=f_sub)
+        cs = 24
+        for rr in range(4):
+            for cc in range(4):
+                in_win = (rr // 2 == qr) and (cc // 2 == qc)
+                x0, y0 = 14 + cc * cs, 50 + rr * cs
+                draw.rectangle([x0, y0, x0 + cs - 2, y0 + cs - 2], fill=(210, 227, 252) if in_win else (255, 255, 255), outline=(66, 133, 244) if in_win else (218, 220, 224))
+                draw.text((x0 + 7, y0 + 6), str(g4[rr][cc]), fill=(32, 33, 36), font=f_mono)
+        draw.rectangle([14 + qc * 2 * cs - 1, 50 + qr * 2 * cs - 1, 14 + (qc * 2 + 2) * cs - 1, 50 + (qr * 2 + 2) * cs - 1], outline=(234, 67, 53), width=2)
+        draw.text((14, 152), "Window 2x2 geser S=2", fill=(95, 99, 104), font=f_sub)
+
+        cards = [
+            ("MaxPool", (26, 115, 232), lambda w: str(int(max(w))), im_max13),
+            ("MinPool", (197, 34, 31), lambda w: str(int(min(w))), im_min13),
+            ("AvgPool", (19, 115, 51), lambda w: f"{sum(w)/4:.1f}", im_avg13),
+        ]
+        for ci, (ttl, col_c, fn, thumb13) in enumerate(cards):
+            cx = 122 + ci * 98
+            draw.rounded_rectangle([cx, 32, cx + 92, 186], radius=8, fill=(255, 255, 255), outline=col_c, width=1)
+            draw.text((cx + 8, 38), ttl, fill=col_c, font=f_hdr)
+            for rr in range(2):
+                for cc in range(2):
+                    idx = rr * 2 + cc
+                    vals = [g4[rr * 2][cc * 2], g4[rr * 2][cc * 2 + 1], g4[rr * 2 + 1][cc * 2], g4[rr * 2 + 1][cc * 2 + 1]]
+                    ox, oy = cx + 10 + cc * 34, 56 + rr * 24
+                    active = idx == q
+                    draw.rectangle([ox, oy, ox + 32, oy + 22], fill=col_c if active else ((241, 243, 244) if idx < q else (248, 249, 250)), outline=col_c if active else (218, 220, 224))
+                    if idx <= q:
+                        draw.text((ox + 5, oy + 5), fn(vals), fill=(255, 255, 255) if active else (32, 33, 36), font=f_mono)
+            canvas.paste(thumb13, (cx + 20, 114))
+            draw.text((cx + 16, 170), "Elsa 13x13", fill=(95, 99, 104), font=f_sub)
+        frames4.append(np.asarray(canvas, dtype=np.uint8))
+    _write_webm(ASSETS_DIR / "vid_pooling.webm", frames4, fps=20)
+    print("   -> 4 video ilustrasi CNN (.webm VP80) selesai dibuat di assets/P04/")
+
+
 # ---------------------------------------------------------------------------
 # E2: Parameter Sharing (Conv2D vs Dense) & CNN Klasik P03 Exact Layer Specs
 # ---------------------------------------------------------------------------
-def run_e2_cnn_architecture() -> tuple[dict, tf.keras.Model]:
+def run_e2_cnn_architecture(df: pd.DataFrame) -> tuple[dict, tf.keras.Model]:
     inp = tf.keras.Input(shape=(224, 224, 3), name="foto_frozen_224")
 
     # P02 1-Layer Dense(5) = 752,645 params
@@ -346,6 +694,98 @@ def run_e2_cnn_architecture() -> tuple[dict, tf.keras.Model]:
             "params": int(lyr.count_params()),
         })
 
+    # Real 8-Checkpoint Full CNN End-to-End Simulator Trace (Exact 101,829-param CNN Klasik)
+    tf.keras.utils.set_random_seed(SEED)
+    samp_imgs = []
+    for c in CLASSES:
+        row_c = df[(df["kelas"] == c) & (df["kondisi"] == "polos")].iloc[0]
+        arr_c = np.asarray(_open_pad_224(FROZEN_DIR / row_c["file"]), dtype=np.float32) / 255.0
+        samp_imgs.append(arr_c)
+    X_samp = np.stack(samp_imgs, axis=0)
+    y_samp = np.arange(len(CLASSES), dtype=np.int32)
+
+    s_inp = tf.keras.Input(shape=(224, 224, 3), name="sim_inp")
+    sx = tf.keras.layers.Conv2D(32, 3, padding="same", activation="relu", name="sim_conv1")(s_inp)
+    sx = tf.keras.layers.MaxPooling2D(2, name="sim_pool1")(sx)
+    sx = tf.keras.layers.Conv2D(64, 3, padding="same", activation="relu", name="sim_conv2")(sx)
+    sx = tf.keras.layers.MaxPooling2D(2, name="sim_pool2")(sx)
+    sx = tf.keras.layers.Conv2D(128, 3, padding="same", activation="relu", name="sim_conv3")(sx)
+    sx = tf.keras.layers.MaxPooling2D(2, name="sim_pool3")(sx)
+    sx = tf.keras.layers.GlobalAveragePooling2D(name="sim_gap")(sx)
+    sx = tf.keras.layers.Dense(64, activation="relu", name="sim_dense64")(sx)
+    s_logits = tf.keras.layers.Dense(len(CLASSES), name="sim_logits")(sx)
+    m_sim = tf.keras.Model(s_inp, s_logits, name="sim_cnn_klasik")
+    m_probe = tf.keras.Model(
+        s_inp,
+        [
+            m_sim.get_layer("sim_conv1").output,
+            m_sim.get_layer("sim_conv3").output,
+            m_sim.get_layer("sim_gap").output,
+            s_logits,
+        ],
+    )
+    opt_sim = tf.keras.optimizers.Adam(learning_rate=0.0022)
+    loss_fn_sim = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)
+    ckpts = {1: 1, 12: 2, 24: 3, 36: 4, 48: 5, 60: 6, 72: 7, 85: 8}
+    fcnn_epochs = []
+    for step_i in range(1, 86):
+        if step_i in ckpts:
+            f1, f3, gap_v, zl = m_probe(X_samp, training=False)
+            zl_np = zl.numpy()
+            gap_np = gap_v.numpy()
+            zl_s = zl_np - zl_np.max(axis=1, keepdims=True)
+            pr_np = np.exp(zl_s) / np.exp(zl_s).sum(axis=1, keepdims=True)
+            ep_rows = []
+            for ph_i in range(len(CLASSES)):
+                probs_ph = [round(float(pr_np[ph_i, ci]) * 100.0, 1) for ci in range(len(CLASSES))]
+                z_ph = [round(float(zl_np[ph_i, ci]), 2) for ci in range(len(CLASSES))]
+                pred_i = int(np.argmax(pr_np[ph_i]))
+                p_true = max(float(pr_np[ph_i, ph_i]), 1e-6)
+                loss_ph = round(float(-np.log(p_true)), 2)
+                top4_g = [round(float(v), 2) for v in np.sort(gap_np[ph_i])[-4:][::-1]]
+                ep_rows.append({
+                    "z": z_ph,
+                    "probs": probs_ph,
+                    "pred": pred_i,
+                    "loss": loss_ph,
+                    "ok": bool(pred_i == ph_i),
+                    "gap_top4": top4_g,
+                })
+            fcnn_epochs.append({
+                "epoch": ckpts[step_i],
+                "real_step": int(step_i),
+                "avg_loss": round(float(np.mean([r["loss"] for r in ep_rows])), 2),
+                "acc": int(sum(1 for r in ep_rows if r["ok"])),
+                "photos": ep_rows,
+            })
+            if step_i == 85:
+                f1_np, f3_np = f1.numpy(), f3.numpy()
+                for ph_i, cls in enumerate(CLASSES):
+                    ch1 = int(np.argmax(f1_np[ph_i].mean(axis=(0, 1))))
+                    ch3 = int(np.argmax(f3_np[ph_i].mean(axis=(0, 1))))
+                    m1 = f1_np[ph_i, :, :, ch1]
+                    m3 = f3_np[ph_i, :, :, ch3]
+                    plt.imsave(ASSETS_DIR / f"fcnn_{cls}_b1.png", m1, cmap="viridis")
+                    plt.imsave(ASSETS_DIR / f"fcnn_{cls}_b3.png", m3, cmap="viridis")
+                break
+        with tf.GradientTape() as tape:
+            lo = m_sim(X_samp, training=True)
+            l_val = loss_fn_sim(y_samp, lo)
+        opt_sim.apply_gradients(zip(tape.gradient(l_val, m_sim.trainable_variables), m_sim.trainable_variables))
+
+    base_p = int(sum(m_sim.get_layer(n).count_params() for n in ("sim_conv1", "sim_conv2", "sim_conv3")))
+    head_p = int(sum(m_sim.get_layer(n).count_params() for n in ("sim_dense64", "sim_logits")))
+    full_cnn_demo = {
+        "total_params": int(m_sim.count_params()),
+        "base_params": base_p,
+        "head_params": head_p,
+        "classes": [c.capitalize() for c in CLASSES],
+        "thumbs": [f"assets/P04/thumb_{c}.jpg" for c in CLASSES],
+        "fmaps_b1": [f"assets/P04/fcnn_{c}_b1.png" for c in CLASSES],
+        "fmaps_b3": [f"assets/P04/fcnn_{c}_b3.png" for c in CLASSES],
+        "epochs": fcnn_epochs,
+    }
+
     e2 = {
         "p02_1layer_params": int(m_p02.count_params()),
         "p02_mlp_params": int(m_mlp.count_params()),
@@ -356,6 +796,7 @@ def run_e2_cnn_architecture() -> tuple[dict, tf.keras.Model]:
         "mlp_vs_cnn_ratio": round(m_mlp.count_params() / m_cnn.count_params()),
         "cnn_klasik_total_params": int(m_cnn.count_params()),
         "cnn_klasik_layers": layer_specs,
+        "full_cnn_demo": full_cnn_demo,
     }
     return e2, m_cnn
 
@@ -966,9 +1407,9 @@ def run_e7_e8_training_and_traps(df_sp: pd.DataFrame, imgs_224: np.ndarray) -> t
     scr_val_final = round(float(h_scr.history["val_accuracy"][-1]) * 100.0, 1)
     fig, ax = plt.subplots(figsize=(8.8, 2.55))
     labels = [
-        f"CNN Klasik\n(Dari Nol)\n({m_scr.count_params():,} param latih)",
-        f"Pretrained CNN\nTahap 1: Base Beku\n({fe_trainable:,} param latih)",
-        f"Pretrained CNN\nTahap 2: Fine-Tuning\n({ft_trainable:,} param latih)",
+        f"CNN Klasik\n(From Scratch)\n({m_scr.count_params():,} trainable)",
+        f"Pretrained CNN\nTahap 1: Frozen Base\n({fe_trainable:,} trainable)",
+        f"Pretrained CNN\nTahap 2: Fine-Tuning\n({ft_trainable:,} trainable)",
     ]
     vals = [scr_val_final, fe_val_acc, ft_val_acc]
     bar_cols = [COLORS["red"], COLORS["blue"], COLORS["green"]]
@@ -1004,7 +1445,7 @@ def run_e7_e8_training_and_traps(df_sp: pd.DataFrame, imgs_224: np.ndarray) -> t
             "show_probs": {c: scr_show_probs[i] for i, c in enumerate(CLASSES)},
         },
         "feature_extraction": {
-            "name": "Pretrained CNN — Tahap 1 (Base Beku)",
+            "name": "Pretrained CNN — Tahap 1 (Frozen Base)",
             "total_params": int(m_tl.count_params()),
             "trainable_params": fe_trainable,
             "frozen_params": fe_frozen,
@@ -1040,9 +1481,10 @@ def main() -> None:
 
     print("1/6 Membuat thumbnail & E1 (Grid Elsa 16x16 + Conv2D Edge/ReLU)...")
     e1, _ = build_thumbnails_and_e1(df)
+    generate_cnn_illustration_videos(e1)
 
     print("2/6 Menjalankan E2 (Parameter Sharing & CNN Klasik Dari Nol)...")
-    e2, _ = run_e2_cnn_architecture()
+    e2, _ = run_e2_cnn_architecture(df)
 
     print("3/6 Menjalankan E3 & E4 (Feature Map 4 Kedalaman x 5 Karakter + Zero-Shot ImageNet)...")
     e3_e4, _, base_mob = run_e3_e4_pretrained(df)

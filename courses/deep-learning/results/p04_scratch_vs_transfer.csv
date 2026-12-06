@@ -1,3 +1,3 @@
 Pendekatan,Param_Dilatih,Val_Acc_Pct,Waktu_Detik
-CNN Klasik (Dari Nol),101829,17.4,10.2
-Pretrained CNN (Base Beku),6405,82.6,15.4
+CNN Klasik (From Scratch),101829,17.4,14.9
+Pretrained CNN (Frozen Base),6405,82.6,22.1

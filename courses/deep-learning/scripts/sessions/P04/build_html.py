@@ -1,14 +1,14 @@
-"""Generate 57-slide interactive HTML5 deck (SSOT) for P04: CNN & Transfer Learning (P02 Standard).
+"""Generate 48-slide beginner-friendly HTML5 deck (SSOT) for P04: CNN & Transfer Learning (P02 Standard).
 
-Structure (exact 120.0 minutes across 57 slides):
-- Pembuka (S01–S04 · 5.5m): Cover, Agenda+Goals, Recap P03, Q&A #1
-- Bab 1 · CNN (S05–S17 · 19.0m): Apa Itu CNN (Dense vs Conv), Bagian Terkecil (Patch & Kernel), 1 Operasi Konvolusi, Sliding Window & Feature Map, Sim #1 Konvolusi Live, Zoom-In Stride/Padding, Banyak Filter+ReLU, Pooling, Q&A #2, Anatomi CNN Utuh, Sim #2 Full CNN, Batas CNN dari Nol
-- Bab 2 · Pretrained CNN (S18–S24 · 9.5m): ImageNet & Pretrained Weights, Sim #3 Hierarki Fitur 4 Kedalaman, Sim #4 Zero-Shot, Sim #5 Ruang Fitur PCA, Umum vs Spesifik, Q&A #3
-- Bab 3 · Transfer Learning (S25–S34 · 15.0m): Definisi, Sim #6 Bedah Kepala, Zoom-In A/B/C (GAP, Dropout, Dense 5), Q&A #4, Sim #7 FE vs FT, Matriks 2×2, Sim #8 Balapan Training Nyata
-- Bab 4 · Penskalaan Input, BatchNorm & Simulasi (S35–S39 · 9.5m): Sim #9 Lab preprocess_input, BatchNorm training=False, Keputusan Proyek, Ultimate Sim End-to-End
-- Evaluasi (S40–S48 · 7.5m): Cover Evaluasi, Kuis 1–5, Kamus 16 Istilah, Referensi 1/2 & 2/2
-- Hands-On (S49–S55 · 51.0m): Cover Hands-On + 6 Langkah Visual-First
-- Penutup (S56–S57 · 3.0m): 3 Poin Utama Putih + Closing Putih Google I/O
+Structure (exact 120.0 minutes = 60.0m Teori & Kuis + 60.0m Hands-On & Penutup across 48 slides):
+- Pembuka (S01–S04 · 6.5m): Cover, Agenda+Goals, Recap P02–P03, Q&A #1
+- Bab 1 · Cara Kerja CNN (S05–S15 · 18.0m): Mengapa CNN vs Dense, #1 Patch 3×3, #2 Kernel 3×3, #3 Konvolusi & Feature Map, Sim #1 Live + YouTube, Stride/Padding/Banyak Filter/ReLU, MaxPooling 2×2, Penggabungan Anatomi CNN Utuh, Sim #2 Aliran CNN, Batas CNN Dari Nol
+- Bab 2 · Pretrained CNN (S16–S20 · 9.0m): ImageNet & Pretrained Weights, Sim #3 Feature Map 4 Kedalaman, Sim #4 Uji Zero-Shot, Q&A #2
+- Bab 3 · Transfer Learning (S21–S26 · 12.0m): Konsep Inti 3 Langkah, Sim #5 Rakit Model, Feature Extraction vs Fine-Tuning, Sim #6 Bukti Nyata, Q&A #3
+- Bab 4 · Skala Input, BatchNorm & Alur End-to-End (S27–S30 · 7.5m): Sim #7 preprocess_input [-1,+1], Aturan #2 training=False, Rangkuman Alur Utuh End-to-End
+- Evaluasi (S31–S39 · 7.0m): Cover Evaluasi, Kuis 1–5, Kamus 12 Istilah Esensial, Referensi 1/2 & 2/2
+- Hands-On (S40–S46 · 57.0m): Cover Hands-On + 6 Langkah Visual-First (4 × 9.0m + 2 × 10.0m)
+- Penutup (S47–S48 · 3.0m): 3 Poin Utama Putih + Closing Putih Google I/O
 """
 
 from __future__ import annotations
@@ -32,6 +32,7 @@ FOOTER = SESSION.short_title
 ASSETS_DIR = SESSION.assets_dir
 
 EXTRA_CSS = """
+    .cover-grid { display: grid; gap: 22px; align-items: center; flex: 1; min-height: 0; }
     .ds-chip-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .ds-chip {
       display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -58,6 +59,14 @@ EXTRA_CSS = """
     .pipe-node.active-node { background: #E8F0FE; border-color: #1A73E8; box-shadow: 0 0 0 2.5px rgba(66,133,244,0.35); transform: translateY(-2px); }
     .pipe-node.done-node { background: #E6F4EA; border-color: #34A853; }
     .pipe-node.done-node .pn-shp { color: #137333; }
+
+    /* Full CNN End-to-End Simulator Controls (P02 Panorama Standard) */
+    .fcnn-char-btn { display: inline-flex; align-items: center; gap: 4px; padding: 2.5px 7px 2.5px 3px; border-radius: 999px; border: 1.5px solid #DADCE0; background: #FFFFFF; font-family: var(--font-title); font-size: 9.6px; font-weight: 700; color: #3C4043; cursor: pointer; transition: all 0.16s ease; }
+    .fcnn-char-btn:hover { border-color: #4285F4; background: #F8FAFF; }
+    .fcnn-char-btn.active { border-color: #1A73E8; background: #E8F0FE; color: #1A73E8; box-shadow: 0 2px 6px rgba(26,115,232,0.18); }
+    .fcnn-char-btn img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; border: 1.5px solid #DADCE0; }
+    .fcnn-char-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.12); }
+    .fcnn-stage-card { cursor: pointer; }
 
     /* Balanced full-height left columns in simulator slides (zero vertical voids) */
     .split-40-60 > div:first-child > .sync-card,

@@ -426,8 +426,9 @@ STANDARD_CSS = """
       .slide { position: relative !important; display: flex !important; width: 13.333in; height: 7.5in; page-break-after: always; break-after: page; animation: none !important; opacity: 1 !important; }
       .slide:last-child { page-break-after: auto; break-after: auto; }
       .qa-answer, .quiz-ans { display: block !important; animation: none !important; opacity: 1 !important; }
-      .vis-q { display: none !important; }
-      .vis-a { display: inline !important; }
+      .card:not(.keep-vis-q) .vis-q { display: none !important; }
+      .keep-vis-q .vis-q { display: block !important; }
+      .vis-a { display: block !important; }
       .btn-ui { display: none !important; }
       .gloss-search-wrap, .ho-copy-btn { display: none !important; }
     }
@@ -701,8 +702,9 @@ def _build_core_js(session_key: str) -> str:
     function syncVisualReveal(id, shown) {{
       const vis = document.getElementById(id + '-vis');
       if (!vis) return;
-      vis.querySelectorAll('.vis-q').forEach((n) => {{ n.style.display = shown ? 'none' : ''; }});
-      vis.querySelectorAll('.vis-a').forEach((n) => {{ n.style.display = shown ? 'inline' : 'none'; }});
+      const keepQ = vis.classList.contains('keep-vis-q');
+      vis.querySelectorAll('.vis-q').forEach((n) => {{ n.style.display = (shown && !keepQ) ? 'none' : ''; }});
+      vis.querySelectorAll('.vis-a').forEach((n) => {{ n.style.display = shown ? 'block' : 'none'; }});
     }}
     function pickQAChoice(choiceEl, qaId) {{
       if (!choiceEl) return;
@@ -1179,6 +1181,7 @@ def make_qa_slide(
     data_title: str = "",
     quiz_progress_idx: int = 0,
     quiz_total: int = 5,
+    keep_vis_q: bool = False,
 ) -> str:
     """P02-style clickable Q&A / Quiz slide with instant feedback, `.vis-q/.vis-a`, and optional quiz stepper."""
     choice_divs = []
@@ -1216,7 +1219,7 @@ def make_qa_slide(
           <button class="btn-ui" onclick="toggleQA('{qa_id}', this)">Klik untuk Lihat Jawaban &amp; Penjelasan</button>
           <div id="{qa_id}" class="qa-answer" style="padding:10px 14px; font-size:12.4px; line-height:1.45;">{answer_html}</div>
         </div>
-        <div id="{qa_id}-vis" class="card surface" style="justify-content:center; align-items:center; text-align:center; gap:8px; padding:14px 16px;">
+        <div id="{qa_id}-vis" class="card surface{' keep-vis-q' if keep_vis_q else ''}" style="justify-content:center; align-items:center; text-align:center; gap:10px; padding:14px 16px;">
           <div class="card-top-bar bar-{bar_color}"></div>
           <div class="vis-q" style="width:100%;">{vis_q_html}</div>
           <div class="vis-a" style="width:100%;">{vis_a_html}</div>

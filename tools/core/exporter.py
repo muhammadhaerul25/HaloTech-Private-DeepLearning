@@ -172,10 +172,11 @@ PRINT_OVERRIDE_CSS = """
 @media print {
   .qa-answer, .quiz-ans { display: none !important; }
   .qa-answer.shown, .quiz-ans.shown { display: block !important; animation: none !important; opacity: 1 !important; }
-  section.slide:not(.pdf-answer-slide) .vis-q { display: inline !important; }
+  section.slide:not(.pdf-answer-slide) .vis-q { display: block !important; }
   section.slide:not(.pdf-answer-slide) .vis-a { display: none !important; }
-  section.slide.pdf-answer-slide .vis-q { display: none !important; }
-  section.slide.pdf-answer-slide .vis-a { display: inline !important; }
+  section.slide.pdf-answer-slide .card:not(.keep-vis-q) .vis-q { display: none !important; }
+  section.slide.pdf-answer-slide .keep-vis-q .vis-q { display: block !important; }
+  section.slide.pdf-answer-slide .vis-a { display: block !important; }
   /* Keep simulator state tabs visible in PDF when marked with .pdf-keep-ui or legacy IDs */
   .pdf-keep-ui .btn-ui,
   [id^="ai1-tabs"] .btn-ui,
@@ -213,10 +214,11 @@ section.slide { border-radius: 0 !important; box-shadow: none !important; animat
 section.slide.active { opacity: 1 !important; }
 .qa-answer, .quiz-ans { display: none !important; }
 .qa-answer.shown, .quiz-ans.shown { display: block !important; animation: none !important; opacity: 1 !important; }
-section.slide:not(.pdf-answer-slide) .vis-q { display: inline !important; }
+section.slide:not(.pdf-answer-slide) .vis-q { display: block !important; }
 section.slide:not(.pdf-answer-slide) .vis-a { display: none !important; }
-section.slide.pdf-answer-slide .vis-q { display: none !important; }
-section.slide.pdf-answer-slide .vis-a { display: inline !important; }
+section.slide.pdf-answer-slide .card:not(.keep-vis-q) .vis-q { display: none !important; }
+section.slide.pdf-answer-slide .keep-vis-q .vis-q { display: block !important; }
+section.slide.pdf-answer-slide .vis-a { display: block !important; }
 .qa-box > .btn-ui, .quiz-item > .btn-ui, .card > .btn-ui.outline[onclick*="toggleQA"] {
   display: none !important;
 }
