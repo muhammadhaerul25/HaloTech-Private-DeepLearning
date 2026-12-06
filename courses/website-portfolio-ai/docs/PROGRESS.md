@@ -16,4 +16,10 @@
   - `P01_presenter_script.pdf` (`37` halaman A4 Portrait untuk pengajar).
   - `Prompt_Playbook_Portfolio_AI.pdf` & `.md`, `Formulir_Data_Portofolio.md`, dan `Checklist_Portfolio_10_Poin.md`.
 - **Registrasi Portal & PWA:** Terdaftar di `courses.json`, `courses/website-portfolio-ai/sessions.json`, `vercel.json` (`/portfolio-ai` & `/website-portfolio-ai/p1`), dan `sw.js` (`halotech-pwa-v22`).
-- **Audit Kualitas Menyeluruh (`37/37` Slide Selesai):** Seluruh bagian — Pembukaan (`S01–S04`), Bab 1 (`S05–S11`), Bab 2 (`S12–S17`), Bab 3 (`S18–S23`), 3 Quick Quiz (`S24–S26`), dan Bab 4 Hands-On + Penutup (`S27–S37`) — telah diaudit visual & pedagogi slide-by-slide di Chrome (`0` console error, `0` overflow, `45.0m + 75.0m = 120.0m` exact) serta lolos 100% seluruh 6 gerbang validasi (`PASSED`).
+- **Audit Kualitas Menyeluruh (`36/36` Slide Selesai):** Seluruh bagian telah diaudit visual & pedagogi slide-by-slide di Chrome (`0` console error, `0` overflow, `45.0m + 75.0m = 120.0m` exact) serta lolos 100% seluruh 6 gerbang validasi (`PASSED`).
+- **Standardisasi 4 Komponen Branding HaloTech Academy (`36/36` Slide + Ekspor Sinkron):**
+  - Kiri atas: badge ikon lingkaran biru navy (`#1E2D5B`) + judul navy konsisten pada seluruh `36/36` slide (termasuk cover, divider warna, quiz, hands-on, dan closing).
+  - Kanan atas: label `Proprietary document of HaloTech Academy 2026` (dengan pengecualian spesifik pada `tools/core/validator.py` agar kebijakan *timeless* untuk tanggal/jam jadwal tetap terjaga).
+  - Kiri bawah: logo vektor `HALOTECH ACADEMY` adaptif (gelap di latar terang/kuning, putih di latar biru/merah).
+  - Tengah bawah: label `Strictly Private and Confidential` sejajar presisi di tengah footer 3 kolom.
+  - Rebuild penuh & validasi ulang lolos (`HTML 36 slide`, `PDF 43 halaman`, `PPTX HD 43 slide` + `43/43` speaker notes, `Presenter Script PDF 36 halaman`, `0` overflow di viewport `1120×630`).

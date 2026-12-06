@@ -3,7 +3,7 @@
 Follows the P02 Golden Standard:
 - Mandatory 3-Stage Setup (`setup_cells_standard` with SEED = 42, dynamic DATA_DIR, SMOKE_TEST).
 - Stage 0.2: Ready-to-use visualization & data helpers so student cells stay short (2-14 lines).
-- 6 Steps synced 1:1 with HTML Slides 47-52, 8 focused `# TODO` + 8 `<details>` Hint & Jawaban cells.
+- 6 Steps synced 1:1 with HTML Slides 50-55, 8 focused `# TODO` + 8 `<details>` Hint & Jawaban cells.
 - Train/Validation split ONLY (temporary group split by sesi_foto; test set strictly locked until P08).
 - Offline-safe (uses cached MobileNetV2 ImageNet weights) & exports `results/p04_scratch_vs_transfer.csv`.
 """
@@ -28,17 +28,17 @@ def build_cells(is_solution: bool) -> list:
     mode_badge = "**VERSI KUNCI JAWABAN (SOLUSI)**" if is_solution else "**VERSI PESERTA (LATIHAN `# TODO`)**"
     cells.append(
         md(
-            f"""# P04 — Hands-On: CNN & Transfer Learning (Disney Frozen)
+            f"""# P04 — Hands-On: Arsitektur CNN dan Transfer Learning (Disney Frozen)
 {mode_badge}
 
 Selamat datang di praktikum **P04**! Di notebook ini kita hanya memakai **CNN + Transfer Learning** (MobileNetV2 sebagai *Pretrained CNN* ringan) secara langkah demi langkah (*1 sel = 1 visual nyata*):
 
-1. **Langkah 1 (Slide 47):** Konvolusi manual (Sobel + MaxPool) & bukti *Parameter Sharing* (`Conv2D` vs `Dense`).
-2. **Langkah 2 (Slide 48):** Muat Pretrained CNN ImageNet, cek `model.summary()`, & uji *Zero-Shot* pada 5 karakter Frozen.
-3. **Langkah 3 (Slide 49):** Potong kepala (`include_top=False`) & intip Feature Map di 4 kedalaman (`Conv1_relu` → `out_relu`).
-4. **Langkah 4 (Slide 50):** Verifikasi skala wajib `preprocess_input` (`[-1, +1]`) lewat histogram piksel.
-5. **Langkah 5 (Slide 51):** Rakit **Base Beku + Head Baru** (`training=False`) & latih Tahap 1 (*Feature Extraction*).
-6. **Langkah 6 (Slide 52):** Bandingkan **CNN dari Nol vs Transfer Learning**, simpan CSV ke `results/`, & tulis draf paragraf Bab Metode.
+1. **Langkah 1 (Slide 50):** Konvolusi manual (Sobel + MaxPool) & bukti *Parameter Sharing* (`Conv2D` vs `Dense`).
+2. **Langkah 2 (Slide 51):** Muat Pretrained CNN ImageNet, cek `model.summary()`, & uji *Zero-Shot* pada 5 karakter Frozen.
+3. **Langkah 3 (Slide 52):** Lepas classifier lama (`include_top=False`) & intip Feature Map di 4 kedalaman (`Conv1_relu` → `out_relu`).
+4. **Langkah 4 (Slide 53):** Verifikasi skala wajib `preprocess_input` (`[-1, +1]`) lewat histogram piksel.
+5. **Langkah 5 (Slide 54):** Rakit **Base Beku + Head Baru** (`training=False`) & latih Tahap 1 (*Feature Extraction*).
+6. **Langkah 6 (Slide 55):** Bandingkan **CNN dari Nol vs Transfer Learning**, simpan CSV ke `results/`, & tulis draf paragraf Bab Metode.
 
 > **Kebijakan Metodologi:** Semua pelatihan hari ini memakai **split sementara Train/Val saja**. Data *Test* tetap dikunci rapat dan baru dievaluasi sekali di **P08**.
 """
@@ -94,17 +94,43 @@ def muat_dataset_frozen():
     return pd.DataFrame(rows), np.stack(imgs, axis=0), np.array(ys, dtype=np.int32)
 
 def buat_split_sementara_train_val(df, imgs, y):
-    # Split sementara per sesi_foto (Test set dikunci untuk P08!)
+    # Split grup per sesi_foto selaras P03 (Test set dikunci untuk P08!)
     sesi_unik = sorted(df["sesi_foto"].unique())
     rng = np.random.default_rng(SEED)
-    urutan = list(sesi_unik)
-    rng.shuffle(urutan)
-    val_sesi = urutan[0]
-    locked_sesi = urutan[1] if len(urutan) > 2 else None
-    tr_mask = (df["sesi_foto"] != val_sesi) & (df["sesi_foto"] != locked_sesi)
-    va_mask = df["sesi_foto"] == val_sesi
-    n_locked = int((df["sesi_foto"] == locked_sesi).sum()) if locked_sesi else 0
-    print(f"Split Sementara -> Train: {int(tr_mask.sum())} | Val: {int(va_mask.sum())} | Test Dikunci (P08): {n_locked}")
+    if len(sesi_unik) >= 6:
+        n_tot = len(df)
+        tgt = {"train": 0.70 * n_tot, "val": 0.15 * n_tot, "test": 0.15 * n_tot}
+        g_dist = np.array([(df["kelas"] == c).sum() / n_tot for c in CLASS_NAMES], dtype=float)
+        best_map, best_err = {}, float("inf")
+        for _ in range(500):
+            urutan = list(sesi_unik)
+            rng.shuffle(urutan)
+            m = {s: "train" for s in urutan}
+            m[urutan[0]], m[urutan[1]] = "val", "test"
+            cv = int((df["sesi_foto"] == urutan[0]).sum())
+            ct = int((df["sesi_foto"] == urutan[1]).sum())
+            ip = 2
+            while cv < tgt["val"] * 0.75 and ip < len(urutan) - 3:
+                m[urutan[ip]] = "val"; cv += int((df["sesi_foto"] == urutan[ip]).sum()); ip += 1
+            while ct < tgt["test"] * 0.75 and ip < len(urutan) - 2:
+                m[urutan[ip]] = "test"; ct += int((df["sesi_foto"] == urutan[ip]).sum()); ip += 1
+            sp = df["sesi_foto"].map(m)
+            err = sum(
+                abs((sp == k).sum() - t) / n_tot * 2.0
+                + float(np.abs(np.array([(df.loc[sp == k, "kelas"] == c).sum() / max(1, (sp == k).sum()) for c in CLASS_NAMES]) - g_dist).sum())
+                for k, t in tgt.items()
+            )
+            if err < best_err:
+                best_err, best_map = err, m
+        sp_col = df["sesi_foto"].map(best_map)
+        tr_mask, va_mask, te_mask = sp_col == "train", sp_col == "val", sp_col == "test"
+    else:
+        urutan = list(sesi_unik); rng.shuffle(urutan)
+        val_sesi, locked_sesi = urutan[0], (urutan[1] if len(urutan) > 2 else None)
+        tr_mask = (df["sesi_foto"] != val_sesi) & (df["sesi_foto"] != locked_sesi)
+        va_mask = df["sesi_foto"] == val_sesi
+        te_mask = (df["sesi_foto"] == locked_sesi) if locked_sesi else pd.Series(False, index=df.index)
+    print(f"Split Grup P03/P04 -> Train: {int(tr_mask.sum())} | Val: {int(va_mask.sum())} | Test Dikunci (P08): {int(te_mask.sum())}")
     return imgs[tr_mask], y[tr_mask], imgs[va_mask], y[va_mask]
 
 def tampilkan_konvolusi_elsa(foto_224):
@@ -195,12 +221,12 @@ print(f"✅ Alat siap! Total foto terbaca dinamis: {len(df_meta)} foto ({len(CLA
     )
 
     # =========================================================================
-    # LANGKAH 1 (Slide 47) — TODO 1 & TODO 2
+    # LANGKAH 1 (Slide 50) — TODO 1 & TODO 2
     # =========================================================================
     cells.append(
         md(
             """---
-## Langkah 1: Konvolusi Manual & Bukti *Parameter Sharing* (`Sesuai Slide 06–10 & 47`)
+## Langkah 1: Konvolusi Manual & Bukti *Parameter Sharing* (`Sesuai Slide 06–13 & 50`)
 Di langkah ini kita menguji rumus ukuran output konvolusi (`# TODO 1`), melihat hasil filter Sobel + MaxPool pada foto Elsa, lalu membuktikan seberapa hemat `Conv2D(32)` dibanding `Dense(32)` (`# TODO 2`).
 """
         )
@@ -209,7 +235,7 @@ Di langkah ini kita menguji rumus ukuran output konvolusi (`# TODO 1`), melihat 
         cells,
         is_solution=is_solution,
         title="Latihan 1 (`# TODO 1`): Hitung Ukuran Output Konvolusi (`Stride 2`)",
-        instruction_md="Sesuai **Slide 08 & 11**: Hitung ukuran tinggi/lebar output untuk input `N = 224`, kernel `K = 3`, padding `P = 1`, dan stride `S = 2` memakai rumus `(N - K + 2*P) // S + 1`.",
+        instruction_md="Sesuai **Slide 11 & 14**: Hitung ukuran tinggi/lebar output untuk input `N = 224`, kernel `K = 3`, padding `P = 1`, dan stride `S = 2` memakai rumus `(N - K + 2*P) // S + 1`.",
         student_code="""N, K, P, S = 224, 3, 1, 2
 # TODO 1: Hitung ukuran output konvolusi (ganti None dengan rumus)
 out_size = None
@@ -231,7 +257,7 @@ tampilkan_konvolusi_elsa(foto_elsa_224)""",
         cells,
         is_solution=is_solution,
         title="Latihan 2 (`# TODO 2`): Bukti *Parameter Sharing* (`Conv2D` vs `Dense`)",
-        instruction_md="Sesuai **Slide 06**: Pasang 1 layer `Conv2D(32, kernel_size=3, padding='same', activation='relu')` pada `inp` lalu bandingkan jumlah parameternya dengan `Dense(32)`.",
+        instruction_md="Sesuai **Slide 06 & 09**: Pasang 1 layer `Conv2D(32, kernel_size=3, padding='same', activation='relu')` pada `inp` lalu bandingkan jumlah parameternya dengan `Dense(32)`.",
         student_code="""inp = tf.keras.Input(shape=(IMG_SIZE, IMG_SIZE, 3))
 m_dense = tf.keras.Model(inp, tf.keras.layers.Dense(32, activation="relu")(tf.keras.layers.Flatten()(inp)))
 
@@ -259,12 +285,12 @@ print(f"Conv2D(32) : {m_conv.count_params():,} parameter ({m_dense.count_params(
     )
 
     # =========================================================================
-    # LANGKAH 2 (Slide 48) — TODO 3
+    # LANGKAH 2 (Slide 51) — TODO 3
     # =========================================================================
     cells.append(
         md(
             """---
-## Langkah 2: Muat Pretrained CNN ImageNet & Uji *Zero-Shot* (`Sesuai Slide 16, 18 & 48`)
+## Langkah 2: Muat Pretrained CNN ImageNet & Uji *Zero-Shot* (`Sesuai Slide 19, 21 & 51`)
 Sekarang kita memuat **Pretrained CNN** (`MobileNetV2`) berbobot ImageNet secara utuh (`include_top=True`), mengecek jumlah layer & parameternya, lalu melihat tebakan langsungnya pada 5 foto Frozen.
 """
         )
@@ -273,8 +299,8 @@ Sekarang kita memuat **Pretrained CNN** (`MobileNetV2`) berbobot ImageNet secara
         cells,
         is_solution=is_solution,
         title="Latihan 3 (`# TODO 3`): Muat MobileNetV2 ImageNet Utuh (1.000 Kelas)",
-        instruction_md="Sesuai **Slide 16 & 18**: Panggil `MobileNetV2(weights='imagenet', include_top=True)` untuk menguji *Zero-Shot*.",
-        student_code="""# TODO 3: Muat MobileNetV2 dengan bobot ImageNet dan kepala 1.000 kelas utuh
+        instruction_md="Sesuai **Slide 19 & 21**: Panggil `MobileNetV2(weights='imagenet', include_top=True)` untuk menguji *Zero-Shot*.",
+        student_code="""# TODO 3: Muat MobileNetV2 dengan bobot ImageNet dan classifier 1.000 kelas utuh
 model_imagenet = None
 
 assert model_imagenet is not None and model_imagenet.output_shape[-1] == 1000, "Output harus 1000 kelas ImageNet!"
@@ -293,31 +319,31 @@ tampilkan_zeroshot_frozen(model_imagenet, df_meta, X_all)""",
     )
 
     # =========================================================================
-    # LANGKAH 3 (Slide 49) — TODO 4
+    # LANGKAH 3 (Slide 52) — TODO 4
     # =========================================================================
     cells.append(
         md(
             """---
-## Langkah 3: Potong Kepala & Intip Feature Map di 4 Kedalaman (`Sesuai Slide 17, 20 & 49`)
-Kita buang kepala 1.000 kelas ImageNet dengan `include_top=False`, lalu mengintip langsung peta fitur dari layer awal (`Conv1_relu`) sampai layer terdalam (`out_relu`, bahan Grad-CAM di P08).
+## Langkah 3: Lepas Classifier Lama & Intip Feature Map di 4 Kedalaman (`Sesuai Slide 20, 23 & 52`)
+Kita melepas classifier 1.000 kelas ImageNet dengan `include_top=False`, lalu mengamati langsung Feature Map dari layer awal (`Conv1_relu`) sampai layer terdalam (`out_relu`, bahan Grad-CAM di P08).
 """
         )
     )
     todo_block(
         cells,
         is_solution=is_solution,
-        title="Latihan 4 (`# TODO 4`): Muat Badan Pretrained CNN (`include_top=False`)",
-        instruction_md="Sesuai **Slide 24 & 49**: Muat `MobileNetV2` dengan `input_shape=(IMG_SIZE, IMG_SIZE, 3)`, `include_top=False`, dan `weights='imagenet'`.",
-        student_code="""# TODO 4: Muat badan MobileNetV2 tanpa kepala 1.000 kelas
+        title="Latihan 4 (`# TODO 4`): Muat Base Pretrained CNN (`include_top=False`)",
+        instruction_md="Sesuai **Slide 27 & 52**: Muat `MobileNetV2` dengan `input_shape=(IMG_SIZE, IMG_SIZE, 3)`, `include_top=False`, dan `weights='imagenet'`.",
+        student_code="""# TODO 4: Muat Base MobileNetV2 tanpa classifier 1.000 kelas
 base_model = None
 
 assert base_model is not None and base_model.output_shape == (None, 7, 7, 1280), f"Shape harus (None, 7, 7, 1280), didapat {getattr(base_model, 'output_shape', None)}"
-print(f"✅ Badan CNN siap! Layer: {len(base_model.layers)} | Param badan: {base_model.count_params():,} | Output: {base_model.output_shape}")
+print(f"✅ Base CNN siap! Layer: {len(base_model.layers)} | Param base: {base_model.count_params():,} | Output: {base_model.output_shape}")
 tampilkan_feature_map_4_kedalaman(base_model, foto_elsa_224)""",
         solution_code="""base_model = MobileNetV2(input_shape=(IMG_SIZE, IMG_SIZE, 3), include_top=False, weights="imagenet")
 
 assert base_model is not None and base_model.output_shape == (None, 7, 7, 1280), f"Shape harus (None, 7, 7, 1280), didapat {getattr(base_model, 'output_shape', None)}"
-print(f"✅ Badan CNN siap! Layer: {len(base_model.layers)} | Param badan: {base_model.count_params():,} | Output: {base_model.output_shape}")
+print(f"✅ Base CNN siap! Layer: {len(base_model.layers)} | Param base: {base_model.count_params():,} | Output: {base_model.output_shape}")
 tampilkan_feature_map_4_kedalaman(base_model, foto_elsa_224)""",
         hint_code='base_model = MobileNetV2(input_shape=(IMG_SIZE, IMG_SIZE, 3), include_top=False, weights="imagenet")',
         hint_label="# TODO 4 (include_top=False)",
@@ -327,12 +353,12 @@ tampilkan_feature_map_4_kedalaman(base_model, foto_elsa_224)""",
     )
 
     # =========================================================================
-    # LANGKAH 4 (Slide 50) — TODO 5
+    # LANGKAH 4 (Slide 53) — TODO 5
     # =========================================================================
     cells.append(
         md(
             """---
-## Langkah 4: Verifikasi Skala Wajib `preprocess_input` (`Sesuai Slide 33 & 50`)
+## Langkah 4: Verifikasi Skala Wajib `preprocess_input` (`Sesuai Slide 36 & 53`)
 Ingat **Jebakan #1**: MobileNetV2 mengharapkan angka piksel di rentang **`[-1.0, +1.0]`** (bukan `[0, 255]` maupun `[0, 1]`). Mari buktikan lewat histogram piksel nyata foto Elsa!
 """
         )
@@ -341,7 +367,7 @@ Ingat **Jebakan #1**: MobileNetV2 mengharapkan angka piksel di rentang **`[-1.0,
         cells,
         is_solution=is_solution,
         title="Latihan 5 (`# TODO 5`): Terapkan `preprocess_input` & Cek Rentang `[-1, +1]`",
-        instruction_md="Sesuai **Slide 33**: Panggil `preprocess_input(foto_elsa_224.copy())` lalu pastikan nilai minimumnya negatif (`>= -1.01`) dan maksimumnya `<= 1.01`.",
+        instruction_md="Sesuai **Slide 36**: Panggil `preprocess_input(foto_elsa_224.copy())` lalu pastikan nilai minimumnya negatif (`>= -1.01`) dan maksimumnya `<= 1.01`.",
         student_code="""# TODO 5: Ubah skala piksel foto Elsa dari [0, 255] menjadi [-1, +1]
 x_prep = None
 
@@ -361,12 +387,12 @@ tampilkan_histogram_skala(foto_elsa_224, x_prep)""",
     )
 
     # =========================================================================
-    # LANGKAH 5 (Slide 51) — TODO 6 & TODO 7
+    # LANGKAH 5 (Slide 54) — TODO 6 & TODO 7
     # =========================================================================
     cells.append(
         md(
             """---
-## Langkah 5: Rakit Base Beku + Head Baru & Latih Tahap 1 (`Sesuai Slide 24–28, 34 & 51`)
+## Langkah 5: Rakit Base Beku + Head Baru & Latih Tahap 1 (`Sesuai Slide 27–31, 37 & 54`)
 Kita siapkan **split sementara Train/Val** (Test set tetap terkunci untuk P08), bekukan `base_model` dengan `training=False` (`# TODO 6`), pasang Head Baru (`# TODO 7`), lalu latih modelnya!
 """
         )
@@ -382,7 +408,7 @@ X_tr, y_tr, X_va, y_va = buat_split_sementara_train_val(df_meta, X_all, y_all)""
         cells,
         is_solution=is_solution,
         title="Latihan 6 (`# TODO 6`): Bekukan Base & Pasang `training=False`",
-        instruction_md="Sesuai **Slide 24 & 34**: Set `base_model.trainable = False` lalu panggil `base_model(x, training=False)` agar 52 layer BatchNorm tetap memakai statistik stabil ImageNet.",
+        instruction_md="Sesuai **Slide 27 & 37**: Set `base_model.trainable = False` lalu panggil `base_model(x, training=False)` agar 52 layer BatchNorm tetap memakai statistik stabil ImageNet.",
         student_code="""inputs = tf.keras.Input(shape=(IMG_SIZE, IMG_SIZE, 3))
 x = preprocess_input(inputs)
 
@@ -410,7 +436,7 @@ print("✅ Base berhasil dibekukan & dipanggil dengan training=False!")""",
         cells,
         is_solution=is_solution,
         title="Latihan 7 (`# TODO 7`): Pasang Head Baru (`GAP → Dropout → Dense 5`)",
-        instruction_md="Sesuai **Slide 25–27**: Sambungkan `GlobalAveragePooling2D()` → `Dropout(0.25)` → `Dense(len(CLASS_NAMES), activation='softmax')`, lalu pastikan parameter yang dilatih tepat `6.405`!",
+        instruction_md="Sesuai **Slide 28–30**: Sambungkan `GlobalAveragePooling2D()` → `Dropout(0.25)` → `Dense(len(CLASS_NAMES), activation='softmax')`, lalu pastikan parameter yang dilatih tepat `6.405`!",
         student_code="""# TODO 7: Pasang GAP -> Dropout(0.25) -> Dense(len(CLASS_NAMES), activation="softmax")
 x_head = tf.keras.layers.GlobalAveragePooling2D()(feat_map)
 x_head = tf.keras.layers.Dropout(0.25)(x_head)
@@ -452,19 +478,19 @@ tampilkan_kurva_training(hist_fe, "Tahap 1: Pretrained CNN (Base Beku)")"""
     )
 
     # =========================================================================
-    # LANGKAH 6 (Slide 52) — TODO 8
+    # LANGKAH 6 (Slide 55) — TODO 8
     # =========================================================================
     cells.append(
         md(
             """---
-## Langkah 6: Bandingkan CNN dari Nol vs Transfer Learning & Ekspor Bab Metode (`Sesuai Slide 31, 35 & 52`)
-Kita latih **CNN Klasik P03 (101.829 param)** dari nol pada split train/val yang sama, lalu menyusun tabel perbandingan resmi dan menyimpannya ke `results/p04_scratch_vs_transfer.csv` (`# TODO 8`).
+## Langkah 6: Bandingkan CNN dari Nol vs Transfer Learning & Ekspor Bab Metode (`Sesuai Slide 34, 38 & 55`)
+Kita latih **CNN Klasik (Dari Nol, 101.829 param)** pada split train/val yang sama, lalu menyusun tabel perbandingan resmi dan menyimpannya ke `results/p04_scratch_vs_transfer.csv` (`# TODO 8`).
 """
         )
     )
     cells.append(
         code(
-            """# Pembanding: CNN Klasik P03 (From Scratch, 101.829 param acak)
+            """# Pembanding: CNN Klasik (From Scratch, 101.829 param acak)
 inp_s = tf.keras.Input(shape=(IMG_SIZE, IMG_SIZE, 3))
 xs = tf.keras.layers.Rescaling(1.0 / 255.0)(inp_s)
 for f_cnt in (32, 64, 128):
@@ -479,7 +505,7 @@ t0 = time.perf_counter()
 hist_scr = model_scratch.fit(X_tr, y_tr, validation_data=(X_va, y_va), epochs=EPOCHS_SCRATCH, batch_size=16, verbose=0)
 scr_time = round(time.perf_counter() - t0, 1)
 scr_val_acc = round(float(hist_scr.history["val_accuracy"][-1]) * 100.0, 1)
-print(f"CNN Klasik P03 (From Scratch) -> Param: {model_scratch.count_params():,} | Val Acc: {scr_val_acc}% | Waktu: {scr_time} dtk")"""
+print(f"CNN Klasik (From Scratch) -> Param: {model_scratch.count_params():,} | Val Acc: {scr_val_acc}% | Waktu: {scr_time} dtk")"""
         )
     )
 
@@ -487,9 +513,9 @@ print(f"CNN Klasik P03 (From Scratch) -> Param: {model_scratch.count_params():,}
         cells,
         is_solution=is_solution,
         title="Latihan 8 (`# TODO 8`): Susun Tabel Bukti & Simpan ke `results/`",
-        instruction_md="Sesuai **Slide 35 & 52**: Buat `DataFrame` dari `ringkasan` lalu simpan ke `RESULTS_DIR / 'p04_scratch_vs_transfer.csv'` untuk bahan Bab Metode laporanmu.",
+        instruction_md="Sesuai **Slide 38 & 55**: Buat `DataFrame` dari `ringkasan` lalu simpan ke `RESULTS_DIR / 'p04_scratch_vs_transfer.csv'` untuk bahan Bab Metode laporanmu.",
         student_code="""ringkasan = [
-    {"Pendekatan": "CNN Klasik P03 (Dari Nol)", "Param_Dilatih": model_scratch.count_params(), "Val_Acc_Pct": scr_val_acc, "Waktu_Detik": scr_time},
+    {"Pendekatan": "CNN Klasik (Dari Nol)", "Param_Dilatih": model_scratch.count_params(), "Val_Acc_Pct": scr_val_acc, "Waktu_Detik": scr_time},
     {"Pendekatan": "Pretrained CNN (Base Beku)", "Param_Dilatih": trainable_cnt, "Val_Acc_Pct": fe_val_acc, "Waktu_Detik": fe_time},
 ]
 csv_path = RESULTS_DIR / "p04_scratch_vs_transfer.csv"
@@ -501,7 +527,7 @@ assert df_hasil is not None and csv_path.exists(), "File CSV belum tersimpan di 
 display(df_hasil) if "display" in globals() else print(df_hasil.to_string(index=False))
 tampilkan_grafik_perbandingan(df_hasil, save_path=RESULTS_DIR / "p04_scratch_vs_transfer.png")""",
         solution_code="""ringkasan = [
-    {"Pendekatan": "CNN Klasik P03 (Dari Nol)", "Param_Dilatih": model_scratch.count_params(), "Val_Acc_Pct": scr_val_acc, "Waktu_Detik": scr_time},
+    {"Pendekatan": "CNN Klasik (Dari Nol)", "Param_Dilatih": model_scratch.count_params(), "Val_Acc_Pct": scr_val_acc, "Waktu_Detik": scr_time},
     {"Pendekatan": "Pretrained CNN (Base Beku)", "Param_Dilatih": trainable_cnt, "Val_Acc_Pct": fe_val_acc, "Waktu_Detik": fe_time},
 ]
 csv_path = RESULTS_DIR / "p04_scratch_vs_transfer.csv"
@@ -521,7 +547,7 @@ tampilkan_grafik_perbandingan(df_hasil, save_path=RESULTS_DIR / "p04_scratch_vs_
             """### Refleksi & Draf Paragraf Kandidat Bab Metode (`Sesuai Slide 35`)
 Lengkapi paragraf berikut memakai **angka asli dari tabelmu di atas** (klik dua kali sel ini untuk mengedit):
 
-> *"Karena dataset proyek Disney Frozen saat ini berisi `[isi jumlah foto]` foto (tergolong kecil), melatih CNN Klasik dari nol (`101.829` parameter) hanya menghasilkan akurasi validasi `[isi scr_val_acc]%`. Oleh karena itu, proyek ini memilih strategi **Transfer Learning** menggunakan Pretrained CNN (MobileNetV2 berbobot ImageNet) dengan membekukan badan ekstraktor fitur (`training=False`), menyesuaikan skala input `preprocess_input [-1, +1]`, dan melatih Head Baru (`6.405` parameter) yang berhasil meningkatkan akurasi validasi menjadi `[isi fe_val_acc]%`. Split resmi anti-leakage akan dibangun di P05 dan evaluasi test set dilakukan sekali saja di P08."*
+> *"Karena dataset proyek Disney Frozen saat ini berisi `[isi jumlah foto]` foto (tergolong kecil), melatih CNN Klasik dari nol (`101.829` parameter) hanya menghasilkan akurasi validasi `[isi scr_val_acc]%`. Oleh karena itu, proyek ini memilih strategi **Transfer Learning** menggunakan Pretrained CNN (MobileNetV2 berbobot ImageNet) dengan membekukan Base / Feature Extractor (`training=False`), menyesuaikan skala input `preprocess_input [-1, +1]`, dan melatih Head Baru (`6.405` parameter) yang berhasil meningkatkan akurasi validasi menjadi `[isi fe_val_acc]%`. Split resmi anti-leakage akan dibangun di P05 dan evaluasi test set dilakukan sekali saja di P08."*
 
 ---
 ### Penutup (`Sesuai Slide 53–54`)

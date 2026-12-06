@@ -1,14 +1,14 @@
-"""Generate 54-slide interactive HTML5 deck (SSOT) for P04: CNN & Transfer Learning (P02 Standard).
+"""Generate 57-slide interactive HTML5 deck (SSOT) for P04: CNN & Transfer Learning (P02 Standard).
 
-Structure (exact 120.0 minutes across 54 slides):
-- Pembuka (S01–S04 · 6.0m): Cover, Agenda+Goals, Recap P03, Q&A #1
-- Bab 1 · CNN (S05–S14 · 15.0m): Dense vs Conv, Sim #1 Konvolusi Live, Zoom-In Stride/Padding, Feature Map+ReLU, Pooling, Q&A #2, CNN Utuh, Sim #2 Full CNN, Batas CNN dari Nol
-- Bab 2 · Pretrained CNN (S15–S21 · 10.0m): ImageNet & Pretrained Weights, Sim #3 Hierarki Fitur 4 Kedalaman, Sim #4 Zero-Shot, Sim #5 Ruang Fitur PCA, Umum vs Spesifik, Q&A #3
-- Bab 3 · Transfer Learning (S22–S31 · 16.5m): Definisi, Sim #6 Bedah Kepala, Zoom-In A/B/C (GAP, Dropout, Dense 5), Q&A #4, Sim #7 FE vs FT, Matriks 2×2, Sim #8 Balapan Training Nyata
-- Bab 4 · Jebakan & Keputusan (S32–S36 · 9.5m): Sim #9 Lab preprocess_input, BatchNorm training=False, Keputusan Proyek, Ultimate Sim End-to-End
-- Evaluasi (S37–S45 · 7.5m): Cover Evaluasi, Kuis 1–5, Kamus 16 Istilah, Referensi 1/2 & 2/2
-- Hands-On (S46–S52 · 52.5m): Cover Hands-On + 6 Langkah Visual-First
-- Penutup (S53–S54 · 3.0m): 3 Poin Utama Putih + Closing Putih Google I/O
+Structure (exact 120.0 minutes across 57 slides):
+- Pembuka (S01–S04 · 5.5m): Cover, Agenda+Goals, Recap P03, Q&A #1
+- Bab 1 · CNN (S05–S17 · 19.0m): Apa Itu CNN (Dense vs Conv), Bagian Terkecil (Patch & Kernel), 1 Operasi Konvolusi, Sliding Window & Feature Map, Sim #1 Konvolusi Live, Zoom-In Stride/Padding, Banyak Filter+ReLU, Pooling, Q&A #2, Anatomi CNN Utuh, Sim #2 Full CNN, Batas CNN dari Nol
+- Bab 2 · Pretrained CNN (S18–S24 · 9.5m): ImageNet & Pretrained Weights, Sim #3 Hierarki Fitur 4 Kedalaman, Sim #4 Zero-Shot, Sim #5 Ruang Fitur PCA, Umum vs Spesifik, Q&A #3
+- Bab 3 · Transfer Learning (S25–S34 · 15.0m): Definisi, Sim #6 Bedah Kepala, Zoom-In A/B/C (GAP, Dropout, Dense 5), Q&A #4, Sim #7 FE vs FT, Matriks 2×2, Sim #8 Balapan Training Nyata
+- Bab 4 · Penskalaan Input, BatchNorm & Simulasi (S35–S39 · 9.5m): Sim #9 Lab preprocess_input, BatchNorm training=False, Keputusan Proyek, Ultimate Sim End-to-End
+- Evaluasi (S40–S48 · 7.5m): Cover Evaluasi, Kuis 1–5, Kamus 16 Istilah, Referensi 1/2 & 2/2
+- Hands-On (S49–S55 · 51.0m): Cover Hands-On + 6 Langkah Visual-First
+- Penutup (S56–S57 · 3.0m): 3 Poin Utama Putih + Closing Putih Google I/O
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ EXTRA_CSS = """
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       padding: 4px; border-radius: 9px; border: 1.5px solid #E0E3E7;
       background: #FFFFFF; cursor: pointer; text-align: center;
-      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 0.28s ease, background 0.28s ease, box-shadow 0.28s ease;
     }
     .ds-chip:hover { border-color: #4285F4; background: #F8FAFF; }
     .ds-chip.active { border-color: #1A73E8; background: #E8F0FE; box-shadow: 0 2px 8px rgba(26,115,232,0.16); }
@@ -46,11 +46,11 @@ EXTRA_CSS = """
 
     .prob-row { display: grid; grid-template-columns: 82px 1fr 54px; gap: 8px; align-items: center; font-size: 12px; }
     .prob-track { height: 15px; background: #ECEFF1; border-radius: 999px; overflow: hidden; border: 1px solid #DADCE0; }
-    .prob-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+    .prob-fill { height: 100%; border-radius: 999px; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
 
     .pipe-node {
       background: #FFFFFF; border: 1.5px solid #DADCE0; border-radius: 10px;
-      padding: 7px 6px; text-align: center; transition: all 0.2s ease;
+      padding: 7px 6px; text-align: center; transition: all 0.45s ease;
     }
     .pipe-node .pn-ttl { font-family: var(--font-title); font-size: 10.6px; font-weight: 700; color: #202124; line-height: 1.2; }
     .pipe-node .pn-shp { font-family: var(--font-code); font-size: 9.6px; font-weight: 700; color: #1A73E8; margin-top: 2px; }
@@ -63,6 +63,9 @@ EXTRA_CSS = """
     .split-40-60 > div:first-child > .sync-card,
     #fm-depth-cards > .sync-card { flex: 1; justify-content: center; }
     #fm-depth-cards { flex: 1; }
+    #sim-conv-slide .sync-card,
+    #sim-cnn-slide .sync-card,
+    #sim-pca-slide .sync-card { justify-content: flex-start; }
 
     /* Print-safe subtle continuous animations (P02 Standard) */
     @keyframes scanSlide {
@@ -77,7 +80,7 @@ EXTRA_CSS = """
       0%, 100% { transform: translateX(0); opacity: 1; }
       50%      { transform: translateX(4px); opacity: 0.78; }
     }
-    .anim-pulse-arrow { animation: pulseArrow 1.8s ease-in-out infinite; }
+    .anim-pulse-arrow { animation: pulseArrow 2.8s ease-in-out infinite; }
     @media print {
       .anim-scan-box, .anim-pulse-arrow { animation: none !important; opacity: 1 !important; transform: none !important; }
     }

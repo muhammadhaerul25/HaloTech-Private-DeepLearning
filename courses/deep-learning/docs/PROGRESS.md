@@ -227,57 +227,28 @@
 
 ---
 
-## P03 — Arsitektur Neural Network (`MLP → CNN Klasik → ResNet → MobileNetV2 → EfficientNet`)
+## P03 (Backup) — Arsitektur Neural Network (`MLP → CNN Klasik → ResNet → MobileNetV2 → EfficientNet`)
 
-### 1. Status Implementasi & Pembagian Kurikulum (`P03` vs `P04`)
-- **Status:** **FINAL & SIAP DIGUNAKAN** (`python tools/build_session.py P03 --validate` **PASSED 100%**, 6/6 Gerbang DoD).
-- **Penyelarasan `docs/PLAN.md` (`P03` ↔ `P04`) tanpa mengubah file kurikulum asli:**
-  - Sesuai arahan pengguna dan jembatan penutup P02, judul resmi **P03** diperbarui di `tools/core/registry.py` & `sessions.json` menjadi **`Arsitektur Neural Network`**.
-  - **P03** membedah tuntas evolusi **5 arsitektur paling relevan dengan proyek Disney Frozen** (`MLP → CNN Klasik → ResNet → MobileNetV2 → EfficientNet`), masing-masing dibedah dalam 4 sudut pandang konsisten (*In General → Fitur Khusus → Simulasi Full → Use Case Proyek*) + benchmark nyata `weights=None` offline-safe di Keras.
-  - **P04 (`Arsitektur CNN & Transfer Learning`)** tetap difokuskan secara mendalam ke strategi *Transfer Learning*, bobot *pretrained ImageNet*, `preprocess_input [-1, 1]`, *Feature Extraction*, dan *Fine-Tuning* di atas **MobileNetV2**.
-- **Standardisasi Template P02 (`tools/core/html_shell.py`, `tools/init_session.py`, & `docs/STANDAR_MATERI.md`):**
-  - Arsitektur P02 dibakukan menjadi template permanen (`White Google I/O` bookend Cover/Closing, `make_agenda_goals_slide`, `make_cover_roadmap_slide`, `make_qa_slide`, `make_handson_step_slide`, `make_glossary_slide`, `make_references_slide`, `make_summary_3pillars_slide`, `make_closing_slide`, serta notebook *Visual-First* `Alat Visualisasi Siap Pakai`).
-
-### 2. Struktur File & Artefak Tervalidasi (`P03`)
-- **Kode Modular (`tools/sessions/P03/`):**
-  - `build_assets.py` — mengekstrak grid piksel Elsa `16×16` nyata, 7 thumbnail Frozen (`thumb_*.jpg`), 6 grafik konsep + 6 grafik preview Hands-On, serta benchmark nyata Keras `224×224×3` dan training comparison `48×48` ke `p03_data.json`.
-  - `build_html.py` — dek interaktif **`52` slide** (`120.0` menit exact `data-notes`, `timeless_ok = true`, `20` aset lokal valid) dengan **5 Simulator Interaktif** bermode **`▶ Play / ⏭ +1 Langkah / ↺ Reset` + sinkronisasi `.sync-card` bergaya P02** terdaftar di `window.SLIDE_PDF_EXPANDERS` serta audit visual HD menyeluruh (Cover+Intro, Bab 1–5, & lintas-cek P02):
-    1. **Sim #1 MLP (`Slide 08`):** Node-link + Uji Geser 2 Piksel (`9,64M` param) + tombol `▶ Play 3 Tahap` (`Flatten -> Hidden Dense -> Softmax`).
-    2. **Sim #2 CNN Klasik (`Slide 13`):** Kanvas konvolusi 2D nyata pada matriks `16×16` Elsa (`Sobel V/H/Pertajam`, `Stride 1/2`, `Padding Valid/Same`, `MaxPool 2×2`) + `▶ Play 3×3` / `⏭ +1 Kotak` menyorot kotak `3×3` di input ke sel Feature Map & MaxPool (`scanIdx=92`, `ReLU=1.44` pada PDF).
-    3. **Sim #3 ResNet (`Slide 19`):** Sinyal gradien `Plain Deep Net` vs `Skip Connection (+x)` + pemangkasan head `Flatten 51.38M → GAP 10.245` + `▶ Play Backprop` (`L20 → L1` dengan animasi pulsa tol `+x`).
-    4. **Sim #4 MobileNetV2 (`Slide 25`):** `Conv2D Biasa (231.2M ops)` vs `Inverted Residual Expand 6× → Depthwise 3×3 → Linear Project (27.5M ops = hemat 8.4×)` + `▶ Play Aliran Blok`.
-    5. **Sim #5 EfficientNet (`Slide 29`):** *Compound Scaling* (`B0/B1/B2`) + *SE Channel Attention* (`16` blok `Multiply`) pada foto Elsa latar ramai + `▶ Play SE Gate` (`Scaling -> Squeeze -> Excite`).
-  - `presenter_notes.py` — `SLIDE_EXPLANATIONS` lengkap mencakup seluruh `52/52` slide dengan **struktur 3 bagian standar P02** (*Tujuan Slide + Alokasi Waktu*, *Panduan Demo Interaktif / Naskah Pengajar*, *Transisi ke Slide Berikutnya*), terhubung dinamis dari `p03_data.json`.
-  - `build_notebooks.py` — notebook *Visual-First* `6` langkah (`8` `# TODO` === `8` `<details>` Hint & Jawaban, offline-safe `weights=None`, mengekspor `results/p03_5_architectures_benchmark.csv` & `.png`), dilengkapi refleksi bergaya P02 (`> 💡 Apa yang perlu diperhatikan...?`) serta sel **Bonus Eksperimen Bebas (`FILTER_PILIHAN`)**. Seluruh **`16/16` sel kode** di notebook solusi maupun peserta terisi output eksekusi nyata (`51` sel peserta, `43` sel solusi).
-- **Hasil Benchmark Keras Nyata (`224×224×3`, 5 kelas Frozen, `CPU` lokal):**
-  - `1. MLP (2 Hidden)`: `9.636.101` param (`36.76 MB`), `62.3 ms` (boros bobot & buta spasi).
-  - `2. CNN Klasik (3 Blok + GAP)`: `101.829` param (`0.39 MB`), `244.8 ms` (~95× lebih hemat dari MLP).
-  - `3. ResNet50 (+ GAP + Dense 5)`: `23.597.957` param (`90.02 MB`, `16` blok `Add()`), `1615.8 ms`.
-  - `4. MobileNetV2 ★ (+ GAP + Dense 5)`: `2.264.389` param (`8.64 MB`, `17` `DepthwiseConv2D`), `773.5 ms`.
-  - `5. EfficientNetB0 (+ GAP + Dense 5)`: `4.055.976` param (`15.47 MB`, `16` `DepthwiseConv2D` & `16` SE `Multiply`), `2238.9 ms`.
-- **Keputusan Arsitektur Proyek (`Slide 14, 26, 31–32, 42, 49` & Notebook):**
-  - Ditegaskan bahwa **MobileNetV2 adalah 100% keluarga CNN modern** dan menjadi **Rekomendasi Utama P04–P08** lewat strategi **Transfer Learning 2 Tahap** (Tahap 1: *base* beku + latih head `6.405` param `1.280 → 5`; Tahap 2: *fine-tuning* dengan `base_model(inp, training=False)` + siap Grad-CAM `7×7×1280` di P08).
-  - **CNN Klasik *from scratch*** (`101.829` param) ditetapkan sebagai **Baseline #1** (terbukti pada uji 48×48 di ~100 foto train mentok `val_acc 34.3%`), sementara **EfficientNetB0** menjadi **Runner-Up pembanding `ramai`**.
-- **Validasi 6 Gerbang DoD (`tools/build_session.py P03 --validate-only`):**
-  - **HTML:** `52` slide, `20` aset lokal valid, `120.0` menit `data-notes`, `timeless_ok = true`.
-  - **PDF & PPTX:** `66/66` halaman/slide `16:9` identik (`8.34 MB` PDF, `17.64 MB` PPTX HD), Speaker Notes `66/66`.
-  - **Presenter Script:** `52/52` halaman A4 Portrait (`7.27 MB`).
-  - **Notebooks:** Peserta (`45` sel, `8` `# TODO` === `8` Hint), Solusi (`37` sel), lolos eksekusi `SMOKE_TEST=1` (`solution_smoke_executed = true`, `student_prefix_executed = true`), dan penuh `15/15` sel ber-output (`15/15` code cells).
-  - **Portal & PWA:** `sessions.json` (`P03` berstatus `available`), `vercel.json` (`/p3` & `/p03`), serta `sw.js` (`dl-course-pwa-v16`).
+### 1. Status Implementasi & Pemindahan ke Backup
+- **Status:** **DIPINDAHKAN KE BACKUP** (`courses/deep-learning/backup/P03_arsitektur_neural_network/`). Sesuai konfirmasi pengguna, slot resmi **P03** kini memakai **Data Preparation Pipeline**, sedangkan seluruh materi, skrip, dan hasil benchmark *Arsitektur Neural Network* sebelumnya diarsipkan ke folder backup tersebut.
+- **Ringkasan Versi Backup (`52` slide, `120.0` menit, `66/66` PDF/PPTX):** Disimpan utuh di `backup/P03_arsitektur_neural_network/{materials,scripts,results}/` tanpa menghapus berkasnya.
 
 ---
 
-## P03B (Kandidat 2 untuk P03) — Data Preparation Pipeline
+## P03 — Data Preparation Pipeline (Resmi)
 
-### 1. Catatan Kurikulum & Penempatan Track
-- **Permintaan Pengguna vs `docs/PLAN.md`:** Selain `P03` (*Arsitektur Neural Network*), pengguna mengusulkan opsi kandidat ke-2 pertemuan 3 berjudul **Data Preparation Pipeline** dengan urutan 5 tahap: **1. Data Collection → 2. Data Splitting → 3. Data Annotation → 4. Data Processing → 5. Data Augmentation**.
-- **Keputusan Implementasi (Sesuai Persetujuan Pengguna & Aturan `AGENTS.md`):** `docs/PLAN.md` tidak diubah; materi kandidat ke-2 disimpan bersih di folder terpisah `materials/P03_data_pipeline/` & `tools/sessions/P03B/` dengan ID `P03B` (slug cepat `/p3b`), dan ditampilkan berdampingan sebagai opsi ke-2 di portal web (`sessions.json`, `vercel.json`, `sw.js`). Tumpang-tindih topik dengan `PLAN.md` bagian `P8–P9` (alias `P05–P06` di `sessions.json`) dicatat agar mudah diputuskan sebelum masuk ke `P04`/`P05`.
+### 1. Catatan Kurikulum & Penataan Penamaan `P03`
+- **Keputusan Pengguna vs `docs/PLAN.md`:** **P03** resmi menggunakan **Data Preparation Pipeline** dengan urutan 5 tahap: **1. Data Collection → 2. Data Splitting → 3. Data Annotation → 4. Data Processing → 5. Data Augmentation**.
+- **Penataan Folder & Penamaan Resmi `P03`:**
+  - Materi P03 sebelumnya (*Arsitektur Neural Network*) dipindahkan ke **`courses/deep-learning/backup/P03_arsitektur_neural_network/`** (`materials/`, `scripts/`, `results/`).
+  - Kode dari `scripts/sessions/P03B/` dipindahkan ke **`courses/deep-learning/scripts/sessions/P03/`**, dan seluruh berkas dibangun bersih ke **`courses/deep-learning/materials/P03/`** (`P03_data_preparation_pipeline.html/.pdf/.pptx/.ipynb`, `solutions/P03_data_preparation_pipeline.ipynb`, `P03_presenter_script.pdf`, `assets/P03/p03_data.json`) serta `results/p03_split_log.csv` & `results/p03_pipeline_summary.csv`.
+  - Entri `P03B` / `/p3b` dihapus dari `tools/core/registry.py`, `courses/deep-learning/sessions.json`, `vercel.json`, dan `sw.js` (`halotech-pwa-v23`). `docs/PLAN.md` tidak diubah; tumpang-tindih dengan `PLAN.md` bagian `P8–P9` (`P05–P06`) dicatat sebelum masuk ke `P05`.
 - **Kebijakan Metodologi:**
   - Mengikuti urutan pengguna secara presisi sambil menekankan mengapa **Splitting (#2)** berada sebelum **Processing (#4)** & **Augmentation (#5)** demi mencegah *Data Leakage*.
   - **Data Annotation (#3)** difokuskan pada proyek utama **Disney Frozen Classification** (`folder-per-class` + `metadata.csv` 5 kelas kanonik) sembari memperkenalkan konsep **Bounding Box (`[x,y,w,h]`)** dan **Segmentation Mask** sebagai wawasan CV.
 
-### 2. Hasil Eksekusi & Validasi (`P03B` — Upgrade Standar Emas P02)
-- **Dataset Dinamis (`data/frozen_v1/`, `SEED = 42`):** `143` foto (`102 polos`, `41 ramai`), `0` rusak, `0` duplikat SHA-256; Group Split menghasilkan `103 Train / 20 Val / 20 Test` dengan **`0` irisan `sesi_foto`** (vs `7/7` sesi bocor pada *Naive Random Split*); `train_mean_rgb = [0.582, 0.537, 0.486]` vs `all_mean_rgb = [0.57, 0.523, 0.484]`.
+### 2. Hasil Eksekusi & Validasi (`P03` Resmi — Upgrade Standar Emas P02)
+- **Dataset Dinamis (`data/frozen_v1/`, `SEED = 42`):** Dimigrasi ke **Roboflow `bildererkennung-von-frozen` v1** (`199` foto: `139 polos`, `60 ramai`, `9` sesi, kelas `anna/christoph/elsa/olaf/sven`, dengan koreksi visual `3` anotasi cacat `IMG_6849/7092/7177`; versi `143` foto sebelumnya di-backup ke `data/backup/frozen_v1_old/`); `0` rusak, `0` duplikat SHA-256; Group Split menghasilkan `135 Train / 23 Val / 41 Test` dengan **`0` irisan `sesi_foto`** (vs `8/9` sesi bocor pada *Naive Random Split*); `train_mean_rgb = [0.577, 0.541, 0.484]` vs `all_mean_rgb = [0.568, 0.53, 0.484]`.
 - **Peningkatan Kualitas Standar P02 (`build_assets.py`, `build_html.py`, `presenter_notes.py`, `build_notebooks.py`):**
   - **Visual & Bug Fix:** Memperbaiki tumpang-tindih legend di `02_splitting_group_vs_naive.png`, akurasi BBox & GrabCut Segmentation Mask di `03_annotation_types_frozen.png` (bebas kebocoran jari & kepala utuh), kebocoran teks `(*burst*)` dan overflow SVG di Q&A #2, pembesaran SVG & `.mini-box.grow` bebas *vertical void*, serta merapikan blok kode `<pre>` di Sim #3 dan Mini-Challenge.
   - **Outline & Ilustrasi Kontinu:** Menambah slide *Running Example Hook* 1 foto Elsa mentah (`S03`), diagram alir SVG animatif (`@keyframes` ramah cetak `@media print`) di seluruh Tahap 1–5 (`SHA-256`, `Group Lock`, `Validator Kanonik`, `Geometri Letterbox + Prefetch`, `Sakelar training=True/False`), serta thumbnail Frozen di seluruh soal Kuis (`S41–S45`).
@@ -285,19 +256,19 @@
 - **Peningkatan Komprehensif & Optimasi Ruang (`59` Slide · One-by-One Visual):**
   - **Audit Per-Halaman & Gaya Bahasa:** Menghapus seluruh analogi ujian/sekolah dan jargon yang tidak perlu, memperbaiki teks `<li>` Hands-On agar tidak meregang horizontal, serta mengisi seluruh panel Q&A/Kuis (`11` slide), grafik split (`split_log.csv` + sebaran polos/ramai), dan kartu One-by-One dengan ilustrasi foto nyata `data/frozen_v1/` (zero ruang kosong berlebih).
   - **Cakupan Materi Diperdalam:** Menambahkan slide alur & **4 sumber memperoleh data** + contoh sesi vs file rusak (`01b_collection_sessions_examples.png`); perbandingan **skema 2-way vs 3-way split** (`80:20`, `70:20:10`, `70:15:15`, `80:10:10`, `98:1:1`) beserta kondisi pemilihan + **5 metode splitting & tujuannya**; **cara menganotasi & kriteria tiap tugas** (*Klasifikasi, Tight BBox + IoU, Mask* + batas polos/ramai di `03b_annotation_criteria.png`); serta **slide terpisah satu-per-satu** untuk **4 jenis Data Processing** (`04a`–`04d`) dan **4 kelompok Data Augmentation** (`05a`–`05d`) lengkap dengan foto Before/After Frozen dan tujuan masing-masing.
-- **Validasi 6 Gerbang DoD Terkini (`python tools/build_session.py P03B --validate`):**
+- **Validasi 6 Gerbang DoD Terkini (`python tools/build_session.py P03 --validate`):**
   - **HTML:** `59` slide (`120.0` menit exact `data-notes`, `91` aset lokal valid, `timeless_ok = true`).
-  - **PDF & PPTX:** `75/75` halaman/slide `16:9` (`18.42 MB` PDF, `26.42 MB` PPTX HD, `75/75` Speaker Notes).
-  - **Presenter Script:** `59/59` halaman A4 Portrait (`16.03 MB`).
+  - **PDF & PPTX:** `75/75` halaman/slide `16:9` (`17.96 MB` PDF, `25.44 MB` PPTX HD, `75/75` Speaker Notes).
+  - **Presenter Script:** `59/59` halaman A4 Portrait (`15.58 MB`, `P03_presenter_script.pdf`).
   - **Notebooks:** Peserta (`46` sel, `8` `# TODO` === `8` Hint), Solusi (`38` sel), `17/17` code cells ter-eksekusi & lolos `SMOKE_TEST=1` + prefix check (rujukan nomor slide sinkron dengan HTML `59` slide).
-  - **Portal & PWA:** `sessions.json` (`P03B` berstatus `available`), `vercel.json`, & `sw.js` tersinkronisasi (`status: PASSED`).
+  - **Portal & PWA:** `sessions.json` (`P03` berstatus `available`), `vercel.json` (`/p3`, `/p03`), & `sw.js` (`halotech-pwa-v23`) tersinkronisasi (`status: PASSED`).
 
 
 
 
 ---
 
-## P04 — CNN & Transfer Learning (Rebuild Standar Emas P02 · v2)
+## P04 — Arsitektur CNN dan Transfer Learning (Rebuild Standar Emas P02 · v2)
 
 ### 1. Keputusan Kurikulum & Catatan Penyimpangan dari `docs/PLAN.md` (Tanpa Mengubah `PLAN.md`)
 - **Keputusan Pengguna:** P04 difokuskan 100% pada **CNN & Transfer Learning** — perbandingan multi-arsitektur (*timeline* LeNet/AlexNet/VGG/Inception/ResNet/EfficientNet, benchmark 3 model, dan tabel kriteria pemilihan model antar-arsitektur) **dibuang**. Model *pretrained* tetap memakai **MobileNetV2**, namun diperlakukan secara sederhana sebagai **"Pretrained CNN yang sudah belajar dari ImageNet"**.
@@ -308,33 +279,66 @@
   - Mengikuti struktur standar P02: tanpa slide Istirahat terpisah; urutan blok menjadi Pembuka → Bab 1–4 → Evaluasi (Kuis 5 Soal, Kamus 16 Istilah, 2 Slide Referensi) → Hands-On 6 Langkah → 3 Poin Utama → Closing; Mini-Challenge dilebur ke Hands-On Langkah 6.
   - Strategi *fine-tuning* penuh beserta *callbacks* tetap dijaga agar tidak mendahului **P07**.
 - **Kepatuhan Metodologi (Perbaikan Kritis dari v1):**
-  - Seluruh eksperimen P04 hanya memakai **split sementara Train/Val** (`103` Train / `20` Val per `sesi_foto`, `SEED = 42`, split resmi dibangun di P05). **`20` foto Test dikunci rapat dan tidak pernah dievaluasi di P04** (hanya sekali di P08).
-  - Model pembanding *from scratch* diselaraskan persis dengan **CNN Klasik P03 (Baseline #1, `101.829` parameter)**.
+  - Seluruh eksperimen P04 hanya memakai **split sementara Train/Val** (`137` Train / `21` Val per `sesi_foto`, `SEED = 42`, split resmi dibangun di P05). **`41` foto Test dikunci rapat dan tidak pernah dievaluasi di P04** (hanya sekali di P08).
+  - Model pembanding *from scratch* diselaraskan persis dengan **CNN Klasik Baseline #1 (`101.829` parameter)**.
 
-### 2. Hasil Eksperimen Nyata pada `data/frozen_v1/` (`SEED = 42`, Dinamis `143` Foto)
-- **E1 (Konvolusi Elsa):** Sobel Vertikal mentah menghasilkan `47.9%` nilai negatif (dibersihkan ReLU); grid piksel nyata `16×16` Elsa menggerakkan **Sim #1**.
-- **E2 (Parameter Sharing & CNN Klasik P03):** 1 layer `Conv2D(32, 3×3)` = `896` param vs `Dense(32)` = `4.816.928` param (**hemat `5.376×`**); CNN Klasik P03 = `101.829` param (`~95×` lebih hemat dari MLP P03 `9.636.101` param).
-- **E3 & E4 (Pretrained CNN ImageNet):** MobileNetV2 base = `154` layer, `2.257.984` param (`8.61 MB`, `52` BatchNorm). Ekstraksi nyata **Feature Map 4 kedalaman × 5 karakter** (`Conv1_relu`, `block_6_expand_relu`, `block_13_expand_relu`, `out_relu`) serta Zero-Shot Top-3 (mis. Elsa → `Band_Aid 11.7%`, Kristoff → `hammer 50.7%`).
-- **E5 (Ruang Fitur PCA 2D — `0` Epoch Training):** Skor 1-NN leave-one-out melompat dari **`58.7%` (piksel mentah `3.072-d`) → `82.5%` (fitur ImageNet `1.280-d`)** pada seluruh `143` foto tanpa training sama sekali!
+### 2. Hasil Eksperimen Nyata pada `data/frozen_v1/` (`SEED = 42`, Roboflow v1 Dinamis `199` Foto)
+- **E1 (Konvolusi Elsa):** Sobel Vertikal mentah menghasilkan nilai negatif yang dibersihkan ReLU; grid piksel nyata `16×16` Elsa menggerakkan **Sim #1**.
+- **E2 (Parameter Sharing & CNN Klasik):** 1 layer `Conv2D(32, 3×3)` = `896` param vs `Dense(32)` = `4.816.928` param (**hemat `5.376×`**); CNN Klasik = `101.829` param (`~95×` lebih hemat dari MLP `9.636.101` param).
+- **E3 & E4 (Pretrained CNN ImageNet):** MobileNetV2 base = `154` layer, `2.257.984` param (`8.61 MB`, `52` BatchNorm). Ekstraksi nyata **Feature Map 4 kedalaman × 5 karakter** (`Conv1_relu`, `block_6_expand_relu`, `block_13_expand_relu`, `out_relu`) serta Zero-Shot Top-3 (mis. Christoph → `hammer 19.4%`, Elsa Ramai → `table_lamp 16.4%`, Olaf Ramai → `altar 18.0%`).
+- **E5 (Ruang Fitur PCA 2D — `0` Epoch Training):** Skor 1-NN leave-one-out melompat dari **`34.2%` (piksel mentah) → `80.9%` (fitur ImageNet `1.280-d`)** pada seluruh `199` foto tanpa training sama sekali!
 - **E7 (Balapan Training Train/Val Sementara):**
-  - **CNN Klasik P03 (Dari Nol, `101.829` param):** Val Acc **`20.0%`** (`52.8 dtk`).
-  - **Pretrained CNN Tahap 1 (Base Beku + Head `6.405` param):** Val Acc **`75.0%`** (`53.6 dtk`).
-  - **Pretrained CNN Tahap 2 (Fine-Tuning 30 layer atas, `LR = 2e-5`, BN beku):** Val Acc **`80.0%`** (`+50.1 dtk`).
+  - **CNN Klasik (Dari Nol, `101.829` param):** Val Acc **`23.8%`** (`53.8 dtk`).
+  - **Pretrained CNN Tahap 1 (Base Beku + Head `6.405` param):** Val Acc **`100.0%`** (`70.3 dtk`).
+  - **Pretrained CNN Tahap 2 (Fine-Tuning 30 layer atas, `LR = 2e-5`, BN beku):** Val Acc **`100.0%`** (`55.3 dtk`).
 - **E8 (Bukti Dua Jebakan Kritis):**
-  - **Jebakan `preprocess_input`:** `[-1, +1]` Benar **`75.0%`** → `[0, +1]` Salah **`65.0%`** → `[0, 255]` Fatal **`20.0%`**.
-  - **Jebakan BatchNorm (`training=False` saat base dibuka):** `training=False` **`75.0%`** → `training=True` (`bs=4`) jatuh ke **`25.0%`** (distorsi fitur `out_relu` **`132.8%`**, drift probabilitas `24.0 pp`).
+  - **Jebakan `preprocess_input`:** `[-1, +1]` Benar **`100.0%`** → `[0, +1]` Salah **`61.9%`** → `[0, 255]` Fatal **`23.8%`**.
+  - **Jebakan BatchNorm (`training=False` saat base dibuka):** `training=False` **`100.0%`** → `training=True` (`bs=4`) jatuh ke **`23.8%`** (drift probabilitas `20.2 pp`) & (`bs=2`) **`14.3%`**.
 
 ### 3. Struktur Artefak & Validasi 6 Gerbang DoD (Standar P02)
-- **Kode Modular (`tools/sessions/P04/`):** `build_assets.py`, `build_html.py` (`_slides_teori.py`, `_slides_eval_ho.py`, `_sim_js.py`), `presenter_notes.py`, `build_notebooks.py`.
-- **HTML5 SSOT:** `materials/P04/P04_cnn_architectures_transfer_learning.html` — **`54` slide**, tepat **`120.0` menit**, `46` aset lokal terverifikasi, `timeless_ok = true`, `9` simulator interaktif + **Ultimate End-to-End Simulator (S36)** + `7` expander PDF/PPTX, `0` console error & `0` slide overflow di audit Chrome Headless.
+- **Kode Modular (`scripts/sessions/P04/`):** `build_assets.py`, `build_html.py` (`_slides_teori.py`, `_slides_eval_ho.py`, `_sim_js.py`), `presenter_notes.py`, `build_notebooks.py`.
+- **HTML5 SSOT:** `materials/P04/P04_cnn_architectures_transfer_learning.html` — **`54` slide**, tepat **`120.0` menit**, `51` aset lokal terverifikasi, `timeless_ok = true`, `9` simulator interaktif + **Ultimate End-to-End Simulator (S36)** + `10` expander PDF/PPTX, `0` console error & `0` slide overflow di audit Chrome Headless.
 - **Ekspor Sinkron:**
-  - `materials/P04/P04_cnn_architectures_transfer_learning.pdf` — **`70` halaman** (`16:9`),
-  - `materials/P04/P04_cnn_architectures_transfer_learning.pptx` — **`70` slide** (`16:9` Retina HD `2240×1260`), Speaker Notes **`70/70`**,
+  - `materials/P04/P04_cnn_architectures_transfer_learning.pdf` — **`72` halaman** (`16:9`),
+  - `materials/P04/P04_cnn_architectures_transfer_learning.pptx` — **`72` slide** (`16:9` Retina HD `2240×1260`), Speaker Notes **`72/72`**,
   - `materials/P04/P04_presenter_script.pdf` — **`54` halaman** A4 Portrait (`SLIDE_EXPLANATIONS` **`54/54`** struktur 3-bagian P02).
 - **Notebooks Hands-On (*Visual-First*):**
   - Peserta (`materials/P04/P04_cnn_architectures_transfer_learning.ipynb`): `49` sel, **`8` `# TODO` === `8` `<details>` Hint**, lolos eksekusi prefix sebelum `# TODO` pertama.
   - Solusi (`materials/P04/solutions/P04_cnn_architectures_transfer_learning.ipynb`): `41` sel, `0` `# TODO`, seluruh sel dieksekusi penuh (`SMOKE_TEST=0`) dengan output tersimpan & lolos validasi `SMOKE_TEST=1`.
-- **Portal & PWA:** `sessions.json` (deskripsi & topik P04 diselaraskan), `vercel.json` (`/p4`, `/p04`), dan `sw.js` (`dl-course-pwa-v20`).
+- **Portal & PWA:** `sessions.json` (deskripsi & topik P04 diselaraskan), `vercel.json` (`/p4`, `/p04`), dan `sw.js` (`halotech-pwa-v22`).
+- **Pembersihan Gaya Bahasa P04:** Seluruh analogi paksaan & istilah rekaan dibersihkan di slide, simulator JS, naskah pengajar, dan notebook, diganti penjelasan langsung memakai istilah teknis asli (`Base` / `Feature Extractor`, `Classifier Head`, `Pretrained Weights`).
+- **Audit & Peningkatan Bab 1 (`S06–S14`):**
+  - **S06 (Dense vs Conv2D):** Memasang pasangan ilustrasi visual langsung dari foto referensi Elsa yang sama (`00_dense_flatten_elsa.png` menunjukkan pemotongan & peletakan garis lurus *Flatten 1D* yang memutus tetangga `672 indeks` vs `00_conv2d_scan_elsa.png` menunjukkan sapuan jendela `3×3` pada gambar 2D utuh menghasilkan Feature Map nyata) serta jembatan eksplisit **1 channel (`3×3×1 = 9`) vs RGB (`3×3×3 + 1 = 28`)**.
+  - **S07 (Sim #1 Konvolusi Live):** Memperjelas visual Elsa menjadi grid berwarna rapat **28×28 RGB** (*tight crop* bebas jari) → **Feature Map 26×26** dengan posisi awal tepi gaun nyata `(r=10, c=13)` (`Sobel V = +2.26`), menambahkan animasi geser kernel mulus berbasis `requestAnimationFrame` (`420ms` cubic ease-out), serta menyelaraskan preset S08 ke `Slide 07 (28→26)`.
+  - **Tempo Seluruh Simulator Interaktif (Slow & Smooth):** Memperlambat jeda animasi di seluruh simulator (`Sim #1: 850ms`, `Sim #2: 1600ms`, `Sim #3: 2200ms`, `Sim #5 PCA morph: 1600ms / loop 3600ms`, `Sim #6 Surgery: 2000ms`, `Sim #8 Race: 700ms`, `Ultimate Sim: 1200ms`, transisi bar & node CSS `0.45s–0.55s`) agar nyaman diikuti langkah demi langkah.
+  - **S08 (Stride & Padding):** Menambahkan **Visualizer Grid Kanvas Live (`#sp-vis-canvas`)** (menunjukkan bingkai `Padding 0` abu-abu, lompatan `Stride S`, dan ukuran `Feature Map` hijau), kartu *Kapan Dipakai di Proyek Frozen*, serta ekspansi PDF `Valid (16→14)` vs `Same S=2 (224→112)`.
+  - **S09 (Banyak Filter & ReLU):** Memusatkan skala `coolwarm` di `0` pada `01_conv_filters_relu.png` serta melengkapi 3 kartu bawah dengan ilustrasi stack 32 peta, grafik kurva `ReLU`, dan dimensi Keras.
+  - **S10 (Pooling):** Menambahkan aset nyata `01b_pooling_elsa.png` (*64×64 → MaxPool 32×32 → Geser 1px tetap utuh*) dan perbandingan `MaxPooling2D` vs `AveragePooling2D` vs `GAP`.
+  - **S12–S14 (CNN Utuh, Sim #2, & Bukti Scratch):** Menambah bilah proporsi parameter Base (`91.6%`) vs Head (`8.4%`) di S12; memperbaiki warna target biru vs prediksi salah merah di Sim #2 + panel info tensor per tahap (`#cnn-stage-info`); serta memperbaiki skala sumbu Loss `02_cnn_scratch_limit.png` agar sejajar garis referensi tebak acak `ln(5) = 1.609` lengkap dengan kartu diagnosa **Underfitting Parah**.
+- **Audit & Peningkatan Bab 2 (`S16–S21`):**
+  - **S16 (ImageNet & Pretrained Weights):** Melengkapi 3 kolom dengan blok skala ImageNet (`>1,2 Juta Foto`, `1.000 Kelas`), perbandingan nyata `weights=None` vs `"imagenet"`, dan grid 4 metrik MobileNetV2 (`154 Layer`, `8.61 MB`, `17 DepthwiseConv`, `52 BatchNorm`).
+  - **S17 (Sim #3 Feature Map 4 Kedalaman):** Merapatkan jarak kolom kiri, memperbesar aset `fmap_{cls}_{dkey}.png` (`150 dpi`), dan menambahkan strip interpretasi dinamis (`#fm-interp-txt`) per kedalaman (`d1..d4`).
+  - **S18 (Sim #4 Uji Zero-Shot):** Menambahkan strip alur arsitektur, merapikan kolom kiri agar bebas ruang kosong, serta mendaftarkan ekspansi PDF/PPTX pembanding **Kristoff (Polos → `hammer`) vs Elsa (Latar Ramai → `table_lamp`)**.
+  - **S19 (Sim #5 Ruang Fitur PCA 2D):** Menambahkan label sumbu `PC 1 / PC 2`, garis pemisah zona **`● Polos: Terpisah per Karakter | ▲ Ramai: Bergeser oleh Latar`**, 5 label pill klaster `Polos` bebas tumpang-tindih, serta angka varians PCA di kartu kiri.
+  - **S20–S21 (Transferabilitas Fitur & Q&A #3):** Menyematkan preview Feature Map Elsa nyata (`s20_d1.png`, `s20_d2.png`, `s20_d4.png`) + perbandingan classifier lama vs baru di S20 serta ringkasan visual di `vis_a_html` S21.
+- **Audit & Peningkatan Bab 3 (`S23–S31`):**
+  - **S23 (Konsep Transfer Learning):** Menambahkan pill efisiensi bobot (`99,72%`), 3 kartu fitur tertransfer (*Tepi & Kontur*, *Tekstur & Warna*, *Bentuk Bagian*), dan merapikan daftar prasyarat di kartu kanan.
+  - **S24 (Sim #6 Surgery Model):** Menambahkan strip alur dimensi (`224×224×3 → 7×7×1280 → 1280 → 5`) serta callout interpretasi dinamis (`#sg-interp`) di bawah tombol tahap.
+  - **S25–S26 (Zoom-In GAP & Dropout):** Menambahkan bar proporsi Top-5 channel, stat `Min/Max` pada Channel `#425`, dan strip *Active vs Zero* pada S25; memperbesar dua diagram SVG (`viewBox="0 0 400 165"`) dengan label fitur (*Gaun*, *Tepi*, *Rambut*, *Wajah*, *Warna*) serta panduan `Dropout rate` pada S26.
+  - **S27–S28 (Zoom-In Dense Softmax 5 & Q&A #4):** Memperbaiki bug indeks probabilitas Elsa dari `elsa_fe_probs[1]` (sebelumnya membaca skor `christoph` `1.3%`) menjadi `elsa_fe_probs[d["classes"].index("elsa")]` (**76.9%**), menambah rincian parameter per neuron (`1.280 W + 1 b = 1.281` per kelas), dan memperluas visual Q&A #4 dengan perbandingan `Base Beku 2.257.984` vs `GAP/Dropout 0 param` vs `Dense(8) 10.248`.
+  - **S29–S30 (Sim #7 Fine-Tuning & Matriks Keputusan):** Membuat blok kode Keras `#ft-code-box` di Sim #7 beradaptasi dinamis (`FE N=0`, `FT Ideal N=20..50`, peringatan `N>50`), serta menambahkan chip *Alasan* & *Contoh* di keempat kuadran Matriks 2×2 pada S30.
+  - **S31 (Sim #8 Hasil Uji Skenario Dataset):** Menghapus atribusi usang pada kartu `1. CNN Klasik (Dari Nol)`, membuat teks status Fine-Tuning dinamis (`ft_note`), dan merapikan penempatan pill `Mulai Fine-Tune (Ep 11)`, badge akurasi (`23.8%` / `100.0%`), serta label `Tebak Acak (5 Kelas = 20%)` di bawah garis `20%` agar bebas tumpang-tindih kurva.
+- **Audit & Peningkatan Bab 4 (`S33–S36`), Evaluasi (`S37–S45`), Hands-On (`S46–S52`) & Keseragaman Lintas Slide (`S01–S54`):**
+  - **Penyeragaman Kontrol Simulator (`S07, S08, S13, S17, S19, S24, S31, S33, S36`):** Menyeragamkan tombol aksi di seluruh simulator menjadi triplet identik **`▶ Play` ↔ `⏸ Pause`** (`btn-ui green`), **`⏭ Next`** (`btn-ui outline`), dan **`↺ Reset`** (`btn-ui outline`) dengan padding & ukuran font konsisten; menambahkan `Reset` pada S08 & S33 dan `Play / Next / Reset` pada S19 (`Sim #5 PCA`).
+  - **S33–S35 (`Bab 4` Visual & Kepadatan Layout):** Menambahkan strip dinamis `#pr-scale-strip` (`Rentang Input`, `Titik Pusat Nol`, `Respon Filter ImageNet`) & tombol `Reset` pada S33; menambahkan grid 3-KPI eksperimen nyata (`Distorsi out_relu`, `Val Acc bs=4`, `Drift Probabilitas` vs `52 BN Terkunci`) pada kedua kartu S34; serta menambahkan bar proporsional *Val Acc* & kotak *3 Angka Wajib* pada S35 untuk menutup ruang kosong vertikal.
+  - **Konsistensi Teks, Judul Bab & Data Lintas Sesi (`S01–S54`, Notes, Notebook):** Menjadikan seluruh judul & kicker Bab 1–4 langsung merujuk topik materi, menyelaraskan parameter MLP pada S03 & S12 agar memakai angka P02 (`752.645` param `Dense(5)` & `19,27 juta` / `19.268.357` param `Dense(128)` → `189× lebih hemat` vs CNN Klasik `101.829`), menyelaraskan split P04 (`build_assets.py` & `build_notebooks.py`) agar mengikuti split grup P03 (`135 train / 23 val / 41 locked_test_p08`), memperbaiki sisa angka statis `103` & `143`, serta menyeragamkan kicker Kamus S43 menjadi `KAMUS ISTILAH KUNCI`.
+- **Pendalaman Bab 1 Bottom-Up Gaya P02 (`54 → 57` Slide · Tetap `120.0` Menit):**
+  - Menambahkan 3 slide mikro berurutan sebelum Simulator #1 (`S06–S09`) agar konsep CNN dibedah dari unit paling kecil hingga membentuk 1 layer utuh, selaras alur `1 Neuron → 1 Layer → MLP` di P02:
+    1. **`S06` (`1.1 Apa Itu CNN? · Dense vs Convolution`):** Menambahkan definisi eksplisit CNN berdampingan dengan perbandingan *Dense Flatten vs Conv2D*.
+    2. **`S07` (`1.2 Bagian Terkecil CNN: Patch 3×3 & Kernel 3×3`):** Memperkenalkan *Receptive Field* (hanya `9` piksel tetangga vs `150.528` kabel Dense) dan 1 Kernel (`9` bobot + `1` bias = `10` parameter per channel; `28` untuk RGB) memakai piksel nyata gaun Elsa & Kernel Sobel Vertikal.
+    3. **`S08` (`1.3 Apa Itu Konvolusi? · 1 Patch × 1 Kernel = 1 Neuron Output`):** Menjelaskan 3 langkah hitungan (*kali per posisi → jumlah + bias → ReLU*) dengan dua contoh nyata kontras pada foto Elsa (tepi gaun `r=10, c=13 → +2.26` vs tembok polos `r=2, c=2 → +0.02`).
+    4. **`S09` (`1.4 Sliding Window, Parameter Sharing & Feature Map`):** Menunjukkan bagaimana `1` Kernel yang sama digeser melintasi `26×26 = 676` posisi untuk melahirkan `1` Feature Map (`10` parameter tetap, jauh lebih hemat dibanding Dense), sebagai jembatan langsung ke Simulator #1 (`S10`).
+  - Menyelaraskan seluruh nomor slide, rujukan silang (`S02–S57`), Kamus (`S46`), Referensi (`S47–S48`), Hands-On (`S49–S55` · `51.0` menit), `presenter_notes.py`, dan notebook peserta/kunci (`P04_cnn_architectures_transfer_learning.ipynb`) sambil mempertahankan total alokasi tepat **`120.0 menit`**.
 
 
 ---

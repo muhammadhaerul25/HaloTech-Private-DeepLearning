@@ -65,8 +65,13 @@ def validate_html(session: SessionConfig) -> dict:
 
     body_part = text.split('<div id="stage-wrap">', 1)[1].split('<div id="controls">', 1)[0]
 
-    # Check no datetime tokens
-    dt_matches = DATETIME_PATTERN.findall(body_part)
+    # Check no datetime tokens (allow official HaloTech Academy proprietary notice watermark)
+    body_for_dt = re.sub(
+        r"Proprietary document of HaloTech Academy 202[0-9]",
+        "",
+        body_part,
+    )
+    dt_matches = DATETIME_PATTERN.findall(body_for_dt)
     assert not dt_matches, f"Ditemukan teks tanggal/jam (melanggar kebijakan timeless): {dt_matches[:10]}"
 
     # Check no legacy P09-P13 codes

@@ -805,8 +805,8 @@ def build_slides_html(data: dict) -> str:
               <span style="position:absolute; left:5px; bottom:5px; background:rgba(234,67,53,0.92); color:#FFFFFF; font-family:var(--font-title); font-size:9.2px; font-weight:700; padding:1px 6px; border-radius:5px;">Anna</span>
             </div>
             <div style="position:relative; border-radius:10px; overflow:hidden; border:2px solid #FBBC04;">
-              <img src="assets/P02/thumb_kristoff.jpg" alt="Kristoff" style="width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;"/>
-              <span style="position:absolute; left:5px; bottom:5px; background:#FBBC04; color:#202124; font-family:var(--font-title); font-size:9.2px; font-weight:700; padding:1px 6px; border-radius:5px;">Kristoff</span>
+              <img src="assets/P02/thumb_christoph.jpg" alt="Christoph" style="width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;"/>
+              <span style="position:absolute; left:5px; bottom:5px; background:#FBBC04; color:#202124; font-family:var(--font-title); font-size:9.2px; font-weight:700; padding:1px 6px; border-radius:5px;">Christoph</span>
             </div>
             <div style="position:relative; border-radius:10px; overflow:hidden; border:2px solid #34A853;">
               <img src="assets/P02/thumb_olaf.jpg" alt="Olaf" style="width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block;"/>
@@ -1398,7 +1398,7 @@ def build_slides_html(data: dict) -> str:
               <div style="display:flex; gap:6px; justify-content:center; width:100%;">
                 <img src="assets/P02/thumb_anna.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #EA4335;"/>
                 <img src="assets/P02/thumb_elsa.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #4285F4;"/>
-                <img src="assets/P02/thumb_kristoff.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
+                <img src="assets/P02/thumb_christoph.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
                 <img src="assets/P02/thumb_olaf.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_sven.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #1A73E8;"/>
               </div>
@@ -1557,7 +1557,7 @@ def build_slides_html(data: dict) -> str:
             <div style="font-size:9.8px; color:#5F6368; font-weight:700; margin-bottom:1px;">ILUSTRASI OUTPUT PROBABILITAS (5 KELAS FROZEN):</div>
             <div class="s13-win-pill" style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.8px; border-radius:6px; padding:1px 3px;"><strong style="color:#137333;">Elsa ★</strong><div style="height:10px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b88" style="width:88%; height:100%; background:#34A853;"></div></div><span style="font-family:var(--font-code); text-align:right; color:#137333; font-weight:700;">88%</span></div>
             <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Anna</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b5" style="width:5%; height:100%; background:#4285F4;"></div></div><span style="font-family:var(--font-code); text-align:right;">5%</span></div>
-            <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Kristoff</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b3" style="width:3%; height:100%; background:#FBBC04;"></div></div><span style="font-family:var(--font-code); text-align:right;">3%</span></div>
+            <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Christoph</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b3" style="width:3%; height:100%; background:#FBBC04;"></div></div><span style="font-family:var(--font-code); text-align:right;">3%</span></div>
             <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Olaf</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b2" style="width:2%; height:100%; background:#EA4335;"></div></div><span style="font-family:var(--font-code); text-align:right;">2%</span></div>
             <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Sven</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b2" style="width:2%; height:100%; background:#9AA0A6;"></div></div><span style="font-family:var(--font-code); text-align:right;">2%</span></div>
           </div>
@@ -1569,7 +1569,7 @@ def build_slides_html(data: dict) -> str:
             <div class="card-body" style="font-size:12.8px; line-height:1.44;">
               <ul style="gap:5.5px;">
                 <li><strong>Input:</strong> 1 gambar utuh (misalnya foto figurine <code>224×224×3</code>).</li>
-                <li><strong>Output:</strong> Daftar probabilitas untuk semua kelas (di proyek kita: <code>Anna, Elsa, Kristoff, Olaf, Sven</code>).</li>
+                <li><strong>Output:</strong> Daftar probabilitas untuk semua kelas (di proyek kita: <code>Anna, Elsa, Christoph, Olaf, Sven</code>).</li>
                 <li><strong>Batasan:</strong> Model <em>tidak</em> menggambar kotak lokasi objek — mengasumsikan 1 objek utama per foto.</li>
                 <li><strong>Contoh nyata:</strong> Deteksi penyakit daun, pilah sampah, &amp; <strong>proyek 5 karakter Frozen kita!</strong></li>
               </ul>
@@ -1877,11 +1877,11 @@ def build_slides_html(data: dict) -> str:
             qa_num=3,
             kicker="BAB 02 · TANYA-JAWAB #3",
             title_html='Task Mana untuk <span class="hl-red">Proyek Frozen</span> &amp; Kenapa?',
-            question_html="Setiap foto di folder <code>data/frozen_v1/</code> berisi 1 figurine utama dari 5 karakter (Anna, Elsa, Kristoff, Olaf, Sven) dan tujuannya menebak nama karakternya. Task CV mana yang paling tepat?",
+            question_html="Setiap foto di folder <code>data/frozen_v1/</code> berisi 1 figurine utama dari 5 karakter (Anna, Elsa, Christoph, Olaf, Sven) dan tujuannya menebak nama karakternya. Task CV mana yang paling tepat?",
             choices=[
                 "<strong>A.</strong> Image Classification (multi-kelas: 5 kelas)",
                 "<strong>B.</strong> Semantic / Instance Segmentation karena latar belakang ada yang ramai",
-                "<strong>C.</strong> Object Tracking karena ada 7 sesi foto berbeda",
+                "<strong>C.</strong> Object Tracking karena ada {d.get('sessions_count', 9)} sesi foto berbeda",
             ],
             answer_html="<strong>Jawaban: A (Image Classification multi-kelas)!</strong> Kita hanya perlu 1 label karakter per foto (bukan menggambar mask piksel maupun melacak gerak video). Masalah latar ramai tetap bisa ditangani oleh model klasifikasi Deep Learning yang dilatih dengan foto kondisi polos dan ramai.",
             vis_q_html='''<div style="display:flex; flex-direction:column; gap:12px; width:100%; align-items:center;">
@@ -1889,7 +1889,7 @@ def build_slides_html(data: dict) -> str:
               <div style="display:flex; gap:6px; justify-content:center; width:100%;">
                 <img src="assets/P02/thumb_anna.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #EA4335;"/>
                 <img src="assets/P02/thumb_elsa.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #4285F4;"/>
-                <img src="assets/P02/thumb_kristoff.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
+                <img src="assets/P02/thumb_christoph.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
                 <img src="assets/P02/thumb_olaf.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_sven.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #1A73E8;"/>
               </div>
@@ -1910,7 +1910,7 @@ def build_slides_html(data: dict) -> str:
               <div style="display:flex; gap:6px; justify-content:center; width:100%;">
                 <img src="assets/P02/thumb_anna.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_elsa.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
-                <img src="assets/P02/thumb_kristoff.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
+                <img src="assets/P02/thumb_christoph.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_olaf.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_sven.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
               </div>
@@ -2451,10 +2451,10 @@ def build_slides_html(data: dict) -> str:
               <text id="io-pct-1" x="522" y="129.5" text-anchor="end" font-family="Roboto Mono, monospace" font-size="9.8" font-weight="700" fill="#137333">89%</text>
             </g>
 
-            <g id="io-out-2" class="io-out-node" onclick="inspectIoOutput(2)"><title>Klik Kristoff (y₃) untuk melihat seluruh sinyal masuk!</title>
+            <g id="io-out-2" class="io-out-node" onclick="inspectIoOutput(2)"><title>Klik Christoph (y₃) untuk melihat seluruh sinyal masuk!</title>
               <rect id="io-out-bg-2" x="318" y="143" width="212" height="26" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
               <circle id="io-out-c-2" cx="334" cy="156" r="9.5" fill="#FBBC04"/><text x="334" y="159" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.4" font-weight="700" fill="#202124">y₃</text>
-              <text x="350" y="159.5" font-family="Poppins, Arial" font-size="10.2" font-weight="700" fill="#202124">Kristoff</text>
+              <text x="350" y="159.5" font-family="Poppins, Arial" font-size="10.2" font-weight="700" fill="#202124">Christoph</text>
               <rect x="414" y="151.5" width="72" height="9" rx="4.5" fill="#F1F3F4"/><rect id="io-bar-2" x="414" y="151.5" width="4" height="9" rx="4.5" fill="#FBBC04"/>
               <text id="io-pct-2" x="522" y="159.5" text-anchor="end" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#5F6368">2%</text>
             </g>
@@ -2690,7 +2690,7 @@ def build_slides_html(data: dict) -> str:
     s.append(
         f"""
     <!-- 26: SIMULASI TRAINING (MATEMATIKA NYATA 5 FOTO FROZEN -> WEIGHTS+BIAS -> ACTIVATION -> OUTPUT) -->
-    <section class="slide" data-title="Bab 3B: Simulasi Training — Bagaimana Neural Network Mengenali Gambar?" data-notes="Alokasi waktu: {"3" if HIDE_BAB4_ARCH else ("3" if HIDE_SLIDES_28_40 else "2")} menit. Jawab pertanyaan inti setelah Slide 24 (Dense &amp; Parameter): bagaimana Neural Network tahu secara matematis bahwa foto ini adalah Elsa? Tunjukkan 5 foto nyata berlabel (Anna, Elsa, Kristoff, Olaf, Sven) di kiri. Klik Sebelum Training (weight acak -> tebakan salah ~20%), lalu klik Play agar peserta melihat tiap gambar masuk ke Input Layer utuh 150.528 neuron piksel (224×224×3, tampil x1..x3, elipsis +150.522 piksel lain, x150.526..x150.528), dikalikan Weight (w) + Bias (b), diubah oleh Softmax (e^z / Σe^z), lalu Target vs Prediksi (Error) mendorong update Weight & Bias sehingga setiap foto mengaktifkan neuron kelasnya masing-masing di Output Layer!">
+    <section class="slide" data-title="Bab 3B: Simulasi Training — Bagaimana Neural Network Mengenali Gambar?" data-notes="Alokasi waktu: {"3" if HIDE_BAB4_ARCH else ("3" if HIDE_SLIDES_28_40 else "2")} menit. Jawab pertanyaan inti setelah Slide 24 (Dense &amp; Parameter): bagaimana Neural Network tahu secara matematis bahwa foto ini adalah Elsa? Tunjukkan 5 foto nyata berlabel (Anna, Elsa, Christoph, Olaf, Sven) di kiri. Klik Sebelum Training (weight acak -> tebakan salah ~20%), lalu klik Play agar peserta melihat tiap gambar masuk ke Input Layer utuh 150.528 neuron piksel (224×224×3, tampil x1..x3, elipsis +150.522 piksel lain, x150.526..x150.528), dikalikan Weight (w) + Bias (b), diubah oleh Softmax (e^z / Σe^z), lalu Target vs Prediksi (Error) mendorong update Weight & Bias sehingga setiap foto mengaktifkan neuron kelasnya masing-masing di Output Layer!">
       <div class="kicker">BAB 03 · TAHAP 4 · SIMULASI TRAINING (ALUR UTUH)</div>
       <h2><span class="hl-green">Simulasi Training</span>: Bagaimana Neural Network Mengenali <span class="hl-blue">Gambar</span>?</h2>
 
@@ -3200,7 +3200,7 @@ def build_slides_html(data: dict) -> str:
     </section>
 
     <!-- 31 (NEW): BATCH SIZE vs STEP vs EPOCH & PENGENALAN OVERFITTING — DUAL INTERACTIVE SIMULATORS -->
-    <section class="slide" data-title="Bab 3C: Batch Size vs Epoch &amp; Pengenalan Overfitting" data-notes="Alokasi waktu: 2 menit. Dua simulator interaktif berdampingan: (Kiri) Simulator Batch Size vs Step vs Epoch pada 143 foto Frozen — klik Play, +1 Batch, atau ubah Batch Size (8 / 16 / 32 / 143) untuk melihat jumlah Step per Epoch &amp; total update bobot berubah langsung; (Kanan) Simulator Underfitting -> Good Fit -> Overfitting — klik Play atau geser slider Epoch (1–50) untuk menyaksikan kurva pola &amp; kurva Train vs Val Loss memisahkan zona Underfitting, Good Fit, dan Overfitting.">
+    <section class="slide" data-title="Bab 3C: Batch Size vs Epoch &amp; Pengenalan Overfitting" data-notes="Alokasi waktu: 2 menit. Dua simulator interaktif berdampingan: (Kiri) Simulator Batch Size vs Step vs Epoch pada {total_imgs} foto Frozen — klik Play, +1 Batch, atau ubah Batch Size (8 / 16 / 32 / {total_imgs}) untuk melihat jumlah Step per Epoch &amp; total update bobot berubah langsung; (Kanan) Simulator Underfitting -> Good Fit -> Overfitting — klik Play atau geser slider Epoch (1–50) untuk menyaksikan kurva pola &amp; kurva Train vs Val Loss memisahkan zona Underfitting, Good Fit, dan Overfitting.">
       <div class="kicker">BAB 03 · TAHAP 5.3 · BATCH SIZE, EPOCH &amp; OVERFITTING</div>
       <h2><span class="hl-blue">Batch Size vs Epoch</span> &amp; Jebakan <span class="hl-red">Overfitting</span></h2>
 
@@ -3217,7 +3217,7 @@ def build_slides_html(data: dict) -> str:
               <button type="button" class="btn-ui outline" data-bs="8" onclick="setBatchSizeSim(8)" style="padding:2.5px 6.5px; font-size:9.2px;">8</button>
               <button type="button" class="btn-ui" data-bs="16" onclick="setBatchSizeSim(16)" style="padding:2.5px 6.5px; font-size:9.2px;">16 ★</button>
               <button type="button" class="btn-ui outline" data-bs="32" onclick="setBatchSizeSim(32)" style="padding:2.5px 6.5px; font-size:9.2px;">32</button>
-              <button type="button" class="btn-ui outline" data-bs="143" onclick="setBatchSizeSim(143)" style="padding:2.5px 6.5px; font-size:9.2px;">143</button>
+              <button type="button" class="btn-ui outline" data-bs="{total_imgs}" onclick="setBatchSizeSim({total_imgs})" style="padding:2.5px 6.5px; font-size:9.2px;">{total_imgs}</button>
             </div>
           </div>
 
@@ -3327,7 +3327,7 @@ def build_slides_html(data: dict) -> str:
     </section>
 
     <!-- 33: ULTIMATE BAB 3 — SIMULASI FULL NEURAL NETWORK END-TO-END (TAHAP 1 -> 2 -> 3 -> 4 -> 5!) -->
-    <section class="slide" data-title="Bab 3 · Simulasi Full Neural Network (End-to-End Tahap 1–5)" data-notes="Alokasi waktu: {"3.5" if HIDE_BAB4_ARCH else "3"} menit. Slide puncak (Ultimate) Bab 3 yang menyatukan seluruh 5 tahap dari Slide 20–32 dalam 1 model Neural Network nyata 1-layer (150.528 Input -> 5 Output Softmax = 752.645 parameter, tanpa konsep yang belum diajarkan!) yang dilatih langsung 8 epoch melewati kelima foto figurin Frozen. Demokan: klik tombol biru Full 8 Epoch agar peserta menyaksikan model melatih Anna, Elsa, Kristoff, Olaf, dan Sven secara bergantian dari Epoch 1 (0/5 benar, Mean Loss 1.70) hingga Epoch 8 (5/5 benar yakin, Mean Loss 0.21) lengkap dengan gelombang merah Backpropagation dan kurva Loss yang turun secara real-time! Atau klik 1 Foto / geser slider Epoch 1–8 / klik kartu tahap bawah untuk membedah 1 karakter pelan-pelan. Lalu lanjut ke Kuis 5 Soal Berilustrasi di Slide 35–39.">
+    <section class="slide" data-title="Bab 3 · Simulasi Full Neural Network (End-to-End Tahap 1–5)" data-notes="Alokasi waktu: {"3.5" if HIDE_BAB4_ARCH else "3"} menit. Slide puncak (Ultimate) Bab 3 yang menyatukan seluruh 5 tahap dari Slide 20–32 dalam 1 model Neural Network nyata 1-layer (150.528 Input -> 5 Output Softmax = 752.645 parameter, tanpa konsep yang belum diajarkan!) yang dilatih langsung 8 epoch melewati kelima foto figurin Frozen. Demokan: klik tombol biru Full 8 Epoch agar peserta menyaksikan model melatih Anna, Elsa, Christoph, Olaf, dan Sven secara bergantian dari Epoch 1 (0/5 benar, Mean Loss 1.70) hingga Epoch 8 (5/5 benar yakin, Mean Loss 0.21) lengkap dengan gelombang merah Backpropagation dan kurva Loss yang turun secara real-time! Atau klik 1 Foto / geser slider Epoch 1–8 / klik kartu tahap bawah untuk membedah 1 karakter pelan-pelan. Lalu lanjut ke Kuis 5 Soal Berilustrasi di Slide 35–39.">
       <div class="kicker">BAB 03 · SIMULASI FULL NEURAL NETWORK (END-TO-END · TAHAP 1–5)</div>
       <h2>Simulasi <span class="hl-blue">Full Neural Network</span>: Dari Piksel ke <span class="hl-red">Backprop</span> (<span class="hl-green">Tahap 1–5</span>)</h2>
 
@@ -3422,7 +3422,7 @@ def build_slides_html(data: dict) -> str:
           <div class="card-body" style="font-size:13.2px;" id="trace-desc">
             <ul>
               <li><strong>1 neuron input</strong> mengirim nilainya ke <strong>semua 5 neuron output</strong> secara serentak.</li>
-              <li>Artinya, <strong>1 neuron input saja</strong> langsung membutuhkan <strong>5 buah weight</strong> (masing-masing untuk Anna, Elsa, Kristoff, Olaf, dan Sven).</li>
+              <li>Artinya, <strong>1 neuron input saja</strong> langsung membutuhkan <strong>5 buah weight</strong> (masing-masing untuk Anna, Elsa, Christoph, Olaf, dan Sven).</li>
               <li>Pola sambungan penuh seperti ini disebut <strong>Fully Connected / Dense Layer</strong>.</li>
             </ul>
           </div>
@@ -3572,7 +3572,7 @@ def build_slides_html(data: dict) -> str:
           <!-- Output nodes (compact 5 nodes centered vertically) -->
           <circle cx="635" cy="124" r="10.5" fill="#34A853" stroke="#FFF" stroke-width="2"/><text x="656" y="128" font-family="Poppins" font-size="11" font-weight="700" fill="#202124">Anna</text>
           <circle cx="635" cy="152" r="10.5" fill="#34A853" stroke="#FFF" stroke-width="2"/><text x="656" y="156" font-family="Poppins" font-size="11.2" font-weight="700" fill="#137333">Elsa ★</text>
-          <circle cx="635" cy="180" r="10.5" fill="#34A853" stroke="#FFF" stroke-width="2"/><text x="656" y="184" font-family="Poppins" font-size="11" font-weight="700" fill="#202124">Kristoff</text>
+          <circle cx="635" cy="180" r="10.5" fill="#34A853" stroke="#FFF" stroke-width="2"/><text x="656" y="184" font-family="Poppins" font-size="11" font-weight="700" fill="#202124">Christoph</text>
           <circle cx="635" cy="208" r="10.5" fill="#34A853" stroke="#FFF" stroke-width="2"/><text x="656" y="212" font-family="Poppins" font-size="11" font-weight="700" fill="#202124">Olaf</text>
           <circle cx="635" cy="236" r="10.5" fill="#34A853" stroke="#FFF" stroke-width="2"/><text x="656" y="240" font-family="Poppins" font-size="11" font-weight="700" fill="#202124">Sven</text>
 
@@ -4206,7 +4206,7 @@ tampilkan_kurva_training(history, simpan_ke=RESULTS_DIR / "p02_nn_loss_curve.png
             goal_html="Menguji model menebak 5 foto Frozen &amp; mengintip isi otak bobot <code>ΔW</code>",
             bullets_html=f"""
               <li><span class="ho-sub-tag green">5.3</span><span><strong>Before vs After &amp; Ramai:</strong> Polos melesat <code>{s_e0}/5 → {s_end}/5 ✓</code>! Cek juga <code>X_5ramai</code> (Polos <code>{all_polos_acc:.1f}%</code> vs Ramai <code>{all_ramai_acc:.1f}%</code> di data latih).</span></li>
-              <li><span class="ho-sub-tag green">5.4</span><span><strong>Intip Peta Bobot <code>ΔW</code>:</strong> Lihat area piksel terang yang paling diingat neuron Anna, Elsa, Kristoff, Olaf, &amp; Sven!</span></li>
+              <li><span class="ho-sub-tag green">5.4</span><span><strong>Intip Peta Bobot <code>ΔW</code>:</strong> Lihat area piksel terang yang paling diingat neuron Anna, Elsa, Christoph, Olaf, &amp; Sven!</span></li>
               <li><span class="ho-sub-tag green">Bonus</span><span><em>(Opsional)</em> Ubah <code>LEARNING_RATE_COBA = 0.01</code> (persis <strong>S31</strong>) &amp; lihat kurva memantul!</span></li>
             """,
             code_snippet="""# Tahap 5.3: Uji kembali Polos & cek jujur 5 foto RAMAI!
@@ -4502,7 +4502,7 @@ tampilkan_peta_bobot(model_nn, W_awal, X_5foto)""",
             data_title="Kuis 4/5 — Peran Softmax di Output Layer",
             kicker="EVALUASI CEPAT · KUIS 4 / 5 (BAB 3 · TAHAP 4.2–4.3)",
             title_html='Mengapa Output Layer Memakai <span class="hl-yellow">Softmax</span>?',
-            question_html="Di <strong>Output Layer</strong> klasifikasi <strong>5 karakter Frozen</strong> (<em>Anna, Elsa, Kristoff, Olaf, Sven</em>), mengapa kita memasang fungsi aktivasi <strong><code>Softmax</code></strong>?",
+            question_html="Di <strong>Output Layer</strong> klasifikasi <strong>5 karakter Frozen</strong> (<em>Anna, Elsa, Christoph, Olaf, Sven</em>), mengapa kita memasang fungsi aktivasi <strong><code>Softmax</code></strong>?",
             choices=[
                 "<strong>A.</strong> Mengubah 5 skor mentah (<code>z</code>) menjadi probabilitas <code>0–100%</code> yang jumlah totalnya tepat <code>100%</code>",
                 "<strong>B.</strong> Mengubah semua skor positif menjadi angka negatif agar komputasi lebih ringan",
@@ -4548,8 +4548,8 @@ tampilkan_peta_bobot(model_nn, W_awal, X_5foto)""",
                   <span style="width:38px; font-family:var(--font-code); font-size:11px; font-weight:800; color:#137333; text-align:right;">68.3%</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:7px;">
-                  <img src="assets/P02/thumb_kristoff.jpg" style="width:24px; height:24px; border-radius:50%; object-fit:cover;"/>
-                  <span style="width:52px; font-size:11px; font-weight:700;">Kristoff</span>
+                  <img src="assets/P02/thumb_christoph.jpg" style="width:24px; height:24px; border-radius:50%; object-fit:cover;"/>
+                  <span style="width:52px; font-size:11px; font-weight:700;">Christoph</span>
                   <div style="flex:1; height:12px; background:#F1F3F4; border-radius:999px; overflow:hidden;"><div style="width:7.6%; height:100%; background:#4285F4;"></div></div>
                   <span style="width:38px; font-family:var(--font-code); font-size:10.5px; text-align:right;">7.6%</span>
                 </div>
@@ -4658,7 +4658,7 @@ tampilkan_peta_bobot(model_nn, W_awal, X_5foto)""",
           <div class="finale-strip" style="justify-content:space-around;">
             <img src="assets/P02/thumb_anna.jpg" alt="Anna" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #4285F4;"/>
             <img src="assets/P02/thumb_elsa.jpg" alt="Elsa" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #34A853;"/>
-            <img src="assets/P02/thumb_kristoff.jpg" alt="Kristoff" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #FBBC04;"/>
+            <img src="assets/P02/thumb_christoph.jpg" alt="Christoph" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #FBBC04;"/>
             <img src="assets/P02/thumb_olaf.jpg" alt="Olaf" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #EA4335;"/>
             <img src="assets/P02/thumb_sven.jpg" alt="Sven" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #1A73E8;"/>
           </div>
@@ -5103,7 +5103,7 @@ def build_extra_js(data: dict) -> str:
         title: 'Cabang ML dengan Neural Network Berlapis Banyak',
         illus: '<div style="display:flex; align-items:center; justify-content:center; gap:9px;"><img src="assets/P02/thumb_elsa.jpg" style="width:36px; height:36px; border-radius:7px; object-fit:cover; border:1.5px solid #4285F4;"/><span style="font-weight:700; color:#137333;">→</span><span style="background:#34A853; color:#FFF; padding:4px 10px; border-radius:7px; font-family:var(--font-title); font-size:11px; font-weight:700;">Neural Network (Belajar Fitur Otomatis)</span><span style="font-weight:700; color:#137333;">→</span><span style="background:#E6F4EA; border:1.5px solid #34A853; color:#137333; padding:3px 8px; border-radius:7px; font-family:var(--font-title); font-size:11px; font-weight:700;">Elsa!</span></div>',
         body: '<ul><li>Memakai <strong>Neural Network</strong> bertingkat yang otomatis mempelajari ciri langsung dari piksel mentah (tepi → bentuk → objek).</li><li>Sangat unggul untuk data tidak terstruktur: <strong>foto, video, suara, dan teks</strong>.</li></ul>',
-        frozen: '<strong>Contoh di Proyek Frozen:</strong> Memasukkan foto <code>(224,224,3)</code> langsung ke <strong>Neural Network berlapis banyak</strong> untuk menebak Anna, Elsa, Kristoff, Olaf, atau Sven!',
+        frozen: '<strong>Contoh di Proyek Frozen:</strong> Memasukkan foto <code>(224,224,3)</code> langsung ke <strong>Neural Network berlapis banyak</strong> untuk menebak Anna, Elsa, Christoph, Olaf, atau Sven!',
         extra: '<strong>Kenapa Disebut &ldquo;Deep&rdquo;?</strong> Karena menumpuk lapisan fitur bertingkat (<em>piksel → tepi → bentuk → karakter</em>). Di <strong>P02</strong> kita bedah dulu fondasi 1 lapisan hingga tuntas sebelum banyak lapisan (CNN) di <strong>P03–P04</strong>!',
         call: '<strong>Posisi proyek kita:</strong> Kita bekerja tepat di jantung <strong>Deep Learning untuk Computer Vision</strong>.',
       }},
@@ -7324,7 +7324,7 @@ def build_extra_js(data: dict) -> str:
     const IO_IN_LABELS = ['x₁ (R)', 'x₂ (G)', 'x₃ (B)', 'x₄ (R)', 'x₅ (G)', 'x₆ (B)', 'x150.526 (R)', 'x150.527 (G)', 'x150.528 (B)'];
     const IO_IN_SHORT  = ['1', '2', '3', '4', '5', '6', 'n-2', 'n-1', 'n'];
     const IO_IN_COLS   = ['#EA4335', '#34A853', '#4285F4', '#EA4335', '#34A853', '#4285F4', '#EA4335', '#34A853', '#4285F4'];
-    const IO_OUT_NAMES = ['Anna', 'Elsa', 'Kristoff', 'Olaf', 'Sven'];
+    const IO_OUT_NAMES = ['Anna', 'Elsa', 'Christoph', 'Olaf', 'Sven'];
     const IO_OUT_COLS  = ['#4285F4', '#34A853', '#FBBC04', '#EA4335', '#5F6368'];
     const IO_FINAL_PCT = [4, 89, 2, 3, 2];
     const IO_STREAM_PX = [2, 5, 9, 13, 18, 21, 25, 28, 31, 35, 38, 42, 45, 49, 53, 57, 60];
@@ -7577,7 +7577,7 @@ def build_extra_js(data: dict) -> str:
         const nIdx = Math.min(6, Math.floor(ioStepProg * 5) + 2);
         _ioSetStatus(`io_s5_${{nIdx}}`, `<strong style="color:#137333;">Langkah 5/7 (Neuron demi Neuron):</strong> Kini giliran neuron <code>x${{nIdx}}</code> menembakkan 5 koneksi ke Output Layer — skor <strong>Elsa</strong> mulai unggul!`);
       }} else if (ioActiveStep === 6) {{
-        _ioSetStatus('io_s6', '<strong style="color:#137333;">Langkah 6/7 (Gelombang Penuh → Softmax):</strong> Seluruh 150.528 neuron menggabungkan bobotnya ke 5 kelas → <strong>Elsa 89%</strong>, Anna 4%, Olaf 3%, Kristoff 2%, Sven 2%!');
+        _ioSetStatus('io_s6', '<strong style="color:#137333;">Langkah 6/7 (Gelombang Penuh → Softmax):</strong> Seluruh 150.528 neuron menggabungkan bobotnya ke 5 kelas → <strong>Elsa 89%</strong>, Anna 4%, Olaf 3%, Christoph 2%, Sven 2%!');
       }} else if (ioActiveStep === 7) {{
         _ioSetStatus('io_s7', '<strong style="color:#137333;">Langkah 7/7 (Keputusan Akhir):</strong> Peluang tertinggi <strong>y₂ · Elsa (89%)</strong> terpilih sebagai hasil klasifikasi akhir!');
       }} else if (ioActiveStep === 101 && ioCustomPixel) {{
@@ -9915,7 +9915,7 @@ def build_extra_js(data: dict) -> str:
       let h = '';
       // 4 Cycle Nodes in a crisp, full-height 2x2 clockwise loop! (viewBox 600x316)
       h += box('1', 10, 10, 254, 72, '#E8F0FE', '#4285F4', '#FFFFFF', 'FORWARD PASS (Maju)',
-        'Foto Olaf → Weight+Bias → Softmax', 'Epoch 1: P(Olaf) = 11.3% (Tebak Kristoff)', st === 1);
+        'Foto Olaf → Weight+Bias → Softmax', 'Epoch 1: P(Olaf) = 11.3% (Tebak Christoph)', st === 1);
       h += box('2', 336, 10, 254, 72, '#FCE8E6', '#EA4335', '#FFFFFF', 'HITUNG LOSS (Ukur Salah)',
         'Bandingkan prediksi vs Label Asli (100%)', 'Error = 88.7%  |  Loss = 2.18 (Tinggi!)', st === 2);
       h += box('3', 336, 114, 254, 72, '#FEF7E0', '#FBBC04', '#202124', 'BACKPROP + GRADIENT DESCENT',
@@ -9984,7 +9984,7 @@ def build_extra_js(data: dict) -> str:
       if (cl) {{
         if (st === 1) {{
           cl.className = 'callout';
-          cl.innerHTML = '<strong>Langkah 1/4 · Forward Pass:</strong> Foto Olaf melewati alur Tahap 4.1–4.3. Karena bobot masih acak (Epoch 1), peluang Olaf baru <code>11.3%</code> dan model salah menebak Kristoff!';
+          cl.innerHTML = '<strong>Langkah 1/4 · Forward Pass:</strong> Foto Olaf melewati alur Tahap 4.1–4.3. Karena bobot masih acak (Epoch 1), peluang Olaf baru <code>11.3%</code> dan model salah menebak Christoph!';
         }} else if (st === 2) {{
           cl.className = 'callout red';
           cl.innerHTML = '<strong>Langkah 2/4 · Hitung Loss:</strong> Bandingkan tebakan <code>11.3%</code> dengan target <code>100%</code> → dihasilkan <strong>Loss = <code>2.18</code></strong> (skor kesalahan besar, persis Tahap 4.3)!';
@@ -10339,7 +10339,7 @@ def build_extra_js(data: dict) -> str:
       }}
 
       // 5-Character Live Scoreboard Row (A E K O S) — lights up green one by one across Epochs!
-      const initials = ['A', 'E', 'K', 'O', 'S'];
+      const initials = ['A', 'C', 'E', 'O', 'S'];
       for (let c = 0; c < 5; c++) {{
         const bx = 854 + c * 37;
         const rC = epObj.photos[c];
@@ -10546,7 +10546,7 @@ def build_extra_js(data: dict) -> str:
       fnnFullDone = false;
       fnnMode = 'full';
       fnnEpochIdx = 0;    // Start from Epoch 1 (0/5 correct, Mean Loss 1.70)
-      fnnPhotoIdx = 0;    // Start from Anna -> Elsa -> Kristoff -> Olaf -> Sven!
+      fnnPhotoIdx = 0;    // Start from Anna -> Elsa -> Christoph -> Olaf -> Sven!
       fnnFullPhase = 0;
       fnnStage = 1;
       fnnProg = 0;
@@ -10670,7 +10670,7 @@ def build_extra_js(data: dict) -> str:
       const inY = [46, 76, 106, 136, 166, 196, 240, 268];
       const inLbls = ['x₁', 'x₂', 'x₃', 'x₄', 'x₅', 'x₆', 'xₙ₋₁', 'xₙ'];
       const outY = [78, 114, 150, 186, 222];
-      const outNames = ['Anna', 'Elsa', 'Kristoff', 'Olaf', 'Sven'];
+      const outNames = ['Anna', 'Elsa', 'Christoph', 'Olaf', 'Sven'];
       let html = '';
 
       // Subtle layer capsules emphasizing funnel (tall Input vs compact Output)
@@ -11279,7 +11279,7 @@ Total      = ${{( (pr[0]+pr[1])*100 ).toFixed(2)}}%`;
       const arr2Col = isIdle ? '#BDC1C6' : '#34A853';
 
       let h = '';
-      // --- STAGE 1: TUMPUKAN 143 FOTO (x=4..128) ---
+      // --- STAGE 1: TUMPUKAN BS_TOTAL FOTO (x=4..128) ---
       h += `<rect x="4" y="6" width="124" height="142" rx="11" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.8"/>`;
       h += `<text x="66" y="23" text-anchor="middle" font-family="Poppins, Arial" font-size="8.6" font-weight="800" fill="#1A73E8">1. TUMPUKAN FOTO</text>`;
 
@@ -11808,7 +11808,7 @@ Total      = ${{( (pr[0]+pr[1])*100 ).toFixed(2)}}%`;
       }} else if (st === 'good') {{
         bsSize = 16; bsDone = Math.ceil(BS_TOTAL / 16); fitScenario = 'good'; fitEpoch = 30;
       }} else {{
-        bsSize = 143; bsDone = 1; fitScenario = 'over'; fitEpoch = 30;
+        bsSize = BS_TOTAL; bsDone = 1; fitScenario = 'over'; fitEpoch = 30;
       }}
       renderBsUI();
       renderFitCanvas();
@@ -11944,7 +11944,7 @@ Total      = ${{( (pr[0]+pr[1])*100 ).toFixed(2)}}%`;
     const DENSE_OUTPUTS = [
       {{ id: 0, lbl: 'y₁ Anna',     b: '+b₁', col: '#4285F4', y: 48 }},
       {{ id: 1, lbl: 'y₂ Elsa',     b: '+b₂', col: '#34A853', y: 86 }},
-      {{ id: 2, lbl: 'y₃ Kristoff', b: '+b₃', col: '#E37400', y: 124 }},
+      {{ id: 2, lbl: 'y₃ Christoph', b: '+b₃', col: '#E37400', y: 124 }},
       {{ id: 3, lbl: 'y₄ Olaf',     b: '+b₄', col: '#EA4335', y: 162 }},
       {{ id: 4, lbl: 'y₅ Sven',     b: '+b₅', col: '#5F6368', y: 200 }},
     ];
@@ -12175,7 +12175,7 @@ Total      = ${{( (pr[0]+pr[1])*100 ).toFixed(2)}}%`;
         const inp = DENSE_INPUTS[_denseSelIn];
         if (badge) badge.textContent = `Inspeksi Input ${{inp.lbl}} → 5 Output`;
         if (eq) eq.textContent = `1 input (${{inp.lbl}}) × 5 output = 5 kabel Weight (W)`;
-        if (call) call.innerHTML = `<strong>Fully Connected!</strong> Neuron <code>${{inp.lbl}}</code> (${{inp.sub}}) mengirim <strong>5 kabel bobot</strong> sekaligus ke Anna, Elsa, Kristoff, Olaf, &amp; Sven!`;
+        if (call) call.innerHTML = `<strong>Fully Connected!</strong> Neuron <code>${{inp.lbl}}</code> (${{inp.sub}}) mengirim <strong>5 kabel bobot</strong> sekaligus ke Anna, Elsa, Christoph, Olaf, &amp; Sven!`;
         _setDenseSyncCards(_denseInteracted ? 1 : 0);
       }} else if (_denseSelOut >= 0) {{
         const outp = DENSE_OUTPUTS[_denseSelOut];

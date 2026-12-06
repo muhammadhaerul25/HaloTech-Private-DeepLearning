@@ -233,7 +233,7 @@ def tampilkan_softmax_frozen(skor_5kelas, df_meta, data_dir, label_asli="elsa"):
 
 def tampilkan_tebakan_model(model, X_samp, y_samp, judul="Tebakan Model pada 5 Foto Frozen"):
     probs = model.predict(X_samp, verbose=0)
-    short = ["A", "E", "K", "O", "S"]
+    short = [c[0].upper() for c in CLASS_NAMES]
     fig, axes = plt.subplots(2, 5, figsize=(11.5, 4.3), gridspec_kw={"height_ratios": [1.3, 1.0]})
     benar = 0
     for i in range(5):
@@ -335,7 +335,7 @@ def build_cells(is_solution: bool) -> list:
 # Hands-on P02: Teori Neural Network *(Visual-First · Mikro-Task)*
 
 **Durasi Hands-on:** ±55 menit (Tahap 0 → Tahap 5.4, selaras **Bab 3 Slide 20–33** & **Slide 43–49**)  
-**Dataset Proyek Utama:** **Disney Frozen Figurine (`data/frozen_v1/`)** — 5 kelas (`anna, elsa, kristoff, olaf, sven`), dibaca secara **dinamis** dari `DATA_DIR` dan `metadata.csv`.  
+**Dataset Proyek Utama:** **Disney Frozen Figurine (`data/frozen_v1/`)** — 5 kelas (`anna, christoph, elsa, olaf, sven`), dibaca secara **dinamis** dari `DATA_DIR` dan `metadata.csv`.  
 **Gaya Kode:** Super ramah pemula — kode grafik sudah dirapikan ke **Alat Visualisasi Siap Pakai** sehingga setiap sel kerja Anda cuma **3–7 baris** dan langsung memunculkan **output gambar nyata**!
 
 ### Peta Perjalanan 1 Foto Elsa (100% Cerminan Bab 3):
@@ -696,13 +696,13 @@ Di bawah ini ada 5 skor mentah untuk foto **Elsa**.
         code(
             """
 # Ubah salah satu angka skor mentah di bawah (mis. skor_olaf = 3.0), lalu tekan Shift+Enter!
-skor_anna     = 0.4
-skor_elsa     = 2.3
-skor_kristoff = 0.1
-skor_olaf     = -0.2
-skor_sven     = 0.2
+skor_anna      = 0.4
+skor_christoph = 0.1
+skor_elsa      = 2.3
+skor_olaf      = -0.2
+skor_sven      = 0.2
 
-tampilkan_softmax_frozen([skor_anna, skor_elsa, skor_kristoff, skor_olaf, skor_sven], df_meta, DATA_DIR, label_asli="elsa")
+tampilkan_softmax_frozen([skor_anna, skor_christoph, skor_elsa, skor_olaf, skor_sven], df_meta, DATA_DIR, label_asli="elsa")
 """
         )
     )

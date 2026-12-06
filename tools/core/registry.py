@@ -164,36 +164,21 @@ SESSIONS: dict[str, SessionConfig] = {
         id="P03",
         num=3,
         url_slug="/p3",
-        file_slug="arsitektur_neural_network",
-        title="Arsitektur Neural Network",
-        short_title="Arsitektur Neural Network — MLP, CNN, ResNet, MobileNetV2 & EfficientNet",
-        phase="Fondasi",
-        color="#FBBC04",
-        tint="#FEF7E0",
-        plan_ref="P5-P7 (Evolusi 5 Arsitektur)",
-    ),
-    "P03B": SessionConfig(
-        id="P03B",
-        num=3,
-        url_slug="/p3b",
         file_slug="data_preparation_pipeline",
         title="Data Preparation Pipeline",
         short_title="Data Preparation Pipeline",
         phase="Fondasi",
-        color="#4285F4",
-        tint="#E8F0FE",
-        plan_ref="Kandidat P03B: Data Preparation Pipeline (Collection -> Splitting -> Annotation -> Processing -> Augmentation)",
-        folder_name="P03_data_pipeline",
-        code_folder_name="P03B",
-        file_stem="P03B_data_preparation_pipeline",
+        color="#FBBC04",
+        tint="#FEF7E0",
+        plan_ref="P03: Data Preparation Pipeline (Collection -> Splitting -> Annotation -> Processing -> Augmentation)",
     ),
     "P04": SessionConfig(
         id="P04",
         num=4,
         url_slug="/p4",
         file_slug="cnn_architectures_transfer_learning",
-        title="CNN & Transfer Learning",
-        short_title="CNN & Transfer Learning (Pretrained CNN)",
+        title="Arsitektur CNN dan Transfer Learning",
+        short_title="Arsitektur CNN dan Transfer Learning",
         phase="Fondasi",
         color="#34A853",
         tint="#E6F4EA",
@@ -305,8 +290,6 @@ def get_session(session_id: str, course: str = DEFAULT_COURSE) -> SessionConfig:
         key = f"P{int(key):02d}"
     elif key.startswith("P") and key[1:].isdigit():
         key = f"P{int(key[1:]):02d}"
-    elif key == "P3B":
-        key = "P03B"
     if key not in sessions_map:
         valid = ", ".join(sorted(sessions_map.keys()))
         raise KeyError(f"Sesi tidak dikenal di kursus '{course}': '{session_id}'. Pilihan valid: {valid}")

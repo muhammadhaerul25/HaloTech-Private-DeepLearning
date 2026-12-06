@@ -48,36 +48,17 @@
       "phase": "Fondasi",
       "color": "#FBBC04",
       "tint": "#FEF7E0",
-      "title": "Arsitektur Neural Network",
-      "description": "Bedah tuntas evolusi 5 arsitektur relevan proyek Frozen (MLP → CNN Klasik → ResNet → MobileNetV2 → EfficientNet): gambaran umum, fitur khusus, simulasi interaktif, use case, dan benchmark di Keras.",
-      "topics": ["MLP & CNN", "ResNet", "MobileNetV2", "EfficientNet"],
-      "duration": "120 menit",
-      "status": "available",
-      "links": {
-        "slidesHtml": "courses/deep-learning/materials/P03/P03_arsitektur_neural_network.html",
-        "slidesPdf": "courses/deep-learning/materials/P03/P03_arsitektur_neural_network.pdf",
-        "slidesPptx": "courses/deep-learning/materials/P03/P03_arsitektur_neural_network.pptx",
-        "notebook": "courses/deep-learning/materials/P03/P03_arsitektur_neural_network.ipynb",
-        "solution": "courses/deep-learning/materials/P03/solutions/P03_arsitektur_neural_network.ipynb"
-      }
-    },
-    {
-      "id": "P03B",
-      "slug": "/p3b",
-      "phase": "Fondasi",
-      "color": "#4285F4",
-      "tint": "#E8F0FE",
       "title": "Data Preparation Pipeline",
-      "description": "Kandidat P03 alternatif: alur 5 tahap Data Preparation (Collection → Splitting anti-leakage → Annotation → Processing Letterbox/Train-only → Augmentation).",
+      "description": "Alur 5 tahap Data Preparation pada dataset Frozen (Collection → Splitting anti-leakage → Annotation → Processing Letterbox/Train-only → Augmentation).",
       "topics": ["Data Collection", "Group Split", "Annotation", "Processing & Aug"],
       "duration": "120 menit",
       "status": "available",
       "links": {
-        "slidesHtml": "courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.html",
-        "slidesPdf": "courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.pdf",
-        "slidesPptx": "courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.pptx",
-        "notebook": "courses/deep-learning/materials/P03_data_pipeline/P03B_data_preparation_pipeline.ipynb",
-        "solution": "courses/deep-learning/materials/P03_data_pipeline/solutions/P03B_data_preparation_pipeline.ipynb"
+        "slidesHtml": "courses/deep-learning/materials/P03/P03_data_preparation_pipeline.html",
+        "slidesPdf": "courses/deep-learning/materials/P03/P03_data_preparation_pipeline.pdf",
+        "slidesPptx": "courses/deep-learning/materials/P03/P03_data_preparation_pipeline.pptx",
+        "notebook": "courses/deep-learning/materials/P03/P03_data_preparation_pipeline.ipynb",
+        "solution": "courses/deep-learning/materials/P03/solutions/P03_data_preparation_pipeline.ipynb"
       }
     },
     {
@@ -86,7 +67,7 @@
       "phase": "Fondasi",
       "color": "#34A853",
       "tint": "#E6F4EA",
-      "title": "CNN & Transfer Learning",
+      "title": "Arsitektur CNN dan Transfer Learning",
       "description": "Bedah tuntas cara kerja CNN pada foto Frozen, mengintip bobot Pretrained CNN ImageNet (Feature Map 4 kedalaman, Zero-Shot & PCA 2D), Transfer Learning 2 tahap (Base Beku + Head Baru), serta jebakan preprocess_input [-1,+1] & training=False.",
       "topics": ["CNN Fundamentals", "Pretrained CNN", "Transfer Learning", "BatchNorm & Scale"],
       "duration": "120 menit",

@@ -168,7 +168,7 @@ Daftar kelas, ukuran gambar (`IMG_SIZE = 224`), dan folder data disimpan sebagai
 # Konfigurasi utama proyek (dinamis — tetap aman jika jumlah foto dataset ditambah nanti)
 IMG_SIZE = 224
 SMOKE_TEST = os.environ.get("SMOKE_TEST", "0") == "1"
-CLASS_NAMES = ["anna", "elsa", "kristoff", "olaf", "sven"]
+CLASS_NAMES = ["anna", "christoph", "elsa", "olaf", "sven"]
 {extra_config.strip()}
 
 # Cari folder utama proyek yang memiliki folder "data/"

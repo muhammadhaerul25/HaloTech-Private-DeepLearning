@@ -214,7 +214,7 @@ def build_slides_html() -> str:
             kicker="HANDS-ON LANGKAH 1 · SESUAI SEL LATIHAN 1",
             notebook_name="{s.stem}.ipynb",
             goal_html="Membaca daftar foto dari <code>DATA_DIR</code> dan <code>metadata.csv</code> tanpa hardcode jumlah file.",
-            bullets_html="<li>Gunakan <code>CLASS_NAMES = ['anna', 'elsa', 'kristoff', 'olaf', 'sven']</code>.</li><li>Pastikan jumlah baris terbaca dinamis dari folder aktif.</li>",
+            bullets_html="<li>Gunakan <code>CLASS_NAMES = ['anna', 'christoph', 'elsa', 'olaf', 'sven']</code>.</li><li>Pastikan jumlah baris terbaca dinamis dari folder aktif.</li>",
             code_snippet="# Contoh snippet 3-8 baris (selaras Sel Latihan 1)\\nimport pandas as pd\\nmeta = pd.read_csv(DATA_DIR / 'metadata.csv')\\nprint('Total foto:', len(meta))\\nprint(meta['kelas'].value_counts())",
             callout_html="<strong>Kenapa dinamis?</strong> Jumlah foto dataset Frozen bisa bertambah di versi berikutnya tanpa perlu mengubah kode.",
             color="blue",

@@ -40,7 +40,7 @@ SESSION = get_session("P04")
 FROZEN_DIR = SESSION.data_dir / "frozen_v1"
 ASSETS_DIR = SESSION.assets_dir
 
-CLASSES = ["anna", "elsa", "kristoff", "olaf", "sven"]
+CLASSES = ["anna", "elsa", "christoph", "olaf", "sven"]
 COLORS = {
     "blue": "#4285F4",
     "blue_dark": "#1A73E8",
@@ -59,7 +59,7 @@ COLORS = {
 CLS_COLORS = {
     "anna": "#EA4335",
     "elsa": "#4285F4",
-    "kristoff": "#FBBC04",
+    "christoph": "#FBBC04",
     "olaf": "#34A853",
     "sven": "#8E24AA",
 }
@@ -143,8 +143,16 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
             sq = _center_crop_square(ImageOps.exif_transpose(im).convert("RGB")).resize((220, 220), Image.Resampling.LANCZOS)
             sq.save(ASSETS_DIR / f"thumb_{cls}_ramai.jpg", quality=92)
 
-    # E1: Real 16x16 Elsa grayscale grid for Sim #1 (Kernel & Konvolusi Live)
-    elsa_sq = Image.open(ASSETS_DIR / "thumb_elsa.jpg").convert("L")
+    # E1: Tight-cropped 28x28 RGB + luminance Elsa grid for Sim #1 (Kernel & Konvolusi Live)
+    from PIL import ImageEnhance
+    elsa_sq_rgb = Image.open(ASSETS_DIR / "thumb_elsa.jpg").convert("RGB")
+    ew, eh = elsa_sq_rgb.size
+    elsa_crop = elsa_sq_rgb.crop((int(ew * 0.28), int(eh * 0.21), int(ew * 0.72), int(eh * 0.65)))
+    elsa_crop = ImageEnhance.Sharpness(ImageEnhance.Contrast(elsa_crop).enhance(1.30)).enhance(1.45)
+    elsa_28_rgb = np.asarray(elsa_crop.resize((28, 28), Image.Resampling.LANCZOS), dtype=np.uint8)
+    elsa_28_gray = np.round((0.299 * elsa_28_rgb[:, :, 0] + 0.587 * elsa_28_rgb[:, :, 1] + 0.114 * elsa_28_rgb[:, :, 2]) / 255.0, 3).astype(np.float32)
+
+    elsa_sq = elsa_sq_rgb.convert("L")
     elsa_16 = np.round(np.asarray(elsa_sq.resize((16, 16), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0, 3)
 
     # Generate 01_conv_filters_relu.png (S09) & ho_step1_conv_edge.png (L1)
@@ -164,22 +172,47 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
     neg_pct = round(float((fm_v_raw < 0).mean() * 100.0), 1)
 
     # Figure for S09: 1 Foto -> Banyak Filter + ReLU
-    fig, axes = plt.subplots(1, 5, figsize=(10.5, 2.35))
+    vmax_raw = max(1e-3, float(np.abs(fm_v_raw).max()))
+    fig, axes = plt.subplots(1, 5, figsize=(11.2, 2.6))
     panels = [
-        (elsa_64, "Input Grayscale\n64×64", "gray"),
-        (fm_v_raw, f"Sobel V (Mentah)\n{neg_pct}% nilai negatif", "coolwarm"),
-        (fm_v_relu, "Setelah ReLU\nNegatif → 0", "viridis"),
-        (fm_h_relu, "Filter #2 (Sobel H)\nTepi Horizontal", "viridis"),
-        (fm_d_relu, "Filter #3 (Diagonal)\nKontur Gaun", "viridis"),
+        (elsa_64, "Input Grayscale\n64×64", "gray", None, None),
+        (fm_v_raw, f"Sobel V (Mentah)\n{neg_pct}% nilai negatif", "coolwarm", -vmax_raw, vmax_raw),
+        (fm_v_relu, "Setelah ReLU\nNegatif → 0", "viridis", 0.0, None),
+        (fm_h_relu, "Filter #2 (Sobel H)\nTepi Horizontal", "viridis", 0.0, None),
+        (fm_d_relu, "Filter #3 (Diagonal)\nKontur Gaun", "viridis", 0.0, None),
     ]
-    for ax, (arr, ttl, cmap) in zip(axes, panels):
-        ax.imshow(arr, cmap=cmap)
-        ax.set_title(ttl, fontsize=9, fontweight="bold", color=COLORS["dark"], pad=5)
-        ax.axis("off")
-    fig.suptitle("Satu Foto Elsa → Banyak Filter Menghasilkan Tumpukan Feature Map (ReLU Membuang Nilai Negatif)",
-                 fontsize=10.5, fontweight="bold", color=COLORS["dark"], y=1.03)
+    for ax, (arr, ttl, cmap, vmin, vmax) in zip(axes, panels):
+        ax.imshow(arr, cmap=cmap, vmin=vmin, vmax=vmax)
+        ax.set_title(ttl, fontsize=9.2, fontweight="bold", color=COLORS["dark"], pad=5)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp_ax in ax.spines.values():
+            sp_ax.set_edgecolor(COLORS["border"])
+            sp_ax.set_linewidth(1.0)
+    fig.suptitle("Satu Foto Elsa → Banyak Filter Menghasilkan Tumpukan Feature Map (Biru = Negatif → 0 oleh ReLU)",
+                 fontsize=10.3, fontweight="bold", color=COLORS["dark"], y=1.02)
     plt.tight_layout()
     _save_fig(fig, ASSETS_DIR / "01_conv_filters_relu.png")
+
+    # Figure for S10: Real Elsa Pooling & 1px Shift Stability (01b_pooling_elsa.png)
+    elsa_64_shift = np.roll(elsa_64, shift=1, axis=1)
+    fm_v_shift_pool = _apply_maxpool2(np.maximum(0.0, _apply_conv2d(elsa_64_shift, k_sobel_v, stride=1, padding=1)))
+    fig, axes = plt.subplots(1, 3, figsize=(7.6, 2.25))
+    pool_panels = [
+        (fm_v_relu, "Sebelum Pool (64×64)\n4.096 sel peta", "viridis"),
+        (fm_v_pool, "MaxPool 2×2 (32×32)\n1.024 sel (hemat 75%)", "viridis"),
+        (fm_v_shift_pool, "Geser 1px + MaxPool\nPola utama tetap utuh!", "viridis"),
+    ]
+    for ax, (arr, ttl, cmap) in zip(axes, pool_panels):
+        ax.imshow(arr, cmap=cmap, vmin=0.0)
+        ax.set_title(ttl, fontsize=8.6, fontweight="bold", color=COLORS["dark"], pad=4)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp_ax in ax.spines.values():
+            sp_ax.set_edgecolor(COLORS["border"])
+            sp_ax.set_linewidth(1.0)
+    plt.tight_layout()
+    _save_fig(fig, ASSETS_DIR / "01b_pooling_elsa.png")
 
     # Figure for Hands-On L1: ho_step1_conv_edge.png
     fig, axes = plt.subplots(1, 4, figsize=(9.2, 2.35))
@@ -196,8 +229,80 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
     plt.tight_layout()
     _save_fig(fig, ASSETS_DIR / "ho_step1_conv_edge.png")
 
+    # Figures for S06 (Dense Flatten vs Conv2D 2D Scan on the EXACT same Elsa reference photo)
+    import matplotlib.patches as patches
+    elsa_rgb_220 = np.asarray(Image.open(ASSETS_DIR / "thumb_elsa.jpg").convert("RGB"), dtype=np.uint8)
+    elsa_24 = np.asarray(Image.open(ASSETS_DIR / "thumb_elsa.jpg").convert("RGB").resize((24, 24), Image.Resampling.BILINEAR), dtype=np.uint8)
+
+    # S06 Left: 00_dense_flatten_elsa.png
+    fig = plt.figure(figsize=(5.3, 1.92))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.55], wspace=0.22)
+    ax_l = fig.add_subplot(gs[0])
+    ax_r = fig.add_subplot(gs[1])
+    ax_l.imshow(elsa_rgb_220)
+    for y_sl in range(28, 220, 28):
+        ax_l.axhline(y_sl, color=COLORS["red"], lw=1.0, ls="--", alpha=0.85)
+    # Two vertically adjacent pixels on Elsa's upper torso (tetangga atas-bawah)
+    ax_l.scatter([110], [84], s=36, color=COLORS["red"], edgecolor="white", lw=1.0, zorder=5)
+    ax_l.scatter([110], [98], s=36, color=COLORS["blue"], edgecolor="white", lw=1.0, zorder=5)
+    ax_l.set_title("1. Dipotong Per Baris", fontsize=8.4, fontweight="bold", color=COLORS["dark"], pad=4)
+    ax_l.set_xticks([]); ax_l.set_yticks([])
+    for sp_ax in ax_l.spines.values():
+        sp_ax.set_edgecolor(COLORS["red"]); sp_ax.set_linewidth(1.5)
+
+    # Unroll real Elsa rows into multi-segment 1D bar (4 stacked segments representing continuous 1D strip)
+    flat_cols = elsa_24.reshape(1, -1, 3)  # (1, 576, 3)
+    ax_r.set_xlim(0, 100); ax_r.set_ylim(0, 100); ax_r.axis("off")
+    ax_r.set_title("2. Diluruskan (Flatten 1D)", fontsize=8.4, fontweight="bold", color=COLORS["red_dark"], pad=4)
+    seg_len = flat_cols.shape[1] // 3
+    y_bands = [(75, 87, 0), (36, 48, seg_len), (12, 24, 2 * seg_len)]
+    for y0, y1, st in y_bands:
+        seg = flat_cols[:, st : st + seg_len, :]
+        ax_r.imshow(seg, aspect="auto", extent=[4, 96, y0, y1], interpolation="nearest")
+        ax_r.add_patch(patches.Rectangle((4, y0), 92, y1 - y0, fill=False, edgecolor="#DADCE0", lw=1.0))
+    # Show upper & lower neighbors separated far apart across 1D index!
+    ax_r.scatter([46], [42], s=34, color=COLORS["red"], edgecolor="white", lw=1.0, zorder=6)
+    ax_r.scatter([78], [42], s=34, color=COLORS["blue"], edgecolor="white", lw=1.0, zorder=6)
+    ax_r.annotate("", xy=(77, 51), xytext=(47, 51),
+                  arrowprops=dict(arrowstyle="<->", color=COLORS["red_dark"], lw=1.4, connectionstyle="arc3,rad=-0.24"))
+    ax_r.text(62, 57.5, "Terpisah 672 indeks!", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=COLORS["red_dark"])
+    ax_r.text(50, 1.5, "[x₁, x₂, ..., x₁₅₀.₅₂₈] (1 baris lurus)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=COLORS["muted"])
+    fig.text(0.39, 0.48, "Flatten()\n→", ha="center", va="center", fontsize=8.0, fontweight="bold", color=COLORS["red_dark"])
+    plt.subplots_adjust(left=0.03, right=0.98, top=0.84, bottom=0.06)
+    _save_fig(fig, ASSETS_DIR / "00_dense_flatten_elsa.png", dpi=180)
+
+    # S06 Right: 00_conv2d_scan_elsa.png
+    fig = plt.figure(figsize=(5.3, 1.92))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 1.0], wspace=0.34)
+    ax_c1 = fig.add_subplot(gs[0])
+    ax_c2 = fig.add_subplot(gs[1])
+    ax_c1.imshow(elsa_rgb_220)
+    for g in range(28, 220, 28):
+        ax_c1.axvline(g, color="white", lw=0.6, alpha=0.45)
+        ax_c1.axhline(g, color="white", lw=0.6, alpha=0.45)
+    # Highlight 3x3 sliding window right on Elsa's dress edge + step arrow
+    ax_c1.add_patch(patches.Rectangle((84, 84), 42, 42, fill=True, facecolor=(0.918, 0.263, 0.208, 0.22), edgecolor=COLORS["red"], lw=2.0))
+    ax_c1.add_patch(patches.Rectangle((104, 84), 42, 42, fill=False, edgecolor=COLORS["yellow"], lw=1.4, ls="--"))
+    ax_c1.annotate("", xy=(146, 105), xytext=(126, 105), arrowprops=dict(arrowstyle="->", color=COLORS["yellow"], lw=1.8))
+    ax_c1.set_title("1. Foto 2D Utuh + Jendela 3×3", fontsize=8.2, fontweight="bold", color=COLORS["dark"], pad=4)
+    ax_c1.set_xticks([]); ax_c1.set_yticks([])
+    for sp_ax in ax_c1.spines.values():
+        sp_ax.set_edgecolor(COLORS["blue"]); sp_ax.set_linewidth(1.5)
+
+    ax_c2.imshow(fm_v_relu, cmap="viridis", vmin=0.0)
+    ax_c2.add_patch(patches.Rectangle((24, 24), 12, 12, fill=False, edgecolor=COLORS["yellow"], lw=1.8))
+    ax_c2.set_title("2. Feature Map (Pola Utuh)", fontsize=8.2, fontweight="bold", color=COLORS["green_dark"], pad=4)
+    ax_c2.set_xticks([]); ax_c2.set_yticks([])
+    for sp_ax in ax_c2.spines.values():
+        sp_ax.set_edgecolor(COLORS["green"]); sp_ax.set_linewidth(1.5)
+    fig.text(0.50, 0.50, "Conv2D(3×3)\n→", ha="center", va="center", fontsize=8.0, fontweight="bold", color=COLORS["blue_dark"])
+    plt.subplots_adjust(left=0.04, right=0.96, top=0.84, bottom=0.06)
+    _save_fig(fig, ASSETS_DIR / "00_conv2d_scan_elsa.png", dpi=180)
+
     return {
         "elsa_16_gray": elsa_16.tolist(),
+        "elsa_28_gray": elsa_28_gray.tolist(),
+        "elsa_28_rgb": elsa_28_rgb.tolist(),
         "sobel_v_neg_pct": neg_pct,
         "sobel_v_max": round(float(fm_v_relu.max()), 2),
         "sharp_max": round(float(fm_s_relu.max()), 2),
@@ -210,17 +315,16 @@ def build_thumbnails_and_e1(df: pd.DataFrame) -> tuple[dict, dict[str, Path]]:
 def run_e2_cnn_architecture() -> tuple[dict, tf.keras.Model]:
     inp = tf.keras.Input(shape=(224, 224, 3), name="foto_frozen_224")
 
-    # P02 1-Layer Dense(5)
+    # P02 1-Layer Dense(5) = 752,645 params
     m_p02 = tf.keras.Model(inp, tf.keras.layers.Dense(5, activation="softmax")(tf.keras.layers.Flatten()(inp)))
-    # P03 MLP 2-Hidden
-    mx = tf.keras.layers.Dense(64, activation="relu")(tf.keras.layers.Flatten()(inp))
-    mx = tf.keras.layers.Dense(32, activation="relu")(mx)
+    # P02 MLP 1-Hidden Dense(128) -> Dense(5) = 19,268,357 params (19.27 Juta, sesuai P02 Slide 32 & Bab 4)
+    mx = tf.keras.layers.Dense(128, activation="relu")(tf.keras.layers.Flatten()(inp))
     m_mlp = tf.keras.Model(inp, tf.keras.layers.Dense(5, activation="softmax")(mx))
     # Single layer comparison: Conv2D(32, 3) vs Dense(32) on 224x224x3
     m_conv1 = tf.keras.Model(inp, tf.keras.layers.Conv2D(32, 3, padding="same", activation="relu")(inp))
     m_dense1 = tf.keras.Model(inp, tf.keras.layers.Dense(32, activation="relu")(tf.keras.layers.Flatten()(inp)))
 
-    # Exact P03 CNN Klasik (Baseline #1: 101,829 parameters)
+    # CNN Klasik (Dari Nol: 101,829 parameters)
     cx = tf.keras.layers.Conv2D(32, 3, padding="same", activation="relu", name="conv1_32")(inp)
     cx = tf.keras.layers.MaxPooling2D(2, name="pool1")(cx)
     cx = tf.keras.layers.Conv2D(64, 3, padding="same", activation="relu", name="conv2_64")(cx)
@@ -230,7 +334,7 @@ def run_e2_cnn_architecture() -> tuple[dict, tf.keras.Model]:
     cx = tf.keras.layers.GlobalAveragePooling2D(name="gap")(cx)
     cx = tf.keras.layers.Dense(64, activation="relu", name="dense_64")(cx)
     cout = tf.keras.layers.Dense(5, activation="softmax", name="output_5")(cx)
-    m_cnn = tf.keras.Model(inp, cout, name="CNN_Klasik_P03")
+    m_cnn = tf.keras.Model(inp, cout, name="CNN_Klasik_Dari_Nol")
 
     layer_specs = []
     for lyr in m_cnn.layers:
@@ -244,10 +348,12 @@ def run_e2_cnn_architecture() -> tuple[dict, tf.keras.Model]:
 
     e2 = {
         "p02_1layer_params": int(m_p02.count_params()),
+        "p02_mlp_params": int(m_mlp.count_params()),
         "p03_mlp_params": int(m_mlp.count_params()),
         "single_conv32_params": int(m_conv1.count_params()),
         "single_dense32_params": int(m_dense1.count_params()),
         "param_sharing_ratio": round(m_dense1.count_params() / m_conv1.count_params(), 1),
+        "mlp_vs_cnn_ratio": round(m_mlp.count_params() / m_cnn.count_params()),
         "cnn_klasik_total_params": int(m_cnn.count_params()),
         "cnn_klasik_layers": layer_specs,
     }
@@ -334,16 +440,26 @@ def run_e3_e4_pretrained(df: pd.DataFrame) -> tuple[dict, dict, tf.keras.Model]:
                 "img": f"assets/P04/fmap_{cls}_{dkey}.png",
             }
             # Render clean 2x2 grid of top-4 real feature maps
-            fig, axs = plt.subplots(2, 2, figsize=(3.1, 3.1))
+            fig, axs = plt.subplots(2, 2, figsize=(3.6, 3.35))
             for sub_ax, ch in zip(axs.flat, top4):
                 sub_ax.imshow(fm[:, :, ch], cmap="viridis", interpolation="nearest")
-                sub_ax.set_title(f"Ch #{int(ch)}", fontsize=8.5, fontweight="bold", color=COLORS["dark"], pad=2)
-                sub_ax.axis("off")
-            plt.subplots_adjust(wspace=0.08, hspace=0.22, left=0.02, right=0.98, top=0.90, bottom=0.02)
-            _save_fig(fig, ASSETS_DIR / f"fmap_{cls}_{dkey}.png", dpi=130)
+                sub_ax.set_title(f"Ch #{int(ch)}", fontsize=9.2, fontweight="bold", color=COLORS["dark"], pad=3)
+                sub_ax.set_xticks([])
+                sub_ax.set_yticks([])
+                for sp_ax in sub_ax.spines.values():
+                    sp_ax.set_edgecolor(COLORS["border"])
+                    sp_ax.set_linewidth(0.9)
+            plt.subplots_adjust(wspace=0.09, hspace=0.22, left=0.02, right=0.98, top=0.90, bottom=0.02)
+            _save_fig(fig, ASSETS_DIR / f"fmap_{cls}_{dkey}.png", dpi=150)
 
             if cls == "elsa":
                 elsa_depth_grids.append((lname, dshape, fm[:, :, top4[0]]))
+                if dkey in ("d1", "d2", "d4"):
+                    fig_s, ax_s = plt.subplots(figsize=(1.8, 1.8))
+                    ax_s.imshow(fm[:, :, top4[0]], cmap="viridis", interpolation="nearest")
+                    ax_s.axis("off")
+                    plt.subplots_adjust(left=0, right=1, top=1, bottom=0)
+                    _save_fig(fig_s, ASSETS_DIR / f"s20_{dkey}.png", dpi=120)
                 if dkey == "d4":
                     # Capture exact GAP stats for Zoom-In A (Slide 25)
                     top5_gap = np.argsort(ch_means)[::-1][:5]
@@ -462,28 +578,58 @@ def run_e5_pca_space(df: pd.DataFrame, imgs_224: np.ndarray, base_mob: tf.keras.
 # Temporary Group Split (Train / Val ONLY; Test strictly locked until P08!)
 # ---------------------------------------------------------------------------
 def compute_temp_group_split(df: pd.DataFrame) -> pd.DataFrame:
-    """Deterministic StratifiedGroup assignment per sesi_foto (0 shared sessions).
-    Test session is explicitly marked 'locked_test_p08' and NEVER evaluated in P04.
+    """Deterministic StratifiedGroup assignment per sesi_foto matching P03 (0 shared sessions).
+    Test sessions are explicitly marked 'locked_test_p08' and NEVER evaluated in P04.
     """
+    p03_json = get_session("P03").assets_dir / "p03_data.json"
+    if p03_json.exists():
+        p03_d = json.loads(p03_json.read_text(encoding="utf-8"))
+        sess_det = p03_d.get("split_summary", {}).get("sessions_detail", [])
+        if sess_det:
+            s_map = {
+                r["sesi"]: ("locked_test_p08" if r["split_group"] == "test" else str(r["split_group"]))
+                for r in sess_det
+            }
+            if set(df["sesi_foto"].unique()).issubset(s_map.keys()):
+                out = df.copy()
+                out["split"] = out["sesi_foto"].map(s_map)
+                return out
+
+    # Fallback: exact P03 500-trial greedy StratifiedGroup algorithm
     rng = np.random.default_rng(SEED)
     sesi_list = sorted(df["sesi_foto"].unique())
     n_tot = len(df)
     tgt = {"train": 0.70 * n_tot, "val": 0.15 * n_tot, "locked_test_p08": 0.15 * n_tot}
-    global_dist = np.array([(df["kelas"] == c).sum() / n_tot for c in CLASSES])
+    global_dist = np.array([(df["kelas"] == c).sum() / n_tot for c in CLASSES], dtype=float)
 
-    best_map, best_err = None, 1e9
-    for _ in range(400):
+    best_map, best_err = {}, float("inf")
+    for _ in range(500):
         order = list(sesi_list)
         rng.shuffle(order)
         m = {s: "train" for s in order}
         m[order[0]] = "val"
         m[order[1]] = "locked_test_p08"
+        cur_val = int((df["sesi_foto"] == order[0]).sum())
+        cur_test = int((df["sesi_foto"] == order[1]).sum())
+        idx_p = 2
+        while cur_val < tgt["val"] * 0.75 and idx_p < len(order) - 3:
+            m[order[idx_p]] = "val"
+            cur_val += int((df["sesi_foto"] == order[idx_p]).sum())
+            idx_p += 1
+        while cur_test < tgt["locked_test_p08"] * 0.75 and idx_p < len(order) - 2:
+            m[order[idx_p]] = "locked_test_p08"
+            cur_test += int((df["sesi_foto"] == order[idx_p]).sum())
+            idx_p += 1
+
         sp = df["sesi_foto"].map(m)
         err = 0.0
         for k, t_cnt in tgt.items():
             sub = df[sp == k]
             err += abs(len(sub) - t_cnt) / n_tot * 2.0
-            r = np.array([(sub["kelas"] == c).sum() / max(1, len(sub)) for c in CLASSES])
+            if len(sub) == 0:
+                err += 100.0
+                continue
+            r = np.array([(sub["kelas"] == c).sum() / len(sub) for c in CLASSES], dtype=float)
             err += float(np.abs(r - global_dist).sum()) + int((r == 0).sum()) * 5.0
         if err < best_err:
             best_err, best_map = err, m
@@ -753,24 +899,27 @@ def run_e7_e8_training_and_traps(df_sp: pd.DataFrame, imgs_224: np.ndarray) -> t
     # -----------------------------------------------------------------------
     # 1. S14: 02_cnn_scratch_limit.png
     ep_s = list(range(1, len(h_scr.history["accuracy"]) + 1))
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.2))
+    ln5 = float(np.log(5.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.25))
     ax1.plot(ep_s, [v * 100 for v in h_scr.history["accuracy"]], "-o", color=COLORS["blue"], lw=2.2, ms=4.5, label="Train Acc")
     ax1.plot(ep_s, [v * 100 for v in h_scr.history["val_accuracy"]], "--s", color=COLORS["red"], lw=2.4, ms=5, label="Val Acc")
-    ax1.axhline(20.0, ls=":", color=COLORS["muted"], lw=1.3, label="Tebak Acak 5 Kelas (20%)")
+    ax1.axhline(20.0, ls=":", color=COLORS["muted"], lw=1.4, label="Tebak Acak 5 Kelas (20%)")
     ax1.set_ylim(0, 102)
-    ax1.set_title("Akurasi CNN Klasik P03 (From Scratch)", fontsize=10, fontweight="bold", color=COLORS["dark"])
+    ax1.set_title("Akurasi CNN Klasik (From Scratch)", fontsize=10, fontweight="bold", color=COLORS["dark"])
     ax1.set_xlabel("Epoch")
     ax1.set_ylabel("Akurasi (%)")
     ax1.grid(alpha=0.25)
-    ax1.legend(fontsize=8.2, loc="upper left")
+    ax1.legend(fontsize=8.0, loc="upper left")
 
     ax2.plot(ep_s, h_scr.history["loss"], "-o", color=COLORS["blue"], lw=2.2, ms=4.5, label="Train Loss")
     ax2.plot(ep_s, h_scr.history["val_loss"], "--s", color=COLORS["red"], lw=2.4, ms=5, label="Val Loss")
-    ax2.set_title("Loss CNN Klasik (101.829 Param · Bobot Acak)", fontsize=10, fontweight="bold", color=COLORS["dark"])
+    ax2.axhline(ln5, ls=":", color=COLORS["red_dark"], lw=1.5, label=f"Tebak Acak ln(5) = {ln5:.3f}")
+    ax2.set_ylim(0.9, 2.15)
+    ax2.set_title(f"Loss Stagnan di ~{h_scr.history['val_loss'][-1]:.2f} (Underfitting)", fontsize=10, fontweight="bold", color=COLORS["dark"])
     ax2.set_xlabel("Epoch")
     ax2.set_ylabel("Cross-Entropy Loss")
     ax2.grid(alpha=0.25)
-    ax2.legend(fontsize=8.2)
+    ax2.legend(fontsize=8.0, loc="lower left")
     plt.tight_layout()
     _save_fig(fig, ASSETS_DIR / "02_cnn_scratch_limit.png")
 
@@ -817,7 +966,7 @@ def run_e7_e8_training_and_traps(df_sp: pd.DataFrame, imgs_224: np.ndarray) -> t
     scr_val_final = round(float(h_scr.history["val_accuracy"][-1]) * 100.0, 1)
     fig, ax = plt.subplots(figsize=(8.8, 2.55))
     labels = [
-        f"CNN Klasik P03\nFrom Scratch\n({m_scr.count_params():,} param latih)",
+        f"CNN Klasik\n(Dari Nol)\n({m_scr.count_params():,} param latih)",
         f"Pretrained CNN\nTahap 1: Base Beku\n({fe_trainable:,} param latih)",
         f"Pretrained CNN\nTahap 2: Fine-Tuning\n({ft_trainable:,} param latih)",
     ]
@@ -843,7 +992,7 @@ def run_e7_e8_training_and_traps(df_sp: pd.DataFrame, imgs_224: np.ndarray) -> t
             "val_conditions": {str(k): int(v) for k, v in val_conds.items()},
         },
         "scratch": {
-            "name": "CNN Klasik P03 (From Scratch)",
+            "name": "CNN Klasik (From Scratch)",
             "params": int(m_scr.count_params()),
             "trainable_params": int(m_scr.count_params()),
             "train_acc": [round(float(v) * 100.0, 1) for v in h_scr.history["accuracy"]],
@@ -892,7 +1041,7 @@ def main() -> None:
     print("1/6 Membuat thumbnail & E1 (Grid Elsa 16x16 + Conv2D Edge/ReLU)...")
     e1, _ = build_thumbnails_and_e1(df)
 
-    print("2/6 Menjalankan E2 (Parameter Sharing & CNN Klasik P03)...")
+    print("2/6 Menjalankan E2 (Parameter Sharing & CNN Klasik Dari Nol)...")
     e2, _ = run_e2_cnn_architecture()
 
     print("3/6 Menjalankan E3 & E4 (Feature Map 4 Kedalaman x 5 Karakter + Zero-Shot ImageNet)...")

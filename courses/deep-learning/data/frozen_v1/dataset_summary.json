@@ -1,10 +1,12 @@
 {
-  "dataset_name": "Disney Frozen Figurine Dataset (v1)",
-  "total_images": 143,
+  "dataset_name": "Disney Frozen Figurine Dataset (Roboflow v1)",
+  "source_url": "https://universe.roboflow.com/wurwiarwin/bildererkennung-von-frozen",
+  "license": "CC BY 4.0",
+  "total_images": 199,
   "classes": [
     "anna",
+    "christoph",
     "elsa",
-    "kristoff",
     "olaf",
     "sven"
   ],
@@ -12,52 +14,66 @@
     "polos",
     "ramai"
   ],
-  "sessions_count": 7,
-  "image_size_jpeg": "576x768",
-  "total_size_mb": 9.66,
+  "sessions_count": 9,
+  "image_size_jpeg": "567x768",
+  "total_size_mb": 8.7,
   "by_class": {
-    "anna": 28,
-    "elsa": 29,
-    "kristoff": 28,
-    "olaf": 28,
-    "sven": 30
+    "anna": 39,
+    "christoph": 42,
+    "elsa": 40,
+    "olaf": 39,
+    "sven": 39
   },
   "by_condition": {
     "polos": {
-      "count": 102,
-      "mean_brightness": 143.44,
-      "std_brightness": 26.95,
-      "mean_contrast": 36.06,
-      "mean_edge_density": 0.0434
+      "count": 139,
+      "mean_brightness": 141.2,
+      "std_brightness": 24.54,
+      "mean_contrast": 34.89,
+      "mean_edge_density": 0.0172
     },
     "ramai": {
-      "count": 41,
-      "mean_brightness": 116.81,
-      "std_brightness": 27.04,
-      "mean_contrast": 45.92,
-      "mean_edge_density": 0.0535
+      "count": 60,
+      "mean_brightness": 126.49,
+      "std_brightness": 26.08,
+      "mean_contrast": 48.25,
+      "mean_edge_density": 0.0516
     }
   },
   "class_x_condition": {
     "anna": {
-      "polos": 20,
-      "ramai": 8
+      "polos": 27,
+      "ramai": 12
+    },
+    "christoph": {
+      "polos": 31,
+      "ramai": 11
     },
     "elsa": {
-      "polos": 21,
-      "ramai": 8
-    },
-    "kristoff": {
-      "polos": 20,
-      "ramai": 8
+      "polos": 29,
+      "ramai": 11
     },
     "olaf": {
-      "polos": 20,
-      "ramai": 8
+      "polos": 25,
+      "ramai": 14
     },
     "sven": {
-      "polos": 21,
-      "ramai": 9
+      "polos": 27,
+      "ramai": 12
+    }
+  },
+  "label_corrections": {
+    "IMG_6849": {
+      "clean_label": "christoph",
+      "reason": "Multi-label christoph+sven pada CSV Roboflow (visual hanya Christoph)"
+    },
+    "IMG_7092": {
+      "clean_label": "christoph",
+      "reason": "Label Roboflow tercatat anna (visual Christoph dari belakang)"
+    },
+    "IMG_7177": {
+      "clean_label": "christoph",
+      "reason": "Label Roboflow tercatat sven (visual Christoph berdiri di rak)"
     }
   }
 }

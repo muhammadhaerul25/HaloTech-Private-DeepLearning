@@ -18,7 +18,7 @@ _P02_DATA_PATH = Path(__file__).resolve().parents[3] / "materials" / "P02" / "as
 _DRESS_GRAY = "0.42"
 _HO_B_VAL = "0.60"
 _HO_EPOCHS = 30
-_HO_TOTAL = 143
+_HO_TOTAL = 199
 _HO_STEPS = 9
 _HO_S0 = 2
 _HO_SEND = 5
@@ -36,7 +36,7 @@ if _P02_DATA_PATH.exists():
         _di = int(_ends.get("dress_idx", 34))
         if 0 <= _di < len(_g):
             _DRESS_GRAY = f"{float(_g[_di]['gray']):.2f}"
-        _HO_TOTAL = int(_d.get("total_images", 143))
+        _HO_TOTAL = int(_d.get("total_images", 199))
         _HO_STEPS = (_HO_TOTAL + 15) // 16
         _hm = _d.get("handson_metrics", {})
         if _hm:
@@ -66,8 +66,8 @@ _ALL_SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     ],
     3: [
         "**Tujuan Slide (2 menit):** Menyambung akhir P01 langsung ke dataset proyek nyata peserta (`data/frozen_v1/`).",
-        "• **Naskah Pengajar:** Tunjukkan galeri 5 karakter Frozen (Anna, Elsa, Kristoff, Olaf, Sven) dalam kondisi Polos dan Ramai. Tekankan bahwa komputer melihat foto bukan sebagai boneka, melainkan matriks angka `(224, 224, 3)` berskala `0.0–1.0`.",
-        "• **Catatan Dinamis:** Jumlah foto (`143` di `v1`) dibaca otomatis dari folder dataset agar aman bila foto ditambah nanti.",
+        "• **Naskah Pengajar:** Tunjukkan galeri 5 karakter Frozen (Anna, Elsa, Christoph, Olaf, Sven) dalam kondisi Polos dan Ramai. Tekankan bahwa komputer melihat foto bukan sebagai boneka, melainkan matriks angka `(224, 224, 3)` berskala `0.0–1.0`.",
+        f"• **Catatan Dinamis:** Jumlah foto (`{_HO_TOTAL}` di `v1`) dibaca otomatis dari folder dataset agar aman bila foto ditambah nanti.",
     ],
     4: [
         "**Tujuan Slide (1 menit):** Memancing rasa ingin tahu lewat Q&A #1 sebelum masuk Bab 1.",
@@ -152,23 +152,23 @@ _ALL_SLIDE_EXPLANATIONS: dict[int, list[str]] = {
         "• **Transisi ke Slide 24:** \"Sekarang kita lihat bagaimana setiap kabel penghubung dari Input Layer ke Output Layer bekerja dalam lapisan **`Dense` (*Fully Connected*)** sekaligus cara menghitung jumlah parameternya!\"",
     ],
     24: [
-        "**Tujuan Slide (3.5 menit — Tahap 4):** Menjawab secara konkret & matematis bagaimana Neural Network bisa tahu foto ini adalah **Elsa** (atau karakter lain) lewat **Simulasi Training** pada 5 foto nyata Frozen berlabel (`Anna, Elsa, Kristoff, Olaf, Sven`), memakai **jumlah neuron Input Layer asli `150.528` (`224×224×3`)** persis seperti Slide 22–23, dengan menyorot 2 tahap hitungan: **Tahap 4.1 Weight + Bias (`z = Σ(x·w) + b`)** dan **Tahap 4.2 Activation Function (`Softmax`)**.",
-        "• **Panduan Demo Interaktif:** Tunjukkan bahwa `Input Layer` memakai **jumlah neuron asli `150.528`** (`x₁, x₂, x₃`, elipsis **`⋮ +150.522 neuron piksel`**, `x₁₅₀.₅₂₆, x₁₅₀.₅₂₇, x₁₅₀.₅₂₈`) ditambah node **`+1 · Bias`**. Klik **`Sebelum Training (Acak)`** dulu agar peserta melihat bobot acak menghasilkan tebakan salah (`Elsa 14.4%`, kalah dari Kristoff `45.8%`). Lalu klik **`▶ Play`** (atau **`⏭ +1 Tahap Hitung`** / **`↺ Reset`**): sorot bagaimana piksel pojok latar bobotnya mengecil mendekati `w ≈ 0` (diabaikan), sementara `150.522` piksel objek membawa sumbangan utama (`Σ = +3.17`), ditambah `Bias (-1.04)` → `z₂ = +2.13` → Softmax `e^(+2.13) / 10.82 = 77.7% ✅` (5/5 kelas tepat!).",
+        "**Tujuan Slide (3.5 menit — Tahap 4):** Menjawab secara konkret & matematis bagaimana Neural Network bisa tahu foto ini adalah **Elsa** (atau karakter lain) lewat **Simulasi Training** pada 5 foto nyata Frozen berlabel (`Anna, Elsa, Christoph, Olaf, Sven`), memakai **jumlah neuron Input Layer asli `150.528` (`224×224×3`)** persis seperti Slide 22–23, dengan menyorot 2 tahap hitungan: **Tahap 4.1 Weight + Bias (`z = Σ(x·w) + b`)** dan **Tahap 4.2 Activation Function (`Softmax`)**.",
+        "• **Panduan Demo Interaktif:** Tunjukkan bahwa `Input Layer` memakai **jumlah neuron asli `150.528`** (`x₁, x₂, x₃`, elipsis **`⋮ +150.522 neuron piksel`**, `x₁₅₀.₅₂₆, x₁₅₀.₅₂₇, x₁₅₀.₅₂₈`) ditambah node **`+1 · Bias`**. Klik **`Sebelum Training (Acak)`** dulu agar peserta melihat bobot acak menghasilkan tebakan salah (`Elsa 14.4%`, kalah dari Christoph `45.8%`). Lalu klik **`▶ Play`** (atau **`⏭ +1 Tahap Hitung`** / **`↺ Reset`**): sorot bagaimana piksel pojok latar bobotnya mengecil mendekati `w ≈ 0` (diabaikan), sementara `150.522` piksel objek membawa sumbangan utama (`Σ = +3.17`), ditambah `Bias (-1.04)` → `z₂ = +2.13` → Softmax `e^(+2.13) / 10.82 = 77.7% ✅` (5/5 kelas tepat!).",
         "• **Transisi ke Tahap 4.1 (Slide 25):** \"Di kotak kuning dan kotak hijau tadi ada mesin inti yang bekerja: **Weight + Bias**, **Activation Function**, dan **Output Akhir**. Mari kita bedah masing-masing secara khusus di tiga slide berikutnya!\"",
     ],
     25: [
-        "**Tujuan Slide (3 menit — Tahap 4.1):** Membedah khusus **Tahap 4.1 (`Weight & Bias`)** secara runtut (Apa itu, Kenapa perlu, Cara kerja) dengan **diagram Zoom-In kabel nyata `150.528` neuron dari Tahap 4** yang persis sama angkanya per setiap karakter (`Anna, Elsa, Kristoff, Olaf, Sven`).",
+        "**Tujuan Slide (3 menit — Tahap 4.1):** Membedah khusus **Tahap 4.1 (`Weight & Bias`)** secara runtut (Apa itu, Kenapa perlu, Cara kerja) dengan **diagram Zoom-In kabel nyata `150.528` neuron dari Tahap 4** yang persis sama angkanya per setiap karakter (`Anna, Elsa, Christoph, Olaf, Sven`).",
         "• **Panduan Demo Interaktif (Kontinuitas Tahap 4 → 4.1):** Tunjuk strip peta atas (`📍 Posisi di Tahap 4: Input 150.528 → 🔍 Tahap 4.1: Weight + Bias → z → Tahap 4.2`). Tunjukkan bahwa angka Elsa di sini (`Σ 150.522 piksel = +3.17`, piksel sudut `w ≈ 0`, `b₂ = -1.04`, `z₂ = +2.13 → Softmax 77.7%`) adalah **zoom-in persis dari Tahap 4**! Klik **`▶ Play`** atau klik chip 5 karakter, lalu uji **`Coba Bias = 0`** (coba juga pada Olaf/Sven agar terlihat peluang turun drastis tanpa *Bias*), **`Coba Balik Weight`** (kabel 150.522 piksel berbalik merah → Elsa jatuh ke `0.5% ❌`), geser 2 slider bawah, dan klik **`↺ Reset`** untuk kembali!",
         "• **Transisi ke Tahap 4.2 (Slide 26):** \"Lihat kotak hijau di bawah neuron tadi: setelah Tahap 4.1 menghasilkan skor mentah `z₂ = +2.13`, angkanya langsung masuk ke **Tahap 4.2: Activation Function** — mari kita zoom-in di slide berikutnya!\"",
     ],
     26: [
         "**Tujuan Slide (3 menit — Tahap 4.2):** Membedah khusus **Tahap 4.2 (`Activation Function`)** secara runtut (Apa itu, Kenapa wajib ada *Non-Linearity*, Cara kerja `ReLU / Sigmoid / Softmax`) lewat **diagram SVG Zoom-In langsung dari skor mentah `z` hasil Tahap 4.1**!",
-        "• **Panduan Demo Interaktif (Kontinuitas Tahap 4.1 → 4.2):** Tunjuk strip peta atas (`📍 Posisi di Tahap 4: Tahap 4.1 → 🔍 Tahap 4.2: Activation Function → Tahap 4.3`). Klik **`▶ Play`** atau pilih foto Anna/Elsa/Kristoff/Olaf/Sven, lalu berpindah tab **`1. ReLU`** (tunjukkan seluruh 4 skor negatif Elsa langsung dipotong jadi `0.00 ✕` sedangkan `z₂=+2.13` lolos!), **`2. Sigmoid`** (peras `z₂=+2.13` di kurva-S jadi `89.4% Elsa`), dan **`3. Softmax`** (tunjukkan kotak `e^z / Σe^z = 8.41 / 10.82 = 77.7%` **persis sama dengan Tahap 4**!). Geser slider `Geser z` ke minus untuk melihat output langsung berubah, lalu klik **`↺ Reset`** di bar atas untuk kembali ke nilai asli!",
+        "• **Panduan Demo Interaktif (Kontinuitas Tahap 4.1 → 4.2):** Tunjuk strip peta atas (`📍 Posisi di Tahap 4: Tahap 4.1 → 🔍 Tahap 4.2: Activation Function → Tahap 4.3`). Klik **`▶ Play`** atau pilih foto Anna/Elsa/Christoph/Olaf/Sven, lalu berpindah tab **`1. ReLU`** (tunjukkan seluruh 4 skor negatif Elsa langsung dipotong jadi `0.00 ✕` sedangkan `z₂=+2.13` lolos!), **`2. Sigmoid`** (peras `z₂=+2.13` di kurva-S jadi `89.4% Elsa`), dan **`3. Softmax`** (tunjukkan kotak `e^z / Σe^z = 8.41 / 10.82 = 77.7%` **persis sama dengan Tahap 4**!). Geser slider `Geser z` ke minus untuk melihat output langsung berubah, lalu klik **`↺ Reset`** di bar atas untuk kembali ke nilai asli!",
         "• **Transisi ke Tahap 4.3 (Slide 27):** \"Setelah Softmax menghasilkan 5 angka probabilitas di atas, bagaimana model memutuskan 1 jawaban akhir, menilai apakah ia yakin atau ragu, lalu menghitung Error? Mari kita zoom-in **Tahap 4.3: Output Akhir** di slide berikutnya!\"",
     ],
     27: [
         "**Tujuan Slide (2.5 menit — Tahap 4.3):** Melengkapi trilogi Zoom-In dari Tahap 4 (**Tahap 4.1 → 4.2 → 4.3 Output Akhir**): menunjukkan bagaimana 5 probabilitas Softmax diubah menjadi 1 keputusan lewat **`Argmax`**, dicek keyakinannya (*Confidence* vs *Threshold*), lalu dibandingkan dengan **Label Asli** untuk menghitung **Error & Cross-Entropy Loss**.",
-        "• **Panduan Demo Interaktif (`▶ Play` / `■ Stop` / `↺ Reset`):** Tunjuk strip peta atas (`📍 Posisi di Tahap 4: Tahap 4.1 → Tahap 4.2 → 🔍 Tahap 4.3: Output Akhir & Error → Tahap 5`). Di mode **`1. Terlatih`**, tunjukkan seluruh 5 karakter Frozen lolos yakin (`Elsa 77.7%`, `Anna 83.0%`, `Olaf 79.2%`). Lalu klik **`2. Ragu (Tipis)`** (`Elsa 41.9% ⚠ Ragu` di bawah ambang `60%`) dan geser slider **`Ambang Yakin (Threshold)`** dari `40%` ke `80%`. Terakhir klik **`3. Acak (Belum Latih)`** pada foto **Olaf** (`P=11.3%`, salah menebak `Kristoff 46.0%`, `Error = 88.7%`, `Loss = 2.18`) — tekankan bahwa angka *Error/Loss* besar inilah yang dikirim balik untuk mengoreksi bobot saat *Training*!",
+        "• **Panduan Demo Interaktif (`▶ Play` / `■ Stop` / `↺ Reset`):** Tunjuk strip peta atas (`📍 Posisi di Tahap 4: Tahap 4.1 → Tahap 4.2 → 🔍 Tahap 4.3: Output Akhir & Error → Tahap 5`). Di mode **`1. Terlatih`**, tunjukkan seluruh 5 karakter Frozen lolos yakin (`Elsa 77.7%`, `Anna 83.0%`, `Olaf 79.2%`). Lalu klik **`2. Ragu (Tipis)`** (`Elsa 41.9% ⚠ Ragu` di bawah ambang `60%`) dan geser slider **`Ambang Yakin (Threshold)`** dari `40%` ke `80%`. Terakhir klik **`3. Acak (Belum Latih)`** pada foto **Olaf** (`P=11.3%`, salah menebak `Christoph 46.0%`, `Error = 88.7%`, `Loss = 2.18`) — tekankan bahwa angka *Error/Loss* besar inilah yang dikirim balik untuk mengoreksi bobot saat *Training*!",
         "• **Transisi ke Tahap 5 (Slide 28):** \"Tadi kita lihat foto Olaf yang belum dilatih punya **Error 88.7% (Loss 2.18)**. Bagaimana caranya angka Loss besar ini mengubah *Weight* & *Bias* sampai Olaf dikenali 79.2%? Mari lihat **Tahap 5: Siklus Belajar Utuh**!\"",
     ],
     28: [
@@ -342,8 +342,8 @@ if HIDE_SLIDES_28_40:
             pass
         elif _orig_idx == 24:
             _notes = [
-                "**Tujuan Slide (3 menit — Tahap 4 · Simulasi Training Alur Utuh):** Menjawab secara konkret & matematis bagaimana Neural Network bisa tahu foto ini adalah **Elsa** (atau karakter lain) lewat **Simulasi Training** pada 5 foto nyata Frozen berlabel (`Anna, Elsa, Kristoff, Olaf, Sven`), memakai **jumlah neuron Input Layer asli `150.528` (`224×224×3`)** dengan menyorot 2 tahap hitungan: **Tahap 4.1 Weight + Bias (`z = Σ(x·w) + b`)** dan **Tahap 4.2 Activation Function (`Softmax`)**.",
-                "• **Panduan Demo Interaktif:** Klik **`Sebelum Training (Acak)`** dulu agar peserta melihat bobot acak menghasilkan tebakan salah (`Elsa 14.4%`, kalah dari Kristoff `45.8%`). Lalu klik **`▶ Play`** (atau **`⏭ +1 Tahap Hitung`** / **`↺ Reset`**): sorot bagaimana piksel pojok latar bobotnya `w ≈ 0` (diabaikan), `150.522` piksel objek membawa sumbangan utama (`Σ = +3.17`), ditambah `Bias (-1.04)` → `z₂ = +2.13` → Softmax `e^(+2.13) / 10.82 = 77.7% ✅`!",
+                "**Tujuan Slide (3 menit — Tahap 4 · Simulasi Training Alur Utuh):** Menjawab secara konkret & matematis bagaimana Neural Network bisa tahu foto ini adalah **Elsa** (atau karakter lain) lewat **Simulasi Training** pada 5 foto nyata Frozen berlabel (`Anna, Elsa, Christoph, Olaf, Sven`), memakai **jumlah neuron Input Layer asli `150.528` (`224×224×3`)** dengan menyorot 2 tahap hitungan: **Tahap 4.1 Weight + Bias (`z = Σ(x·w) + b`)** dan **Tahap 4.2 Activation Function (`Softmax`)**.",
+                "• **Panduan Demo Interaktif:** Klik **`Sebelum Training (Acak)`** dulu agar peserta melihat bobot acak menghasilkan tebakan salah (`Elsa 14.4%`, kalah dari Christoph `45.8%`). Lalu klik **`▶ Play`** (atau **`⏭ +1 Tahap Hitung`** / **`↺ Reset`**): sorot bagaimana piksel pojok latar bobotnya `w ≈ 0` (diabaikan), `150.522` piksel objek membawa sumbangan utama (`Σ = +3.17`), ditambah `Bias (-1.04)` → `z₂ = +2.13` → Softmax `e^(+2.13) / 10.82 = 77.7% ✅`!",
                 "• **Transisi ke Tahap 4.1 (Slide 27):** \"Di kotak kuning dan kotak hijau tadi ada mesin inti yang bekerja: **Weight + Bias**, **Activation Function**, dan **Output Akhir**. Mari kita bedah masing-masing di tiga slide berikutnya!\"",
             ]
         elif _orig_idx == 25:
@@ -361,7 +361,7 @@ if HIDE_SLIDES_28_40:
         elif _orig_idx == 27:
             _notes = [
                 "**Tujuan Slide (2.5 menit — Tahap 4.3 · Output Akhir & Error):** Melengkapi trilogi Zoom-In dari Slide 26 (**Tahap 4.1 Slide 27 → 4.2 Slide 28 → 4.3 Output Akhir Slide 29**): menunjukkan bagaimana 5 probabilitas Softmax diubah menjadi 1 keputusan lewat **`Argmax`**, dicek keyakinannya (*Confidence* vs *Threshold*), lalu dibandingkan dengan **Label Asli** untuk menghitung **Error & Cross-Entropy Loss**.",
-                "• **Panduan Demo Interaktif (`▶ Play` / `■ Stop` / `↺ Reset`):** Di mode **`1. Terlatih`**, tunjukkan 5 karakter Frozen lolos yakin (`Elsa 77.7%`). Klik **`2. Ragu (Tipis)`** (`Elsa 41.9% ⚠`) dan geser **`Ambang Yakin (Threshold)`**. Terakhir klik **`3. Acak (Belum Latih)`** pada **Olaf** (`P=11.3%`, salah tebak `Kristoff`, `Error = 88.7%`, `Loss = 2.18`).",
+                "• **Panduan Demo Interaktif (`▶ Play` / `■ Stop` / `↺ Reset`):** Di mode **`1. Terlatih`**, tunjukkan 5 karakter Frozen lolos yakin (`Elsa 77.7%`). Klik **`2. Ragu (Tipis)`** (`Elsa 41.9% ⚠`) dan geser **`Ambang Yakin (Threshold)`**. Terakhir klik **`3. Acak (Belum Latih)`** pada **Olaf** (`P=11.3%`, salah tebak `Christoph`, `Error = 88.7%`, `Loss = 2.18`).",
                 "• **Transisi ke Tahap 5 (Slide 30 — Siklus Belajar Utuh):** \"Tadi kita lihat foto Olaf yang belum dilatih punya **Error 88.7% (Loss 2.18)**. Nah, bagaimana caranya angka Loss besar ini mengubah *Weight* & *Bias* sampai Olaf dikenali 79.2%? Mari lihat **Tahap 5: Siklus Belajar Utuh** di Slide 30!\"",
             ]
         elif _orig_idx == 42:
@@ -486,14 +486,14 @@ if HIDE_SLIDES_28_40:
             _new_idx += 1
             # Sisipkan Slide 32: Batch Size vs Step vs Epoch & Pengenalan Overfitting
             SLIDE_EXPLANATIONS[_new_idx] = [
-                "**Tujuan Slide (2 menit — Tahap 5.3 · Dua Simulator Interaktif Batch Size & Overfitting):** Mendemonstrasikan langsung kaitan **`Batch Size` → `Step` → `Epoch`** pada `143` foto Frozen (Kiri) dan transisi **`Underfitting` → `Good Fit (Generalization)` → `Overfitting`** (Kanan).",
-                "• **Panduan Demo Interaktif:** Di Kiri, tunjuk alur 3 tahap (**Tumpukan 143 Foto → Mesin NN + Meteran Beban RAM → Counter Koreksi Bobot `W & b`**); tekan **`▶ Play 1 Epoch`** atau bandingkan **`16 ★`** (*RAM 36% Pas, 9× update*) vs **`143`** (*RAM 98% PENUH, cuma 1× update*). Di Kanan, tiap kondisi (**`Underfit`**, **`Good Fit ✓`**, **`Overfit`**) bisa di-**`▶ Play`** sendiri-sendiri (`Epoch 1→30`) PLUS tab **`Semua`** (`Epoch 1→50`)!",
+                f"**Tujuan Slide (2 menit — Tahap 5.3 · Dua Simulator Interaktif Batch Size & Overfitting):** Mendemonstrasikan langsung kaitan **`Batch Size` → `Step` → `Epoch`** pada `{_HO_TOTAL}` foto Frozen (Kiri) dan transisi **`Underfitting` → `Good Fit (Generalization)` → `Overfitting`** (Kanan).",
+                f"• **Panduan Demo Interaktif:** Di Kiri, tunjuk alur 3 tahap (**Tumpukan {_HO_TOTAL} Foto → Mesin NN + Meteran Beban RAM → Counter Koreksi Bobot `W & b`**); tekan **`▶ Play 1 Epoch`** atau bandingkan **`16 ★`** (*RAM 36% Pas*) vs **`{_HO_TOTAL}`** (*RAM 98% PENUH, cuma 1× update*). Di Kanan, tiap kondisi (**`Underfit`**, **`Good Fit ✓`**, **`Overfit`**) bisa di-**`▶ Play`** sendiri-sendiri (`Epoch 1→30`) PLUS tab **`Semua`** (`Epoch 1→50`)!",
             ]
             _new_idx += 1
             # Sisipkan Slide 33 (Ultimate Bab 3): Simulasi Full Neural Network End-to-End (Tahap 1–5)!
             SLIDE_EXPLANATIONS[_new_idx] = [
                 f"**Tujuan Slide ({'3.5' if HIDE_BAB4_ARCH else '3'} menit — Ultimate Bab 3):** Merangkum **seluruh Bab 3 (Tahap 1 → 5)** dalam **1 simulasi end-to-end Neural Network nyata 1-layer** (`150.528 Input → 5 Output Softmax = 752.645 parameter`) yang dilatih langsung 8 *epoch* melewati kelima foto figurin Frozen.",
-                "• **Panduan Demo Interaktif (`▶ Full 8 Epoch` / `▶ 1 Foto` / `⏭ +1 Tahap` / Slider `Epoch 1–8`):** Klik **`▶ Full 8 Epoch`** (~18 detik) agar peserta menyaksikan proses training utuh melewati **Anna → Elsa → Kristoff → Olaf → Sven** dari **Epoch 1 (`0/5`, Mean Loss `1.70`)** hingga **Epoch 8 (`5/5 Yakin ≥ 74%`, Mean Loss `0.21 ✅`)**!",
+                "• **Panduan Demo Interaktif (`▶ Full 8 Epoch` / `▶ 1 Foto` / `⏭ +1 Tahap` / Slider `Epoch 1–8`):** Klik **`▶ Full 8 Epoch`** (~18 detik) agar peserta menyaksikan proses training utuh melewati **Anna → Elsa → Christoph → Olaf → Sven** dari **Epoch 1 (`0/5`, Mean Loss `1.70`)** hingga **Epoch 8 (`5/5 Yakin ≥ 74%`, Mean Loss `0.21 ✅`)**!",
                 (
                     "• **Transisi ke Slide 34 (Cover Kuis, Kamus & Referensi Materi):** \"Seluruh teori Neural Network Bab 1–3 sudah tuntas! Mari kita uji cepat lewat 5 slide kuis berilustrasi, kamus 16 istilah, dan referensi materi sebelum masuk Hands-On!\""
                     if HIDE_BAB4_ARCH

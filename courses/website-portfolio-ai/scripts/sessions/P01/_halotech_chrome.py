@@ -290,8 +290,13 @@ HALOTECH_CHROME_CSS = """
     }
     .slide .ho-head-row h2.ht-h2 {
       margin-bottom: 0;
-      font-size: 21.8px;
-      gap: 9px;
+      font-size: 17.8px;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .slide .ho-head-row .ho-step-dot {
+      padding: 2.5px 6px !important;
+      font-size: 9.2px !important;
     }
     .slide .ho-head-row h2.ht-h2 .ht-icon-circle {
       width: 30px;
@@ -413,11 +418,15 @@ HALOTECH_CHROME_CSS = """
 """
 
 
+_TAG_ATTRS_RE = r'(?:[^>"\']|"[^"]*"|\'[^\']*\')*'
+
+
 def _transform_single_slide(section_html: str, slide_num: int, total_slides: int) -> str:
     """Inject all 4 HaloTech Academy components into a single `<section class="slide ...">`."""
     # 1. Inject Top-Right Proprietary Notice right after opening <section ...> tag
+    #    (respects quoted attributes that may contain `->` arrows)
     section_html = re.sub(
-        r"(<section\b[^>]*>)",
+        rf"(<section\b{_TAG_ATTRS_RE}>)",
         rf'\1\n      <div class="ht-proprietary">{PROPRIETARY_TEXT}</div>',
         section_html,
         count=1,
@@ -437,7 +446,7 @@ def _transform_single_slide(section_html: str, slide_num: int, total_slides: int
             return f'<h2{attrs}>{icon_html}<span class="ht-h2-text">{inner}</span></h2>'
 
         section_html = re.sub(
-            r"<h2([^>]*)>([\s\S]*?)</h2>",
+            rf"<h2({_TAG_ATTRS_RE})>([\s\S]*?)</h2>",
             _wrap_h2,
             section_html,
             count=1,
@@ -456,7 +465,7 @@ def _transform_single_slide(section_html: str, slide_num: int, total_slides: int
             return f'<h1{attrs}>{icon_html}<span class="ht-h1-text">{inner}</span></h1>'
 
         section_html = re.sub(
-            r"<h1([^>]*)>([\s\S]*?)</h1>",
+            rf"<h1({_TAG_ATTRS_RE})>([\s\S]*?)</h1>",
             _wrap_h1,
             section_html,
             count=1,

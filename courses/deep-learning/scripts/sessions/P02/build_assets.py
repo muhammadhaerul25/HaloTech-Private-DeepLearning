@@ -1,7 +1,7 @@
 """Generate deterministic visual assets & real Frozen v1 data JSON for P02: Teori Neural Network.
 
 Outputs saved to `materials/P02/assets/P02/`:
-- Real Frozen v1 thumbnails (`thumb_anna.jpg`, `thumb_elsa.jpg`, `thumb_kristoff.jpg`,
+- Real Frozen v1 thumbnails (`thumb_anna.jpg`, `thumb_elsa.jpg`, `thumb_christoph.jpg`,
   `thumb_olaf.jpg`, `thumb_sven.jpg`, `thumb_elsa_ramai.jpg`, `thumb_olaf_ramai.jpg`, `thumb_anna_ramai.jpg`)
 - `01_frozen_gallery_5classes.png` (Real 2x5 polos vs ramai Frozen figurine showcase)
 - `02_cv_tasks_4panel.png` (4 CV Tasks illustrated with code overlays on real Frozen photos)
@@ -37,7 +37,7 @@ SESSION = get_session("P02")
 FROZEN_DIR = SESSION.data_dir / "frozen_v1"
 ASSETS_DIR = SESSION.assets_dir
 
-CLASSES = ["anna", "elsa", "kristoff", "olaf", "sven"]
+CLASSES = ["anna", "christoph", "elsa", "olaf", "sven"]
 COLORS = {
     "blue": "#4285F4",
     "blue_dark": "#1A73E8",
@@ -358,7 +358,7 @@ def generate_thumbnails_and_stats() -> tuple[dict, Image.Image]:
         acc_cnt = sum(1 for r in ep_rows if r["ok"])
         full_nn_epochs.append({"epoch": ep_i, "avg_loss": avg_loss, "acc": acc_cnt, "photos": ep_rows})
 
-        # 1 full epoch of real gradient descent updates across all 5 Frozen photos (Anna -> Elsa -> Kristoff -> Olaf -> Sven)
+        # 1 full epoch of real gradient descent updates across all 5 Frozen photos (Anna -> Christoph -> Elsa -> Olaf -> Sven)
         for ph_step in range(5):
             xi = Xc_1l[ph_step : ph_step + 1]
             yi = Y_1l[ph_step : ph_step + 1]
@@ -950,7 +950,7 @@ def generate_handson_visuals(data: dict, elsa_thumb: Image.Image) -> dict:
 
     # HO-4: Tahap 4 — Tebakan "Model Bayi" (Epoch 0, Bobot Acak!)
     fig, axes = plt.subplots(2, 5, figsize=(8.8, 3.1), dpi=180, gridspec_kw={"height_ratios": [1.25, 1.0], "hspace": 0.36, "wspace": 0.25})
-    short_lbl = ["A", "E", "K", "O", "S"]
+    short_lbl = [c[0].upper() for c in CLASSES]
     for i, idx_s in enumerate(samp_indices):
         axes[0, i].imshow(X_all[idx_s])
         pred_i = int(np.argmax(probs_e0[i]))

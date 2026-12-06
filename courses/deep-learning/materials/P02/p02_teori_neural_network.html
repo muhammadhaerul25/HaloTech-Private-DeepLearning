@@ -426,7 +426,169 @@
       .vis-q { display: none !important; }
       .vis-a { display: inline !important; }
       .btn-ui { display: none !important; }
+      .gloss-search-wrap, .ho-copy-btn { display: none !important; }
     }
+
+    /* P02 Standard Reusable Layout & Component Patterns (P03-P08 Ready) */
+    .sim-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .sim-slider-row { display: grid; grid-template-columns: 120px 1fr 56px; gap: 8px; align-items: center; font-size: 12.2px; }
+    .sim-slider-row input[type="range"] { width: 100%; accent-color: var(--blue-text); cursor: pointer; }
+    .sim-val { font-family: var(--font-code); font-weight: 700; text-align: right; color: var(--dark); font-size: 12.2px; }
+    .formula-box { background: var(--surface); border: 1.5px solid #C6DAFC; border-radius: 12px; padding: 8px 14px; font-family: var(--font-code); font-size: 12.8px; color: var(--dark); text-align: center; font-weight: 600; }
+    .canvas-box { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; height: 100%; }
+    .canvas-box canvas { width: 100%; height: auto; max-height: 100%; display: block; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .kpi-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 9px; text-align: center; }
+    .kpi-mini .k-num { font-family: var(--font-title); font-size: 17.5px; font-weight: 700; color: var(--blue-text); line-height: 1.1; }
+    .kpi-mini .k-lbl { font-size: 10.2px; color: var(--muted); margin-top: 2px; }
+    .mini-box { background: #FFFFFF; border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; font-size: 12.4px; line-height: 1.44; color: #3C4043; }
+
+    /* Synced Left Card + Active Badge Choreography */
+    .sync-card { position: relative; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, border-color 0.16s ease; will-change: transform, box-shadow, opacity; }
+    .sync-card .card-top-bar { transition: height 0.24s ease; }
+    .sync-card.sync-dim { opacity: 0.48; transform: translateY(0) scale(0.992); }
+    .sync-card.sync-on { opacity: 1 !important; transform: translateY(-3.5px) scale(1.012); z-index: 4; }
+    .sync-card.sync-on .card-top-bar { height: 5.5px; }
+    .sync-card.sync-blue   { box-shadow: 0 0 0 2.5px rgba(66,133,244,0.72), 0 8px 18px rgba(66,133,244,0.22) !important; border-color: #4285F4 !important; }
+    .sync-card.sync-yellow { box-shadow: 0 0 0 2.5px rgba(251,188,4,0.84), 0 8px 18px rgba(227,116,0,0.22) !important; border-color: #FBBC04 !important; }
+    .sync-card.sync-green  { box-shadow: 0 0 0 2.5px rgba(52,168,83,0.72), 0 8px 18px rgba(52,168,83,0.22) !important; border-color: #34A853 !important; }
+    .sync-card.sync-red    { box-shadow: 0 0 0 2.5px rgba(234,67,53,0.72), 0 8px 18px rgba(234,67,53,0.22) !important; border-color: #EA4335 !important; }
+    .sync-card::after { content: '● AKTIF'; position: absolute; top: 6px; right: 7px; font-family: var(--font-title); font-size: 7.4px; font-weight: 800; letter-spacing: 0.04em; padding: 1.5px 5.5px; border-radius: 999px; opacity: 0; transform: scale(0.8); transition: opacity 0.14s ease, transform 0.14s ease; pointer-events: none; }
+    .sync-card.sync-on::after { opacity: 1; transform: scale(1); }
+    .sync-card.sync-no-badge::after { display: none; }
+    .sync-card.sync-blue::after   { background: #4285F4; color: #FFFFFF; }
+    .sync-card.sync-yellow::after { background: #FBBC04; color: #202124; }
+    .sync-card.sync-green::after  { background: #34A853; color: #FFFFFF; }
+    .sync-card.sync-red::after    { background: #EA4335; color: #FFFFFF; }
+    .sync-bullet { transition: background 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease, opacity 0.24s ease; border-radius: 7px; padding: 2.5px 6px; margin: 0 -6px; }
+    .sync-bullet.sync-dim { opacity: 0.45; }
+    .sync-bullet.sync-on  { background: #FFFFFF; opacity: 1; transform: translateX(3px); }
+
+    /* Cover Roadmaps (bg-yellow Evaluasi / bg-blue Hands-On) */
+    .cover-roadmap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .cover-roadmap-3x2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 740px; margin-top: 20px; }
+    .cover-chip { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 13px; border: 1.5px solid rgba(0,0,0,0.10); }
+    .bg-yellow .cover-chip { background: rgba(255,255,255,0.62); border-color: rgba(32,33,36,0.16); color: #202124; }
+    .bg-blue   .cover-chip { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.34); color: #FFFFFF; }
+    .bg-green  .cover-chip { background: rgba(255,255,255,0.68); border-color: rgba(32,33,36,0.16); color: #202124; }
+    .bg-red    .cover-chip { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.34); color: #FFFFFF; }
+    .cover-chip-num { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 12px; font-weight: 800; flex-shrink: 0; }
+    .bg-yellow .cover-chip-num { background: #202124; color: #FBBC04; }
+    .bg-blue   .cover-chip-num { background: #FFFFFF; color: #1A73E8; }
+    .bg-green  .cover-chip-num { background: #202124; color: #34A853; }
+    .bg-red    .cover-chip-num { background: #FFFFFF; color: #C5221F; }
+    .cover-chip-ttl { font-family: var(--font-title); font-size: 12.2px; font-weight: 700; line-height: 1.2; }
+    .cover-chip-sub { font-size: 10.6px; opacity: 0.86; line-height: 1.25; margin-top: 1px; }
+    .cover-env-strip { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; font-family: var(--font-code); font-size: 11px; font-weight: 600; background: rgba(32,33,36,0.22); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
+
+    /* Visual-First Hands-On + Stepper */
+    .ho-layout { display: grid; grid-template-columns: 0.92fr 1.28fr; gap: 15px; flex: 1; min-height: 0; align-items: stretch; }
+    .ho-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .ho-stepper { display: flex; align-items: center; gap: 3.5px; background: #F8F9FA; border: 1px solid #E0E3E7; border-radius: 999px; padding: 3px 5.5px; flex-shrink: 0; }
+    .ho-step-dot { font-family: var(--font-title); font-size: 9.3px; font-weight: 700; padding: 3px 7.5px; border-radius: 999px; color: #5F6368; white-space: nowrap; }
+    .ho-step-dot.done { background: #E6F4EA; color: #137333; }
+    .ho-step-dot.cur  { background: #1A73E8; color: #FFFFFF; box-shadow: 0 2px 6px rgba(26,115,232,0.28); }
+    .ho-left-card { justify-content: flex-start !important; gap: 9px; padding: 13px 15px !important; }
+    .ho-sub-list { list-style: none !important; padding-left: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: 7px; }
+    .ho-sub-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.2px; line-height: 1.40; color: #3C4043; }
+    .ho-sub-tag { font-family: var(--font-code); font-size: 9.8px; font-weight: 700; padding: 1.5px 6.5px; border-radius: 6px; background: #E8F0FE; color: #1A73E8; border: 1px solid #C6DAFC; flex-shrink: 0; margin-top: 1px; }
+    .ho-sub-tag.green  { background: #E6F4EA; color: #137333; border-color: #A8DAB5; }
+    .ho-sub-tag.red    { background: #FCE8E6; color: #C5221F; border-color: #F6AEA9; }
+    .ho-sub-tag.yellow { background: #FEF7E0; color: #B06000; border-color: #FDE293; }
+    .ho-theory-chip { display: inline-flex; align-items: center; gap: 6px; background: #F1F3F4; border: 1px solid #DADCE0; border-radius: 8px; padding: 4.5px 9px; font-size: 11px; color: #3C4043; width: fit-content; }
+    .ho-right-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .ho-code-card { background: #181A1F; border: 1px solid #3C4043; border-radius: 13px; padding: 9px 13px !important; gap: 6px; justify-content: flex-start !important; flex: 0 0 auto; }
+    .ho-win-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid #2D3036; }
+    .ho-dots { display: inline-flex; gap: 5px; align-items: center; margin-right: 6px; }
+    .ho-dots span { width: 8.5px; height: 8.5px; border-radius: 50%; display: inline-block; }
+    .ho-copy-btn { font-family: var(--font-title); font-size: 9.8px; font-weight: 600; padding: 2.5px 8.5px; border-radius: 7px; border: 1px solid #4A4E57; background: #262930; color: #E8EAED; cursor: pointer; }
+    .ho-copy-btn:hover { background: #353942; }
+    .ho-pre { margin: 0 !important; flex: 0 0 auto !important; border: none !important; background: transparent !important; padding: 2px 1px !important; font-size: 11px !important; line-height: 1.42 !important; color: #E8EAED; }
+    .ho-check-box { background: #FFFFFF; border: 1.2px solid #DADCE0; border-radius: 10px; padding: 7.5px 10px; display: flex; flex-direction: column; gap: 3px; }
+    .ho-check-ttl { font-family: var(--font-title); font-size: 9.6px; font-weight: 800; color: #137333; letter-spacing: 0.03em; }
+    .ho-check-items { font-size: 11px; color: #3C4043; line-height: 1.38; }
+    .tok-todo { color: #FDD663; font-weight: 700; font-style: normal; background: rgba(253,214,99,0.12); padding: 0 4px; border-radius: 4px; }
+    .tok-cm  { color: #7F8794; font-style: italic; }
+    .tok-kw  { color: #8AB4F8; font-weight: 600; }
+    .tok-str { color: #81C995; }
+    .tok-num { color: #FDD663; }
+    .tok-fn  { color: #F28B82; }
+    .ho-vis-card { flex: 1; min-height: 0; background: #FFFFFF; border: 1.5px solid #DADCE0; border-radius: 13px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 2px 8px rgba(32,33,36,0.05); }
+    .ho-vis-bar { background: #F8F9FA; border-bottom: 1px solid #E8EAED; padding: 5px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+    .ho-vis-body { flex: 1; min-height: 0; padding: 6px 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; }
+    .ho-vis-body img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; }
+    .ho-vis-cap { font-size: 10.4px; color: #5F6368; background: #FAFBFD; border-top: 1px solid #EEF0F3; padding: 4.5px 11px; flex-shrink: 0; line-height: 1.3; }
+
+    /* Interactive 2-Column Grouped Dictionary */
+    .gloss-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .gloss-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .gloss-search-wrap { position: relative; display: flex; align-items: center; }
+    .gloss-search { font-family: var(--font-body); font-size: 11px; color: #202124; background: #F8F9FA; border: 1.4px solid #DADCE0; border-radius: 999px; padding: 4px 11px 4px 26px; width: 158px; outline: none; transition: all 0.16s ease; }
+    .gloss-search:focus { background: #FFFFFF; border-color: #4285F4; width: 185px; box-shadow: 0 0 0 3px rgba(66,133,244,0.14); }
+    .gloss-search-ico { position: absolute; left: 9px; font-size: 10.5px; color: #5F6368; pointer-events: none; }
+    .gloss-filter-bar { display: flex; gap: 5px; flex-wrap: wrap; }
+    .gloss-fbtn { font-family: var(--font-title); font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1.4px solid #DADCE0; background: #FFFFFF; color: #5F6368; cursor: pointer; transition: all 0.14s ease; }
+    .gloss-fbtn:hover { border-color: #4285F4; color: #1A73E8; }
+    .gloss-fbtn.active { background: #202124; color: #FFFFFF; border-color: #202124; }
+    .dict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; flex: 1; min-height: 0; align-items: stretch; }
+    .dict-col { display: flex; flex-direction: column; gap: 9px; min-height: 0; }
+    .dict-group { background: #FFFFFF; border: 1.4px solid #DADCE0; border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+    .dict-group.grow { flex: 1; }
+    .dict-group-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; font-family: var(--font-title); font-size: 10.6px; font-weight: 800; letter-spacing: 0.02em; border-bottom: 1px solid #E8EAED; }
+    .dict-group-head.b1 { background: #E8F0FE; color: #1A73E8; border-bottom-color: #D2E3FC; }
+    .dict-group-head.b2 { background: #FCE8E6; color: #C5221F; border-bottom-color: #FAD2CF; }
+    .dict-group-head.b3 { background: #E6F4EA; color: #137333; border-bottom-color: #CEEAD6; }
+    .dict-group-head.b4 { background: #FEF7E0; color: #B06000; border-bottom-color: #FDE293; }
+    .dict-group-cnt { font-size: 9.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 999px; background: rgba(255,255,255,0.82); }
+    .dict-list { display: flex; flex-direction: column; flex: 1; }
+    .dict-row { display: grid; grid-template-columns: 146px 1fr auto; gap: 9px; align-items: center; padding: 4.5px 12px; border-bottom: 1px solid #EEF0F3; flex: 1; transition: background 0.14s ease, opacity 0.18s ease; }
+    .dict-row:nth-child(even) { background: #FAFBFD; }
+    .dict-row:last-child { border-bottom: none; }
+    .dict-row:hover { background: #F1F6FE; }
+    .dict-row.ch-dim { opacity: 0.20; }
+    .dict-term { font-family: var(--font-title); font-size: 11px; font-weight: 700; line-height: 1.2; }
+    .dict-term.b1 { color: #1A73E8; }
+    .dict-term.b2 { color: #C5221F; }
+    .dict-term.b3 { color: #137333; }
+    .dict-term.b4 { color: #B06000; }
+    .dict-def { font-size: 10.6px; line-height: 1.28; color: #3C4043; }
+    .dict-slide-btn { font-family: var(--font-code); font-size: 9.4px; font-weight: 700; padding: 2.5px 7px; border-radius: 7px; border: 1px solid #DADCE0; background: #FFFFFF; color: #5F6368; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
+    .dict-slide-btn:hover { background: #1A73E8; border-color: #1A73E8; color: #FFFFFF; }
+
+    /* Balanced Full-Height 2x3 Reference Cards + Self-Study Route Bar */
+    .ref-grid-full { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 9px; flex: 1; min-height: 0; margin-top: 2px; }
+    .ref-card-rich { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; padding: 9px 13px; border-radius: 12px; min-width: 0; overflow: hidden; background: #FFFFFF; border: 1px solid #DADCE0; border-left: 4px solid #4285F4; text-decoration: none; color: inherit; user-select: text; transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease; }
+    .ref-card-rich.acc-blue { border-left-color: #4285F4; }
+    .ref-card-rich.acc-green { border-left-color: #34A853; }
+    .ref-card-rich.acc-yellow { border-left-color: #FBBC04; }
+    .ref-card-rich.acc-red { border-left-color: #EA4335; }
+    .ref-card-rich.featured { background: #FFFDF4; border-color: #F6C343; border-left: 4px solid #FBBC04; }
+    .ref-card-rich:hover { border-color: #4285F4; background: #F4F8FF; transform: translateY(-1.5px); box-shadow: 0 5px 14px rgba(26,115,232,0.12); }
+    .ref-card-top { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+    .ref-card-top .ref-num { width: 25px; height: 25px; font-size: 11.6px; margin-top: 0; }
+    .ref-card-head { flex: 1; min-width: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; }
+    .ref-card-rich .ref-title { font-size: 12.6px; line-height: 1.24; }
+    .ref-card-rich .ref-desc { font-size: 11.4px; line-height: 1.38; color: #3C4043; padding-left: 34px; }
+    .ref-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 5px; padding-left: 34px; border-top: 1px dashed #E8EAED; min-width: 0; }
+    .ref-card-rich .ref-url { font-size: 9.9px; font-weight: 600; color: #1A73E8; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ref-ctx-pill { font-family: var(--font-title); font-size: 9.2px; font-weight: 700; padding: 2px 7.5px; border-radius: 999px; background: #F1F3F4; color: #3C4043; white-space: nowrap; flex-shrink: 0; }
+    .ref-route-bar { margin-top: 10px; background: #F8F9FA; border: 1.5px solid #E0E3E7; border-radius: 12px; padding: 8px 13px; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .ref-route-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-title); font-size: 11.2px; font-weight: 700; color: #202124; }
+    .ref-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .ref-step-box { background: #FFFFFF; border: 1px solid #DADCE0; border-radius: 9px; padding: 6.5px 10px; font-size: 10.8px; line-height: 1.34; color: #3C4043; }
+
+    /* White Google I/O 3-Pillar Finale */
+    .finale-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; margin-top: 8px; }
+    .finale-card { background: #FFFFFF; border: 1.5px solid #DADCE0; border-radius: 15px; padding: 14px 16px; color: #202124; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; position: relative; overflow: hidden; box-shadow: 0 3px 12px rgba(32,33,36,0.05); }
+    .finale-top { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+    .finale-pts { margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 9px; font-size: 12.2px; line-height: 1.44; color: #3C4043; }
+    .finale-pts strong { color: #202124; }
+    .finale-strip { background: #F8F9FA; border: 1.2px solid #E0E3E7; border-radius: 9px; padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .finale-pill { background: #F8F9FA; border: 1.2px solid #DADCE0; border-radius: 9px; padding: 7px 10px; font-size: 11px; color: #202124; line-height: 1.32; }
+    .finale-pill.blue { background: #E8F0FE; border-color: #C6DAFC; color: #174EA6; }
+    .finale-pill.green { background: #E6F4EA; border-color: #A8DAB5; color: #137333; }
+    .finale-pill.yellow { background: #FEF7E0; border-color: #FDE293; color: #202124; }
+    .finale-banner { margin-top: 10px; background: #F8F9FA; border: 1.4px solid #DADCE0; border-left: 5px solid #34A853; border-radius: 13px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 
 
     .sim-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
@@ -970,8 +1132,8 @@
               <span style="position:absolute; left:5px; bottom:5px; background:rgba(234,67,53,0.92); color:#FFFFFF; font-family:var(--font-title); font-size:9.2px; font-weight:700; padding:1px 6px; border-radius:5px;">Anna</span>
             </div>
             <div style="position:relative; border-radius:10px; overflow:hidden; border:2px solid #FBBC04;">
-              <img src="assets/P02/thumb_kristoff.jpg" alt="Kristoff" style="width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;"/>
-              <span style="position:absolute; left:5px; bottom:5px; background:#FBBC04; color:#202124; font-family:var(--font-title); font-size:9.2px; font-weight:700; padding:1px 6px; border-radius:5px;">Kristoff</span>
+              <img src="assets/P02/thumb_christoph.jpg" alt="Christoph" style="width:100%; height:100%; object-fit:cover; object-position:center 15%; display:block;"/>
+              <span style="position:absolute; left:5px; bottom:5px; background:#FBBC04; color:#202124; font-family:var(--font-title); font-size:9.2px; font-weight:700; padding:1px 6px; border-radius:5px;">Christoph</span>
             </div>
             <div style="position:relative; border-radius:10px; overflow:hidden; border:2px solid #34A853;">
               <img src="assets/P02/thumb_olaf.jpg" alt="Olaf" style="width:100%; height:100%; object-fit:cover; object-position:center 18%; display:block;"/>
@@ -1124,10 +1286,10 @@
             <img src="assets/P02/01_frozen_gallery_5classes.png" alt="Galeri 5 Karakter Disney Frozen Polos vs Ramai" style="width:100%; height:100%; object-fit:contain;" />
           </div>
           <div class="kpi-strip">
-            <div class="kpi-mini"><div class="k-num">143</div><div class="k-lbl">Foto Asli (v1)</div></div>
+            <div class="kpi-mini"><div class="k-num">199</div><div class="k-lbl">Foto Asli (v1)</div></div>
             <div class="kpi-mini"><div class="k-num" style="color:#137333;">5 Kelas</div><div class="k-lbl">Anna s.d. Sven</div></div>
-            <div class="kpi-mini"><div class="k-num" style="color:#EA4335;">102 / 41</div><div class="k-lbl">Polos vs Ramai</div></div>
-            <div class="kpi-mini"><div class="k-num" style="color:#B06000;">7 Sesi</div><div class="k-lbl">Sesi Foto</div></div>
+            <div class="kpi-mini"><div class="k-num" style="color:#EA4335;">139 / 60</div><div class="k-lbl">Polos vs Ramai</div></div>
+            <div class="kpi-mini"><div class="k-num" style="color:#B06000;">9 Sesi</div><div class="k-lbl">Sesi Foto</div></div>
           </div>
         </div>
         <div class="card surface" style="gap:10px; justify-content:space-between; padding:15px 17px;">
@@ -1398,7 +1560,7 @@
             <img src="assets/P02/thumb_elsa.jpg" alt="Elsa" style="width:40px; height:40px; border-radius:8px; object-fit:cover; border:2px solid #4285F4;"/>
             <img src="assets/P02/thumb_olaf.jpg" alt="Olaf" style="width:40px; height:40px; border-radius:8px; object-fit:cover; border:2px solid #34A853;"/>
             <img src="assets/P02/thumb_anna.jpg" alt="Anna" style="width:40px; height:40px; border-radius:8px; object-fit:cover; border:2px solid #EA4335;"/>
-            <div style="font-size:11.6px; color:#3C4043; line-height:1.35;"><strong>Data Nyata Proyek (143 Foto):</strong><br/>Bandingkan alur program aturan manual vs alur belajar Machine Learning!</div>
+            <div style="font-size:11.6px; color:#3C4043; line-height:1.35;"><strong>Data Nyata Proyek (199 Foto):</strong><br/>Bandingkan alur program aturan manual vs alur belajar Machine Learning!</div>
           </div>
           <div id="ml-diagram" style="width:100%; flex:1; display:flex; align-items:center; justify-content:center;"></div>
         </div>
@@ -1559,7 +1721,7 @@
               <div style="display:flex; gap:6px; justify-content:center; width:100%;">
                 <img src="assets/P02/thumb_anna.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #EA4335;"/>
                 <img src="assets/P02/thumb_elsa.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #4285F4;"/>
-                <img src="assets/P02/thumb_kristoff.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
+                <img src="assets/P02/thumb_christoph.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
                 <img src="assets/P02/thumb_olaf.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_sven.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #1A73E8;"/>
               </div>
@@ -1629,9 +1791,9 @@
               <img class="s12-base" src="assets/P02/thumb_elsa.jpg" alt="Object Detection Elsa"/>
               <svg viewBox="0 0 220 220" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
                 <g class="s12-bbox-g">
-                  <rect x="55" y="59" width="55" height="114" fill="rgba(234,67,53,0.08)" stroke="#EA4335" stroke-width="3.2"/>
-                  <rect x="55" y="39" width="74" height="17" rx="3" fill="#EA4335"/>
-                  <text x="92" y="51" text-anchor="middle" font-family="Poppins" font-size="10.2" font-weight="800" fill="#FFFFFF">Elsa [bbox]</text>
+                  <rect x="60" y="23" width="74" height="150" fill="rgba(234,67,53,0.08)" stroke="#EA4335" stroke-width="3.2"/>
+                  <rect x="60" y="4" width="74" height="17" rx="3" fill="#EA4335"/>
+                  <text x="97" y="16" text-anchor="middle" font-family="Poppins" font-size="10.2" font-weight="800" fill="#FFFFFF">Elsa [bbox]</text>
                 </g>
               </svg>
             </div>
@@ -1654,15 +1816,15 @@
               <img class="s12-base" src="assets/P02/thumb_elsa.jpg" alt="Object Tracking Elsa"/>
               <svg viewBox="0 0 220 220" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
                 <g class="s12-trk-trail">
-                  <rect x="29" y="64" width="55" height="114" fill="none" stroke="#FBBC04" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
-                  <rect x="42" y="61" width="55" height="114" fill="none" stroke="#FBBC04" stroke-width="2.2" stroke-dasharray="4 3" opacity="0.72"/>
+                  <rect x="34" y="28" width="74" height="150" fill="none" stroke="#FBBC04" stroke-width="2" stroke-dasharray="4 3" opacity="0.45"/>
+                  <rect x="47" y="25" width="74" height="150" fill="none" stroke="#FBBC04" stroke-width="2.2" stroke-dasharray="4 3" opacity="0.72"/>
                 </g>
                 <g class="s12-trk-main">
-                  <rect x="55" y="59" width="55" height="114" fill="none" stroke="#FBBC04" stroke-width="3.2"/>
-                  <rect x="55" y="39" width="74" height="17" rx="3" fill="#FBBC04"/>
-                  <text x="92" y="51" text-anchor="middle" font-family="Poppins" font-size="10.2" font-weight="800" fill="#202124">ID #1 · Elsa</text>
-                  <line x1="39" y1="118.3" x2="81.4" y2="113.7" stroke="#FBBC04" stroke-width="3" stroke-linecap="round"/>
-                  <polygon points="86.4,112.7 77.4,108.7 78.4,117.7" fill="#FBBC04"/>
+                  <rect x="60" y="23" width="74" height="150" fill="none" stroke="#FBBC04" stroke-width="3.2"/>
+                  <rect x="60" y="4" width="74" height="17" rx="3" fill="#FBBC04"/>
+                  <text x="97" y="16" text-anchor="middle" font-family="Poppins" font-size="10.2" font-weight="800" fill="#202124">ID #1 · Elsa</text>
+                  <line x1="44" y1="101.0" x2="95.5" y2="95.0" stroke="#FBBC04" stroke-width="3" stroke-linecap="round"/>
+                  <polygon points="100.5,94.0 91.5,90.0 92.5,99.0" fill="#FBBC04"/>
                 </g>
               </svg>
             </div>
@@ -1712,7 +1874,7 @@
             <div style="font-size:9.8px; color:#5F6368; font-weight:700; margin-bottom:1px;">ILUSTRASI OUTPUT PROBABILITAS (5 KELAS FROZEN):</div>
             <div class="s13-win-pill" style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.8px; border-radius:6px; padding:1px 3px;"><strong style="color:#137333;">Elsa ★</strong><div style="height:10px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b88" style="width:88%; height:100%; background:#34A853;"></div></div><span style="font-family:var(--font-code); text-align:right; color:#137333; font-weight:700;">88%</span></div>
             <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Anna</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b5" style="width:5%; height:100%; background:#4285F4;"></div></div><span style="font-family:var(--font-code); text-align:right;">5%</span></div>
-            <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Kristoff</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b3" style="width:3%; height:100%; background:#FBBC04;"></div></div><span style="font-family:var(--font-code); text-align:right;">3%</span></div>
+            <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Christoph</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b3" style="width:3%; height:100%; background:#FBBC04;"></div></div><span style="font-family:var(--font-code); text-align:right;">3%</span></div>
             <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Olaf</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b2" style="width:2%; height:100%; background:#EA4335;"></div></div><span style="font-family:var(--font-code); text-align:right;">2%</span></div>
             <div style="display:grid; grid-template-columns:56px 1fr 34px; gap:6px; align-items:center; font-size:10.5px; padding:0 3px;"><span>Sven</span><div style="height:9px; background:#E8F0FE; border-radius:999px; overflow:hidden;"><div class="s13-b2" style="width:2%; height:100%; background:#9AA0A6;"></div></div><span style="font-family:var(--font-code); text-align:right;">2%</span></div>
           </div>
@@ -1724,7 +1886,7 @@
             <div class="card-body" style="font-size:12.8px; line-height:1.44;">
               <ul style="gap:5.5px;">
                 <li><strong>Input:</strong> 1 gambar utuh (misalnya foto figurine <code>224×224×3</code>).</li>
-                <li><strong>Output:</strong> Daftar probabilitas untuk semua kelas (di proyek kita: <code>Anna, Elsa, Kristoff, Olaf, Sven</code>).</li>
+                <li><strong>Output:</strong> Daftar probabilitas untuk semua kelas (di proyek kita: <code>Anna, Elsa, Christoph, Olaf, Sven</code>).</li>
                 <li><strong>Batasan:</strong> Model <em>tidak</em> menggambar kotak lokasi objek — mengasumsikan 1 objek utama per foto.</li>
                 <li><strong>Contoh nyata:</strong> Deteksi penyakit daun, pilah sampah, &amp; <strong>proyek 5 karakter Frozen kita!</strong></li>
               </ul>
@@ -1764,14 +1926,14 @@
               <div class="s14-sweep"></div>
               <svg viewBox="0 0 440 220" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
                 <g class="s14-box1">
-                  <rect x="55" y="59" width="55" height="114" fill="rgba(66,133,244,0.10)" stroke="#4285F4" stroke-width="3.2"/>
-                  <rect x="55" y="38" width="112" height="18" rx="3" fill="#4285F4"/>
-                  <text x="60" y="51" font-family="Poppins" font-size="10.2" font-weight="800" fill="#FFFFFF">Elsa (x₁,y₁,w₁,h₁)</text>
+                  <rect x="60" y="23" width="74" height="150" fill="rgba(66,133,244,0.10)" stroke="#4285F4" stroke-width="3.2"/>
+                  <rect x="60" y="4" width="112" height="18" rx="3" fill="#4285F4"/>
+                  <text x="65" y="16" font-family="Poppins" font-size="10.2" font-weight="800" fill="#FFFFFF">Elsa (x₁,y₁,w₁,h₁)</text>
                 </g>
                 <g class="s14-box2">
-                  <rect x="286" y="41" width="53" height="76" fill="rgba(234,67,53,0.10)" stroke="#EA4335" stroke-width="3.2"/>
-                  <rect x="286" y="20" width="110" height="18" rx="3" fill="#EA4335"/>
-                  <text x="291" y="33" font-family="Poppins" font-size="10.2" font-weight="800" fill="#FFFFFF">Olaf (x₂,y₂,w₂,h₂)</text>
+                  <rect x="306" y="83" width="29" height="34" fill="rgba(234,67,53,0.10)" stroke="#EA4335" stroke-width="3.2"/>
+                  <rect x="306" y="62" width="110" height="18" rx="3" fill="#EA4335"/>
+                  <text x="311" y="75" font-family="Poppins" font-size="10.2" font-weight="800" fill="#FFFFFF">Olaf (x₂,y₂,w₂,h₂)</text>
                 </g>
               </svg>
             </div>
@@ -2029,11 +2191,11 @@
       <h2>Task Mana untuk <span class="hl-red">Proyek Frozen</span> &amp; Kenapa?</h2>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="qa-box" style="justify-content:center; gap:10px;">
-          <div class="qa-question" style="font-size:15.2px;">Setiap foto di folder <code>data/frozen_v1/</code> berisi 1 figurine utama dari 5 karakter (Anna, Elsa, Kristoff, Olaf, Sven) dan tujuannya menebak nama karakternya. Task CV mana yang paling tepat?</div>
+          <div class="qa-question" style="font-size:15.2px;">Setiap foto di folder <code>data/frozen_v1/</code> berisi 1 figurine utama dari 5 karakter (Anna, Elsa, Christoph, Olaf, Sven) dan tujuannya menebak nama karakternya. Task CV mana yang paling tepat?</div>
           <div style="display:flex; flex-direction:column; gap:7px;">
             <div class="qa-choice clickable" data-qa="qa-bab2" data-correct="true" onclick="pickQAChoice(this, 'qa-bab2')" role="button" tabindex="0"><span><strong>A.</strong> Image Classification (multi-kelas: 5 kelas)</span><span class="qa-choice-badge"></span></div>
             <div class="qa-choice clickable" data-qa="qa-bab2" data-correct="false" onclick="pickQAChoice(this, 'qa-bab2')" role="button" tabindex="0"><span><strong>B.</strong> Semantic / Instance Segmentation karena latar belakang ada yang ramai</span><span class="qa-choice-badge"></span></div>
-            <div class="qa-choice clickable" data-qa="qa-bab2" data-correct="false" onclick="pickQAChoice(this, 'qa-bab2')" role="button" tabindex="0"><span><strong>C.</strong> Object Tracking karena ada 7 sesi foto berbeda</span><span class="qa-choice-badge"></span></div>
+            <div class="qa-choice clickable" data-qa="qa-bab2" data-correct="false" onclick="pickQAChoice(this, 'qa-bab2')" role="button" tabindex="0"><span><strong>C.</strong> Object Tracking karena ada {d.get('sessions_count', 9)} sesi foto berbeda</span><span class="qa-choice-badge"></span></div>
           </div>
           <button class="btn-ui" onclick="toggleQA('qa-bab2', this)">Klik untuk Lihat Jawaban &amp; Penjelasan</button>
           <div id="qa-bab2" class="qa-answer" style="padding:10px 14px; font-size:12.4px; line-height:1.45;"><strong>Jawaban: A (Image Classification multi-kelas)!</strong> Kita hanya perlu 1 label karakter per foto (bukan menggambar mask piksel maupun melacak gerak video). Masalah latar ramai tetap bisa ditangani oleh model klasifikasi Deep Learning yang dilatih dengan foto kondisi polos dan ramai.</div>
@@ -2045,7 +2207,7 @@
               <div style="display:flex; gap:6px; justify-content:center; width:100%;">
                 <img src="assets/P02/thumb_anna.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #EA4335;"/>
                 <img src="assets/P02/thumb_elsa.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #4285F4;"/>
-                <img src="assets/P02/thumb_kristoff.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
+                <img src="assets/P02/thumb_christoph.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #FBBC04;"/>
                 <img src="assets/P02/thumb_olaf.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_sven.jpg" style="width:58px; height:58px; border-radius:10px; object-fit:cover; border:2px solid #1A73E8;"/>
               </div>
@@ -2066,7 +2228,7 @@
               <div style="display:flex; gap:6px; justify-content:center; width:100%;">
                 <img src="assets/P02/thumb_anna.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_elsa.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
-                <img src="assets/P02/thumb_kristoff.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
+                <img src="assets/P02/thumb_christoph.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_olaf.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
                 <img src="assets/P02/thumb_sven.jpg" style="width:52px; height:52px; border-radius:9px; object-fit:cover; border:2px solid #34A853;"/>
               </div>
@@ -2091,7 +2253,7 @@
 
 
     <!-- 20: DIMULAI DARI 1 NEURON (1 UNIT PEMEGANG 1 ANGKA PIKSEL) -->
-    <section class="slide" data-title="Bab 3A: Dimulai dari 1 Neuron — 1 Unit Pemegang 1 Angka" data-notes="Alokasi waktu: 1.5 menit. Mulai dari bagian paling kecil dan paling konkret: 1 Neuron adalah 1 unit penyusun Neural Network yang memegang 1 nilai angka. Tunjuk gambar kanan: foto asli Elsa diperbesar jadi kotak piksel 8×8, lalu 1 kotak piksel pada gaun Elsa (Baris 5, Kol 3 = 0.42) masuk menjadi tepat 1 lingkaran Neuron.">
+    <section class="slide" data-title="Bab 3A: Dimulai dari 1 Neuron — 1 Unit Pemegang 1 Angka" data-notes="Alokasi waktu: 1.5 menit. Mulai dari bagian paling kecil dan paling konkret: 1 Neuron adalah 1 unit penyusun Neural Network yang memegang 1 nilai angka. Tunjuk gambar kanan: foto asli Elsa diperbesar jadi kotak piksel 8×8, lalu 1 kotak piksel pada gaun Elsa (Baris 4, Kol 4 = 0.31) masuk menjadi tepat 1 lingkaran Neuron.">
       <div class="kicker">BAB 03 · TAHAP 1 · 1 NEURON</div>
       <h2>Dimulai dari <span class="hl-green">1 Neuron</span>: 1 Unit Pemegang 1 Angka</h2>
       <div class="split-40-60" style="grid-template-columns:0.82fr 1.48fr;">
@@ -2112,7 +2274,7 @@
               <div style="font-weight:700; color:#202124; margin-bottom:5px;">Contoh Nilai Angka dalam 1 Neuron Piksel:</div>
               <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; font-family:var(--font-code); font-size:10.5px;">
                 <div style="background:#202124; color:#FFFFFF; border-radius:7px; padding:4px 3px;"><strong>0.00</strong><div style="font-family:var(--font-body); font-size:9.3px; opacity:0.85;">Hitam gelap</div></div>
-                <div style="background:#535E96; color:#FFFFFF; border-radius:7px; padding:4px 3px;"><strong>0.42</strong><div style="font-family:var(--font-body); font-size:9.3px; opacity:0.95;">Gaun Elsa</div></div>
+                <div style="background:#535E96; color:#FFFFFF; border-radius:7px; padding:4px 3px;"><strong>0.31</strong><div style="font-family:var(--font-body); font-size:9.3px; opacity:0.95;">Gaun Elsa</div></div>
                 <div style="background:#F8F9FA; color:#202124; border:1px solid #DADCE0; border-radius:7px; padding:4px 3px;"><strong>1.00</strong><div style="font-family:var(--font-body); font-size:9.3px; color:#5F6368;">Putih terang</div></div>
               </div>
             </div>
@@ -2527,32 +2689,32 @@
             <!-- 9 Densely Stacked Interactive Input Layer Neuron Circles (click any neuron to fire its 5 wires!) -->
             <g id="io-in-0" class="io-in-node" onclick="inspectIoInput(0)"><title>Klik x₁ untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="39" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-0" cx="28" cy="50"  r="10" fill="#EA4335" stroke="#FFF" stroke-width="1.5"/><text x="28" y="53"  text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.80</text>
+              <circle id="io-in-c-0" cx="28" cy="50"  r="10" fill="#EA4335" stroke="#FFF" stroke-width="1.5"/><text x="28" y="53"  text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.73</text>
               <text x="44" y="53"  font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#202124">x₁</text><text x="64" y="53"  font-family="Roboto, Arial" font-size="8.4" fill="#5F6368">Piksel 1 (R)</text>
             </g>
             <g id="io-in-1" class="io-in-node" onclick="inspectIoInput(1)"><title>Klik x₂ untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="62" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-1" cx="28" cy="73"  r="10" fill="#34A853" stroke="#FFF" stroke-width="1.5"/><text x="28" y="76"  text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.80</text>
+              <circle id="io-in-c-1" cx="28" cy="73"  r="10" fill="#34A853" stroke="#FFF" stroke-width="1.5"/><text x="28" y="76"  text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.73</text>
               <text x="44" y="76"  font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#202124">x₂</text><text x="64" y="76"  font-family="Roboto, Arial" font-size="8.4" fill="#5F6368">Piksel 1 (G)</text>
             </g>
             <g id="io-in-2" class="io-in-node" onclick="inspectIoInput(2)"><title>Klik x₃ untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="85" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-2" cx="28" cy="96"  r="10" fill="#4285F4" stroke="#FFF" stroke-width="1.5"/><text x="28" y="99"  text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.78</text>
+              <circle id="io-in-c-2" cx="28" cy="96"  r="10" fill="#4285F4" stroke="#FFF" stroke-width="1.5"/><text x="28" y="99"  text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.71</text>
               <text x="44" y="99"  font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#202124">x₃</text><text x="64" y="99"  font-family="Roboto, Arial" font-size="8.4" fill="#5F6368">Piksel 1 (B)</text>
             </g>
             <g id="io-in-3" class="io-in-node" onclick="inspectIoInput(3)"><title>Klik x₄ untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="108" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-3" cx="28" cy="119" r="10" fill="#EA4335" stroke="#FFF" stroke-width="1.5"/><text x="28" y="122" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.80</text>
+              <circle id="io-in-c-3" cx="28" cy="119" r="10" fill="#EA4335" stroke="#FFF" stroke-width="1.5"/><text x="28" y="122" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.73</text>
               <text x="44" y="122" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#202124">x₄</text><text x="64" y="122" font-family="Roboto, Arial" font-size="8.4" fill="#5F6368">Piksel 2 (R)</text>
             </g>
             <g id="io-in-4" class="io-in-node" onclick="inspectIoInput(4)"><title>Klik x₅ untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="131" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-4" cx="28" cy="142" r="10" fill="#34A853" stroke="#FFF" stroke-width="1.5"/><text x="28" y="145" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.80</text>
+              <circle id="io-in-c-4" cx="28" cy="142" r="10" fill="#34A853" stroke="#FFF" stroke-width="1.5"/><text x="28" y="145" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.73</text>
               <text x="44" y="145" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#202124">x₅</text><text x="64" y="145" font-family="Roboto, Arial" font-size="8.4" fill="#5F6368">Piksel 2 (G)</text>
             </g>
             <g id="io-in-5" class="io-in-node" onclick="inspectIoInput(5)"><title>Klik x₆ untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="154" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-5" cx="28" cy="165" r="10" fill="#4285F4" stroke="#FFF" stroke-width="1.5"/><text x="28" y="168" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.78</text>
+              <circle id="io-in-c-5" cx="28" cy="165" r="10" fill="#4285F4" stroke="#FFF" stroke-width="1.5"/><text x="28" y="168" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.71</text>
               <text x="44" y="168" font-family="Roboto Mono, monospace" font-size="9.2" font-weight="700" fill="#202124">x₆</text><text x="64" y="168" font-family="Roboto, Arial" font-size="8.4" fill="#5F6368">Piksel 2 (B)</text>
             </g>
 
@@ -2565,7 +2727,7 @@
 
             <g id="io-in-6" class="io-in-node" onclick="inspectIoInput(6)"><title>Klik x150.526 untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="203" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-6" cx="28" cy="214" r="10" fill="#EA4335" stroke="#FFF" stroke-width="1.5"/><text x="28" y="217" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.69</text>
+              <circle id="io-in-c-6" cx="28" cy="214" r="10" fill="#EA4335" stroke="#FFF" stroke-width="1.5"/><text x="28" y="217" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.71</text>
               <text x="44" y="217" font-family="Roboto Mono, monospace" font-size="8.6" font-weight="700" fill="#202124">x150.526</text><text x="103" y="217" font-family="Roboto, Arial" font-size="8.2" fill="#5F6368">akhir (R)</text>
             </g>
             <g id="io-in-7" class="io-in-node" onclick="inspectIoInput(7)"><title>Klik x150.527 untuk melihat 5 koneksi ke Output Layer!</title>
@@ -2575,7 +2737,7 @@
             </g>
             <g id="io-in-8" class="io-in-node" onclick="inspectIoInput(8)"><title>Klik x150.528 untuk melihat 5 koneksi ke Output Layer!</title>
               <rect x="12" y="249" width="160" height="22" rx="7" fill="transparent"/>
-              <circle id="io-in-c-8" cx="28" cy="260" r="10" fill="#4285F4" stroke="#FFF" stroke-width="1.5"/><text x="28" y="263" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.67</text>
+              <circle id="io-in-c-8" cx="28" cy="260" r="10" fill="#4285F4" stroke="#FFF" stroke-width="1.5"/><text x="28" y="263" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="6.8" font-weight="700" fill="#FFF">0.65</text>
               <text x="44" y="263" font-family="Roboto Mono, monospace" font-size="8.6" font-weight="700" fill="#202124">x150.528</text><text x="103" y="263" font-family="Roboto, Arial" font-size="8.2" fill="#5F6368">akhir (B)</text>
             </g>
 
@@ -2596,10 +2758,10 @@
               <text id="io-pct-1" x="522" y="129.5" text-anchor="end" font-family="Roboto Mono, monospace" font-size="9.8" font-weight="700" fill="#137333">89%</text>
             </g>
 
-            <g id="io-out-2" class="io-out-node" onclick="inspectIoOutput(2)"><title>Klik Kristoff (y₃) untuk melihat seluruh sinyal masuk!</title>
+            <g id="io-out-2" class="io-out-node" onclick="inspectIoOutput(2)"><title>Klik Christoph (y₃) untuk melihat seluruh sinyal masuk!</title>
               <rect id="io-out-bg-2" x="318" y="143" width="212" height="26" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2"/>
               <circle id="io-out-c-2" cx="334" cy="156" r="9.5" fill="#FBBC04"/><text x="334" y="159" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="8.4" font-weight="700" fill="#202124">y₃</text>
-              <text x="350" y="159.5" font-family="Poppins, Arial" font-size="10.2" font-weight="700" fill="#202124">Kristoff</text>
+              <text x="350" y="159.5" font-family="Poppins, Arial" font-size="10.2" font-weight="700" fill="#202124">Christoph</text>
               <rect x="414" y="151.5" width="72" height="9" rx="4.5" fill="#F1F3F4"/><rect id="io-bar-2" x="414" y="151.5" width="4" height="9" rx="4.5" fill="#FBBC04"/>
               <text id="io-pct-2" x="522" y="159.5" text-anchor="end" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#5F6368">2%</text>
             </g>
@@ -2829,7 +2991,7 @@
 
 
     <!-- 26: SIMULASI TRAINING (MATEMATIKA NYATA 5 FOTO FROZEN -> WEIGHTS+BIAS -> ACTIVATION -> OUTPUT) -->
-    <section class="slide" data-title="Bab 3B: Simulasi Training — Bagaimana Neural Network Mengenali Gambar?" data-notes="Alokasi waktu: 3 menit. Jawab pertanyaan inti setelah Slide 24 (Dense &amp; Parameter): bagaimana Neural Network tahu secara matematis bahwa foto ini adalah Elsa? Tunjukkan 5 foto nyata berlabel (Anna, Elsa, Kristoff, Olaf, Sven) di kiri. Klik Sebelum Training (weight acak -> tebakan salah ~20%), lalu klik Play agar peserta melihat tiap gambar masuk ke Input Layer utuh 150.528 neuron piksel (224×224×3, tampil x1..x3, elipsis +150.522 piksel lain, x150.526..x150.528), dikalikan Weight (w) + Bias (b), diubah oleh Softmax (e^z / Σe^z), lalu Target vs Prediksi (Error) mendorong update Weight & Bias sehingga setiap foto mengaktifkan neuron kelasnya masing-masing di Output Layer!">
+    <section class="slide" data-title="Bab 3B: Simulasi Training — Bagaimana Neural Network Mengenali Gambar?" data-notes="Alokasi waktu: 3 menit. Jawab pertanyaan inti setelah Slide 24 (Dense &amp; Parameter): bagaimana Neural Network tahu secara matematis bahwa foto ini adalah Elsa? Tunjukkan 5 foto nyata berlabel (Anna, Elsa, Christoph, Olaf, Sven) di kiri. Klik Sebelum Training (weight acak -> tebakan salah ~20%), lalu klik Play agar peserta melihat tiap gambar masuk ke Input Layer utuh 150.528 neuron piksel (224×224×3, tampil x1..x3, elipsis +150.522 piksel lain, x150.526..x150.528), dikalikan Weight (w) + Bias (b), diubah oleh Softmax (e^z / Σe^z), lalu Target vs Prediksi (Error) mendorong update Weight & Bias sehingga setiap foto mengaktifkan neuron kelasnya masing-masing di Output Layer!">
       <div class="kicker">BAB 03 · TAHAP 4 · SIMULASI TRAINING (ALUR UTUH)</div>
       <h2><span class="hl-green">Simulasi Training</span>: Bagaimana Neural Network Mengenali <span class="hl-blue">Gambar</span>?</h2>
 
@@ -3335,7 +3497,7 @@
     </section>
 
     <!-- 31 (NEW): BATCH SIZE vs STEP vs EPOCH & PENGENALAN OVERFITTING — DUAL INTERACTIVE SIMULATORS -->
-    <section class="slide" data-title="Bab 3C: Batch Size vs Epoch &amp; Pengenalan Overfitting" data-notes="Alokasi waktu: 2 menit. Dua simulator interaktif berdampingan: (Kiri) Simulator Batch Size vs Step vs Epoch pada 143 foto Frozen — klik Play, +1 Batch, atau ubah Batch Size (8 / 16 / 32 / 143) untuk melihat jumlah Step per Epoch &amp; total update bobot berubah langsung; (Kanan) Simulator Underfitting -> Good Fit -> Overfitting — klik Play atau geser slider Epoch (1–50) untuk menyaksikan kurva pola &amp; kurva Train vs Val Loss memisahkan zona Underfitting, Good Fit, dan Overfitting.">
+    <section class="slide" data-title="Bab 3C: Batch Size vs Epoch &amp; Pengenalan Overfitting" data-notes="Alokasi waktu: 2 menit. Dua simulator interaktif berdampingan: (Kiri) Simulator Batch Size vs Step vs Epoch pada 199 foto Frozen — klik Play, +1 Batch, atau ubah Batch Size (8 / 16 / 32 / 199) untuk melihat jumlah Step per Epoch &amp; total update bobot berubah langsung; (Kanan) Simulator Underfitting -> Good Fit -> Overfitting — klik Play atau geser slider Epoch (1–50) untuk menyaksikan kurva pola &amp; kurva Train vs Val Loss memisahkan zona Underfitting, Good Fit, dan Overfitting.">
       <div class="kicker">BAB 03 · TAHAP 5.3 · BATCH SIZE, EPOCH &amp; OVERFITTING</div>
       <h2><span class="hl-blue">Batch Size vs Epoch</span> &amp; Jebakan <span class="hl-red">Overfitting</span></h2>
 
@@ -3352,7 +3514,7 @@
               <button type="button" class="btn-ui outline" data-bs="8" onclick="setBatchSizeSim(8)" style="padding:2.5px 6.5px; font-size:9.2px;">8</button>
               <button type="button" class="btn-ui" data-bs="16" onclick="setBatchSizeSim(16)" style="padding:2.5px 6.5px; font-size:9.2px;">16 ★</button>
               <button type="button" class="btn-ui outline" data-bs="32" onclick="setBatchSizeSim(32)" style="padding:2.5px 6.5px; font-size:9.2px;">32</button>
-              <button type="button" class="btn-ui outline" data-bs="143" onclick="setBatchSizeSim(143)" style="padding:2.5px 6.5px; font-size:9.2px;">143</button>
+              <button type="button" class="btn-ui outline" data-bs="199" onclick="setBatchSizeSim(199)" style="padding:2.5px 6.5px; font-size:9.2px;">199</button>
             </div>
           </div>
 
@@ -3369,8 +3531,8 @@
           <!-- Interactive 3-Stage Visual Pipeline: Tumpukan Foto -> Mesin NN + RAM -> Update Bobot W & b -->
           <div style="background:#FFFFFF; border:1px solid #E0E3E7; border-radius:10px; padding:7px 8px; display:flex; flex-direction:column; gap:5.5px; flex:1; justify-content:space-between;">
             <div style="display:flex; justify-content:space-between; align-items:center; font-size:9.4px; color:#5F6368;">
-              <span>Alur 1 Epoch (<strong style="color:#202124;">143 foto Frozen</strong>):</span>
-              <strong id="bs-photo-prog" style="font-family:var(--font-code); color:#1A73E8;">48 / 143 foto</strong>
+              <span>Alur 1 Epoch (<strong style="color:#202124;">199 foto Frozen</strong>):</span>
+              <strong id="bs-photo-prog" style="font-family:var(--font-code); color:#1A73E8;">48 / 199 foto</strong>
             </div>
 
             <!-- 3-Stage Animated Visual SVG -->
@@ -3387,19 +3549,19 @@
 
             <!-- Live Summary Equation Bar -->
             <div id="bs-eq-bar" style="background:#F8F9FA; border:1px solid #E0E3E7; border-radius:8px; padding:4.5px 8px; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.3px;">
-              <span style="color:#3C4043;">⌈143 / 16⌉ = <strong style="color:#1A73E8;">9 Step/Epoch</strong></span>
-              <span style="color:#137333; font-weight:800;">30 Epoch = 270× update W,b</span>
+              <span style="color:#3C4043;">⌈199 / 16⌉ = <strong style="color:#1A73E8;">13 Step/Epoch</strong></span>
+              <span style="color:#137333; font-weight:800;">30 Epoch = 390× update W,b</span>
             </div>
           </div>
 
           <div style="display:flex; flex-direction:column; gap:3.5px; font-size:10.5px; color:#3C4043; line-height:1.34;">
             <div>• <strong><code>Batch Size</code>:</strong> Paket foto sekali proses agar RAM aman &amp; bobot cepat dikoreksi.</div>
             <div>• <strong><code>Step / Iteration</code>:</strong> 1× siklus <code>Forward → Loss → Backprop</code> untuk 1 batch.</div>
-            <div>• <strong><code>Epoch</code>:</strong> 1 putaran penuh melewati seluruh 143 foto Frozen!</div>
+            <div>• <strong><code>Epoch</code>:</strong> 1 putaran penuh melewati seluruh 199 foto Frozen!</div>
           </div>
 
           <div id="bs-callout" class="callout" style="padding:5.5px 9px; font-size:10.2px; line-height:1.3;">
-            <strong>Analogi Kartu Soal:</strong> Daripada menunggu 143 soal selesai baru cek jawaban, model mengoreksi diri tiap <strong>16 soal (1 Batch)</strong>!
+            <strong>Analogi Kartu Soal:</strong> Daripada menunggu 199 soal selesai baru cek jawaban, model mengoreksi diri tiap <strong>16 soal (1 Batch)</strong>!
           </div>
         </div>
 
@@ -3462,7 +3624,7 @@
     </section>
 
     <!-- 33: ULTIMATE BAB 3 — SIMULASI FULL NEURAL NETWORK END-TO-END (TAHAP 1 -> 2 -> 3 -> 4 -> 5!) -->
-    <section class="slide" data-title="Bab 3 · Simulasi Full Neural Network (End-to-End Tahap 1–5)" data-notes="Alokasi waktu: 3.5 menit. Slide puncak (Ultimate) Bab 3 yang menyatukan seluruh 5 tahap dari Slide 20–32 dalam 1 model Neural Network nyata 1-layer (150.528 Input -> 5 Output Softmax = 752.645 parameter, tanpa konsep yang belum diajarkan!) yang dilatih langsung 8 epoch melewati kelima foto figurin Frozen. Demokan: klik tombol biru Full 8 Epoch agar peserta menyaksikan model melatih Anna, Elsa, Kristoff, Olaf, dan Sven secara bergantian dari Epoch 1 (0/5 benar, Mean Loss 1.70) hingga Epoch 8 (5/5 benar yakin, Mean Loss 0.21) lengkap dengan gelombang merah Backpropagation dan kurva Loss yang turun secara real-time! Atau klik 1 Foto / geser slider Epoch 1–8 / klik kartu tahap bawah untuk membedah 1 karakter pelan-pelan. Lalu lanjut ke Kuis 5 Soal Berilustrasi di Slide 35–39.">
+    <section class="slide" data-title="Bab 3 · Simulasi Full Neural Network (End-to-End Tahap 1–5)" data-notes="Alokasi waktu: 3.5 menit. Slide puncak (Ultimate) Bab 3 yang menyatukan seluruh 5 tahap dari Slide 20–32 dalam 1 model Neural Network nyata 1-layer (150.528 Input -> 5 Output Softmax = 752.645 parameter, tanpa konsep yang belum diajarkan!) yang dilatih langsung 8 epoch melewati kelima foto figurin Frozen. Demokan: klik tombol biru Full 8 Epoch agar peserta menyaksikan model melatih Anna, Elsa, Christoph, Olaf, dan Sven secara bergantian dari Epoch 1 (0/5 benar, Mean Loss 1.70) hingga Epoch 8 (5/5 benar yakin, Mean Loss 0.21) lengkap dengan gelombang merah Backpropagation dan kurva Loss yang turun secara real-time! Atau klik 1 Foto / geser slider Epoch 1–8 / klik kartu tahap bawah untuk membedah 1 karakter pelan-pelan. Lalu lanjut ke Kuis 5 Soal Berilustrasi di Slide 35–39.">
       <div class="kicker">BAB 03 · SIMULASI FULL NEURAL NETWORK (END-TO-END · TAHAP 1–5)</div>
       <h2>Simulasi <span class="hl-blue">Full Neural Network</span>: Dari Piksel ke <span class="hl-red">Backprop</span> (<span class="hl-green">Tahap 1–5</span>)</h2>
 
@@ -3770,7 +3932,7 @@
       </div>
       <div class="split-60-40" style="align-items:stretch;">
         <div class="qa-box" style="justify-content:center; gap:10px;">
-          <div class="qa-question" style="font-size:15.2px;">Di <strong>Output Layer</strong> klasifikasi <strong>5 karakter Frozen</strong> (<em>Anna, Elsa, Kristoff, Olaf, Sven</em>), mengapa kita memasang fungsi aktivasi <strong><code>Softmax</code></strong>?</div>
+          <div class="qa-question" style="font-size:15.2px;">Di <strong>Output Layer</strong> klasifikasi <strong>5 karakter Frozen</strong> (<em>Anna, Elsa, Christoph, Olaf, Sven</em>), mengapa kita memasang fungsi aktivasi <strong><code>Softmax</code></strong>?</div>
           <div style="display:flex; flex-direction:column; gap:7px;">
             <div class="qa-choice clickable" data-qa="quiz-p02-4" data-correct="true" onclick="pickQAChoice(this, 'quiz-p02-4')" role="button" tabindex="0"><span><strong>A.</strong> Mengubah 5 skor mentah (<code>z</code>) menjadi probabilitas <code>0–100%</code> yang jumlah totalnya tepat <code>100%</code></span><span class="qa-choice-badge"></span></div>
             <div class="qa-choice clickable" data-qa="quiz-p02-4" data-correct="false" onclick="pickQAChoice(this, 'quiz-p02-4')" role="button" tabindex="0"><span><strong>B.</strong> Mengubah semua skor positif menjadi angka negatif agar komputasi lebih ringan</span><span class="qa-choice-badge"></span></div>
@@ -3816,8 +3978,8 @@
                   <span style="width:38px; font-family:var(--font-code); font-size:11px; font-weight:800; color:#137333; text-align:right;">68.3%</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:7px;">
-                  <img src="assets/P02/thumb_kristoff.jpg" style="width:24px; height:24px; border-radius:50%; object-fit:cover;"/>
-                  <span style="width:52px; font-size:11px; font-weight:700;">Kristoff</span>
+                  <img src="assets/P02/thumb_christoph.jpg" style="width:24px; height:24px; border-radius:50%; object-fit:cover;"/>
+                  <span style="width:52px; font-size:11px; font-weight:700;">Christoph</span>
                   <div style="flex:1; height:12px; background:#F1F3F4; border-radius:999px; overflow:hidden;"><div style="width:7.6%; height:100%; background:#4285F4;"></div></div>
                   <span style="width:38px; font-family:var(--font-code); font-size:10.5px; text-align:right;">7.6%</span>
                 </div>
@@ -4132,7 +4294,7 @@
           <div class="cover-chip"><span class="cover-chip-num">5</span><div><div class="cover-chip-ttl">Tahap 5 · Training</div><div class="cover-chip-sub">5.1 Fit (Batch 16) · 5.2 Loss</div></div></div>
           <div class="cover-chip"><span class="cover-chip-num">6</span><div><div class="cover-chip-ttl">Tahap 5.3–5.4</div><div class="cover-chip-sub">Before/After &amp; Bobot ΔW</div></div></div>
         </div>
-        <div class="cover-env-strip">📓 p02_teori_neural_network.ipynb &nbsp;·&nbsp; 📁 data/frozen_v1/ (143 foto) &nbsp;·&nbsp; 🎨 1 Sel = 1 Visual Nyata</div>
+        <div class="cover-env-strip">📓 p02_teori_neural_network.ipynb &nbsp;·&nbsp; 📁 data/frozen_v1/ (199 foto) &nbsp;·&nbsp; 🎨 1 Sel = 1 Visual Nyata</div>
       </div>
       <div class="slide-footer"><span>Teori Neural Network — AI/ML/DL, CV Tasks & Backprop</span><span>43 / 51</span></div>
     </section>
@@ -4161,12 +4323,12 @@
             <div class="card-title" style="margin-top:6px; font-size:15px;">Melihat sendiri 1 foto Elsa berubah menjadi grid <code>8×8</code> angka <code>0.0–1.0</code></div>
           </div>
           <ul class="ho-sub-list">
-              <li><span class="ho-sub-tag">0.1–0.3</span><span>Tekan <code>Shift+Enter</code> pada Setup, Alat Visualisasi, &amp; galeri 143 foto Frozen <em>(0 coding!)</em>.</span></li>
+              <li><span class="ho-sub-tag">0.1–0.3</span><span>Tekan <code>Shift+Enter</code> pada Setup, Alat Visualisasi, &amp; galeri 199 foto Frozen <em>(0 coding!)</em>.</span></li>
               <li><span class="ho-sub-tag">1.1</span><span><strong># TODO 1 (1 baris):</strong> Normalisasi <code>foto_mini = arr_8x8 / 255.0</code> → muncul grid <code>8×8</code> kotak warna + angka!</span></li>
               <li><span class="ho-sub-tag">1.2</span><span><strong># TODO 2 (1 baris):</strong> Ambil 1 piksel gaun Elsa <code>foto_mini[4, 2]</code> → lihat batang <strong>Blue (B)</strong> paling tinggi!</span></li>
             </ul>
           <div class="ho-theory-chip"><span>🔗</span><span><strong>Bab 3:</strong> Slide 20 — Dimulai dari 1 Piksel → 1 Neuron</span></div>
-          <div class="ho-check-box"><div class="ho-check-ttl">🎯 CEK BERHASIL</div><div class="ho-check-items">✓ <code>foto_mini</code> bershape <code>(8, 8, 3)</code> &amp; nilai <code>0.0–1.0</code><br/>✓ Batang <strong>Blue (B = 0.60)</strong> tertinggi pada piksel gaun <code>[4, 2]</code></div></div>
+          <div class="ho-check-box"><div class="ho-check-ttl">🎯 CEK BERHASIL</div><div class="ho-check-items">✓ <code>foto_mini</code> bershape <code>(8, 8, 3)</code> &amp; nilai <code>0.0–1.0</code><br/>✓ Batang <strong>Blue (B = 0.58)</strong> tertinggi pada piksel gaun <code>[4, 2]</code></div></div>
           <div class="callout " style="margin-top:auto; padding:7.5px 10.5px; font-size:11.3px;"><strong>Tangible!</strong> Angka di kotak grid = kecerahan rata-rata; aslinya tiap kotak punya 3 angka <code>[R, G, B]</code>.</div>
         </div>
         <div class="ho-right-col">
@@ -4333,7 +4495,7 @@ hasil_relu = <span class="tok-fn">np</span>.maximum(<span class="tok-num">0.0</s
             <div class="ho-vis-body">
               <img src="assets/P02/ho_step3_neuron_relu_softmax.png" alt="Visual Output Weight, Bias, ReLU &amp;amp; Softmax" />
             </div>
-            <div class="ho-vis-cap">Kiri: z Gaun (+0.37) vs Dinding (-0.15). Tengah: ReLU (negatif → 0). Kanan: Softmax 100% + Loss (0.38)!</div>
+            <div class="ho-vis-cap">Kiri: z Gaun (-0.09) vs Dinding (-0.16). Tengah: ReLU (negatif → 0). Kanan: Softmax 100% + Loss (0.38)!</div>
           </div>
         </div>
       </div>
@@ -4341,7 +4503,7 @@ hasil_relu = <span class="tok-fn">np</span>.maximum(<span class="tok-num">0.0</s
     </section>
 
 
-    <section class="slide" data-title="Hands-On Tahap 4: Rakit Model 1-Layer &amp; Uji Model Bayi" data-notes="Alokasi waktu: 9.5 menit. Pandu # TODO 7 (Flatten + Dense(5, softmax)) dan cocokkan angka 61.445 di model.summary(), lalu jalankan Tahap 4.3 agar peserta melihat tebakan acak Model Bayi (Epoch 0, Loss 1.71).">
+    <section class="slide" data-title="Hands-On Tahap 4: Rakit Model 1-Layer &amp; Uji Model Bayi" data-notes="Alokasi waktu: 9.5 menit. Pandu # TODO 7 (Flatten + Dense(5, softmax)) dan cocokkan angka 61.445 di model.summary(), lalu jalankan Tahap 4.3 agar peserta melihat tebakan acak Model Bayi (Epoch 0, Loss 1.69).">
       <div class="ho-head-row">
         <div>
           <div class="kicker">HANDS-ON · TAHAP 4.1, 4.2 &amp; 4.3 (9,5 MENIT)</div>
@@ -4364,9 +4526,9 @@ hasil_relu = <span class="tok-fn">np</span>.maximum(<span class="tok-num">0.0</s
             <div class="card-title" style="margin-top:6px; font-size:15px;">Menyusun 2 layer Keras (<code>61.445</code> param) &amp; melihat tebakan acak <strong>Epoch 0</strong></div>
           </div>
           <ul class="ho-sub-list">
-              <li><span class="ho-sub-tag yellow">4.1</span><span>Jalankan sel pemuat 143 foto Frozen ukuran <code>64×64×3</code> (<code>Shift+Enter</code>, siap dalam 1 detik).</span></li>
+              <li><span class="ho-sub-tag yellow">4.1</span><span>Jalankan sel pemuat 199 foto Frozen ukuran <code>64×64×3</code> (<code>Shift+Enter</code>, siap dalam 1 detik).</span></li>
               <li><span class="ho-sub-tag yellow">4.2</span><span><strong># TODO 7 (2 baris):</strong> Lengkapi <code>Flatten()</code> &amp; <code>Dense(5, activation="softmax")</code> → cocokkan <code>61.445</code> di <code>summary()</code>!</span></li>
-              <li><span class="ho-sub-tag yellow">4.3</span><span><strong>Tes "Model Bayi" (Epoch 0):</strong> Lihat sendiri bar probabilitas ~20% rata semua (<code>Loss 1.71</code>, tebak acak 2/5)!</span></li>
+              <li><span class="ho-sub-tag yellow">4.3</span><span><strong>Tes "Model Bayi" (Epoch 0):</strong> Lihat sendiri bar probabilitas ~20% rata semua (<code>Loss 1.69</code>, tebak acak 2/5)!</span></li>
             </ul>
           <div class="ho-theory-chip"><span>🔗</span><span><strong>Bab 3:</strong> Slide 24, 31 & 33 — Dense(5, Softmax) & Weight Init</span></div>
           <div class="ho-check-box"><div class="ho-check-ttl">🎯 CEK BERHASIL</div><div class="ho-check-items">✓ <code>model_nn.summary()</code> tampil tepat <strong>61.445</strong> parameter<br/>✓ Grafik Epoch 0 menunjukkan bar ~20% rata (tebak acak)</div></div>
@@ -4402,7 +4564,7 @@ model_nn = <span class="tok-fn">tf</span>.keras.Sequential([
             <div class="ho-vis-body">
               <img src="assets/P02/ho_step4_baby_model.png" alt="Visual Output Rakit Model 1-Layer &amp;amp; Uji Model Bayi" />
             </div>
-            <div class="ho-vis-cap">Epoch 0 (Bobot Acak): Model belum belajar — bar probabilitas ~20% merata, akurasi awal 24.5% (2/5 benar).</div>
+            <div class="ho-vis-cap">Epoch 0 (Bobot Acak): Model belum belajar — bar probabilitas ~20% merata, akurasi awal 17.6% (2/5 benar).</div>
           </div>
         </div>
       </div>
@@ -4410,7 +4572,7 @@ model_nn = <span class="tok-fn">tf</span>.keras.Sequential([
     </section>
 
 
-    <section class="slide" data-title="Hands-On Tahap 5: Latih Model (model.fit) &amp; Kurva Loss" data-notes="Alokasi waktu: 9.5 menit. Pandu # TODO 8 menjalankan model_nn.fit() selama 30 epoch (~1-2 detik, 9 Step/Epoch) dan plot kurva Loss turun (3.03 -> 0.89) serta Akurasi naik ke 76.9%!">
+    <section class="slide" data-title="Hands-On Tahap 5: Latih Model (model.fit) &amp; Kurva Loss" data-notes="Alokasi waktu: 9.5 menit. Pandu # TODO 8 menjalankan model_nn.fit() selama 30 epoch (~1-2 detik, 13 Step/Epoch) dan plot kurva Loss turun (3.02 -> 1.06) serta Akurasi naik ke 64.8%!">
       <div class="ho-head-row">
         <div>
           <div class="kicker">HANDS-ON · TAHAP 5.1 &amp; 5.2 (9,5 MENIT)</div>
@@ -4433,9 +4595,9 @@ model_nn = <span class="tok-fn">tf</span>.keras.Sequential([
             <div class="card-title" style="margin-top:6px; font-size:15px;">Menjalankan siklus <strong>Backprop + Gradient Descent</strong> &amp; melihat <em>Loss</em> turun</div>
           </div>
           <ul class="ho-sub-list">
-              <li><span class="ho-sub-tag">5.1</span><span><strong># TODO 8 (1 baris):</strong> Panggil <code>model_nn.fit(..., epochs=EPOCHS, batch_size=16)</code> (30 epoch, 9 <em>Step/Epoch</em> persis <strong>S32</strong>!).</span></li>
+              <li><span class="ho-sub-tag">5.1</span><span><strong># TODO 8 (1 baris):</strong> Panggil <code>model_nn.fit(..., epochs=EPOCHS, batch_size=16)</code> (30 epoch, 13 <em>Step/Epoch</em> persis <strong>S32</strong>!).</span></li>
               <li><span class="ho-sub-tag">5.2</span><span>Jalankan <code>tampilkan_kurva_training(history)</code> → simpan grafik otomatis ke <code>results/p02_nn_loss_curve.png</code>!</span></li>
-              <li><span class="ho-sub-tag">Hasil</span><span>Amati nyata: <strong>Loss turun</strong> <code>3.03 → 0.89</code> &amp; <strong>Akurasi naik</strong> <code>24.5% → 76.9%</code>!</span></li>
+              <li><span class="ho-sub-tag">Hasil</span><span>Amati nyata: <strong>Loss turun</strong> <code>3.02 → 1.06</code> &amp; <strong>Akurasi naik</strong> <code>17.6% → 64.8%</code>!</span></li>
             </ul>
           <div class="ho-theory-chip"><span>🔗</span><span><strong>Bab 3:</strong> Slide 30–32 — Backprop, Adam, Batch Size & Epoch</span></div>
           <div class="ho-check-box"><div class="ho-check-ttl">🎯 CEK BERHASIL</div><div class="ho-check-items">✓ Kurva merah <strong>Loss</strong> turun di bawah <code>1.0</code> (Epoch 1 → 30)<br/>✓ File <code>results/p02_nn_loss_curve.png</code> tersimpan otomatis</div></div>
@@ -4470,7 +4632,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
             <div class="ho-vis-body">
               <img src="assets/P02/ho_step5_loss_curve.png" alt="Visual Output Latih Model (model.fit) &amp;amp; Kurva Loss" />
             </div>
-            <div class="ho-vis-cap">Hasil nyata 1-Layer NN pada 143 foto Frozen (30 Epoch): Loss turun (3.03 → 0.89) & Akurasi naik ke 76.9%.</div>
+            <div class="ho-vis-cap">Hasil nyata 1-Layer NN pada 199 foto Frozen (30 Epoch): Loss turun (3.02 → 1.06) & Akurasi naik ke 64.8%.</div>
           </div>
         </div>
       </div>
@@ -4478,7 +4640,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
     </section>
 
 
-    <section class="slide" data-title="Hands-On Tahap 5.3–5.4: Uji Tebak &amp; Peta Bobot ΔW" data-notes="Alokasi waktu: 8.5 menit. Jalankan Tahap 5.3 (Before vs After 2/5 -> 5/5 benar + uji visual 5 foto ramai + cek Polos 77.5% vs Ramai 95.1%) dan Tahap 5.4 (heatmap Fokus Bobot ΔW). Tunjuk area terang pada peta ΔW sebagai jembatan alami menuju P03 (CNN) & P05 (Group Split)!">
+    <section class="slide" data-title="Hands-On Tahap 5.3–5.4: Uji Tebak &amp; Peta Bobot ΔW" data-notes="Alokasi waktu: 8.5 menit. Jalankan Tahap 5.3 (Before vs After 2/5 -> 2/5 benar + uji visual 5 foto ramai + cek Polos 55.4% vs Ramai 91.7%) dan Tahap 5.4 (heatmap Fokus Bobot ΔW). Tunjuk area terang pada peta ΔW sebagai jembatan alami menuju P03 (CNN) & P05 (Group Split)!">
       <div class="ho-head-row">
         <div>
           <div class="kicker">HANDS-ON · TAHAP 5.3, 5.4 &amp; BONUS (8,5 MENIT)</div>
@@ -4501,12 +4663,12 @@ history = model_nn.fit(                               <span class="tok-todo"># T
             <div class="card-title" style="margin-top:6px; font-size:15px;">Menguji model menebak 5 foto Frozen &amp; mengintip isi otak bobot <code>ΔW</code></div>
           </div>
           <ul class="ho-sub-list">
-              <li><span class="ho-sub-tag green">5.3</span><span><strong>Before vs After &amp; Ramai:</strong> Polos melesat <code>2/5 → 5/5 ✓</code>! Cek juga <code>X_5ramai</code> (Polos <code>77.5%</code> vs Ramai <code>95.1%</code> di data latih).</span></li>
-              <li><span class="ho-sub-tag green">5.4</span><span><strong>Intip Peta Bobot <code>ΔW</code>:</strong> Lihat area piksel terang yang paling diingat neuron Anna, Elsa, Kristoff, Olaf, &amp; Sven!</span></li>
+              <li><span class="ho-sub-tag green">5.3</span><span><strong>Before vs After &amp; Ramai:</strong> Polos melesat <code>2/5 → 2/5 ✓</code>! Cek juga <code>X_5ramai</code> (Polos <code>55.4%</code> vs Ramai <code>91.7%</code> di data latih).</span></li>
+              <li><span class="ho-sub-tag green">5.4</span><span><strong>Intip Peta Bobot <code>ΔW</code>:</strong> Lihat area piksel terang yang paling diingat neuron Anna, Elsa, Christoph, Olaf, &amp; Sven!</span></li>
               <li><span class="ho-sub-tag green">Bonus</span><span><em>(Opsional)</em> Ubah <code>LEARNING_RATE_COBA = 0.01</code> (persis <strong>S31</strong>) &amp; lihat kurva memantul!</span></li>
             </ul>
           <div class="ho-theory-chip"><span>🔗</span><span><strong>Bab 3:</strong> Slide 31–32 (LR, Overfitting) → P03 (CNN) & P05 (Split)</span></div>
-          <div class="ho-check-box"><div class="ho-check-ttl">🎯 CEK BERHASIL</div><div class="ho-check-items">✓ Tebakan naik <strong>2/5 → 5/5</strong> &amp; uji visual <code>X_5ramai</code> tampil<br/>✓ Skor <code>ramai (95.1%)</code> mengungkap hafalan latar (<em>shortcut</em>)!</div></div>
+          <div class="ho-check-box"><div class="ho-check-ttl">🎯 CEK BERHASIL</div><div class="ho-check-items">✓ Tebakan naik <strong>2/5 → 2/5</strong> &amp; uji visual <code>X_5ramai</code> tampil<br/>✓ Skor <code>ramai (91.7%)</code> mengungkap hafalan latar (<em>shortcut</em>)!</div></div>
           <div class="callout green" style="margin-top:auto; padding:7.5px 10.5px; font-size:11.3px;"><strong>Momen Aha!</strong> Model 1-layer menghafal posisi &amp; warna latar ramai — itulah alasan kita butuh <strong>CNN (P03)</strong> &amp; <strong>Group Split (P05)</strong>!</div>
         </div>
         <div class="ho-right-col">
@@ -4537,7 +4699,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
             <div class="ho-vis-body">
               <img src="assets/P02/ho_step6_predict_and_weights.png" alt="Visual Output Uji Tebak &amp;amp; Peta Bobot ΔW" />
             </div>
-            <div class="ho-vis-cap">Atas: 5/5 karakter tepat sesudah belajar Epoch 30! Bawah: overlay ΔW di atas foto memperjelas fokus figurin, tangan, &amp; latar (jembatan ke CNN P03).</div>
+            <div class="ho-vis-cap">Atas: 2/5 karakter tepat sesudah belajar Epoch 30! Bawah: overlay ΔW di atas foto memperjelas fokus figurin, tangan, &amp; latar (jembatan ke CNN P03).</div>
           </div>
         </div>
       </div>
@@ -4568,7 +4730,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
           <div class="finale-strip" style="justify-content:space-around;">
             <img src="assets/P02/thumb_anna.jpg" alt="Anna" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #4285F4;"/>
             <img src="assets/P02/thumb_elsa.jpg" alt="Elsa" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #34A853;"/>
-            <img src="assets/P02/thumb_kristoff.jpg" alt="Kristoff" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #FBBC04;"/>
+            <img src="assets/P02/thumb_christoph.jpg" alt="Christoph" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #FBBC04;"/>
             <img src="assets/P02/thumb_olaf.jpg" alt="Olaf" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #EA4335;"/>
             <img src="assets/P02/thumb_sven.jpg" alt="Sven" style="width:32px; height:32px; border-radius:7px; object-fit:cover; border:1.5px solid #1A73E8;"/>
           </div>
@@ -4600,8 +4762,8 @@ history = model_nn.fit(                               <span class="tok-todo"># T
           </div>
           <div class="card-title" style="color:#202124; font-size:15.5px;">Terbukti di Kode → Siap ke P03!</div>
           <ul class="finale-pts">
-            <li><strong>Keras 1-Layer (30 Epoch):</strong> Pada 143 foto (<code>Batch 16 = 9 Step</code>), Loss turun <code>3.03 → 0.89</code> (76.9%) &amp; tebak showcase <strong>2/5 → 5/5 ✓</strong>!</li>
-            <li><strong>Alasan ke CNN:</strong> Peta bobot <code>ΔW</code> &amp; skor <code>polos (77.5%)</code> vs <code>ramai (95.1%)</code> membuktikan jaringan 1-layer menghafal posisi &amp; latar (<em>shortcut</em>).</li>
+            <li><strong>Keras 1-Layer (30 Epoch):</strong> Pada 199 foto (<code>Batch 16 = 13 Step</code>), Loss turun <code>3.02 → 1.06</code> (64.8%) &amp; tebak showcase <strong>2/5 → 2/5 ✓</strong>!</li>
+            <li><strong>Alasan ke CNN:</strong> Peta bobot <code>ΔW</code> &amp; skor <code>polos (55.4%)</code> vs <code>ramai (91.7%)</code> membuktikan jaringan 1-layer menghafal posisi &amp; latar (<em>shortcut</em>).</li>
           </ul>
           <div class="finale-strip" style="font-family:var(--font-code); font-size:9px; font-weight:700; color:#3C4043; padding:10px 9px; white-space:nowrap;">
             <span style="color:#1A73E8;">P02: 1-Layer</span><span>→</span><strong style="color:#C5221F;">P03: Arsitektur NN</strong><span>→</span><span style="color:#137333;">P05: Split</span>
@@ -4701,7 +4863,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       document.getElementById('notes-text').textContent = slides[idx].dataset.notes || 'Tidak ada catatan.';
       if (syncHash) {
         try { history.replaceState(null, '', '#slide-' + (idx + 1)); } catch (e) {}
-        try { localStorage.setItem('p02_slide_idx', String(idx)); } catch (e) {}
+        try { localStorage.setItem('deep-learning_p02_slide_idx', String(idx)); } catch (e) {}
       }
     }
     function jumpToSlide(val) {
@@ -4830,9 +4992,40 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       syncVisualReveal(id, shown);
       if (btn) btn.textContent = shown ? 'Sembunyikan Jawaban' : 'Lihat Jawaban';
     }
+    function copyHandsOnCode(btn, codeId) {
+      const el = document.getElementById(codeId);
+      if (!el) return;
+      const text = el.innerText || el.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (!btn) return;
+          const orig = btn.textContent;
+          btn.textContent = '✓ Tersalin';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        }).catch(() => {});
+      }
+    }
+    function filterDictRows(btnEl, chKey, rootId) {
+      const root = document.getElementById(rootId || 'dict-root');
+      if (!root) return;
+      root.querySelectorAll('.gloss-fbtn').forEach((b) => b.classList.toggle('active', b === btnEl));
+      root.querySelectorAll('.dict-row').forEach((row) => {
+        const match = chKey === 'all' || row.dataset.ch === chKey;
+        row.classList.toggle('ch-dim', !match);
+      });
+    }
+    function searchDictRows(query, rootId) {
+      const root = document.getElementById(rootId || 'dict-root');
+      if (!root) return;
+      const q = (query || '').trim().toLowerCase();
+      root.querySelectorAll('.dict-row').forEach((row) => {
+        const hay = (row.dataset.kw || row.textContent || '').toLowerCase();
+        row.classList.toggle('ch-dim', Boolean(q) && !hay.includes(q));
+      });
+    }
 
     // Persistent Session Timer (namespaced per session)
-    const TIMER_STORAGE_KEY = 'p02_session_timer_v1';
+    const TIMER_STORAGE_KEY = 'deep-learning_p02_session_timer_v1';
     let sessionTimerInterval = null;
     let memoryTimerState = null;
 
@@ -4899,12 +5092,12 @@ history = model_nn.fit(                               <span class="tok-todo"># T
     });
 
 
-    const FROZEN_CHAR_DATA = {"anna": {"file": "anna_polos_02.jpg", "rgb_norm": [0.55, 0.51, 0.51], "count_total": 28, "count_polos": 20, "count_ramai": 8}, "elsa": {"file": "elsa_polos_02.jpg", "rgb_norm": [0.67, 0.66, 0.67], "count_total": 29, "count_polos": 21, "count_ramai": 8}, "kristoff": {"file": "kristoff_polos_02.jpg", "rgb_norm": [0.61, 0.59, 0.57], "count_total": 28, "count_polos": 20, "count_ramai": 8}, "olaf": {"file": "olaf_polos_02.jpg", "rgb_norm": [0.63, 0.6, 0.57], "count_total": 28, "count_polos": 20, "count_ramai": 8}, "sven": {"file": "sven_polos_02.jpg", "rgb_norm": [0.6, 0.57, 0.55], "count_total": 30, "count_polos": 21, "count_ramai": 9}};
-    const MINI_FP = {"x": [0.76, 0.74, 0.65, 0.65], "W1": [[0.8, -0.4], [0.6, 0.5], [-0.2, 0.9], [0.4, -0.3]], "b1": [-0.1, 0.1], "z1": [1.082, 0.556], "h1": [1.082, 0.556], "W2": [[1.5, -0.8], [-0.5, 1.2]], "b2": [0.2, -0.2], "logits": [1.545, -0.398], "probs": [0.8747, 0.1253]};
-    const FLATTEN_PIXELS = [{"idx": 1, "row": 0, "col": 0, "rgb": [205, 204, 199], "gray": 0.8}, {"idx": 2, "row": 0, "col": 1, "rgb": [208, 205, 198], "gray": 0.8}, {"idx": 3, "row": 0, "col": 2, "rgb": [144, 137, 123], "gray": 0.54}, {"idx": 4, "row": 0, "col": 3, "rgb": [202, 199, 191], "gray": 0.78}, {"idx": 5, "row": 1, "col": 0, "rgb": [205, 203, 199], "gray": 0.8}, {"idx": 6, "row": 1, "col": 1, "rgb": [87, 98, 126], "gray": 0.38}, {"idx": 7, "row": 1, "col": 2, "rgb": [77, 86, 111], "gray": 0.34}, {"idx": 8, "row": 1, "col": 3, "rgb": [199, 196, 188], "gray": 0.77}, {"idx": 9, "row": 2, "col": 0, "rgb": [204, 202, 198], "gray": 0.79}, {"idx": 10, "row": 2, "col": 1, "rgb": [56, 61, 104], "gray": 0.25}, {"idx": 11, "row": 2, "col": 2, "rgb": [71, 77, 119], "gray": 0.31}, {"idx": 12, "row": 2, "col": 3, "rgb": [197, 193, 186], "gray": 0.76}, {"idx": 13, "row": 3, "col": 0, "rgb": [203, 201, 195], "gray": 0.79}, {"idx": 14, "row": 3, "col": 1, "rgb": [56, 59, 96], "gray": 0.24}, {"idx": 15, "row": 3, "col": 2, "rgb": [55, 56, 93], "gray": 0.23}, {"idx": 16, "row": 3, "col": 3, "rgb": [196, 192, 183], "gray": 0.75}];
-    const ELSA_ENDS = {"first_rgb": [0.8, 0.8, 0.78], "last_rgb": [0.69, 0.69, 0.67], "first_gray": [0.79, 0.8, 0.8], "last_gray": [0.69, 0.69], "grid_n": 8, "dress_idx": 34, "grid": [{"idx": 1, "r": 0, "c": 0, "rgb": [203, 203, 198], "norm": [0.8, 0.8, 0.78], "gray": 0.79}, {"idx": 2, "r": 0, "c": 1, "rgb": [204, 204, 199], "norm": [0.8, 0.8, 0.78], "gray": 0.8}, {"idx": 3, "r": 0, "c": 2, "rgb": [204, 203, 198], "norm": [0.8, 0.8, 0.78], "gray": 0.8}, {"idx": 4, "r": 0, "c": 3, "rgb": [203, 202, 197], "norm": [0.8, 0.79, 0.77], "gray": 0.79}, {"idx": 5, "r": 0, "c": 4, "rgb": [200, 199, 193], "norm": [0.78, 0.78, 0.76], "gray": 0.78}, {"idx": 6, "r": 0, "c": 5, "rgb": [195, 195, 189], "norm": [0.76, 0.76, 0.74], "gray": 0.76}, {"idx": 7, "r": 0, "c": 6, "rgb": [190, 189, 184], "norm": [0.75, 0.74, 0.72], "gray": 0.74}, {"idx": 8, "r": 0, "c": 7, "rgb": [184, 183, 179], "norm": [0.72, 0.72, 0.7], "gray": 0.72}, {"idx": 9, "r": 1, "c": 0, "rgb": [202, 202, 197], "norm": [0.79, 0.79, 0.77], "gray": 0.79}, {"idx": 10, "r": 1, "c": 1, "rgb": [205, 204, 199], "norm": [0.8, 0.8, 0.78], "gray": 0.8}, {"idx": 11, "r": 1, "c": 2, "rgb": [206, 204, 197], "norm": [0.81, 0.8, 0.77], "gray": 0.8}, {"idx": 12, "r": 1, "c": 3, "rgb": [206, 203, 195], "norm": [0.81, 0.8, 0.76], "gray": 0.8}, {"idx": 13, "r": 1, "c": 4, "rgb": [202, 200, 193], "norm": [0.79, 0.78, 0.76], "gray": 0.78}, {"idx": 14, "r": 1, "c": 5, "rgb": [195, 194, 189], "norm": [0.76, 0.76, 0.74], "gray": 0.76}, {"idx": 15, "r": 1, "c": 6, "rgb": [190, 189, 184], "norm": [0.75, 0.74, 0.72], "gray": 0.74}, {"idx": 16, "r": 1, "c": 7, "rgb": [184, 183, 179], "norm": [0.72, 0.72, 0.7], "gray": 0.72}, {"idx": 17, "r": 2, "c": 0, "rgb": [201, 200, 196], "norm": [0.79, 0.78, 0.77], "gray": 0.78}, {"idx": 18, "r": 2, "c": 1, "rgb": [205, 204, 199], "norm": [0.8, 0.8, 0.78], "gray": 0.8}, {"idx": 19, "r": 2, "c": 2, "rgb": [207, 205, 198], "norm": [0.81, 0.8, 0.78], "gray": 0.8}, {"idx": 20, "r": 2, "c": 3, "rgb": [205, 202, 193], "norm": [0.8, 0.79, 0.76], "gray": 0.79}, {"idx": 21, "r": 2, "c": 4, "rgb": [201, 198, 191], "norm": [0.79, 0.78, 0.75], "gray": 0.78}, {"idx": 22, "r": 2, "c": 5, "rgb": [195, 194, 188], "norm": [0.76, 0.76, 0.74], "gray": 0.76}, {"idx": 23, "r": 2, "c": 6, "rgb": [189, 188, 183], "norm": [0.74, 0.74, 0.72], "gray": 0.74}, {"idx": 24, "r": 2, "c": 7, "rgb": [182, 181, 177], "norm": [0.71, 0.71, 0.69], "gray": 0.71}, {"idx": 25, "r": 3, "c": 0, "rgb": [200, 199, 195], "norm": [0.78, 0.78, 0.76], "gray": 0.78}, {"idx": 26, "r": 3, "c": 1, "rgb": [204, 203, 198], "norm": [0.8, 0.8, 0.78], "gray": 0.8}, {"idx": 27, "r": 3, "c": 2, "rgb": [206, 204, 198], "norm": [0.81, 0.8, 0.78], "gray": 0.8}, {"idx": 28, "r": 3, "c": 3, "rgb": [166, 163, 182], "norm": [0.65, 0.64, 0.71], "gray": 0.65}, {"idx": 29, "r": 3, "c": 4, "rgb": [198, 195, 188], "norm": [0.78, 0.76, 0.74], "gray": 0.77}, {"idx": 30, "r": 3, "c": 5, "rgb": [193, 192, 185], "norm": [0.76, 0.75, 0.73], "gray": 0.75}, {"idx": 31, "r": 3, "c": 6, "rgb": [188, 187, 182], "norm": [0.74, 0.73, 0.71], "gray": 0.73}, {"idx": 32, "r": 3, "c": 7, "rgb": [181, 180, 176], "norm": [0.71, 0.71, 0.69], "gray": 0.71}, {"idx": 33, "r": 4, "c": 0, "rgb": [198, 197, 192], "norm": [0.78, 0.77, 0.75], "gray": 0.77}, {"idx": 34, "r": 4, "c": 1, "rgb": [202, 201, 197], "norm": [0.79, 0.79, 0.77], "gray": 0.79}, {"idx": 35, "r": 4, "c": 2, "rgb": [92, 104, 159], "norm": [0.36, 0.41, 0.62], "gray": 0.42}, {"idx": 36, "r": 4, "c": 3, "rgb": [109, 119, 166], "norm": [0.43, 0.47, 0.65], "gray": 0.48}, {"idx": 37, "r": 4, "c": 4, "rgb": [197, 193, 186], "norm": [0.77, 0.76, 0.73], "gray": 0.76}, {"idx": 38, "r": 4, "c": 5, "rgb": [192, 190, 183], "norm": [0.75, 0.75, 0.72], "gray": 0.74}, {"idx": 39, "r": 4, "c": 6, "rgb": [186, 185, 179], "norm": [0.73, 0.73, 0.7], "gray": 0.72}, {"idx": 40, "r": 4, "c": 7, "rgb": [180, 179, 174], "norm": [0.71, 0.7, 0.68], "gray": 0.7}, {"idx": 41, "r": 5, "c": 0, "rgb": [197, 195, 191], "norm": [0.77, 0.76, 0.75], "gray": 0.77}, {"idx": 42, "r": 5, "c": 1, "rgb": [202, 199, 194], "norm": [0.79, 0.78, 0.76], "gray": 0.78}, {"idx": 43, "r": 5, "c": 2, "rgb": [176, 183, 189], "norm": [0.69, 0.72, 0.74], "gray": 0.71}, {"idx": 44, "r": 5, "c": 3, "rgb": [155, 154, 157], "norm": [0.61, 0.6, 0.62], "gray": 0.61}, {"idx": 45, "r": 5, "c": 4, "rgb": [194, 190, 182], "norm": [0.76, 0.75, 0.71], "gray": 0.75}, {"idx": 46, "r": 5, "c": 5, "rgb": [190, 187, 180], "norm": [0.75, 0.73, 0.71], "gray": 0.73}, {"idx": 47, "r": 5, "c": 6, "rgb": [184, 183, 177], "norm": [0.72, 0.72, 0.69], "gray": 0.72}, {"idx": 48, "r": 5, "c": 7, "rgb": [178, 177, 172], "norm": [0.7, 0.69, 0.67], "gray": 0.69}, {"idx": 49, "r": 6, "c": 0, "rgb": [197, 194, 189], "norm": [0.77, 0.76, 0.74], "gray": 0.76}, {"idx": 50, "r": 6, "c": 1, "rgb": [201, 198, 192], "norm": [0.79, 0.78, 0.75], "gray": 0.78}, {"idx": 51, "r": 6, "c": 2, "rgb": [104, 66, 53], "norm": [0.41, 0.26, 0.21], "gray": 0.3}, {"idx": 52, "r": 6, "c": 3, "rgb": [107, 70, 58], "norm": [0.42, 0.27, 0.23], "gray": 0.31}, {"idx": 53, "r": 6, "c": 4, "rgb": [188, 184, 176], "norm": [0.74, 0.72, 0.69], "gray": 0.72}, {"idx": 54, "r": 6, "c": 5, "rgb": [188, 185, 177], "norm": [0.74, 0.73, 0.69], "gray": 0.73}, {"idx": 55, "r": 6, "c": 6, "rgb": [184, 181, 175], "norm": [0.72, 0.71, 0.69], "gray": 0.71}, {"idx": 56, "r": 6, "c": 7, "rgb": [177, 176, 171], "norm": [0.69, 0.69, 0.67], "gray": 0.69}, {"idx": 57, "r": 7, "c": 0, "rgb": [194, 192, 188], "norm": [0.76, 0.75, 0.74], "gray": 0.75}, {"idx": 58, "r": 7, "c": 1, "rgb": [197, 194, 189], "norm": [0.77, 0.76, 0.74], "gray": 0.76}, {"idx": 59, "r": 7, "c": 2, "rgb": [110, 75, 56], "norm": [0.43, 0.29, 0.22], "gray": 0.33}, {"idx": 60, "r": 7, "c": 3, "rgb": [89, 55, 40], "norm": [0.35, 0.22, 0.16], "gray": 0.25}, {"idx": 61, "r": 7, "c": 4, "rgb": [128, 84, 68], "norm": [0.5, 0.33, 0.27], "gray": 0.37}, {"idx": 62, "r": 7, "c": 5, "rgb": [130, 91, 73], "norm": [0.51, 0.36, 0.29], "gray": 0.39}, {"idx": 63, "r": 7, "c": 6, "rgb": [179, 176, 171], "norm": [0.7, 0.69, 0.67], "gray": 0.69}, {"idx": 64, "r": 7, "c": 7, "rgb": [176, 175, 170], "norm": [0.69, 0.69, 0.67], "gray": 0.69}]};
-    const TRAINING_MATH = {"n_input": 150528, "n_mid": 150522, "sample_ids": ["x1", "x2", "x3", "x150.526", "x150.527", "x150.528"], "sample_names": ["Piksel 1 (R)", "Piksel 1 (G)", "Piksel 1 (B)", "Piksel akhir (R)", "Piksel akhir (G)", "Piksel akhir (B)"], "classes": ["Anna", "Elsa", "Kristoff", "Olaf", "Sven"], "thumbs": ["assets/P02/thumb_anna.jpg", "assets/P02/thumb_elsa.jpg", "assets/P02/thumb_kristoff.jpg", "assets/P02/thumb_olaf.jpg", "assets/P02/thumb_sven.jpg"], "X_sample": [[0.84, 0.84, 0.83, 0.69, 0.68, 0.66], [0.79, 0.79, 0.77, 0.69, 0.68, 0.66], [0.77, 0.78, 0.76, 0.69, 0.69, 0.67], [0.8, 0.8, 0.79, 0.66, 0.66, 0.64], [0.78, 0.79, 0.77, 0.67, 0.66, 0.64]], "W0_sample": [[0.0, 0.0007, -0.0007, -0.0022, -0.0011], [-0.0025, 0.0002, 0.0034, -0.0012, -0.0016], [0.0012, 0.0009, 0.0003, -0.0023, -0.0001], [-0.0011, -0.0006, 0.0009, 0.0011, 0.0047], [0.0005, 0.0039, 0.0008, -0.0006, -0.0022], [0.001, -0.0019, -0.005, 0.0021, 0.0005]], "mid0": [[0.46, 0.26, 1.11, -0.3, -1.06], [0.48, 0.15, 1.19, -0.31, -0.75], [0.78, 0.15, 1.04, -0.47, -0.7], [0.47, 0.26, 1.21, -0.36, -0.78], [0.8, 0.33, 0.96, -0.31, -0.82]], "b0": [-0.08, -0.11, 0.01, 0.18, 0.09], "W_sample": [[0.0, -0.0, -0.0, 0.0, -0.0], [0.0, -0.0, -0.0, 0.0, -0.0], [0.0, -0.0, -0.0, 0.0, -0.0], [0.0, 0.0, 0.0, -0.0, -0.0], [0.0, 0.0, 0.0, -0.0, -0.0], [0.0, 0.0, 0.0, -0.0, -0.0]], "mid_trained": [[2.89, 0.31, -0.42, -1.4, -1.38], [-0.39, 3.17, -0.1, -1.26, -1.42], [-0.3, 0.72, 2.2, -1.6, -1.03], [-0.23, 0.64, -0.55, 1.38, -1.24], [-0.24, 0.45, -0.02, -1.29, 1.1]], "b_trained": [-0.51, -1.04, -0.16, 0.81, 0.9]};
-    const FULL_NN_DATA = {"n_input": 150528, "n_output": 5, "total_params": 752645, "classes": ["Anna", "Elsa", "Kristoff", "Olaf", "Sven"], "thumbs": ["assets/P02/thumb_anna.jpg", "assets/P02/thumb_elsa.jpg", "assets/P02/thumb_kristoff.jpg", "assets/P02/thumb_olaf.jpg", "assets/P02/thumb_sven.jpg"], "X_sample": [[0.84, 0.84, 0.83, 0.69, 0.68, 0.66], [0.79, 0.79, 0.77, 0.69, 0.68, 0.66], [0.77, 0.78, 0.76, 0.69, 0.69, 0.67], [0.8, 0.8, 0.79, 0.66, 0.66, 0.64], [0.78, 0.79, 0.77, 0.67, 0.66, 0.64]], "epochs": [{"epoch": 1, "avg_loss": 1.7, "acc": 0, "photos": [{"wx": [0.19, 0.03, 0.19, -0.02, -0.57], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [-0.05, 0.08, 0.03, -0.35, -0.32], "probs": [21.2, 24.1, 22.9, 15.7, 16.1], "pred": 1, "loss": 1.55, "ok": false}, {"wx": [0.22, -0.09, 0.29, -0.03, -0.22], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [-0.02, -0.04, 0.12, -0.36, 0.02], "probs": [20.4, 20.0, 23.6, 14.5, 21.4], "pred": 2, "loss": 1.61, "ok": false}, {"wx": [0.56, -0.1, 0.11, -0.21, -0.17], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [0.32, -0.05, -0.05, -0.53, 0.08], "probs": [27.8, 19.2, 19.3, 11.9, 21.9], "pred": 0, "loss": 1.65, "ok": false}, {"wx": [0.2, 0.03, 0.31, -0.08, -0.25], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [-0.04, 0.08, 0.14, -0.41, -0.01], "probs": [19.9, 22.3, 23.8, 13.6, 20.5], "pred": 2, "loss": 1.99, "ok": false}, {"wx": [0.57, 0.11, 0.03, -0.03, -0.3], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [0.33, 0.16, -0.13, -0.36, -0.06], "probs": [27.4, 23.0, 17.2, 13.7, 18.6], "pred": 0, "loss": 1.68, "ok": false}]}, {"epoch": 2, "avg_loss": 1.43, "acc": 1, "photos": [{"wx": [0.25, -0.75, -0.28, 0.22, 0.4], "b": [-0.33, -0.01, -0.2, -0.28, 0.38], "z": [-0.08, -0.76, -0.48, -0.07, 0.78], "probs": [17.9, 9.1, 12.1, 18.2, 42.6], "pred": 4, "loss": 1.72, "ok": false}, {"wx": [-0.89, -0.09, 0.06, 0.33, 0.75], "b": [-0.33, -0.01, -0.2, -0.28, 0.38], "z": [-1.22, -0.1, -0.13, 0.04, 1.13], "probs": [4.7, 14.6, 14.0, 16.8, 49.9], "pred": 4, "loss": 1.93, "ok": false}, {"wx": [-0.31, -0.85, 0.36, 0.03, 0.97], "b": [-0.33, -0.01, -0.2, -0.28, 0.38], "z": [-0.64, -0.86, 0.16, -0.26, 1.35], "probs": [7.8, 6.2, 17.4, 11.4, 57.2], "pred": 4, "loss": 1.75, "ok": false}, {"wx": [-0.53, -0.52, -0.38, 0.85, 0.79], "b": [-0.33, -0.01, -0.2, -0.28, 0.38], "z": [-0.86, -0.52, -0.58, 0.57, 1.17], "probs": [6.4, 9.0, 8.5, 26.9, 49.1], "pred": 4, "loss": 1.31, "ok": false}, {"wx": [-0.16, -0.53, -0.21, 0.11, 1.16], "b": [-0.33, -0.01, -0.2, -0.28, 0.38], "z": [-0.49, -0.54, -0.41, -0.18, 1.55], "probs": [8.3, 7.9, 9.0, 11.3, 63.5], "pred": 4, "loss": 0.45, "ok": true}]}, {"epoch": 3, "avg_loss": 0.99, "acc": 3, "photos": [{"wx": [0.96, -0.94, -0.33, 0.17, -0.03], "b": [-0.35, -0.01, -0.2, -0.27, 0.38], "z": [0.61, -0.95, -0.53, -0.1, 0.36], "probs": [35.6, 7.5, 11.4, 17.6, 27.8], "pred": 0, "loss": 1.03, "ok": true}, {"wx": [-1.21, 0.3, 0.12, 0.39, 0.56], "b": [-0.35, -0.01, -0.2, -0.27, 0.38], "z": [-1.56, 0.3, -0.08, 0.12, 0.94], "probs": [3.4, 21.8, 15.0, 18.4, 41.5], "pred": 4, "loss": 1.52, "ok": false}, {"wx": [-0.54, -1.06, 0.88, 0.0, 0.93], "b": [-0.35, -0.01, -0.2, -0.27, 0.38], "z": [-0.89, -1.07, 0.68, -0.27, 1.31], "probs": [5.7, 4.7, 27.5, 10.6, 51.4], "pred": 4, "loss": 1.29, "ok": false}, {"wx": [-0.66, -0.67, -0.64, 1.48, 0.69], "b": [-0.35, -0.01, -0.2, -0.27, 0.38], "z": [-1.01, -0.68, -0.84, 1.21, 1.08], "probs": [4.8, 6.7, 5.7, 44.3, 38.5], "pred": 3, "loss": 0.81, "ok": true}, {"wx": [-0.29, -0.71, -0.16, 0.03, 1.5], "b": [-0.35, -0.01, -0.2, -0.27, 0.38], "z": [-0.64, -0.71, -0.36, -0.24, 1.89], "probs": [5.8, 5.4, 7.7, 8.7, 72.5], "pred": 4, "loss": 0.32, "ok": true}]}, {"epoch": 4, "avg_loss": 0.68, "acc": 4, "photos": [{"wx": [1.56, -1.03, -0.4, 0.07, -0.36], "b": [-0.36, 0.0, -0.2, -0.26, 0.37], "z": [1.2, -1.03, -0.59, -0.2, 0.01], "probs": [54.7, 5.9, 9.1, 13.6, 16.7], "pred": 0, "loss": 0.6, "ok": true}, {"wx": [-1.36, 0.73, 0.14, 0.38, 0.28], "b": [-0.36, 0.0, -0.2, -0.26, 0.37], "z": [-1.71, 0.73, -0.06, 0.12, 0.65], "probs": [2.9, 33.2, 15.1, 18.0, 30.8], "pred": 1, "loss": 1.1, "ok": true}, {"wx": [-0.68, -1.15, 1.32, -0.08, 0.8], "b": [-0.36, 0.0, -0.2, -0.26, 0.37], "z": [-1.04, -1.15, 1.12, -0.34, 1.17], "probs": [4.6, 4.1, 39.9, 9.3, 42.0], "pred": 4, "loss": 0.92, "ok": false}, {"wx": [-0.72, -0.75, -0.83, 1.97, 0.54], "b": [-0.36, 0.0, -0.2, -0.26, 0.37], "z": [-1.08, -0.75, -1.03, 1.71, 0.92], "probs": [3.7, 5.1, 3.9, 60.1, 27.2], "pred": 3, "loss": 0.51, "ok": true}, {"wx": [-0.36, -0.8, -0.17, -0.06, 1.76], "b": [-0.36, 0.0, -0.2, -0.26, 0.37], "z": [-0.72, -0.79, -0.36, -0.32, 2.13], "probs": [4.5, 4.2, 6.5, 6.7, 78.1], "pred": 4, "loss": 0.25, "ok": true}]}, {"epoch": 5, "avg_loss": 0.47, "acc": 5, "photos": [{"wx": [1.98, -1.04, -0.43, -0.08, -0.61], "b": [-0.36, 0.02, -0.19, -0.26, 0.36], "z": [1.62, -1.02, -0.62, -0.34, -0.25], "probs": [67.9, 4.8, 7.2, 9.6, 10.5], "pred": 0, "loss": 0.39, "ok": true}, {"wx": [-1.44, 1.16, 0.16, 0.28, 0.0], "b": [-0.36, 0.02, -0.19, -0.26, 0.36], "z": [-1.8, 1.17, -0.04, 0.02, 0.37], "probs": [2.4, 47.3, 14.2, 14.9, 21.2], "pred": 1, "loss": 0.75, "ok": true}, {"wx": [-0.77, -1.14, 1.69, -0.2, 0.63], "b": [-0.36, 0.02, -0.19, -0.26, 0.36], "z": [-1.13, -1.13, 1.5, -0.47, 0.99], "probs": [3.8, 3.8, 52.9, 7.4, 32.0], "pred": 2, "loss": 0.64, "ok": true}, {"wx": [-0.77, -0.76, -0.94, 2.29, 0.39], "b": [-0.36, 0.02, -0.19, -0.26, 0.36], "z": [-1.13, -0.75, -1.13, 2.02, 0.75], "probs": [3.0, 4.4, 3.0, 69.9, 19.7], "pred": 3, "loss": 0.36, "ok": true}, {"wx": [-0.42, -0.81, -0.17, -0.18, 1.95], "b": [-0.36, 0.02, -0.19, -0.26, 0.36], "z": [-0.78, -0.8, -0.36, -0.44, 2.32], "probs": [3.7, 3.6, 5.6, 5.2, 81.8], "pred": 4, "loss": 0.2, "ok": true}]}, {"epoch": 6, "avg_loss": 0.33, "acc": 5, "photos": [{"wx": [2.29, -1.01, -0.43, -0.21, -0.82], "b": [-0.36, 0.03, -0.19, -0.27, 0.35], "z": [1.93, -0.98, -0.62, -0.48, -0.46], "probs": [76.0, 4.2, 6.0, 6.9, 7.0], "pred": 0, "loss": 0.27, "ok": true}, {"wx": [-1.48, 1.53, 0.19, 0.17, -0.25], "b": [-0.36, 0.03, -0.19, -0.27, 0.35], "z": [-1.84, 1.56, -0.0, -0.1, 0.1], "probs": [2.0, 60.0, 12.6, 11.4, 14.0], "pred": 1, "loss": 0.51, "ok": true}, {"wx": [-0.82, -1.09, 2.01, -0.34, 0.44], "b": [-0.36, 0.03, -0.19, -0.27, 0.35], "z": [-1.18, -1.06, 1.82, -0.61, 0.79], "probs": [3.2, 3.6, 64.5, 5.7, 23.0], "pred": 2, "loss": 0.44, "ok": true}, {"wx": [-0.8, -0.73, -0.98, 2.49, 0.23], "b": [-0.36, 0.03, -0.19, -0.27, 0.35], "z": [-1.16, -0.7, -1.17, 2.22, 0.58], "probs": [2.6, 4.1, 2.6, 76.0, 14.8], "pred": 3, "loss": 0.27, "ok": true}, {"wx": [-0.46, -0.8, -0.15, -0.29, 2.07], "b": [-0.36, 0.03, -0.19, -0.27, 0.35], "z": [-0.82, -0.76, -0.34, -0.56, 2.42], "probs": [3.3, 3.5, 5.3, 4.2, 83.8], "pred": 4, "loss": 0.18, "ok": true}]}, {"epoch": 7, "avg_loss": 0.26, "acc": 5, "photos": [{"wx": [2.53, -0.99, -0.43, -0.3, -0.98], "b": [-0.36, 0.04, -0.19, -0.27, 0.34], "z": [2.16, -0.95, -0.62, -0.57, -0.64], "probs": [81.2, 3.6, 5.0, 5.3, 4.9], "pred": 0, "loss": 0.21, "ok": true}, {"wx": [-1.5, 1.82, 0.2, 0.09, -0.45], "b": [-0.36, 0.04, -0.19, -0.27, 0.34], "z": [-1.86, 1.86, 0.02, -0.18, -0.11], "probs": [1.7, 68.9, 10.9, 8.9, 9.6], "pred": 1, "loss": 0.37, "ok": true}, {"wx": [-0.85, -1.05, 2.26, -0.43, 0.27], "b": [-0.36, 0.04, -0.19, -0.27, 0.34], "z": [-1.21, -1.0, 2.07, -0.71, 0.61], "probs": [2.7, 3.4, 72.6, 4.5, 16.8], "pred": 2, "loss": 0.32, "ok": true}, {"wx": [-0.81, -0.71, -1.0, 2.65, 0.08], "b": [-0.36, 0.04, -0.19, -0.27, 0.34], "z": [-1.17, -0.67, -1.19, 2.37, 0.42], "probs": [2.3, 3.8, 2.3, 80.2, 11.4], "pred": 3, "loss": 0.22, "ok": true}, {"wx": [-0.49, -0.78, -0.14, -0.36, 2.15], "b": [-0.36, 0.04, -0.19, -0.27, 0.34], "z": [-0.85, -0.74, -0.33, -0.64, 2.49], "probs": [3.0, 3.4, 5.1, 3.7, 84.8], "pred": 4, "loss": 0.16, "ok": true}]}, {"epoch": 8, "avg_loss": 0.21, "acc": 5, "photos": [{"wx": [2.72, -0.98, -0.45, -0.36, -1.1], "b": [-0.36, 0.05, -0.19, -0.28, 0.33], "z": [2.36, -0.93, -0.64, -0.63, -0.76], "probs": [84.6, 3.2, 4.2, 4.3, 3.7], "pred": 0, "loss": 0.17, "ok": true}, {"wx": [-1.51, 2.04, 0.2, 0.03, -0.6], "b": [-0.36, 0.05, -0.19, -0.28, 0.33], "z": [-1.87, 2.09, 0.01, -0.24, -0.26], "probs": [1.4, 74.9, 9.3, 7.2, 7.1], "pred": 1, "loss": 0.29, "ok": true}, {"wx": [-0.86, -1.02, 2.44, -0.5, 0.14], "b": [-0.36, 0.05, -0.19, -0.28, 0.33], "z": [-1.23, -0.96, 2.25, -0.78, 0.48], "probs": [2.4, 3.1, 77.7, 3.7, 13.1], "pred": 2, "loss": 0.25, "ok": true}, {"wx": [-0.81, -0.7, -1.03, 2.79, -0.03], "b": [-0.36, 0.05, -0.19, -0.28, 0.33], "z": [-1.18, -0.64, -1.22, 2.51, 0.3], "probs": [2.1, 3.6, 2.0, 83.2, 9.1], "pred": 3, "loss": 0.18, "ok": true}, {"wx": [-0.5, -0.79, -0.14, -0.42, 2.21], "b": [-0.36, 0.05, -0.19, -0.28, 0.33], "z": [-0.86, -0.73, -0.33, -0.69, 2.55], "probs": [2.8, 3.2, 4.8, 3.4, 85.8], "pred": 4, "loss": 0.15, "ok": true}]}]};
+    const FROZEN_CHAR_DATA = {"anna": {"file": "anna_polos_02.jpg", "rgb_norm": [0.56, 0.54, 0.54], "count_total": 39, "count_polos": 27, "count_ramai": 12}, "christoph": {"file": "christoph_polos_02.jpg", "rgb_norm": [0.65, 0.63, 0.6], "count_total": 42, "count_polos": 31, "count_ramai": 11}, "elsa": {"file": "elsa_polos_02.jpg", "rgb_norm": [0.57, 0.56, 0.57], "count_total": 40, "count_polos": 29, "count_ramai": 11}, "olaf": {"file": "olaf_polos_02.jpg", "rgb_norm": [0.67, 0.67, 0.65], "count_total": 39, "count_polos": 25, "count_ramai": 14}, "sven": {"file": "sven_polos_02.jpg", "rgb_norm": [0.6, 0.59, 0.57], "count_total": 39, "count_polos": 27, "count_ramai": 12}};
+    const MINI_FP = {"x": [0.67, 0.69, 0.59, 0.61], "W1": [[0.8, -0.4], [0.6, 0.5], [-0.2, 0.9], [0.4, -0.3]], "b1": [-0.1, 0.1], "z1": [0.976, 0.525], "h1": [0.976, 0.525], "W2": [[1.5, -0.8], [-0.5, 1.2]], "b2": [0.2, -0.2], "logits": [1.402, -0.351], "probs": [0.8522, 0.1478]};
+    const FLATTEN_PIXELS = [{"idx": 1, "row": 0, "col": 0, "rgb": [185, 184, 179], "gray": 0.72}, {"idx": 2, "row": 0, "col": 1, "rgb": [75, 86, 125], "gray": 0.34}, {"idx": 3, "row": 0, "col": 2, "rgb": [59, 63, 96], "gray": 0.26}, {"idx": 4, "row": 0, "col": 3, "rgb": [183, 182, 174], "gray": 0.71}, {"idx": 5, "row": 1, "col": 0, "rgb": [182, 182, 177], "gray": 0.71}, {"idx": 6, "row": 1, "col": 1, "rgb": [90, 101, 147], "gray": 0.4}, {"idx": 7, "row": 1, "col": 2, "rgb": [61, 68, 111], "gray": 0.28}, {"idx": 8, "row": 1, "col": 3, "rgb": [184, 182, 175], "gray": 0.71}, {"idx": 9, "row": 2, "col": 0, "rgb": [182, 182, 176], "gray": 0.71}, {"idx": 10, "row": 2, "col": 1, "rgb": [114, 112, 133], "gray": 0.45}, {"idx": 11, "row": 2, "col": 2, "rgb": [77, 78, 108], "gray": 0.32}, {"idx": 12, "row": 2, "col": 3, "rgb": [184, 183, 172], "gray": 0.71}, {"idx": 13, "row": 3, "col": 0, "rgb": [184, 183, 178], "gray": 0.72}, {"idx": 14, "row": 3, "col": 1, "rgb": [132, 118, 114], "gray": 0.48}, {"idx": 15, "row": 3, "col": 2, "rgb": [99, 79, 72], "gray": 0.33}, {"idx": 16, "row": 3, "col": 3, "rgb": [144, 131, 120], "gray": 0.52}];
+    const ELSA_ENDS = {"first_rgb": [0.73, 0.73, 0.71], "last_rgb": [0.71, 0.69, 0.65], "first_gray": [0.73, 0.72, 0.73], "last_gray": [0.7, 0.69], "grid_n": 8, "dress_idx": 27, "grid": [{"idx": 1, "r": 0, "c": 0, "rgb": [187, 186, 181], "norm": [0.73, 0.73, 0.71], "gray": 0.73}, {"idx": 2, "r": 0, "c": 1, "rgb": [186, 185, 180], "norm": [0.73, 0.73, 0.71], "gray": 0.72}, {"idx": 3, "r": 0, "c": 2, "rgb": [186, 186, 179], "norm": [0.73, 0.73, 0.7], "gray": 0.73}, {"idx": 4, "r": 0, "c": 3, "rgb": [186, 186, 179], "norm": [0.73, 0.73, 0.7], "gray": 0.73}, {"idx": 5, "r": 0, "c": 4, "rgb": [183, 183, 175], "norm": [0.72, 0.72, 0.69], "gray": 0.71}, {"idx": 6, "r": 0, "c": 5, "rgb": [182, 181, 173], "norm": [0.71, 0.71, 0.68], "gray": 0.71}, {"idx": 7, "r": 0, "c": 6, "rgb": [181, 180, 174], "norm": [0.71, 0.71, 0.68], "gray": 0.7}, {"idx": 8, "r": 0, "c": 7, "rgb": [183, 181, 176], "norm": [0.72, 0.71, 0.69], "gray": 0.71}, {"idx": 9, "r": 1, "c": 0, "rgb": [187, 186, 181], "norm": [0.73, 0.73, 0.71], "gray": 0.73}, {"idx": 10, "r": 1, "c": 1, "rgb": [185, 184, 179], "norm": [0.73, 0.72, 0.7], "gray": 0.72}, {"idx": 11, "r": 1, "c": 2, "rgb": [184, 184, 179], "norm": [0.72, 0.72, 0.7], "gray": 0.72}, {"idx": 12, "r": 1, "c": 3, "rgb": [185, 185, 177], "norm": [0.73, 0.73, 0.69], "gray": 0.72}, {"idx": 13, "r": 1, "c": 4, "rgb": [183, 183, 175], "norm": [0.72, 0.72, 0.69], "gray": 0.71}, {"idx": 14, "r": 1, "c": 5, "rgb": [180, 179, 172], "norm": [0.71, 0.7, 0.67], "gray": 0.7}, {"idx": 15, "r": 1, "c": 6, "rgb": [180, 179, 172], "norm": [0.71, 0.7, 0.67], "gray": 0.7}, {"idx": 16, "r": 1, "c": 7, "rgb": [182, 179, 174], "norm": [0.71, 0.7, 0.68], "gray": 0.7}, {"idx": 17, "r": 2, "c": 0, "rgb": [187, 186, 181], "norm": [0.73, 0.73, 0.71], "gray": 0.73}, {"idx": 18, "r": 2, "c": 1, "rgb": [185, 184, 179], "norm": [0.73, 0.72, 0.7], "gray": 0.72}, {"idx": 19, "r": 2, "c": 2, "rgb": [180, 181, 177], "norm": [0.71, 0.71, 0.69], "gray": 0.71}, {"idx": 20, "r": 2, "c": 3, "rgb": [164, 163, 161], "norm": [0.64, 0.64, 0.63], "gray": 0.64}, {"idx": 21, "r": 2, "c": 4, "rgb": [183, 182, 175], "norm": [0.72, 0.71, 0.69], "gray": 0.71}, {"idx": 22, "r": 2, "c": 5, "rgb": [181, 178, 171], "norm": [0.71, 0.7, 0.67], "gray": 0.7}, {"idx": 23, "r": 2, "c": 6, "rgb": [181, 178, 171], "norm": [0.71, 0.7, 0.67], "gray": 0.7}, {"idx": 24, "r": 2, "c": 7, "rgb": [181, 178, 173], "norm": [0.71, 0.7, 0.68], "gray": 0.7}, {"idx": 25, "r": 3, "c": 0, "rgb": [187, 186, 181], "norm": [0.73, 0.73, 0.71], "gray": 0.73}, {"idx": 26, "r": 3, "c": 1, "rgb": [185, 185, 179], "norm": [0.73, 0.73, 0.7], "gray": 0.72}, {"idx": 27, "r": 3, "c": 2, "rgb": [166, 167, 163], "norm": [0.65, 0.65, 0.64], "gray": 0.65}, {"idx": 28, "r": 3, "c": 3, "rgb": [70, 76, 120], "norm": [0.27, 0.3, 0.47], "gray": 0.31}, {"idx": 29, "r": 3, "c": 4, "rgb": [185, 183, 175], "norm": [0.73, 0.72, 0.69], "gray": 0.72}, {"idx": 30, "r": 3, "c": 5, "rgb": [183, 181, 173], "norm": [0.72, 0.71, 0.68], "gray": 0.71}, {"idx": 31, "r": 3, "c": 6, "rgb": [182, 179, 172], "norm": [0.71, 0.7, 0.67], "gray": 0.7}, {"idx": 32, "r": 3, "c": 7, "rgb": [182, 179, 172], "norm": [0.71, 0.7, 0.67], "gray": 0.7}, {"idx": 33, "r": 4, "c": 0, "rgb": [188, 187, 182], "norm": [0.74, 0.73, 0.71], "gray": 0.73}, {"idx": 34, "r": 4, "c": 1, "rgb": [186, 185, 180], "norm": [0.73, 0.73, 0.71], "gray": 0.72}, {"idx": 35, "r": 4, "c": 2, "rgb": [162, 162, 158], "norm": [0.64, 0.64, 0.62], "gray": 0.63}, {"idx": 36, "r": 4, "c": 3, "rgb": [116, 117, 124], "norm": [0.45, 0.46, 0.49], "gray": 0.46}, {"idx": 37, "r": 4, "c": 4, "rgb": [182, 179, 168], "norm": [0.71, 0.7, 0.66], "gray": 0.7}, {"idx": 38, "r": 4, "c": 5, "rgb": [186, 183, 172], "norm": [0.73, 0.72, 0.67], "gray": 0.72}, {"idx": 39, "r": 4, "c": 6, "rgb": [185, 182, 175], "norm": [0.73, 0.71, 0.69], "gray": 0.71}, {"idx": 40, "r": 4, "c": 7, "rgb": [183, 180, 173], "norm": [0.72, 0.71, 0.68], "gray": 0.71}, {"idx": 41, "r": 5, "c": 0, "rgb": [188, 187, 182], "norm": [0.74, 0.73, 0.71], "gray": 0.73}, {"idx": 42, "r": 5, "c": 1, "rgb": [185, 184, 179], "norm": [0.73, 0.72, 0.7], "gray": 0.72}, {"idx": 43, "r": 5, "c": 2, "rgb": [159, 158, 154], "norm": [0.62, 0.62, 0.6], "gray": 0.62}, {"idx": 44, "r": 5, "c": 3, "rgb": [97, 71, 63], "norm": [0.38, 0.28, 0.25], "gray": 0.31}, {"idx": 45, "r": 5, "c": 4, "rgb": [156, 149, 138], "norm": [0.61, 0.58, 0.54], "gray": 0.59}, {"idx": 46, "r": 5, "c": 5, "rgb": [185, 181, 170], "norm": [0.73, 0.71, 0.67], "gray": 0.71}, {"idx": 47, "r": 5, "c": 6, "rgb": [186, 182, 174], "norm": [0.73, 0.71, 0.68], "gray": 0.71}, {"idx": 48, "r": 5, "c": 7, "rgb": [182, 178, 171], "norm": [0.71, 0.7, 0.67], "gray": 0.7}, {"idx": 49, "r": 6, "c": 0, "rgb": [187, 186, 181], "norm": [0.73, 0.73, 0.71], "gray": 0.73}, {"idx": 50, "r": 6, "c": 1, "rgb": [182, 181, 176], "norm": [0.71, 0.71, 0.69], "gray": 0.71}, {"idx": 51, "r": 6, "c": 2, "rgb": [160, 160, 154], "norm": [0.63, 0.63, 0.6], "gray": 0.62}, {"idx": 52, "r": 6, "c": 3, "rgb": [82, 60, 49], "norm": [0.32, 0.24, 0.19], "gray": 0.26}, {"idx": 53, "r": 6, "c": 4, "rgb": [95, 69, 53], "norm": [0.37, 0.27, 0.21], "gray": 0.29}, {"idx": 54, "r": 6, "c": 5, "rgb": [184, 177, 166], "norm": [0.72, 0.69, 0.65], "gray": 0.7}, {"idx": 55, "r": 6, "c": 6, "rgb": [186, 182, 171], "norm": [0.73, 0.71, 0.67], "gray": 0.71}, {"idx": 56, "r": 6, "c": 7, "rgb": [180, 175, 169], "norm": [0.71, 0.69, 0.66], "gray": 0.69}, {"idx": 57, "r": 7, "c": 0, "rgb": [188, 187, 182], "norm": [0.74, 0.73, 0.71], "gray": 0.73}, {"idx": 58, "r": 7, "c": 1, "rgb": [181, 180, 175], "norm": [0.71, 0.71, 0.69], "gray": 0.7}, {"idx": 59, "r": 7, "c": 2, "rgb": [155, 154, 149], "norm": [0.61, 0.6, 0.58], "gray": 0.6}, {"idx": 60, "r": 7, "c": 3, "rgb": [70, 52, 44], "norm": [0.27, 0.2, 0.17], "gray": 0.22}, {"idx": 61, "r": 7, "c": 4, "rgb": [95, 68, 51], "norm": [0.37, 0.27, 0.2], "gray": 0.29}, {"idx": 62, "r": 7, "c": 5, "rgb": [179, 171, 160], "norm": [0.7, 0.67, 0.63], "gray": 0.68}, {"idx": 63, "r": 7, "c": 6, "rgb": [185, 177, 168], "norm": [0.73, 0.69, 0.66], "gray": 0.7}, {"idx": 64, "r": 7, "c": 7, "rgb": [181, 177, 167], "norm": [0.71, 0.69, 0.65], "gray": 0.69}]};
+    const TRAINING_MATH = {"n_input": 150528, "n_mid": 150522, "sample_ids": ["x1", "x2", "x3", "x150.526", "x150.527", "x150.528"], "sample_names": ["Piksel 1 (R)", "Piksel 1 (G)", "Piksel 1 (B)", "Piksel akhir (R)", "Piksel akhir (G)", "Piksel akhir (B)"], "classes": ["Anna", "Christoph", "Elsa", "Olaf", "Sven"], "thumbs": ["assets/P02/thumb_anna.jpg", "assets/P02/thumb_christoph.jpg", "assets/P02/thumb_elsa.jpg", "assets/P02/thumb_olaf.jpg", "assets/P02/thumb_sven.jpg"], "X_sample": [[0.76, 0.76, 0.74, 0.68, 0.66, 0.64], [0.77, 0.76, 0.75, 0.79, 0.75, 0.72], [0.74, 0.73, 0.71, 0.72, 0.7, 0.66], [0.71, 0.71, 0.69, 0.69, 0.68, 0.65], [0.72, 0.71, 0.7, 0.76, 0.73, 0.71]], "W0_sample": [[0.0, 0.0007, -0.0007, -0.0022, -0.0011], [-0.0025, 0.0002, 0.0034, -0.0012, -0.0016], [0.0012, 0.0009, 0.0003, -0.0023, -0.0001], [-0.0011, -0.0006, 0.0009, 0.0011, 0.0047], [0.0005, 0.0039, 0.0008, -0.0006, -0.0022], [0.001, -0.0019, -0.005, 0.0021, 0.0005]], "mid0": [[0.65, 0.1, 1.04, -0.29, -0.75], [0.59, 0.22, 1.27, -0.47, -0.86], [0.66, 0.1, 1.16, -0.4, -0.79], [0.61, 0.27, 1.15, -0.4, -0.6], [0.61, 0.33, 1.09, -0.47, -0.72]], "b0": [-0.08, -0.11, 0.01, 0.18, 0.09], "W_sample": [[0.0, 0.0, 0.0, -0.0001, -0.0], [0.0, 0.0, 0.0, -0.0001, -0.0], [0.0, 0.0, 0.0, -0.0001, -0.0], [-0.0001, 0.0001, 0.0, -0.0001, 0.0001], [-0.0001, 0.0, 0.0, -0.0001, 0.0001], [-0.0, 0.0, -0.0, -0.0001, 0.0001]], "mid_trained": [[3.11, 2.84, -2.96, -0.97, -2.03], [-0.0, 6.08, -2.91, -1.69, -1.47], [0.48, 3.34, -1.15, -1.17, -1.5], [0.64, 2.98, -2.96, 0.84, -1.49], [0.13, 3.4, -2.85, -1.07, 0.38]], "b_trained": [-0.85, -4.22, 3.48, -0.34, 1.94]};
+    const FULL_NN_DATA = {"n_input": 150528, "n_output": 5, "total_params": 752645, "classes": ["Anna", "Christoph", "Elsa", "Olaf", "Sven"], "thumbs": ["assets/P02/thumb_anna.jpg", "assets/P02/thumb_christoph.jpg", "assets/P02/thumb_elsa.jpg", "assets/P02/thumb_olaf.jpg", "assets/P02/thumb_sven.jpg"], "X_sample": [[0.76, 0.76, 0.74, 0.68, 0.66, 0.64], [0.77, 0.76, 0.75, 0.79, 0.75, 0.72], [0.74, 0.73, 0.71, 0.72, 0.7, 0.66], [0.71, 0.71, 0.69, 0.69, 0.68, 0.65], [0.72, 0.71, 0.7, 0.76, 0.73, 0.71]], "epochs": [{"epoch": 1, "avg_loss": 1.61, "acc": 1, "photos": [{"wx": [0.41, -0.14, 0.12, -0.0, -0.22], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [0.17, -0.1, -0.05, -0.33, 0.03], "probs": [24.7, 18.9, 19.9, 15.0, 21.4], "pred": 0, "loss": 1.4, "ok": true}, {"wx": [0.34, -0.01, 0.37, -0.2, -0.35], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [0.1, 0.04, 0.21, -0.53, -0.1], "probs": [22.6, 21.3, 25.4, 12.1, 18.5], "pred": 2, "loss": 1.54, "ok": false}, {"wx": [0.43, -0.14, 0.25, -0.13, -0.27], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [0.18, -0.1, 0.09, -0.46, -0.02], "probs": [25.0, 18.8, 22.7, 13.2, 20.3], "pred": 0, "loss": 1.48, "ok": false}, {"wx": [0.37, 0.04, 0.23, -0.13, -0.05], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [0.13, 0.09, 0.07, -0.45, 0.19], "probs": [22.0, 21.2, 20.9, 12.3, 23.6], "pred": 4, "loss": 2.09, "ok": false}, {"wx": [0.36, 0.11, 0.17, -0.2, -0.19], "b": [-0.24, 0.05, -0.16, -0.33, 0.25], "z": [0.12, 0.15, 0.01, -0.53, 0.06], "probs": [22.8, 23.5, 20.4, 11.8, 21.4], "pred": 1, "loss": 1.54, "ok": false}]}, {"epoch": 2, "avg_loss": 1.43, "acc": 1, "photos": [{"wx": [0.22, -0.65, -0.16, 0.49, 0.26], "b": [-0.33, -0.04, -0.18, -0.25, 0.36], "z": [-0.11, -0.69, -0.34, 0.24, 0.61], "probs": [17.1, 9.6, 13.6, 24.3, 35.3], "pred": 4, "loss": 1.76, "ok": false}, {"wx": [-0.84, 0.18, 0.18, 0.23, 0.4], "b": [-0.33, -0.04, -0.18, -0.25, 0.36], "z": [-1.17, 0.14, -0.0, -0.01, 0.76], "probs": [5.5, 20.5, 17.9, 17.7, 38.4], "pred": 4, "loss": 1.58, "ok": false}, {"wx": [-0.24, -0.52, 0.25, 0.31, 0.33], "b": [-0.33, -0.04, -0.18, -0.25, 0.36], "z": [-0.57, -0.56, 0.07, 0.07, 0.69], "probs": [10.7, 10.9, 20.3, 20.4, 37.7], "pred": 4, "loss": 1.59, "ok": false}, {"wx": [-0.2, -0.38, -0.03, 0.53, 0.55], "b": [-0.33, -0.04, -0.18, -0.25, 0.36], "z": [-0.53, -0.42, -0.21, 0.28, 0.91], "probs": [10.0, 11.2, 13.8, 22.6, 42.3], "pred": 4, "loss": 1.49, "ok": false}, {"wx": [-0.37, -0.18, -0.04, 0.19, 0.66], "b": [-0.33, -0.04, -0.18, -0.25, 0.36], "z": [-0.7, -0.22, -0.22, -0.05, 1.01], "probs": [8.5, 13.8, 13.8, 16.4, 47.5], "pred": 4, "loss": 0.74, "ok": true}]}, {"epoch": 3, "avg_loss": 1.19, "acc": 1, "photos": [{"wx": [0.67, -0.8, -0.25, 0.5, 0.04], "b": [-0.33, -0.08, -0.18, -0.23, 0.38], "z": [0.34, -0.88, -0.43, 0.27, 0.41], "probs": [26.5, 7.8, 12.3, 24.8, 28.5], "pred": 4, "loss": 1.33, "ok": false}, {"wx": [-1.13, 0.61, 0.11, 0.17, 0.39], "b": [-0.33, -0.08, -0.18, -0.23, 0.38], "z": [-1.46, 0.54, -0.07, -0.06, 0.77], "probs": [3.9, 28.7, 15.6, 15.8, 36.1], "pred": 4, "loss": 1.25, "ok": false}, {"wx": [-0.31, -0.6, 0.37, 0.35, 0.32], "b": [-0.33, -0.08, -0.18, -0.23, 0.38], "z": [-0.64, -0.67, 0.19, 0.12, 0.69], "probs": [9.8, 9.5, 22.6, 20.9, 37.2], "pred": 4, "loss": 1.49, "ok": false}, {"wx": [-0.19, -0.51, -0.15, 0.76, 0.55], "b": [-0.33, -0.08, -0.18, -0.23, 0.38], "z": [-0.52, -0.59, -0.33, 0.54, 0.93], "probs": [9.7, 9.1, 11.8, 28.0, 41.4], "pred": 4, "loss": 1.27, "ok": false}, {"wx": [-0.49, -0.21, -0.13, 0.19, 0.9], "b": [-0.33, -0.08, -0.18, -0.23, 0.38], "z": [-0.82, -0.29, -0.31, -0.04, 1.27], "probs": [6.8, 11.6, 11.4, 14.9, 55.3], "pred": 4, "loss": 0.59, "ok": true}]}, {"epoch": 4, "avg_loss": 0.97, "acc": 3, "photos": [{"wx": [1.09, -0.91, -0.29, 0.47, -0.19], "b": [-0.33, -0.11, -0.17, -0.22, 0.39], "z": [0.75, -1.02, -0.46, 0.25, 0.19], "probs": [37.8, 6.4, 11.2, 22.9, 21.6], "pred": 0, "loss": 0.97, "ok": true}, {"wx": [-1.31, 1.02, 0.08, 0.07, 0.29], "b": [-0.33, -0.11, -0.17, -0.22, 0.39], "z": [-1.65, 0.91, -0.09, -0.15, 0.68], "probs": [3.0, 38.8, 14.2, 13.4, 30.6], "pred": 1, "loss": 0.95, "ok": true}, {"wx": [-0.35, -0.64, 0.53, 0.34, 0.25], "b": [-0.33, -0.11, -0.17, -0.22, 0.39], "z": [-0.68, -0.75, 0.36, 0.12, 0.64], "probs": [9.3, 8.7, 26.4, 20.7, 34.8], "pred": 4, "loss": 1.33, "ok": false}, {"wx": [-0.17, -0.6, -0.22, 0.96, 0.5], "b": [-0.33, -0.11, -0.17, -0.22, 0.39], "z": [-0.51, -0.71, -0.39, 0.74, 0.89], "probs": [9.6, 7.8, 10.8, 33.2, 38.6], "pred": 4, "loss": 1.1, "ok": false}, {"wx": [-0.57, -0.21, -0.17, 0.14, 1.07], "b": [-0.33, -0.11, -0.17, -0.22, 0.39], "z": [-0.91, -0.32, -0.34, -0.07, 1.46], "probs": [5.7, 10.3, 10.1, 13.2, 60.7], "pred": 4, "loss": 0.5, "ok": true}]}, {"epoch": 5, "avg_loss": 0.8, "acc": 4, "photos": [{"wx": [1.42, -1.01, -0.31, 0.45, -0.38], "b": [-0.34, -0.13, -0.16, -0.2, 0.39], "z": [1.08, -1.14, -0.47, 0.24, 0.01], "probs": [47.7, 5.2, 10.1, 20.6, 16.4], "pred": 0, "loss": 0.74, "ok": true}, {"wx": [-1.45, 1.35, 0.07, -0.02, 0.19], "b": [-0.34, -0.13, -0.16, -0.2, 0.39], "z": [-1.79, 1.22, -0.08, -0.22, 0.59], "probs": [2.4, 47.9, 13.0, 11.3, 25.4], "pred": 1, "loss": 0.74, "ok": true}, {"wx": [-0.4, -0.68, 0.7, 0.33, 0.19], "b": [-0.34, -0.13, -0.16, -0.2, 0.39], "z": [-0.74, -0.81, 0.54, 0.12, 0.58], "probs": [8.6, 8.0, 30.9, 20.4, 32.2], "pred": 4, "loss": 1.17, "ok": false}, {"wx": [-0.18, -0.69, -0.27, 1.14, 0.46], "b": [-0.34, -0.13, -0.16, -0.2, 0.39], "z": [-0.52, -0.82, -0.43, 0.94, 0.85], "probs": [9.0, 6.7, 9.9, 38.8, 35.6], "pred": 3, "loss": 0.95, "ok": true}, {"wx": [-0.65, -0.23, -0.2, 0.11, 1.23], "b": [-0.34, -0.13, -0.16, -0.2, 0.39], "z": [-0.99, -0.37, -0.36, -0.1, 1.62], "probs": [4.8, 9.0, 9.0, 11.7, 65.5], "pred": 4, "loss": 0.42, "ok": true}]}, {"epoch": 6, "avg_loss": 0.68, "acc": 5, "photos": [{"wx": [1.69, -1.09, -0.32, 0.43, -0.54], "b": [-0.35, -0.16, -0.15, -0.19, 0.4], "z": [1.34, -1.25, -0.47, 0.24, -0.14], "probs": [55.6, 4.2, 9.1, 18.5, 12.6], "pred": 0, "loss": 0.59, "ok": true}, {"wx": [-1.56, 1.63, 0.08, -0.09, 0.09], "b": [-0.35, -0.16, -0.15, -0.19, 0.4], "z": [-1.91, 1.47, -0.06, -0.28, 0.49], "probs": [1.9, 55.6, 12.0, 9.6, 20.9], "pred": 1, "loss": 0.59, "ok": true}, {"wx": [-0.45, -0.72, 0.86, 0.32, 0.11], "b": [-0.35, -0.16, -0.15, -0.19, 0.4], "z": [-0.8, -0.87, 0.72, 0.13, 0.51], "probs": [7.9, 7.3, 35.8, 19.9, 29.2], "pred": 2, "loss": 1.03, "ok": true}, {"wx": [-0.2, -0.77, -0.31, 1.33, 0.41], "b": [-0.35, -0.16, -0.15, -0.19, 0.4], "z": [-0.54, -0.92, -0.45, 1.13, 0.81], "probs": [8.3, 5.7, 9.2, 44.6, 32.2], "pred": 3, "loss": 0.81, "ok": true}, {"wx": [-0.73, -0.26, -0.22, 0.08, 1.37], "b": [-0.35, -0.16, -0.15, -0.19, 0.4], "z": [-1.07, -0.41, -0.36, -0.11, 1.77], "probs": [4.0, 7.8, 8.2, 10.6, 69.4], "pred": 4, "loss": 0.37, "ok": true}]}, {"epoch": 7, "avg_loss": 0.57, "acc": 5, "photos": [{"wx": [1.91, -1.16, -0.32, 0.43, -0.69], "b": [-0.35, -0.17, -0.13, -0.18, 0.4], "z": [1.56, -1.34, -0.45, 0.24, -0.29], "probs": [62.0, 3.4, 8.3, 16.6, 9.7], "pred": 0, "loss": 0.48, "ok": true}, {"wx": [-1.65, 1.86, 0.1, -0.15, -0.0], "b": [-0.35, -0.17, -0.13, -0.18, 0.4], "z": [-2.0, 1.68, -0.04, -0.34, 0.4], "probs": [1.6, 62.0, 11.1, 8.2, 17.2], "pred": 1, "loss": 0.48, "ok": true}, {"wx": [-0.49, -0.75, 1.03, 0.32, 0.03], "b": [-0.35, -0.17, -0.13, -0.18, 0.4], "z": [-0.85, -0.92, 0.89, 0.13, 0.44], "probs": [7.2, 6.7, 41.0, 19.2, 26.0], "pred": 2, "loss": 0.89, "ok": true}, {"wx": [-0.22, -0.83, -0.33, 1.5, 0.35], "b": [-0.35, -0.17, -0.13, -0.18, 0.4], "z": [-0.57, -1.01, -0.46, 1.31, 0.75], "probs": [7.6, 5.0, 8.5, 50.2, 28.6], "pred": 3, "loss": 0.69, "ok": true}, {"wx": [-0.79, -0.28, -0.23, 0.06, 1.49], "b": [-0.35, -0.17, -0.13, -0.18, 0.4], "z": [-1.14, -0.45, -0.36, -0.12, 1.89], "probs": [3.5, 6.9, 7.6, 9.6, 72.4], "pred": 4, "loss": 0.32, "ok": true}]}, {"epoch": 8, "avg_loss": 0.49, "acc": 5, "photos": [{"wx": [2.11, -1.22, -0.31, 0.42, -0.83], "b": [-0.36, -0.19, -0.12, -0.17, 0.41], "z": [1.75, -1.41, -0.43, 0.24, -0.43], "probs": [67.0, 2.9, 7.6, 14.9, 7.6], "pred": 0, "loss": 0.4, "ok": true}, {"wx": [-1.72, 2.06, 0.12, -0.21, -0.1], "b": [-0.36, -0.19, -0.12, -0.17, 0.41], "z": [-2.07, 1.87, -0.0, -0.39, 0.31], "probs": [1.3, 67.2, 10.3, 7.0, 14.1], "pred": 1, "loss": 0.4, "ok": true}, {"wx": [-0.53, -0.77, 1.18, 0.31, -0.05], "b": [-0.36, -0.19, -0.12, -0.17, 0.41], "z": [-0.89, -0.96, 1.06, 0.13, 0.36], "probs": [6.6, 6.1, 46.2, 18.3, 22.8], "pred": 2, "loss": 0.77, "ok": true}, {"wx": [-0.24, -0.88, -0.35, 1.65, 0.28], "b": [-0.36, -0.19, -0.12, -0.17, 0.41], "z": [-0.59, -1.08, -0.47, 1.47, 0.68], "probs": [7.0, 4.3, 8.0, 55.5, 25.2], "pred": 3, "loss": 0.59, "ok": true}, {"wx": [-0.85, -0.3, -0.23, 0.04, 1.59], "b": [-0.36, -0.19, -0.12, -0.17, 0.41], "z": [-1.2, -0.49, -0.35, -0.13, 1.99], "probs": [3.1, 6.2, 7.2, 8.9, 74.7], "pred": 4, "loss": 0.29, "ok": true}]}]};
 
     // =========================================================================
     // SIMULATOR #1 (Slide 09): Aturan Manual vs Machine Learning
@@ -4982,7 +5175,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
             <text x="24" y="28" font-family="Poppins" font-size="11" font-weight="700" fill="#137333">TAHAP 1 · TRAINING (BELAJAR DARI CONTOH + KUNCI JAWABAN)</text>
             <g class="s07-in">
               <rect x="24" y="40" width="132" height="46" rx="9" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.8"/>
-              <text x="90" y="60" text-anchor="middle" font-family="Poppins" font-size="11.5" font-weight="700" fill="#1A73E8">Data (143 Foto)</text>
+              <text x="90" y="60" text-anchor="middle" font-family="Poppins" font-size="11.5" font-weight="700" fill="#1A73E8">Data (199 Foto)</text>
               <text x="90" y="76" text-anchor="middle" font-family="Roboto" font-size="10" fill="#5F6368">Contoh latihan</text>
               <rect x="24" y="96" width="132" height="46" rx="9" fill="#E6F4EA" stroke="#34A853" stroke-width="1.8"/>
               <text x="90" y="116" text-anchor="middle" font-family="Poppins" font-size="11.5" font-weight="700" fill="#137333">Label Jawaban</text>
@@ -5086,7 +5279,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
         title: 'Cabang ML dengan Neural Network Berlapis Banyak',
         illus: '<div style="display:flex; align-items:center; justify-content:center; gap:9px;"><img src="assets/P02/thumb_elsa.jpg" style="width:36px; height:36px; border-radius:7px; object-fit:cover; border:1.5px solid #4285F4;"/><span style="font-weight:700; color:#137333;">→</span><span style="background:#34A853; color:#FFF; padding:4px 10px; border-radius:7px; font-family:var(--font-title); font-size:11px; font-weight:700;">Neural Network (Belajar Fitur Otomatis)</span><span style="font-weight:700; color:#137333;">→</span><span style="background:#E6F4EA; border:1.5px solid #34A853; color:#137333; padding:3px 8px; border-radius:7px; font-family:var(--font-title); font-size:11px; font-weight:700;">Elsa!</span></div>',
         body: '<ul><li>Memakai <strong>Neural Network</strong> bertingkat yang otomatis mempelajari ciri langsung dari piksel mentah (tepi → bentuk → objek).</li><li>Sangat unggul untuk data tidak terstruktur: <strong>foto, video, suara, dan teks</strong>.</li></ul>',
-        frozen: '<strong>Contoh di Proyek Frozen:</strong> Memasukkan foto <code>(224,224,3)</code> langsung ke <strong>Neural Network berlapis banyak</strong> untuk menebak Anna, Elsa, Kristoff, Olaf, atau Sven!',
+        frozen: '<strong>Contoh di Proyek Frozen:</strong> Memasukkan foto <code>(224,224,3)</code> langsung ke <strong>Neural Network berlapis banyak</strong> untuk menebak Anna, Elsa, Christoph, Olaf, atau Sven!',
         extra: '<strong>Kenapa Disebut &ldquo;Deep&rdquo;?</strong> Karena menumpuk lapisan fitur bertingkat (<em>piksel → tepi → bentuk → karakter</em>). Di <strong>P02</strong> kita bedah dulu fondasi 1 lapisan hingga tuntas sebelum banyak lapisan (CNN) di <strong>P03–P04</strong>!',
         call: '<strong>Posisi proyek kita:</strong> Kita bekerja tepat di jantung <strong>Deep Learning untuk Computer Vision</strong>.',
       },
@@ -7307,7 +7500,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
     const IO_IN_LABELS = ['x₁ (R)', 'x₂ (G)', 'x₃ (B)', 'x₄ (R)', 'x₅ (G)', 'x₆ (B)', 'x150.526 (R)', 'x150.527 (G)', 'x150.528 (B)'];
     const IO_IN_SHORT  = ['1', '2', '3', '4', '5', '6', 'n-2', 'n-1', 'n'];
     const IO_IN_COLS   = ['#EA4335', '#34A853', '#4285F4', '#EA4335', '#34A853', '#4285F4', '#EA4335', '#34A853', '#4285F4'];
-    const IO_OUT_NAMES = ['Anna', 'Elsa', 'Kristoff', 'Olaf', 'Sven'];
+    const IO_OUT_NAMES = ['Anna', 'Elsa', 'Christoph', 'Olaf', 'Sven'];
     const IO_OUT_COLS  = ['#4285F4', '#34A853', '#FBBC04', '#EA4335', '#5F6368'];
     const IO_FINAL_PCT = [4, 89, 2, 3, 2];
     const IO_STREAM_PX = [2, 5, 9, 13, 18, 21, 25, 28, 31, 35, 38, 42, 45, 49, 53, 57, 60];
@@ -7560,7 +7753,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
         const nIdx = Math.min(6, Math.floor(ioStepProg * 5) + 2);
         _ioSetStatus(`io_s5_${nIdx}`, `<strong style="color:#137333;">Langkah 5/7 (Neuron demi Neuron):</strong> Kini giliran neuron <code>x${nIdx}</code> menembakkan 5 koneksi ke Output Layer — skor <strong>Elsa</strong> mulai unggul!`);
       } else if (ioActiveStep === 6) {
-        _ioSetStatus('io_s6', '<strong style="color:#137333;">Langkah 6/7 (Gelombang Penuh → Softmax):</strong> Seluruh 150.528 neuron menggabungkan bobotnya ke 5 kelas → <strong>Elsa 89%</strong>, Anna 4%, Olaf 3%, Kristoff 2%, Sven 2%!');
+        _ioSetStatus('io_s6', '<strong style="color:#137333;">Langkah 6/7 (Gelombang Penuh → Softmax):</strong> Seluruh 150.528 neuron menggabungkan bobotnya ke 5 kelas → <strong>Elsa 89%</strong>, Anna 4%, Olaf 3%, Christoph 2%, Sven 2%!');
       } else if (ioActiveStep === 7) {
         _ioSetStatus('io_s7', '<strong style="color:#137333;">Langkah 7/7 (Keputusan Akhir):</strong> Peluang tertinggi <strong>y₂ · Elsa (89%)</strong> terpilih sebagai hasil klasifikasi akhir!');
       } else if (ioActiveStep === 101 && ioCustomPixel) {
@@ -9898,7 +10091,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       let h = '';
       // 4 Cycle Nodes in a crisp, full-height 2x2 clockwise loop! (viewBox 600x316)
       h += box('1', 10, 10, 254, 72, '#E8F0FE', '#4285F4', '#FFFFFF', 'FORWARD PASS (Maju)',
-        'Foto Olaf → Weight+Bias → Softmax', 'Epoch 1: P(Olaf) = 11.3% (Tebak Kristoff)', st === 1);
+        'Foto Olaf → Weight+Bias → Softmax', 'Epoch 1: P(Olaf) = 11.3% (Tebak Christoph)', st === 1);
       h += box('2', 336, 10, 254, 72, '#FCE8E6', '#EA4335', '#FFFFFF', 'HITUNG LOSS (Ukur Salah)',
         'Bandingkan prediksi vs Label Asli (100%)', 'Error = 88.7%  |  Loss = 2.18 (Tinggi!)', st === 2);
       h += box('3', 336, 114, 254, 72, '#FEF7E0', '#FBBC04', '#202124', 'BACKPROP + GRADIENT DESCENT',
@@ -9967,7 +10160,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       if (cl) {
         if (st === 1) {
           cl.className = 'callout';
-          cl.innerHTML = '<strong>Langkah 1/4 · Forward Pass:</strong> Foto Olaf melewati alur Tahap 4.1–4.3. Karena bobot masih acak (Epoch 1), peluang Olaf baru <code>11.3%</code> dan model salah menebak Kristoff!';
+          cl.innerHTML = '<strong>Langkah 1/4 · Forward Pass:</strong> Foto Olaf melewati alur Tahap 4.1–4.3. Karena bobot masih acak (Epoch 1), peluang Olaf baru <code>11.3%</code> dan model salah menebak Christoph!';
         } else if (st === 2) {
           cl.className = 'callout red';
           cl.innerHTML = '<strong>Langkah 2/4 · Hitung Loss:</strong> Bandingkan tebakan <code>11.3%</code> dengan target <code>100%</code> → dihasilkan <strong>Loss = <code>2.18</code></strong> (skor kesalahan besar, persis Tahap 4.3)!';
@@ -10322,7 +10515,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       }
 
       // 5-Character Live Scoreboard Row (A E K O S) — lights up green one by one across Epochs!
-      const initials = ['A', 'E', 'K', 'O', 'S'];
+      const initials = ['A', 'C', 'E', 'O', 'S'];
       for (let c = 0; c < 5; c++) {
         const bx = 854 + c * 37;
         const rC = epObj.photos[c];
@@ -10529,7 +10722,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       fnnFullDone = false;
       fnnMode = 'full';
       fnnEpochIdx = 0;    // Start from Epoch 1 (0/5 correct, Mean Loss 1.70)
-      fnnPhotoIdx = 0;    // Start from Anna -> Elsa -> Kristoff -> Olaf -> Sven!
+      fnnPhotoIdx = 0;    // Start from Anna -> Elsa -> Christoph -> Olaf -> Sven!
       fnnFullPhase = 0;
       fnnStage = 1;
       fnnProg = 0;
@@ -10653,7 +10846,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       const inY = [46, 76, 106, 136, 166, 196, 240, 268];
       const inLbls = ['x₁', 'x₂', 'x₃', 'x₄', 'x₅', 'x₆', 'xₙ₋₁', 'xₙ'];
       const outY = [78, 114, 150, 186, 222];
-      const outNames = ['Anna', 'Elsa', 'Kristoff', 'Olaf', 'Sven'];
+      const outNames = ['Anna', 'Elsa', 'Christoph', 'Olaf', 'Sven'];
       let html = '';
 
       // Subtle layer capsules emphasizing funnel (tall Input vs compact Output)
@@ -10727,7 +10920,7 @@ history = model_nn.fit(                               <span class="tok-todo"># T
       const warn = document.getElementById('hid-warn');
       if (tot > 5_000_000) {
         warn.className = 'callout red';
-        warn.innerHTML = `<strong>Meledak (${(tot / 1e6).toFixed(2)} juta parameter)!</strong> Terlalu berat untuk 143 foto Frozen — ini bukti kuat kenapa foto butuh CNN.`;
+        warn.innerHTML = `<strong>Meledak (${(tot / 1e6).toFixed(2)} juta parameter)!</strong> Terlalu berat untuk 199 foto Frozen — ini bukti kuat kenapa foto butuh CNN.`;
       } else {
         warn.className = 'callout yellow';
         warn.innerHTML = `<strong>${(tot / 1e6).toFixed(2)} juta parameter</strong> pada foto <code>${hidImgDim}×${hidImgDim}×3</code> — sudah cukup ringan untuk demo MLP di notebook!`;
@@ -11227,7 +11420,7 @@ Total      = ${( (pr[0]+pr[1])*100 ).toFixed(2)}%`;
     // =========================================================================
     // SIMULATOR SLIDE 31A: 3-STAGE VISUAL PIPELINE (STACK -> NN+RAM -> UPDATE W,b)
     // =========================================================================
-    const BS_TOTAL = 143;
+    const BS_TOTAL = 199;
     let bsSize = 16;
     let bsDone = 3; // default live mid-epoch (Batch #3 inside NN!) so beginners immediately see how it works!
     let bsTimer = null;
@@ -11262,7 +11455,7 @@ Total      = ${( (pr[0]+pr[1])*100 ).toFixed(2)}%`;
       const arr2Col = isIdle ? '#BDC1C6' : '#34A853';
 
       let h = '';
-      // --- STAGE 1: TUMPUKAN 143 FOTO (x=4..128) ---
+      // --- STAGE 1: TUMPUKAN BS_TOTAL FOTO (x=4..128) ---
       h += `<rect x="4" y="6" width="124" height="142" rx="11" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.8"/>`;
       h += `<text x="66" y="23" text-anchor="middle" font-family="Poppins, Arial" font-size="8.6" font-weight="800" fill="#1A73E8">1. TUMPUKAN FOTO</text>`;
 
@@ -11791,7 +11984,7 @@ Total      = ${( (pr[0]+pr[1])*100 ).toFixed(2)}%`;
       } else if (st === 'good') {
         bsSize = 16; bsDone = Math.ceil(BS_TOTAL / 16); fitScenario = 'good'; fitEpoch = 30;
       } else {
-        bsSize = 143; bsDone = 1; fitScenario = 'over'; fitEpoch = 30;
+        bsSize = BS_TOTAL; bsDone = 1; fitScenario = 'over'; fitEpoch = 30;
       }
       renderBsUI();
       renderFitCanvas();
@@ -11927,7 +12120,7 @@ Total      = ${( (pr[0]+pr[1])*100 ).toFixed(2)}%`;
     const DENSE_OUTPUTS = [
       { id: 0, lbl: 'y₁ Anna',     b: '+b₁', col: '#4285F4', y: 48 },
       { id: 1, lbl: 'y₂ Elsa',     b: '+b₂', col: '#34A853', y: 86 },
-      { id: 2, lbl: 'y₃ Kristoff', b: '+b₃', col: '#E37400', y: 124 },
+      { id: 2, lbl: 'y₃ Christoph', b: '+b₃', col: '#E37400', y: 124 },
       { id: 3, lbl: 'y₄ Olaf',     b: '+b₄', col: '#EA4335', y: 162 },
       { id: 4, lbl: 'y₅ Sven',     b: '+b₅', col: '#5F6368', y: 200 },
     ];
@@ -12158,7 +12351,7 @@ Total      = ${( (pr[0]+pr[1])*100 ).toFixed(2)}%`;
         const inp = DENSE_INPUTS[_denseSelIn];
         if (badge) badge.textContent = `Inspeksi Input ${inp.lbl} → 5 Output`;
         if (eq) eq.textContent = `1 input (${inp.lbl}) × 5 output = 5 kabel Weight (W)`;
-        if (call) call.innerHTML = `<strong>Fully Connected!</strong> Neuron <code>${inp.lbl}</code> (${inp.sub}) mengirim <strong>5 kabel bobot</strong> sekaligus ke Anna, Elsa, Kristoff, Olaf, &amp; Sven!`;
+        if (call) call.innerHTML = `<strong>Fully Connected!</strong> Neuron <code>${inp.lbl}</code> (${inp.sub}) mengirim <strong>5 kabel bobot</strong> sekaligus ke Anna, Elsa, Christoph, Olaf, &amp; Sven!`;
         _setDenseSyncCards(_denseInteracted ? 1 : 0);
       } else if (_denseSelOut >= 0) {
         const outp = DENSE_OUTPUTS[_denseSelOut];
@@ -12395,7 +12588,7 @@ Total      = ${( (pr[0]+pr[1])*100 ).toFixed(2)}%`;
       const m = window.location.hash.match(/^#slide-(\d+)$/);
       if (m) { showSlide(parseInt(m[1], 10) - 1); return; }
       try {
-        const saved = localStorage.getItem('p02_slide_idx');
+        const saved = localStorage.getItem('deep-learning_p02_slide_idx');
         if (saved !== null) { showSlide(parseInt(saved, 10)); return; }
       } catch (e) {}
       showSlide(0);
