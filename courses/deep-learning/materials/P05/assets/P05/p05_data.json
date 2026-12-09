@@ -1,0 +1,1329 @@
+{
+  "session": "P05",
+  "total_images": 343,
+  "classes": [
+    "anna",
+    "elsa",
+    "christoph",
+    "olaf",
+    "sven"
+  ],
+  "class_labels": [
+    "Anna",
+    "Elsa",
+    "Christoph",
+    "Olaf",
+    "Sven"
+  ],
+  "condition_counts": {
+    "polos": 244,
+    "ramai": 99
+  },
+  "splits": {
+    "train": {
+      "total": 213,
+      "polos": 163,
+      "ramai": 50,
+      "sesi": [
+        "S02_polos_redup",
+        "S03_ramai_redup",
+        "S04_polos_terang",
+        "S05_polos_hangat",
+        "S07_polos_redup",
+        "S10_polos_dinding_terang",
+        "S11_polos_terang",
+        "S12_polos_redup",
+        "S14_ramai_scanner"
+      ],
+      "per_class": {
+        "anna": 43,
+        "elsa": 47,
+        "christoph": 41,
+        "olaf": 41,
+        "sven": 41
+      }
+    },
+    "val": {
+      "total": 69,
+      "polos": 41,
+      "ramai": 28,
+      "sesi": [
+        "S08_polos_meja",
+        "S15_ramai_scanner_gelap"
+      ],
+      "per_class": {
+        "anna": 13,
+        "elsa": 16,
+        "christoph": 14,
+        "olaf": 13,
+        "sven": 13
+      }
+    },
+    "test": {
+      "total": 61,
+      "polos": 40,
+      "ramai": 21,
+      "sesi": [
+        "S01_ramai_terang",
+        "S06_polos_terang"
+      ],
+      "per_class": {
+        "anna": 12,
+        "elsa": 13,
+        "christoph": 12,
+        "olaf": 11,
+        "sven": 13
+      }
+    }
+  },
+  "anti_leakage": {
+    "hash_overlap": 0,
+    "sesi_overlap": 0,
+    "unique_sessions": 13
+  },
+  "candidates": [
+    {
+      "key": "cnn_kecil",
+      "label": "CNN Kecil (2 Blok · GAP)",
+      "short": "CNN Kecil\n(2 Blok GAP)",
+      "arch_desc": "2 Blok Conv(16→32) + GAP + Dense(16)",
+      "hyper_desc": "LR=1e-3 | Dropout=0.0 | Batch=16",
+      "lr": 0.001,
+      "dropout": 0.0,
+      "batch_size": 16,
+      "head_type": "GAP",
+      "total_params": 5701,
+      "trainable_params": 5701,
+      "non_trainable_params": 0,
+      "size_mb": 0.02,
+      "latency_ms": 23.1,
+      "layers": 10,
+      "val_acc": 23.2,
+      "train_acc": 22.1,
+      "train_time_sec": 24.7,
+      "note": "Kapasitas terlalu mini (5.701 params) — gagal menangkap bentuk karakter (Underfitting).",
+      "selected": false
+    },
+    {
+      "key": "cnn_bad_lr",
+      "label": "CNN Sedang (LR=1e-2 Terlalu Besar)",
+      "short": "CNN Sedang\n(LR=1e-2)",
+      "arch_desc": "3 Blok Conv(32→64→128) + GAP + Dense(64)",
+      "hyper_desc": "LR=1e-2 (terlalu besar) | Dropout=0.3 | Batch=16",
+      "lr": 0.01,
+      "dropout": 0.3,
+      "batch_size": 16,
+      "head_type": "GAP",
+      "total_params": 101829,
+      "trainable_params": 101829,
+      "non_trainable_params": 0,
+      "size_mb": 0.39,
+      "latency_ms": 23.6,
+      "layers": 13,
+      "val_acc": 23.2,
+      "train_acc": 22.1,
+      "train_time_sec": 35.4,
+      "note": "Jumlah Parameter sama persis dengan CNN Sedang GAP, tetapi Hyperparameter LR=1e-2 terlalu liar sehingga gagal konvergen!",
+      "selected": false
+    },
+    {
+      "key": "cnn_sedang_gap",
+      "label": "CNN Sedang · GAP (LR=1e-3)",
+      "short": "CNN Sedang\n(GAP LR=1e-3)",
+      "arch_desc": "3 Blok Conv(32→64→128) + GAP + Dense(64)",
+      "hyper_desc": "LR=1e-3 | Dropout=0.3 | Batch=16",
+      "lr": 0.001,
+      "dropout": 0.3,
+      "batch_size": 16,
+      "head_type": "GAP",
+      "total_params": 101829,
+      "trainable_params": 101829,
+      "non_trainable_params": 0,
+      "size_mb": 0.39,
+      "latency_ms": 22.7,
+      "layers": 13,
+      "val_acc": 31.9,
+      "train_acc": 29.6,
+      "train_time_sec": 28.6,
+      "note": "Sangat ringan (101.829 params, 0,39 MB), dan perbaikan LR menaikkan Val dibanding LR=1e-2, namun GAP merata-ratakan posisi spasial.",
+      "selected": false
+    },
+    {
+      "key": "cnn_sweet_flat",
+      "label": "CNN 3 Blok · Flatten (LR=1e-3)",
+      "short": "CNN 3 Blok\n(Flatten)",
+      "arch_desc": "3 Blok Conv(32→64→128) + Flatten + Dense(128)",
+      "hyper_desc": "LR=1e-3 | Flatten Head | Batch=16",
+      "lr": 0.001,
+      "dropout": 0.0,
+      "batch_size": 16,
+      "head_type": "Flatten",
+      "total_params": 2453317,
+      "trainable_params": 2453317,
+      "non_trainable_params": 0,
+      "size_mb": 9.36,
+      "latency_ms": 25.0,
+      "layers": 12,
+      "val_acc": 42.0,
+      "train_acc": 54.9,
+      "train_time_sec": 29.7,
+      "note": "Sweet Spot CNN Biasa: menjaga peta posisi spasial lewat Flatten(128) dengan ukuran masih ringkas (9,36 MB) -> Val Acc tertinggi!",
+      "selected": true
+    },
+    {
+      "key": "cnn_raksasa",
+      "label": "CNN Raksasa (Flatten + Dense 512)",
+      "short": "CNN Raksasa\n(Dense 512)",
+      "arch_desc": "3 Blok Conv(32→64→128) + Flatten + Dense(512)",
+      "hyper_desc": "LR=1e-3 | Dropout=0.0 | Dense(512)",
+      "lr": 0.001,
+      "dropout": 0.0,
+      "batch_size": 16,
+      "head_type": "Flatten",
+      "total_params": 9533509,
+      "trainable_params": 9533509,
+      "non_trainable_params": 0,
+      "size_mb": 36.37,
+      "latency_ms": 27.5,
+      "layers": 12,
+      "val_acc": 27.5,
+      "train_acc": 39.9,
+      "train_time_sec": 45.8,
+      "note": "Terlalu banyak parameter bebas (9,53 juta params, 36,37 MB) untuk dataset kecil -> cepat menghafal Train & turun di Val (Overfitting)!",
+      "selected": false
+    }
+  ],
+  "winner": {
+    "key": "cnn_sweet_flat",
+    "label": "CNN 3 Blok · Flatten (LR=1e-3)",
+    "val_acc": 42.0,
+    "test_acc": 37.7,
+    "test_f1_macro": 29.9,
+    "test_f1_weighted": 28.6
+  },
+  "histories": {
+    "cnn_kecil": {
+      "epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "train_loss": [
+        1.6108,
+        1.6092,
+        1.6089,
+        1.6087,
+        1.6087,
+        1.6087,
+        1.6086,
+        1.6086,
+        1.6085,
+        1.6084,
+        1.6083,
+        1.6082,
+        1.608,
+        1.6079,
+        1.6077,
+        1.6076,
+        1.6074,
+        1.6072,
+        1.6069,
+        1.6069,
+        1.6063,
+        1.6064,
+        1.6058,
+        1.6059,
+        1.6054,
+        1.6053,
+        1.6055,
+        1.6047,
+        1.605,
+        1.6042,
+        1.6045,
+        1.6039,
+        1.6039,
+        1.6036,
+        1.6036
+      ],
+      "val_loss": [
+        1.6085,
+        1.6077,
+        1.6073,
+        1.6071,
+        1.6068,
+        1.6065,
+        1.6061,
+        1.6058,
+        1.6055,
+        1.6052,
+        1.6049,
+        1.6046,
+        1.6042,
+        1.6039,
+        1.6036,
+        1.6032,
+        1.6028,
+        1.6023,
+        1.6019,
+        1.6015,
+        1.6011,
+        1.6008,
+        1.6004,
+        1.6001,
+        1.5998,
+        1.5995,
+        1.5994,
+        1.5988,
+        1.5988,
+        1.5984,
+        1.5982,
+        1.5977,
+        1.5974,
+        1.5971,
+        1.5968
+      ],
+      "train_acc": [
+        20.2,
+        23.0,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1
+      ],
+      "val_acc": [
+        20.3,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2
+      ],
+      "best_epoch": 35
+    },
+    "cnn_bad_lr": {
+      "epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "train_loss": [
+        1.6539,
+        1.6096,
+        1.61,
+        1.6105,
+        1.6105,
+        1.6101,
+        1.6088,
+        1.6087,
+        1.6089,
+        1.609,
+        1.6085,
+        1.6085,
+        1.6084,
+        1.6085,
+        1.6083,
+        1.608,
+        1.6082,
+        1.6081,
+        1.608,
+        1.608,
+        1.6088,
+        1.6082,
+        1.6081,
+        1.6085
+      ],
+      "val_loss": [
+        1.6075,
+        1.6069,
+        1.6066,
+        1.6066,
+        1.6067,
+        1.6067,
+        1.6067,
+        1.6066,
+        1.6065,
+        1.6065,
+        1.6065,
+        1.6065,
+        1.6065,
+        1.6065,
+        1.6065,
+        1.6065,
+        1.6065,
+        1.6064,
+        1.6064,
+        1.6064,
+        1.6064,
+        1.6064,
+        1.6064,
+        1.6064
+      ],
+      "train_acc": [
+        20.7,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1,
+        22.1
+      ],
+      "val_acc": [
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        23.2
+      ],
+      "best_epoch": 20
+    },
+    "cnn_sedang_gap": {
+      "epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "train_loss": [
+        1.6181,
+        1.6063,
+        1.6053,
+        1.6151,
+        1.6088,
+        1.608,
+        1.6079,
+        1.6057,
+        1.6045,
+        1.5956,
+        1.5833,
+        1.5641,
+        1.5219,
+        1.4689,
+        1.4193,
+        1.3918,
+        1.3746,
+        1.3454,
+        1.3172
+      ],
+      "val_loss": [
+        1.6089,
+        1.6071,
+        1.6051,
+        1.6059,
+        1.6058,
+        1.6016,
+        1.5966,
+        1.5912,
+        1.5837,
+        1.5738,
+        1.5607,
+        1.5672,
+        1.5777,
+        1.641,
+        1.692,
+        1.811,
+        2.0174,
+        2.2525,
+        2.1544
+      ],
+      "train_acc": [
+        18.3,
+        23.0,
+        23.0,
+        21.6,
+        20.7,
+        21.6,
+        21.1,
+        18.8,
+        23.9,
+        27.2,
+        31.0,
+        31.0,
+        30.5,
+        35.7,
+        33.8,
+        34.3,
+        38.5,
+        40.8,
+        43.7
+      ],
+      "val_acc": [
+        18.8,
+        23.2,
+        23.2,
+        23.2,
+        23.2,
+        27.5,
+        21.7,
+        20.3,
+        23.2,
+        31.9,
+        31.9,
+        31.9,
+        37.7,
+        31.9,
+        36.2,
+        34.8,
+        34.8,
+        31.9,
+        34.8
+      ],
+      "best_epoch": 11
+    },
+    "cnn_sweet_flat": {
+      "epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "train_loss": [
+        1.6164,
+        1.6086,
+        1.6029,
+        1.5532,
+        1.3639,
+        1.1142,
+        0.9734,
+        0.8416,
+        0.7182,
+        0.6329,
+        0.5358,
+        0.5016,
+        0.3828,
+        0.3205
+      ],
+      "val_loss": [
+        1.6085,
+        1.6054,
+        1.5973,
+        1.5794,
+        1.6264,
+        1.5598,
+        2.1379,
+        2.3046,
+        3.4074,
+        2.9998,
+        3.5812,
+        4.1596,
+        4.2825,
+        4.2513
+      ],
+      "train_acc": [
+        18.8,
+        22.5,
+        22.1,
+        27.7,
+        39.4,
+        49.3,
+        57.3,
+        64.3,
+        69.0,
+        71.8,
+        79.3,
+        79.8,
+        88.7,
+        90.1
+      ],
+      "val_acc": [
+        23.2,
+        23.2,
+        23.2,
+        24.6,
+        30.4,
+        42.0,
+        33.3,
+        42.0,
+        37.7,
+        42.0,
+        40.6,
+        40.6,
+        42.0,
+        43.5
+      ],
+      "best_epoch": 6
+    },
+    "cnn_raksasa": {
+      "epochs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "train_loss": [
+        1.674,
+        1.6094,
+        1.603,
+        1.5263,
+        1.3302,
+        1.1014,
+        0.9172,
+        0.8489,
+        0.7762,
+        0.6551,
+        0.5523
+      ],
+      "val_loss": [
+        1.6077,
+        1.6039,
+        1.5942,
+        1.6254,
+        1.8478,
+        1.8153,
+        2.618,
+        2.314,
+        2.7487,
+        2.6762,
+        2.9142
+      ],
+      "train_acc": [
+        18.8,
+        22.1,
+        27.7,
+        32.9,
+        42.7,
+        49.3,
+        60.1,
+        64.8,
+        68.1,
+        77.5,
+        80.3
+      ],
+      "val_acc": [
+        23.2,
+        23.2,
+        27.5,
+        23.2,
+        27.5,
+        29.0,
+        33.3,
+        31.9,
+        39.1,
+        34.8,
+        36.2
+      ],
+      "best_epoch": 3
+    }
+  },
+  "visual_examples": {
+    "elsa_patch_3x3": {
+      "gray": [
+        [
+          0.47,
+          0.5,
+          0.66
+        ],
+        [
+          0.36,
+          0.46,
+          0.64
+        ],
+        [
+          0.34,
+          0.36,
+          0.54
+        ]
+      ],
+      "r": [
+        [
+          0.53,
+          0.58,
+          0.71
+        ],
+        [
+          0.4,
+          0.5,
+          0.67
+        ],
+        [
+          0.35,
+          0.35,
+          0.56
+        ]
+      ],
+      "g": [
+        [
+          0.46,
+          0.49,
+          0.66
+        ],
+        [
+          0.35,
+          0.45,
+          0.63
+        ],
+        [
+          0.34,
+          0.35,
+          0.53
+        ]
+      ],
+      "b": [
+        [
+          0.37,
+          0.38,
+          0.58
+        ],
+        [
+          0.3,
+          0.42,
+          0.56
+        ],
+        [
+          0.36,
+          0.44,
+          0.52
+        ]
+      ]
+    },
+    "same_session": {
+      "sesi": "S01_ramai_terang",
+      "kelas": "Elsa",
+      "kondisi": "ramai",
+      "img1": "assets/P05/same_sesi_1.jpg",
+      "img2": "assets/P05/same_sesi_2.jpg"
+    },
+    "split_thumbs": {
+      "train": {
+        "polos": {
+          "img": "assets/P05/split_train_polos.jpg",
+          "sesi": "S10_polos_dinding_terang",
+          "kelas": "Elsa"
+        },
+        "ramai": {
+          "img": "assets/P05/split_train_ramai.jpg",
+          "sesi": "S03_ramai_redup",
+          "kelas": "Anna"
+        }
+      },
+      "val": {
+        "polos": {
+          "img": "assets/P05/split_val_polos.jpg",
+          "sesi": "S08_polos_meja",
+          "kelas": "Elsa"
+        },
+        "ramai": {
+          "img": "assets/P05/split_val_ramai.jpg",
+          "sesi": "S15_ramai_scanner_gelap",
+          "kelas": "Christoph"
+        }
+      },
+      "test": {
+        "polos": {
+          "img": "assets/P05/split_test_polos.jpg",
+          "sesi": "S06_polos_terang",
+          "kelas": "Elsa"
+        },
+        "ramai": {
+          "img": "assets/P05/split_test_ramai.jpg",
+          "sesi": "S01_ramai_terang",
+          "kelas": "Sven"
+        }
+      }
+    },
+    "chr_outcomes": {
+      "tp": {
+        "img": "assets/P05/eval_chr_tp.jpg",
+        "true_kelas": "christoph",
+        "true_label": "Christoph",
+        "pred_kelas": "christoph",
+        "pred_label": "Christoph",
+        "conf_pct": 89.6,
+        "kondisi": "polos",
+        "sesi": "S06_polos_terang",
+        "correct": true
+      },
+      "fp": {
+        "img": "assets/P05/eval_chr_fp.jpg",
+        "true_kelas": "elsa",
+        "true_label": "Elsa",
+        "pred_kelas": "christoph",
+        "pred_label": "Christoph",
+        "conf_pct": 59.4,
+        "kondisi": "ramai",
+        "sesi": "S01_ramai_terang",
+        "correct": false
+      },
+      "fn": {
+        "img": "assets/P05/eval_chr_fn.jpg",
+        "true_kelas": "christoph",
+        "true_label": "Christoph",
+        "pred_kelas": "anna",
+        "pred_label": "Anna",
+        "conf_pct": 63.9,
+        "kondisi": "polos",
+        "sesi": "S06_polos_terang",
+        "correct": false
+      },
+      "tn": {
+        "img": "assets/P05/eval_chr_tn.jpg",
+        "true_kelas": "olaf",
+        "true_label": "Olaf",
+        "pred_kelas": "olaf",
+        "pred_label": "Olaf",
+        "conf_pct": 46.6,
+        "kondisi": "polos",
+        "sesi": "S06_polos_terang",
+        "correct": true
+      }
+    },
+    "audit_polos": [
+      {
+        "img": "assets/P05/audit_polos_1.jpg",
+        "true_kelas": "christoph",
+        "true_label": "Christoph",
+        "pred_kelas": "christoph",
+        "pred_label": "Christoph",
+        "conf_pct": 89.6,
+        "kondisi": "polos",
+        "sesi": "S06_polos_terang",
+        "correct": true
+      },
+      {
+        "img": "assets/P05/audit_polos_2.jpg",
+        "true_kelas": "olaf",
+        "true_label": "Olaf",
+        "pred_kelas": "olaf",
+        "pred_label": "Olaf",
+        "conf_pct": 46.6,
+        "kondisi": "polos",
+        "sesi": "S06_polos_terang",
+        "correct": true
+      },
+      {
+        "img": "assets/P05/audit_polos_3.jpg",
+        "true_kelas": "anna",
+        "true_label": "Anna",
+        "pred_kelas": "anna",
+        "pred_label": "Anna",
+        "conf_pct": 43.1,
+        "kondisi": "polos",
+        "sesi": "S06_polos_terang",
+        "correct": true
+      }
+    ],
+    "audit_ramai": [
+      {
+        "img": "assets/P05/audit_ramai_1.jpg",
+        "true_kelas": "elsa",
+        "true_label": "Elsa",
+        "pred_kelas": "christoph",
+        "pred_label": "Christoph",
+        "conf_pct": 59.4,
+        "kondisi": "ramai",
+        "sesi": "S01_ramai_terang",
+        "correct": false
+      },
+      {
+        "img": "assets/P05/audit_ramai_2.jpg",
+        "true_kelas": "christoph",
+        "true_label": "Christoph",
+        "pred_kelas": "anna",
+        "pred_label": "Anna",
+        "conf_pct": 53.6,
+        "kondisi": "ramai",
+        "sesi": "S01_ramai_terang",
+        "correct": false
+      },
+      {
+        "img": "assets/P05/audit_ramai_3.jpg",
+        "true_kelas": "olaf",
+        "true_label": "Olaf",
+        "pred_kelas": "anna",
+        "pred_label": "Anna",
+        "conf_pct": 38.1,
+        "kondisi": "ramai",
+        "sesi": "S01_ramai_terang",
+        "correct": false
+      }
+    ],
+    "olaf_qa": {
+      "tp": [
+        {
+          "img": "assets/P05/qa_olaf_tp_1.jpg",
+          "true_kelas": "olaf",
+          "true_label": "Olaf",
+          "pred_kelas": "olaf",
+          "pred_label": "Olaf",
+          "conf_pct": 46.6,
+          "kondisi": "polos",
+          "sesi": "S06_polos_terang",
+          "correct": true
+        },
+        {
+          "img": "assets/P05/qa_olaf_tp_2.jpg",
+          "true_kelas": "olaf",
+          "true_label": "Olaf",
+          "pred_kelas": "olaf",
+          "pred_label": "Olaf",
+          "conf_pct": 39.1,
+          "kondisi": "polos",
+          "sesi": "S06_polos_terang",
+          "correct": true
+        }
+      ],
+      "fp": [
+        {
+          "img": "assets/P05/qa_olaf_fp_1.jpg",
+          "true_kelas": "elsa",
+          "true_label": "Elsa",
+          "pred_kelas": "olaf",
+          "pred_label": "Olaf",
+          "conf_pct": 48.7,
+          "kondisi": "polos",
+          "sesi": "S06_polos_terang",
+          "correct": false
+        },
+        {
+          "img": "assets/P05/qa_olaf_fp_2.jpg",
+          "true_kelas": "sven",
+          "true_label": "Sven",
+          "pred_kelas": "olaf",
+          "pred_label": "Olaf",
+          "conf_pct": 41.3,
+          "kondisi": "polos",
+          "sesi": "S06_polos_terang",
+          "correct": false
+        },
+        {
+          "img": "assets/P05/qa_olaf_fp_3.jpg",
+          "true_kelas": "elsa",
+          "true_label": "Elsa",
+          "pred_kelas": "olaf",
+          "pred_label": "Olaf",
+          "conf_pct": 39.4,
+          "kondisi": "polos",
+          "sesi": "S06_polos_terang",
+          "correct": false
+        }
+      ]
+    }
+  },
+  "test_eval": {
+    "all": {
+      "count": 61,
+      "accuracy": 37.7,
+      "precision_macro": 24.6,
+      "recall_macro": 39.5,
+      "f1_macro": 29.9,
+      "precision_weighted": 23.5,
+      "recall_weighted": 37.7,
+      "f1_weighted": 28.6,
+      "cm": [
+        [
+          8,
+          1,
+          3,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          8,
+          0
+        ],
+        [
+          5,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          6,
+          2,
+          0,
+          5,
+          0
+        ]
+      ]
+    },
+    "polos": {
+      "count": 40,
+      "accuracy": 50.0,
+      "precision_macro": 36.0,
+      "recall_macro": 50.0,
+      "f1_macro": 40.2,
+      "precision_weighted": 36.0,
+      "recall_weighted": 50.0,
+      "f1_weighted": 40.2,
+      "cm": [
+        [
+          6,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          1,
+          2,
+          0,
+          5,
+          0
+        ]
+      ]
+    },
+    "ramai": {
+      "count": 21,
+      "accuracy": 14.3,
+      "precision_macro": 6.2,
+      "recall_macro": 15.0,
+      "f1_macro": 8.4,
+      "precision_weighted": 5.9,
+      "recall_weighted": 14.3,
+      "f1_weighted": 8.0,
+      "cm": [
+        [
+          2,
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "polos_ramai_gap_pp": 35.7,
+    "per_class": [
+      {
+        "kelas": "anna",
+        "label": "Anna",
+        "support": 12,
+        "tp": 8,
+        "fp": 15,
+        "fn": 4,
+        "tn": 34,
+        "precision": 34.8,
+        "recall": 66.7,
+        "f1_score": 45.7
+      },
+      {
+        "kelas": "elsa",
+        "label": "Elsa",
+        "support": 13,
+        "tp": 0,
+        "fp": 3,
+        "fn": 13,
+        "tn": 45,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      {
+        "kelas": "christoph",
+        "label": "Christoph",
+        "support": 12,
+        "tp": 7,
+        "fp": 7,
+        "fn": 5,
+        "tn": 42,
+        "precision": 50.0,
+        "recall": 58.3,
+        "f1_score": 53.8
+      },
+      {
+        "kelas": "olaf",
+        "label": "Olaf",
+        "support": 11,
+        "tp": 8,
+        "fp": 13,
+        "fn": 3,
+        "tn": 37,
+        "precision": 38.1,
+        "recall": 72.7,
+        "f1_score": 50.0
+      },
+      {
+        "kelas": "sven",
+        "label": "Sven",
+        "support": 13,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "tn": 48,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      }
+    ],
+    "weak_compare": {
+      "key": "cnn_kecil",
+      "label": "CNN Kecil (2 Blok · GAP)",
+      "test_acc": 21.3,
+      "test_f1_macro": 7.0,
+      "cm": [
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          13,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

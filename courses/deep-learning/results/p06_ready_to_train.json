@@ -1,0 +1,99 @@
+{
+  "project": "Klasifikasi Karakter Frozen (Half-Project: Ready to Train)",
+  "dataset_display_name": "Dataset Frozen Final",
+  "seed": 42,
+  "img_size": 224,
+  "batch_size": 16,
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "total_images": 343,
+  "quarantined_files": {
+    "IMG_7030.HEIC": "Foto dinding kosong tanpa karakter figurin"
+  },
+  "splits": {
+    "train": {
+      "total": 221,
+      "polos": 163,
+      "ramai": 58,
+      "sessions": 9
+    },
+    "val": {
+      "total": 62,
+      "polos": 41,
+      "ramai": 21,
+      "sessions": 2
+    },
+    "test": {
+      "total": 60,
+      "polos": 40,
+      "ramai": 20,
+      "sessions": 2
+    }
+  },
+  "leakage_audit": {
+    "overlap_sesi": 0,
+    "overlap_hash": 0,
+    "corrupt_files": 0,
+    "duplicate_files": 0
+  },
+  "processing": {
+    "exif_corrected": true,
+    "resize_method": "letterbox_pad",
+    "pad_color_rgb": [
+      215,
+      215,
+      215
+    ],
+    "dtype": "float32",
+    "pixel_range": [
+      0.0,
+      1.0
+    ],
+    "train_only_rgb_mean": [
+      0.6071,
+      0.5761,
+      0.5419
+    ],
+    "train_only_rgb_std": [
+      0.2282,
+      0.2411,
+      0.2519
+    ]
+  },
+  "augmentation": {
+    "applied_to": [
+      "train"
+    ],
+    "val_test_augmentation": false,
+    "layers": [
+      "RandomFlip(horizontal)",
+      "RandomRotation(0.08)",
+      "RandomZoom(0.10)",
+      "RandomContrast(0.15)",
+      "RandomBrightness(0.12)"
+    ]
+  },
+  "tf_data_batch_verified": {
+    "images_shape": [
+      16,
+      224,
+      224,
+      3
+    ],
+    "labels_shape": [
+      16
+    ],
+    "dtype": "float32",
+    "min": 0.0,
+    "max": 1.0,
+    "train_batches": 14,
+    "val_batches": 4,
+    "test_batches": 4
+  },
+  "ready_to_train": true
+}

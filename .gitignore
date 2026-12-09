@@ -1,7 +1,10 @@
 # Datasets mentah & model berat (berlaku untuk semua kursus di courses/*/)
+*.zip
 courses/*/data/raw/
+courses/*/data/backup/
 courses/*/data/*.zip
 courses/*/data/dataset _frozen_v1/
+courses/*/split/
 courses/*/results/*.keras
 data/raw/
 data/*.zip

@@ -86,25 +86,37 @@
       "phase": "Eksperimen",
       "color": "#4285F4",
       "tint": "#E8F0FE",
-      "title": "Metodologi Data: Collection, Splitting & Desain Eksperimen",
-      "description": "Stratified & group split per sesi foto, deteksi duplikat via hash, pencegahan data leakage, serta skenario uji S1 & S2.",
-      "topics": ["Group Split", "Anti-Leakage", "Skenario S1 & S2"],
+      "title": "Model Selection, Model Training & Model Evaluation",
+      "description": "Eksperimen 100% CNN biasa: Model Selection (Parameters vs Hyperparameters), pelatihan aman dengan Stratified Group Split (Train/Val/Test) & Callbacks, serta evaluasi Accuracy, Precision, Recall, F1-Score, dan Polos vs Ramai.",
+      "topics": ["Params & Hyperparams CNN", "Train / Val / Test & Callbacks", "Acc, P, R, F1 & Matrix"],
       "duration": "120 menit",
-      "status": "coming_soon",
-      "links": {}
+      "status": "available",
+      "links": {
+        "slidesHtml": "courses/deep-learning/materials/P05/P05_model_selection_training_evaluation.html",
+        "slidesPdf": "courses/deep-learning/materials/P05/P05_model_selection_training_evaluation.pdf",
+        "slidesPptx": "courses/deep-learning/materials/P05/P05_model_selection_training_evaluation.pptx",
+        "notebook": "courses/deep-learning/materials/P05/P05_model_selection_training_evaluation.ipynb",
+        "solution": "courses/deep-learning/materials/P05/solutions/P05_model_selection_training_evaluation.ipynb"
+      }
     },
     {
       "id": "P06",
-      "slug": "/p6",
+      "displayId": "Half Project",
+      "slug": "/half-project",
       "phase": "Eksperimen",
       "color": "#EA4335",
       "tint": "#FCE8E6",
-      "title": "Data Pipeline, Augmentation & Model Baseline",
-      "description": "Membangun tf.data / Keras image pipeline, data augmentation hanya pada train, dan melatih model baseline MobileNetV2 beku.",
-      "topics": ["tf.data", "Augmentation", "Baseline Model"],
-      "duration": "120 menit",
-      "status": "coming_soon",
-      "links": {}
+      "title": "Half Project",
+      "description": "Panduan & kode proyek nyata Klasifikasi Karakter Frozen berbasis CRISP-DM (Fase 1–3: Business Understanding, Data Understanding, Data Preparation) dari arsip mentah Frozen Final hingga dataset-final siap model.fit().",
+      "topics": ["CRISP-DM", "dataset-final", "Guideline PDF", "Project Code"],
+      "duration": "Project",
+      "status": "available",
+      "links": {
+        "slidesHtml": "courses/deep-learning/materials/Half-Project/half-guideline-project.html",
+        "slidesPdf": "courses/deep-learning/materials/Half-Project/half-guideline-project.pdf",
+        "slidesPptx": "courses/deep-learning/materials/Half-Project/half-guideline-project.pptx",
+        "notebook": "courses/deep-learning/materials/Half-Project/half-code-project.ipynb"
+      }
     },
     {
       "id": "P07",

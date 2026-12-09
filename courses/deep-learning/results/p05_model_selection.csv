@@ -1,0 +1,6 @@
+label,total_params,trainable_params,size_mb,latency_ms,lr,dropout,head_type,train_acc,val_acc,selected
+CNN Kecil (2 Blok · GAP),5701,5701,0.02,23.1,0.001,0.0,GAP,22.1,23.2,False
+CNN Sedang (LR=1e-2 Terlalu Besar),101829,101829,0.39,23.6,0.01,0.3,GAP,22.1,23.2,False
+CNN Sedang · GAP (LR=1e-3),101829,101829,0.39,22.7,0.001,0.3,GAP,29.6,31.9,False
+CNN 3 Blok · Flatten (LR=1e-3),2453317,2453317,9.36,25.0,0.001,0.0,Flatten,54.9,42.0,True
+CNN Raksasa (Flatten + Dense 512),9533509,9533509,36.37,27.5,0.001,0.0,Flatten,39.9,27.5,False

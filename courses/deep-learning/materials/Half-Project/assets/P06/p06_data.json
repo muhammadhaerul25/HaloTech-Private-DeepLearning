@@ -1,0 +1,475 @@
+{
+  "dataset_name": "Dataset Frozen Final",
+  "seed": 42,
+  "img_size": 224,
+  "batch_size": 16,
+  "total_images": 343,
+  "total_size_mb": 28.83,
+  "sessions_count": 13,
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "class_labels": [
+    "Anna",
+    "Christoph",
+    "Elsa",
+    "Olaf",
+    "Sven"
+  ],
+  "by_class": {
+    "anna": 68,
+    "christoph": 67,
+    "elsa": 76,
+    "olaf": 65,
+    "sven": 67
+  },
+  "condition_counts": {
+    "polos": 244,
+    "ramai": 99
+  },
+  "collection_audit": {
+    "corrupt": 0,
+    "duplicates": 0,
+    "unique_hashes": 343,
+    "clean_resolutions": [
+      "567x768"
+    ],
+    "orig_resolution": "3024x4032"
+  },
+  "quarantine": {
+    "count": 1,
+    "file": "IMG_7030.HEIC",
+    "reason": "Foto dinding kosong tanpa karakter figurin (dikarantina saat audit Annotation)"
+  },
+  "running_example": {
+    "orig_file": "IMG_6691.HEIC",
+    "clean_file": "elsa/ramai/elsa_ramai_01.jpg",
+    "kelas": "Elsa",
+    "label_id": 2,
+    "kondisi": "ramai",
+    "sesi_foto": "S01_ramai_terang",
+    "orig_size": "3024x4032",
+    "clean_size": "567x768",
+    "sha256_short": "a16219e373b43f...",
+    "brightness": 135.2,
+    "contrast": 47.8,
+    "edge_density": 0.0745
+  },
+  "inspector_samples": {
+    "anna": {
+      "kelas": "anna",
+      "label": "Anna",
+      "label_id": 0,
+      "file": "anna/polos/anna_polos_25.jpg",
+      "orig_file": "IMG_6991.HEIC",
+      "kondisi": "polos",
+      "sub_kondisi": "polos_lengan_terang",
+      "sesi_foto": "S06_polos_terang",
+      "orig_size": "4284x5712",
+      "clean_size": "567x768",
+      "file_kb": 75.1,
+      "sha256_short": "251191d2858590...",
+      "brightness": 162.2,
+      "contrast": 39.6,
+      "edge_density": 0.0056,
+      "img": "assets/P06/thumb_anna.jpg",
+      "status": "VALID"
+    },
+    "christoph": {
+      "kelas": "christoph",
+      "label": "Christoph",
+      "label_id": 1,
+      "file": "christoph/polos/christoph_polos_25.jpg",
+      "orig_file": "IMG_6969.HEIC",
+      "kondisi": "polos",
+      "sub_kondisi": "polos_dinding_hangat",
+      "sesi_foto": "S05_polos_hangat",
+      "orig_size": "3024x4032",
+      "clean_size": "567x768",
+      "file_kb": 58.5,
+      "sha256_short": "a6fc34d876ff81...",
+      "brightness": 144.0,
+      "contrast": 40.3,
+      "edge_density": 0.0061,
+      "img": "assets/P06/thumb_christoph.jpg",
+      "status": "VALID"
+    },
+    "elsa": {
+      "kelas": "elsa",
+      "label": "Elsa",
+      "label_id": 2,
+      "file": "elsa/polos/elsa_polos_26.jpg",
+      "orig_file": "IMG_6960.HEIC",
+      "kondisi": "polos",
+      "sub_kondisi": "polos_dinding_hangat",
+      "sesi_foto": "S05_polos_hangat",
+      "orig_size": "4284x5712",
+      "clean_size": "567x768",
+      "file_kb": 69.3,
+      "sha256_short": "5f68216329c5cc...",
+      "brightness": 149.4,
+      "contrast": 37.6,
+      "edge_density": 0.0066,
+      "img": "assets/P06/thumb_elsa.jpg",
+      "status": "VALID"
+    },
+    "olaf": {
+      "kelas": "olaf",
+      "label": "Olaf",
+      "label_id": 3,
+      "file": "olaf/polos/olaf_polos_25.jpg",
+      "orig_file": "IMG_6974.HEIC",
+      "kondisi": "polos",
+      "sub_kondisi": "polos_dinding_hangat",
+      "sesi_foto": "S05_polos_hangat",
+      "orig_size": "3024x4032",
+      "clean_size": "567x768",
+      "file_kb": 51.5,
+      "sha256_short": "5537c7fd9a2641...",
+      "brightness": 142.4,
+      "contrast": 36.1,
+      "edge_density": 0.0076,
+      "img": "assets/P06/thumb_olaf.jpg",
+      "status": "VALID"
+    },
+    "sven": {
+      "kelas": "sven",
+      "label": "Sven",
+      "label_id": 4,
+      "file": "sven/polos/sven_polos_25.jpg",
+      "orig_file": "IMG_6999.HEIC",
+      "kondisi": "polos",
+      "sub_kondisi": "polos_lengan_terang",
+      "sesi_foto": "S06_polos_terang",
+      "orig_size": "4284x5712",
+      "clean_size": "567x768",
+      "file_kb": 75.0,
+      "sha256_short": "61ee8ba32ed852...",
+      "brightness": 159.4,
+      "contrast": 36.6,
+      "edge_density": 0.0072,
+      "img": "assets/P06/thumb_sven.jpg",
+      "status": "VALID"
+    }
+  },
+  "same_session_pair": {
+    "sesi": "S01_ramai_terang",
+    "kelas": "Elsa",
+    "kondisi": "ramai",
+    "file1": "IMG_6691.HEIC",
+    "file2": "IMG_6692.HEIC",
+    "img1": "assets/P06/same_sesi_1.jpg",
+    "img2": "assets/P06/same_sesi_2.jpg"
+  },
+  "splits": {
+    "train": {
+      "total": 221,
+      "pct": 64.4,
+      "polos": 163,
+      "ramai": 58,
+      "sessions": [
+        "S02_polos_redup",
+        "S04_polos_terang",
+        "S05_polos_hangat",
+        "S07_polos_redup",
+        "S10_polos_dinding_terang",
+        "S11_polos_terang",
+        "S12_polos_redup",
+        "S14_ramai_scanner",
+        "S15_ramai_scanner_gelap"
+      ],
+      "by_class": {
+        "anna": 44,
+        "christoph": 43,
+        "elsa": 51,
+        "olaf": 41,
+        "sven": 42
+      }
+    },
+    "val": {
+      "total": 62,
+      "pct": 18.1,
+      "polos": 41,
+      "ramai": 21,
+      "sessions": [
+        "S01_ramai_terang",
+        "S08_polos_meja"
+      ],
+      "by_class": {
+        "anna": 12,
+        "christoph": 12,
+        "elsa": 13,
+        "olaf": 12,
+        "sven": 13
+      }
+    },
+    "test": {
+      "total": 60,
+      "pct": 17.5,
+      "polos": 40,
+      "ramai": 20,
+      "sessions": [
+        "S03_ramai_redup",
+        "S06_polos_terang"
+      ],
+      "by_class": {
+        "anna": 12,
+        "christoph": 12,
+        "elsa": 12,
+        "olaf": 12,
+        "sven": 12
+      }
+    }
+  },
+  "split_thumbs": {
+    "train": {
+      "polos_img": "assets/P06/split_train_polos.jpg",
+      "polos_sesi": "S10_polos_dinding_terang",
+      "polos_cls": "Elsa",
+      "ramai_img": "assets/P06/split_train_ramai.jpg",
+      "ramai_sesi": "S14_ramai_scanner",
+      "ramai_cls": "Sven"
+    },
+    "val": {
+      "polos_img": "assets/P06/split_val_polos.jpg",
+      "polos_sesi": "S08_polos_meja",
+      "polos_cls": "Elsa",
+      "ramai_img": "assets/P06/split_val_ramai.jpg",
+      "ramai_sesi": "S01_ramai_terang",
+      "ramai_cls": "Sven"
+    },
+    "test": {
+      "polos_img": "assets/P06/split_test_polos.jpg",
+      "polos_sesi": "S06_polos_terang",
+      "polos_cls": "Elsa",
+      "ramai_img": "assets/P06/split_test_ramai.jpg",
+      "ramai_sesi": "S03_ramai_redup",
+      "ramai_cls": "Anna"
+    }
+  },
+  "leakage_audit": {
+    "overlap_sesi": 0,
+    "overlap_hash": 0
+  },
+  "random_split_compare": {
+    "counts": {
+      "train": 213,
+      "val": 69,
+      "test": 61
+    },
+    "total_sessions": 13,
+    "leaked_train_val": 13,
+    "leaked_train_test": 13,
+    "leaked_any_sessions": 13,
+    "leaked_pct": 100.0
+  },
+  "eda_train": {
+    "n_train": 221,
+    "polos": {
+      "count": 163,
+      "brightness_mean": 138.3,
+      "contrast_mean": 35.5,
+      "edge_mean": 0.0448
+    },
+    "ramai": {
+      "count": 58,
+      "brightness_mean": 85.3,
+      "contrast_mean": 50.9,
+      "edge_mean": 0.0571
+    },
+    "edge_ratio": 1.28,
+    "brightness_drop": 53.0
+  },
+  "processing": {
+    "polos": {
+      "orig_size": "567x768",
+      "orig": "assets/P06/proc_polos_orig.jpg",
+      "stretch": "assets/P06/proc_polos_stretch.jpg",
+      "letterbox": "assets/P06/proc_polos_letterbox.jpg",
+      "canny": "assets/P06/proc_polos_canny.jpg"
+    },
+    "ramai": {
+      "orig_size": "567x768",
+      "orig": "assets/P06/proc_ramai_orig.jpg",
+      "stretch": "assets/P06/proc_ramai_stretch.jpg",
+      "letterbox": "assets/P06/proc_ramai_letterbox.jpg",
+      "canny": "assets/P06/proc_ramai_canny.jpg"
+    },
+    "polos_meta": {
+      "file": "elsa/polos/elsa_polos_05.jpg",
+      "brightness": 163.6,
+      "contrast": 33.3,
+      "edge_density": 0.0092
+    },
+    "ramai_meta": {
+      "file": "elsa/ramai/elsa_ramai_01.jpg",
+      "brightness": 135.2,
+      "contrast": 47.8,
+      "edge_density": 0.0745
+    },
+    "train_mean": [
+      0.607,
+      0.576,
+      0.542
+    ],
+    "train_std": [
+      0.228,
+      0.241,
+      0.252
+    ],
+    "patch_uint8": [
+      [
+        129,
+        115,
+        87
+      ],
+      [
+        148,
+        90,
+        157
+      ],
+      [
+        94,
+        77,
+        148
+      ]
+    ],
+    "patch_01": [
+      [
+        0.51,
+        0.45,
+        0.34
+      ],
+      [
+        0.58,
+        0.35,
+        0.62
+      ],
+      [
+        0.37,
+        0.3,
+        0.58
+      ]
+    ],
+    "patch_m11": [
+      [
+        0.01,
+        -0.1,
+        -0.32
+      ],
+      [
+        0.16,
+        -0.29,
+        0.23
+      ],
+      [
+        -0.26,
+        -0.4,
+        0.16
+      ]
+    ]
+  },
+  "ready_manifest": {
+    "project": "Klasifikasi Karakter Frozen (Half-Project: Ready to Train)",
+    "dataset_display_name": "Dataset Frozen Final",
+    "seed": 42,
+    "img_size": 224,
+    "batch_size": 16,
+    "classes": [
+      "anna",
+      "christoph",
+      "elsa",
+      "olaf",
+      "sven"
+    ],
+    "total_images": 343,
+    "quarantined_files": {
+      "IMG_7030.HEIC": "Foto dinding kosong tanpa karakter figurin"
+    },
+    "splits": {
+      "train": {
+        "total": 221,
+        "polos": 163,
+        "ramai": 58,
+        "sessions": 9
+      },
+      "val": {
+        "total": 62,
+        "polos": 41,
+        "ramai": 21,
+        "sessions": 2
+      },
+      "test": {
+        "total": 60,
+        "polos": 40,
+        "ramai": 20,
+        "sessions": 2
+      }
+    },
+    "leakage_audit": {
+      "overlap_sesi": 0,
+      "overlap_hash": 0,
+      "corrupt_files": 0,
+      "duplicate_files": 0
+    },
+    "processing": {
+      "exif_corrected": true,
+      "resize_method": "letterbox_pad",
+      "pad_color_rgb": [
+        215,
+        215,
+        215
+      ],
+      "dtype": "float32",
+      "pixel_range": [
+        0.0,
+        1.0
+      ],
+      "train_only_rgb_mean": [
+        0.6071,
+        0.5761,
+        0.5419
+      ],
+      "train_only_rgb_std": [
+        0.2282,
+        0.2411,
+        0.2519
+      ]
+    },
+    "augmentation": {
+      "applied_to": [
+        "train"
+      ],
+      "val_test_augmentation": false,
+      "layers": [
+        "RandomFlip(horizontal)",
+        "RandomRotation(0.08)",
+        "RandomZoom(0.10)",
+        "RandomContrast(0.15)",
+        "RandomBrightness(0.12)"
+      ]
+    },
+    "tf_data_batch_verified": {
+      "images_shape": [
+        16,
+        224,
+        224,
+        3
+      ],
+      "labels_shape": [
+        16
+      ],
+      "dtype": "float32",
+      "min": 0.0,
+      "max": 1.0,
+      "train_batches": 14,
+      "val_batches": 4,
+      "test_batches": 4
+    },
+    "ready_to_train": true
+  }
+}

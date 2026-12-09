@@ -1,0 +1,6 @@
+kelas,support,tp,fp,fn,precision,recall,f1_score
+anna,12,0,0,12,0.0,0.0,0.0
+christoph,12,0,0,12,0.0,0.0,0.0
+elsa,13,13,48,0,21.3,100.0,35.1
+olaf,11,0,0,11,0.0,0.0,0.0
+sven,13,0,0,13,0.0,0.0,0.0

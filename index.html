@@ -1013,7 +1013,7 @@
         if (latest.links && latest.links.slidesHtml) {
           cta.href = latest.links.slidesHtml;
           cta.style.display = "inline-flex";
-          cta.querySelector("span").textContent = `Buka Materi Terbaru (${latest.id})`;
+          cta.querySelector("span").textContent = `Buka Materi Terbaru (${latest.displayId || latest.id})`;
         }
       } else if (cta) {
         cta.style.display = "none";
@@ -1060,7 +1060,7 @@
             <div>
               <div class="card-top">
                 <div class="card-badges">
-                  <span class="session-id" style="background: ${s.tint};">${s.id} &middot; ${s.duration}</span>
+                  <span class="session-id" style="background: ${s.tint};">${s.displayId || s.id} &middot; ${s.duration}</span>
                   ${isAvailable && s.slug ? `<button type="button" class="slug-copy" title="Salin link ${s.slug}" onclick="copySlug('${s.slug}', this)">${s.slug}</button>` : ""}
                 </div>
                 <span class="status-pill ${isAvailable ? "status-available" : "status-soon"}">
