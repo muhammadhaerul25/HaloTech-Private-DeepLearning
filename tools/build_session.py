@@ -70,8 +70,12 @@ def build_modular_session(session: SessionConfig) -> None:
     print(f"\n=== 4/6 Export 16:9 Retina HD PPTX + Speaker Notes ({session.id}) ===")
     export_pptx(session, explanations=explanations)
 
-    print(f"\n=== 5/6 Export A4 Presenter Script PDF ({session.id}) ===")
-    export_presenter_script(session, explanations=explanations)
+    if session.has_presenter_script:
+        print(f"\n=== 5/6 Export A4 Presenter Script PDF ({session.id}) ===")
+        export_presenter_script(session, explanations=explanations)
+    else:
+        session.presenter_script_path.unlink(missing_ok=True)
+        print(f"\n=== 5/6 Skip Presenter Script PDF ({session.id}: has_presenter_script=False) ===")
 
     if nb_script.exists() and session.has_notebooks:
         _run_py(nb_script, f"6/6 Build hands-on notebooks — Student & Solution ({session.id})")

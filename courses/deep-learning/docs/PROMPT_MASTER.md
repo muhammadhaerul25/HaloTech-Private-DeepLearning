@@ -7,7 +7,7 @@
 ```
 Baca AGENTS.md dan docs/PLAN.md sampai selesai. Keduanya adalah sumber kebenaran.
 
-Tugas: buat materi ajar untuk 10 pertemuan deep learning (P4–P13) dengan project klasifikasi karakter Disney (MobileNetV2). Untuk setiap pertemuan hasilkan: (1) slide .pptx, (2) notebook .ipynb versi peserta, (3) notebook .ipynb versi kunci jawaban, sesuai durasi 120 menit dan template di PLAN.md.
+Tugas: buat materi ajar untuk 10 pertemuan deep learning (P4–P13) dengan project klasifikasi karakter Disney (fokus 100% arsitektur CNN standar, tanpa menyinggung arsitektur lain atau fine-tuning). Untuk setiap pertemuan hasilkan: (1) slide .pptx, (2) notebook .ipynb versi peserta, (3) notebook .ipynb versi kunci jawaban, sesuai durasi 120 menit dan template di PLAN.md.
 
 Mulai dengan menyusun implementation plan, lalu kerjakan HANYA P4 sampai selesai:
 1. Buat struktur folder sesuai PLAN.md bagian 3 dan docs/PROGRESS.md.

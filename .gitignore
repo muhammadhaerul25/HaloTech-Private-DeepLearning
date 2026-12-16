@@ -4,6 +4,7 @@ courses/*/data/raw/
 courses/*/data/backup/
 courses/*/data/*.zip
 courses/*/data/dataset _frozen_v1/
+courses/*/materials/*/workspace/
 courses/*/split/
 courses/*/results/*.keras
 data/raw/

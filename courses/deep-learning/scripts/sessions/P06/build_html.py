@@ -1,5 +1,5 @@
-"""Generate 24-slide CRISP-DM Project Guideline HTML5 deck (`half-guideline-project.html`)
-for Half Project: Klasifikasi Karakter Disney Frozen (CRISP-DM Phase 1 -> Phase 3).
+"""Generate 18-slide Step-by-Step Project Guide HTML5 deck (`half-guideline-project.html`)
+for P06 Half-Project: Klasifikasi Karakter Disney Frozen.
 """
 
 from __future__ import annotations
@@ -22,6 +22,30 @@ ASSETS_DIR = SESSION.assets_dir
 
 EXTRA_CSS = """
     .cover-grid { display: grid; gap: 22px; align-items: center; flex: 1; min-height: 0; }
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.92); border: 1px solid #DADCE0;
+      box-shadow: 0 2px 8px rgba(32,33,36,0.06);
+      font-family: var(--font-title); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; color: #3C4043;
+    }
+    .dot-group { display: inline-flex; align-items: center; gap: 4px; }
+    .dot-group span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .d-b { background: #4285F4; } .d-r { background: #EA4335; } .d-y { background: #FBBC04; } .d-g { background: #34A853; }
+    .bar-4color {
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #4285F4 0% 25%, #EA4335 25% 50%, #FBBC04 50% 75%, #34A853 75% 100%);
+    }
+    .cover-orb-br {
+      position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px;
+      border-radius: 50%; border: 26px solid rgba(66,133,244,0.06); pointer-events: none;
+    }
+    .card.tint-blue .pill.blue { background: #FFFFFF; border: 1px solid #C6DAFC; }
+    .card.tint-red .pill.red { background: #FFFFFF; border: 1px solid #F6AEA9; }
+    .card.tint-yellow .pill.yellow { background: #FFFFFF; border: 1px solid #FDE293; }
+    .card.tint-green .pill.green { background: #FFFFFF; border: 1px solid #A8DAB5; }
+    .card.tint-green code, .card.tint-blue code, .card.tint-yellow code { background: rgba(255,255,255,0.88); }
     .gate-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; font-family: var(--font-code); font-size: 10.2px; font-weight: 700; }
     .gate-ok { background: #E6F4EA; color: #137333; border: 1px solid #A8DAB5; }
     .gate-bad { background: #FCE8E6; color: #C5221F; border: 1px solid #F6AEA9; }

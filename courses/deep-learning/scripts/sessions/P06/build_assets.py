@@ -6,7 +6,7 @@ Half-Project: Dataset Preparation (Ready to Train).
 2. Annotation      : Validate `metadata.csv` schema, `kelas -> label_id (0..4)`, quarantine log (`IMG_7030.HEIC`).
 3. Data Splitting  : Stratified Group Split by `sesi_foto` (`overlap_sesi=0`, `overlap_hash=0`) + compare vs naive Random Split.
 4. Data Analytics  : Train-only EDA (class x condition balance, brightness, contrast, Canny edge density Polos vs Ramai).
-5. Data Processing : EXIF transpose, Stretch vs Letterbox `224x224`, uint8 -> float32 `[0, 1]`, Train-only RGB mean/std.
+5. Data Processing : EXIF transpose, Stretch vs Letterbox `512x512`, uint8 -> float32 `[0, 1]`, Train-only RGB mean/std.
 6. Data Augmentation: Safe Train-only Keras augmentation pipeline (Flip, Rotate, Zoom, Contrast, Brightness); 0% on Val/Test.
 7. Ready to Train  : Physical export `split/train|val|test/<kelas>/` + `split_log.csv` + `ready_to_train.json` + verified `tf.data` batch.
 """
@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT_DIR / "tools"))
 from core.registry import get_session  # noqa: E402
 
 SEED = 42
-IMG_SIZE = 224
+IMG_SIZE = 512
 BATCH_SIZE = 16
 PAD_COLOR = (215, 215, 215)
 
@@ -47,9 +47,20 @@ tf.random.set_seed(SEED)
 
 SESSION = get_session("P06")
 FROZEN_DIR = SESSION.data_dir / "frozen_v1"
+_WS_COLLECTED = SESSION.material_dir / "workspace" / "dataset-collected"
+COLLECTED_DIR = _WS_COLLECTED if _WS_COLLECTED.exists() else (SESSION.material_dir / "dataset-collected")
 SPLIT_DIR = SESSION.course_dir / "split"
 ASSETS_DIR = SESSION.assets_dir
 RESULTS_DIR = SESSION.results_dir
+
+
+def _src_img_path(row: pd.Series | dict) -> Path:
+    """Resolve P06 collected high-res JPG (768x1024) when available, else fallback to frozen_v1."""
+    stem = Path(str(row["orig_file"])).stem
+    cand = COLLECTED_DIR / str(row["kelas"]) / f"{stem}.jpg"
+    if cand.exists():
+        return cand
+    return FROZEN_DIR / str(row["file"])
 
 CLASSES = ["anna", "christoph", "elsa", "olaf", "sven"]
 CLS_LABELS = ["Anna", "Christoph", "Elsa", "Olaf", "Sven"]
@@ -105,8 +116,10 @@ def _center_crop_square(im: Image.Image, crop_frac: float = 0.74) -> Image.Image
     return im.crop((left, top, left + side, top + side))
 
 
-def _save_square_thumb(rel_file: str, out_name: str, size: int = 200) -> str:
-    with Image.open(FROZEN_DIR / rel_file) as im:
+def _save_square_thumb(src_path: str | Path, out_name: str, size: int = 220) -> str:
+    p = Path(src_path)
+    full_p = p if p.is_absolute() else (FROZEN_DIR / p)
+    with Image.open(full_p) as im:
         sq = _center_crop_square(ImageOps.exif_transpose(im).convert("RGB")).resize(
             (size, size), Image.Resampling.LANCZOS
         )
@@ -133,7 +146,7 @@ def _edge_map_rgb(pil_img: Image.Image) -> Image.Image:
 
 
 def _stratified_group_split(df: pd.DataFrame) -> pd.DataFrame:
-    """Exact deterministic Stratified Group Split by sesi_foto (SEED = 42, synced with P05)."""
+    """Exact deterministic Stratified Group Split by sesi_foto targeting 70/20/10 (SEED = 42)."""
     df_sp = df.copy()
     sesi_list = sorted(df_sp["sesi_foto"].unique())
     n_tot = len(df_sp)
@@ -145,20 +158,23 @@ def _stratified_group_split(df: pd.DataFrame) -> pd.DataFrame:
 
     best_map: dict[str, str] = {}
     best_err = float("inf")
-    for _ in range(1500):
+    for _ in range(5000):
         sp_p, sp_r = list(sesi_p), list(sesi_r)
         rng.shuffle(sp_p)
         rng.shuffle(sp_r)
         m = {s: "train" for s in sesi_list}
-        m[sp_p[0]], m[sp_p[1]] = "val", "test"
-        if len(sp_r) >= 3:
-            m[sp_r[0]], m[sp_r[1]] = "val", "test"
+        n_vp = 2 if rng.random() < 0.5 else 1
+        for s in sp_p[:n_vp]:
+            m[s] = "val"
+        m[sp_p[n_vp]] = "test"
+        m[sp_r[0]] = "val"
+        m[sp_r[1]] = "test"
         sps = df_sp["sesi_foto"].map(m)
         c_tr, c_va, c_te = int((sps == "train").sum()), int((sps == "val").sum()), int((sps == "test").sum())
-        if c_tr < int(0.50 * n_tot) or min(c_va, c_te) < int(0.15 * n_tot):
+        if c_tr < int(0.60 * n_tot) or c_va < int(0.15 * n_tot) or c_te < int(0.08 * n_tot):
             continue
         ok = True
-        err = abs(c_tr / n_tot - 0.65) + abs(c_va / n_tot - 0.18) + abs(c_te / n_tot - 0.17)
+        err = 3.0 * (abs(c_tr / n_tot - 0.70) + abs(c_va / n_tot - 0.20) + abs(c_te / n_tot - 0.10))
         for sp_name in ("train", "val", "test"):
             sub = df_sp[sps == sp_name]
             if len(sub["kelas"].unique()) < len(CLASSES) or len(sub["kondisi"].unique()) < 2:
@@ -177,11 +193,11 @@ def _stratified_group_split(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _naive_random_split_stats(df: pd.DataFrame) -> dict:
-    """Simulate a naive 65/18/17 random split (ignoring sesi_foto) to measure real session leakage."""
+    """Simulate a naive 70/20/10 random split (ignoring sesi_foto) to measure real session leakage."""
     rng = np.random.default_rng(SEED)
     idx = np.arange(len(df))
     rng.shuffle(idx)
-    n_tr = int(round(0.62 * len(df)))
+    n_tr = int(round(0.70 * len(df)))
     n_va = int(round(0.20 * len(df)))
     sp = np.empty(len(df), dtype=object)
     sp[idx[:n_tr]] = "train"
@@ -210,16 +226,20 @@ def _naive_random_split_stats(df: pd.DataFrame) -> dict:
     }
 
 
-def _plot_eda_polos_vs_ramai(df_tr: pd.DataFrame, out_path: Path) -> None:
-    """Essential Train-only EDA figure: Brightness, Contrast, Edge Density (Polos vs Ramai)."""
-    pol = df_tr[df_tr["kondisi"] == "polos"]
-    ram = df_tr[df_tr["kondisi"] == "ramai"]
+def _plot_eda_polos_vs_ramai(df_in: pd.DataFrame, out_path: Path) -> None:
+    """Descriptive EDA figure on all collected valid photos: Brightness, Contrast, Edge Density (Polos vs Ramai)."""
+    pol = df_in[df_in["kondisi"] == "polos"]
+    ram = df_in[df_in["kondisi"] == "ramai"]
 
-    fig, axes = plt.subplots(1, 3, figsize=(11.2, 3.6))
+    bright_ymax = max(215.0, float(np.percentile(df_in["brightness"], 98)) * 1.20)
+    cont_ymax = max(72.0, float(np.percentile(df_in["contrast"], 98)) * 1.18)
+    edge_ymax = max(0.095, float(np.percentile(ram["edge_density"], 95)) * 1.28)
+
+    fig, axes = plt.subplots(1, 3, figsize=(11.4, 3.25))
     specs = [
-        ("brightness", "Brightness (0–255)", "Skala Terang Foto", 0, 220),
-        ("contrast", "Contrast (Std Piksel)", "Rentang Gelap–Terang", 15, 75),
-        ("edge_density", "Canny Edge Density", "Keramaian Garis Latar", 0.0, 0.11),
+        ("brightness", "1. Tingkat Terang Foto", "Rata-rata piksel (0–255)", 0.0, bright_ymax),
+        ("contrast", "2. Kontras Gelap–Terang", "Beda warna gelap & terang", 10.0, cont_ymax),
+        ("edge_density", "3. Keramaian Garis Latar", "Porsi piksel garis pengganggu", 0.0, edge_ymax),
     ]
     for ax, (col, title, ylab, y0, y1) in zip(axes, specs):
         data_p = pol[col].to_numpy(dtype=float)
@@ -229,95 +249,92 @@ def _plot_eda_polos_vs_ramai(df_tr: pd.DataFrame, out_path: Path) -> None:
             tick_labels=[f"Polos\n(n={len(pol)})", f"Ramai\n(n={len(ram)})"],
             widths=0.46,
             patch_artist=True,
-            boxprops={"linewidth": 1.5},
-            medianprops={"color": COLORS["dark"], "linewidth": 2.0},
-            whiskerprops={"color": COLORS["muted"], "linewidth": 1.2},
-            capprops={"color": COLORS["muted"], "linewidth": 1.2},
-            flierprops={"marker": "o", "markersize": 3.5, "alpha": 0.45},
+            showfliers=False,
+            boxprops={"linewidth": 1.6},
+            medianprops={"color": COLORS["dark"], "linewidth": 2.2},
+            whiskerprops={"color": COLORS["muted"], "linewidth": 1.3},
+            capprops={"color": COLORS["muted"], "linewidth": 1.3},
         )
         bp["boxes"][0].set_facecolor("#D2E3FC")
         bp["boxes"][0].set_edgecolor(COLORS["blue_dark"])
         bp["boxes"][1].set_facecolor("#FAD2CF")
         bp["boxes"][1].set_edgecolor(COLORS["red_dark"])
 
-        # Annotate exact means cleanly in a pill at the top of each column (zero overlap with median line)
         mp, mr = float(np.mean(data_p)), float(np.mean(data_r))
-        fmt = "{:.3f}" if col == "edge_density" else "{:.1f}"
-        ax.scatter([1, 2], [mp, mr], color=[COLORS["blue_dark"], COLORS["red_dark"]], zorder=5, s=36)
-        top_y = y0 + (y1 - y0) * 0.93
+        fmt = "{:.4f}" if col == "edge_density" else "{:.1f}"
+        ax.scatter([1, 2], [mp, mr], color=[COLORS["blue_dark"], COLORS["red_dark"]], zorder=5, s=40)
+        top_y = y0 + (y1 - y0) * 0.91
         ax.text(
-            1, top_y, f"μ = {fmt.format(mp)}", ha="center", va="center",
-            fontsize=8.6, fontweight="bold", color=COLORS["blue_dark"],
-            bbox={"boxstyle": "round,pad=0.24", "fc": "#E8F0FE", "ec": COLORS["blue"], "lw": 0.9},
+            1, top_y, f"Rata-rata: {fmt.format(mp)}", ha="center", va="center",
+            fontsize=8.3, fontweight="bold", color=COLORS["blue_dark"],
+            bbox={"boxstyle": "round,pad=0.25", "fc": "#E8F0FE", "ec": COLORS["blue"], "lw": 0.9},
         )
         ax.text(
-            2, top_y, f"μ = {fmt.format(mr)}", ha="center", va="center",
-            fontsize=8.6, fontweight="bold", color=COLORS["red_dark"],
-            bbox={"boxstyle": "round,pad=0.24", "fc": "#FCE8E6", "ec": COLORS["red"], "lw": 0.9},
+            2, top_y, f"Rata-rata: {fmt.format(mr)}", ha="center", va="center",
+            fontsize=8.3, fontweight="bold", color=COLORS["red_dark"],
+            bbox={"boxstyle": "round,pad=0.25", "fc": "#FCE8E6", "ec": COLORS["red"], "lw": 0.9},
         )
 
-        ax.set_title(title, fontsize=11, fontweight="bold", color=COLORS["dark"], pad=8)
-        ax.set_ylabel(ylab, fontsize=9, color=COLORS["muted"])
+        ax.set_title(title, fontsize=10.8, fontweight="bold", color=COLORS["dark"], pad=8)
+        ax.set_ylabel(ylab, fontsize=8.8, color=COLORS["muted"])
         ax.set_ylim(y0, y1)
         ax.grid(axis="y", linestyle="--", alpha=0.35)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    fig.suptitle(
-        f"Data Analytics (EDA Khusus Train Set, n={len(df_tr)} Foto): Karakteristik Visual Polos vs Ramai",
-        fontsize=12,
-        fontweight="bold",
-        color=COLORS["dark"],
-        y=1.02,
-    )
-    fig.tight_layout()
+    fig.tight_layout(w_pad=2.2)
     _save_fig(fig, out_path)
 
 
-def _plot_augmentation_grid(elsa_lb_arr: np.ndarray, aug_layer: tf.keras.Sequential, out_path: Path) -> None:
-    """Plot 1 original Train Letterbox photo + 5 real safe Keras augmented variants."""
-    fig, axes = plt.subplots(1, 6, figsize=(12.2, 2.55))
-    x0 = tf.convert_to_tensor(elsa_lb_arr[None, ...], dtype=tf.float32)
+def _plot_exif_rgb_io(src_path: Path, out_path: Path) -> dict:
+    """Render Input->Process->Output visual for EXIF orientation fix & RGB 3-channel separation."""
+    with Image.open(src_path) as im:
+        rgb = ImageOps.exif_transpose(im).convert("RGB")
+        w_o, h_o = rgb.size
+        thumb = rgb.copy()
+        thumb.thumbnail((320, 320), Image.Resampling.LANCZOS)
+    arr = np.asarray(thumb, dtype=np.uint8)
+    rot_raw = thumb.rotate(90, expand=True)
 
-    axes[0].imshow(np.clip(elsa_lb_arr / 255.0, 0.0, 1.0))
-    axes[0].set_title("Asli (Letterbox)", fontsize=9.5, fontweight="bold", color=COLORS["blue_dark"])
-    for sp in axes[0].spines.values():
-        sp.set_edgecolor(COLORS["blue_dark"])
-        sp.set_linewidth(2.2)
-    axes[0].set_xticks([])
-    axes[0].set_yticks([])
+    r_only = np.zeros_like(arr); r_only[:, :, 0] = arr[:, :, 0]
+    g_only = np.zeros_like(arr); g_only[:, :, 1] = arr[:, :, 1]
+    b_only = np.zeros_like(arr); b_only[:, :, 2] = arr[:, :, 2]
 
-    tf.random.set_seed(SEED + 7)
-    for i in range(1, 6):
-        aug_im = aug_layer(x0, training=True)[0].numpy()
-        axes[i].imshow(np.clip(aug_im / 255.0, 0.0, 1.0))
-        axes[i].set_title(f"Train Aug #{i}", fontsize=9.5, fontweight="bold", color=COLORS["green_dark"])
-        for sp in axes[i].spines.values():
-            sp.set_edgecolor(COLORS["green"])
-            sp.set_linewidth(1.5)
-        axes[i].set_xticks([])
-        axes[i].set_yticks([])
+    fig, axes = plt.subplots(1, 5, figsize=(12.2, 3.2))
+    panels = [
+        (rot_raw, f"INPUT: Foto Miring\n{h_o}x{w_o} (Sebelum EXIF)", COLORS["red"]),
+        (thumb, f"OUTPUT: Tegak RGB\n({h_o}, {w_o}, 3) · 3 Channel", COLORS["blue"]),
+        (r_only, f"Channel R (Merah)\nmean={arr[:,:,0].mean():.0f} [0..255]", "#C5221F"),
+        (g_only, f"Channel G (Hijau)\nmean={arr[:,:,1].mean():.0f} [0..255]", "#137333"),
+        (b_only, f"Channel B (Biru)\nmean={arr[:,:,2].mean():.0f} [0..255]", "#1A73E8"),
+    ]
+    for ax, (img_show, ttl, col) in zip(axes, panels):
+        ax.imshow(img_show)
+        ax.set_title(ttl, fontsize=9.0, fontweight="bold", color=col, pad=7)
+        for sp in ax.spines.values():
+            sp.set_edgecolor(col)
+            sp.set_linewidth(1.8)
+        ax.set_xticks([])
+        ax.set_yticks([])
 
-    fig.suptitle(
-        "Data Augmentation Aman (Khusus Train Set): Identitas Elsa Tetap Utuh di Setiap Variasi",
-        fontsize=11.5,
-        fontweight="bold",
-        color=COLORS["dark"],
-        y=1.03,
-    )
-    fig.tight_layout()
+    fig.tight_layout(pad=0.9)
     _save_fig(fig, out_path)
+    return {
+        "r_mean": int(round(float(arr[:, :, 0].mean()))),
+        "g_mean": int(round(float(arr[:, :, 1].mean()))),
+        "b_mean": int(round(float(arr[:, :, 2].mean()))),
+    }
 
 
 def _plot_ready_batch(images_batch: np.ndarray, labels_batch: np.ndarray, out_path: Path) -> None:
-    """Render 1 real verified tf.data batch (16 x 224 x 224 x 3) ready for model.fit()."""
+    """Render 1 real verified tf.data batch (16 x 512 x 512 x 3) ready for model.fit()."""
     n_show = min(16, len(images_batch))
-    fig, axes = plt.subplots(2, 8, figsize=(12.6, 3.6))
+    fig, axes = plt.subplots(2, 8, figsize=(12.6, 4.45))
     for i, ax in enumerate(axes.flat):
         if i < n_show:
             ax.imshow(np.clip(images_batch[i], 0.0, 1.0))
             lbl = CLS_LABELS[int(labels_batch[i])]
-            ax.set_title(f"y={int(labels_batch[i])} ({lbl})", fontsize=8.3, fontweight="bold", color=COLORS["dark"], pad=3)
+            ax.set_title(f"y={int(labels_batch[i])} ({lbl})", fontsize=8.4, fontweight="bold", color=COLORS["dark"], pad=4)
             for sp in ax.spines.values():
                 sp.set_edgecolor(COLORS["green"])
                 sp.set_linewidth(1.2)
@@ -325,14 +342,14 @@ def _plot_ready_batch(images_batch: np.ndarray, labels_batch: np.ndarray, out_pa
         ax.set_yticks([])
 
     fig.suptitle(
-        f"Dataset Final Ready to Train — 1 Batch Nyata tf.data: shape={tuple(images_batch.shape)}, "
-        f"dtype={images_batch.dtype}, range=[{images_batch.min():.2f}, {images_batch.max():.2f}]",
+        f"1 Batch Nyata tf.data Siap model.fit() — shape={tuple(images_batch.shape)}, "
+        f"dtype={images_batch.dtype}, range=[{images_batch.min():.2f}, {images_batch.max():.2f}] (Tanpa Augmentasi)",
         fontsize=11,
         fontweight="bold",
         color=COLORS["green_dark"],
-        y=1.01,
+        y=0.97,
     )
-    fig.tight_layout(h_pad=0.9, w_pad=0.5)
+    fig.subplots_adjust(left=0.015, right=0.985, top=0.84, bottom=0.03, hspace=0.28, wspace=0.08)
     _save_fig(fig, out_path)
 
 
@@ -355,8 +372,17 @@ def main() -> None:
     disk_hashes: list[str] = []
     sizes_set: set[str] = set()
     total_bytes = 0
-    for rel_f in df["file"]:
-        p = FROZEN_DIR / rel_f
+    bright_vals: list[float] = []
+    cont_vals: list[float] = []
+    edge_vals: list[float] = []
+    try:
+        import cv2  # type: ignore
+        has_cv2 = True
+    except ImportError:
+        has_cv2 = False
+
+    for _, row_idx in df.iterrows():
+        p = _src_img_path(row_idx)
         total_bytes += p.stat().st_size
         disk_hashes.append(_sha256_file(p))
         try:
@@ -364,12 +390,26 @@ def main() -> None:
                 im.verify()
             with Image.open(p) as im2:
                 sizes_set.add(f"{im2.size[0]}x{im2.size[1]}")
+                gray = np.asarray(im2.convert("L"), dtype=np.uint8)
+                bright_vals.append(round(float(gray.mean()), 2))
+                cont_vals.append(round(float(gray.std()), 2))
+                if has_cv2:
+                    edges = cv2.Canny(gray, 100, 200)
+                else:
+                    edges = np.asarray(Image.fromarray(gray).filter(ImageFilter.FIND_EDGES), dtype=np.uint8) > 38
+                edge_vals.append(round(float(np.count_nonzero(edges)) / float(edges.size), 4))
         except Exception:
             corrupt_count += 1
+            bright_vals.append(float(row_idx.get("brightness", 0.0)))
+            cont_vals.append(float(row_idx.get("contrast", 0.0)))
+            edge_vals.append(float(row_idx.get("edge_density", 0.0)))
 
     unique_hashes = len(set(disk_hashes))
     duplicate_count = len(disk_hashes) - unique_hashes
     df["disk_sha256"] = disk_hashes
+    df["brightness"] = bright_vals
+    df["contrast"] = cont_vals
+    df["edge_density"] = edge_vals
     assert corrupt_count == 0, f"Ditemukan {corrupt_count} file rusak!"
     assert duplicate_count == 0, f"Ditemukan {duplicate_count} file duplikat!"
 
@@ -386,7 +426,10 @@ def main() -> None:
     for c, lbl in zip(CLASSES, CLS_LABELS):
         sub_p = df[(df["kelas"] == c) & (df["kondisi"] == "polos")]
         row = sub_p.iloc[len(sub_p) // 2] if len(sub_p) else df[df["kelas"] == c].iloc[0]
-        thumb_rel = _save_square_thumb(row["file"], f"thumb_{c}.jpg", size=220)
+        src_p = _src_img_path(row)
+        thumb_rel = _save_square_thumb(src_p, f"thumb_{c}.jpg", size=240)
+        with Image.open(src_p) as im_s:
+            c_w, c_h = im_s.size
         inspector_samples[c] = {
             "kelas": c,
             "label": lbl,
@@ -397,8 +440,8 @@ def main() -> None:
             "sub_kondisi": str(row["sub_kondisi"]),
             "sesi_foto": str(row["sesi_foto"]),
             "orig_size": f"{int(row['orig_w'])}x{int(row['orig_h'])}",
-            "clean_size": f"{int(row['w'])}x{int(row['h'])}",
-            "file_kb": round(float(row["file_kb"]), 1),
+            "clean_size": f"{c_w}x{c_h}",
+            "file_kb": round(src_p.stat().st_size / 1024.0, 1),
             "sha256_short": str(row["disk_sha256"])[:14] + "...",
             "brightness": round(float(row["brightness"]), 1),
             "contrast": round(float(row["contrast"]), 1),
@@ -471,12 +514,31 @@ def main() -> None:
         }
 
     # -------------------------------------------------------------------------
-    # STAGE 4: DATA ANALYTICS (EDA — TRAIN-ONLY)
+    # STAGE 4: EXPLORATORY DATA ANALYSIS (EDA DESKRIPTIF — SELURUH 343 FOTO)
     # -------------------------------------------------------------------------
+    all_pol = df_sp[df_sp["kondisi"] == "polos"]
+    all_ram = df_sp[df_sp["kondisi"] == "ramai"]
+    eda_all = {
+        "n_total": int(len(df_sp)),
+        "polos": {
+            "count": int(len(all_pol)),
+            "brightness_mean": round(float(all_pol["brightness"].mean()), 1),
+            "contrast_mean": round(float(all_pol["contrast"].mean()), 1),
+            "edge_mean": round(float(all_pol["edge_density"].mean()), 4),
+        },
+        "ramai": {
+            "count": int(len(all_ram)),
+            "brightness_mean": round(float(all_ram["brightness"].mean()), 1),
+            "contrast_mean": round(float(all_ram["contrast"].mean()), 1),
+            "edge_mean": round(float(all_ram["edge_density"].mean()), 4),
+        },
+        "edge_ratio": round(float(all_ram["edge_density"].mean() / max(1e-6, all_pol["edge_density"].mean())), 2),
+        "brightness_drop": round(float(all_pol["brightness"].mean() - all_ram["brightness"].mean()), 1),
+    }
+
     df_tr = df_sp[df_sp["split"] == "train"].copy()
     tr_pol = df_tr[df_tr["kondisi"] == "polos"]
     tr_ram = df_tr[df_tr["kondisi"] == "ramai"]
-
     eda_train = {
         "n_train": int(len(df_tr)),
         "polos": {
@@ -494,27 +556,53 @@ def main() -> None:
         "edge_ratio": round(float(tr_ram["edge_density"].mean() / max(1e-6, tr_pol["edge_density"].mean())), 2),
         "brightness_drop": round(float(tr_pol["brightness"].mean() - tr_ram["brightness"].mean()), 1),
     }
-    _plot_eda_polos_vs_ramai(df_tr, ASSETS_DIR / "01_eda_polos_vs_ramai.png")
+    _plot_eda_polos_vs_ramai(df_sp, ASSETS_DIR / "01_eda_polos_vs_ramai.png")
+
+    # Export real thumbnail of quarantined IMG_7030.HEIC from raw zip (if present)
+    quarantine_thumb_rel = ""
+    raw_zip_candidates = [
+        SESSION.material_dir / "dataset_frozen_raw.zip",
+        SESSION.data_dir / "raw" / "Frozen final -20261209T045057Z-1-001.zip",
+        ROOT_DIR / "Frozen final -20261209T045057Z-1-001.zip",
+    ]
+    raw_zip_path = next((p for p in raw_zip_candidates if p.exists()), None)
+    if raw_zip_path and raw_zip_path.exists():
+        try:
+            import io
+            import zipfile
+            import pillow_heif
+
+            pillow_heif.register_heif_opener()
+            with zipfile.ZipFile(raw_zip_path, "r") as zf:
+                q_members = [m for m in zf.namelist() if "IMG_7030" in m and m.lower().endswith(".heic") and not m.startswith("__MACOSX")]
+                if q_members:
+                    with Image.open(io.BytesIO(zf.read(q_members[0]))) as qim:
+                        q_rgb = ImageOps.exif_transpose(qim).convert("RGB")
+                        q_rgb.thumbnail((240, 240), Image.Resampling.LANCZOS)
+                        q_rgb.save(ASSETS_DIR / "quarantine_img7030.jpg", quality=88)
+                        quarantine_thumb_rel = "assets/P06/quarantine_img7030.jpg"
+        except Exception:
+            quarantine_thumb_rel = ""
 
     # -------------------------------------------------------------------------
-    # STAGE 5: DATA PROCESSING (LETTERBOX 224x224 + TRAIN-ONLY RGB MEAN/STD)
+    # STAGE 5: DATA PROCESSING (LETTERBOX 512x512 + TRAIN-ONLY RGB MEAN/STD)
     # -------------------------------------------------------------------------
-    def _export_proc_variants(rel_file: str, prefix: str) -> dict:
-        with Image.open(FROZEN_DIR / rel_file) as im:
+    def _export_proc_variants(row_s: pd.Series, prefix: str) -> dict:
+        with Image.open(_src_img_path(row_s)) as im:
             rgb = ImageOps.exif_transpose(im).convert("RGB")
             orig_w, orig_h = rgb.size
-            # Natural aspect display thumbnail
+            # Natural aspect display thumbnail (3:4 portrait, no letterbox bars)
             disp = rgb.copy()
-            disp.thumbnail((224, 224), Image.Resampling.LANCZOS)
-            disp.save(ASSETS_DIR / f"{prefix}_orig.jpg", quality=90)
-            # Stretched 224x224 (BAD)
+            disp.thumbnail((512, 512), Image.Resampling.LANCZOS)
+            disp.save(ASSETS_DIR / f"{prefix}_orig.jpg", quality=92)
+            # Stretched 512x512 (BAD)
             stretch = rgb.resize((IMG_SIZE, IMG_SIZE), Image.Resampling.BILINEAR)
-            stretch.save(ASSETS_DIR / f"{prefix}_stretch.jpg", quality=90)
-            # Letterbox 224x224 (GOOD)
+            stretch.save(ASSETS_DIR / f"{prefix}_stretch.jpg", quality=92)
+            # Letterbox 512x512 (GOOD)
             lb = ImageOps.pad(rgb, (IMG_SIZE, IMG_SIZE), color=PAD_COLOR, method=Image.Resampling.LANCZOS)
             lb.save(ASSETS_DIR / f"{prefix}_letterbox.jpg", quality=92)
-            # Canny Edge map on Letterbox
-            canny = _edge_map_rgb(lb)
+            # Canny Edge map computed directly on unpadded 3:4 image (no artificial letterbox border lines)
+            canny = _edge_map_rgb(disp)
             canny.save(ASSETS_DIR / f"{prefix}_canny.jpg", quality=92)
         return {
             "orig_size": f"{orig_w}x{orig_h}",
@@ -525,16 +613,17 @@ def main() -> None:
             "lb_array": np.asarray(lb, dtype=np.float32),
         }
 
-    proc_polos = _export_proc_variants(elsa_polos_row["file"], "proc_polos")
-    proc_ramai = _export_proc_variants(elsa_run_row["file"], "proc_ramai")
+    proc_polos = _export_proc_variants(elsa_polos_row, "proc_polos")
+    proc_ramai = _export_proc_variants(elsa_run_row, "proc_ramai")
+    rgb_io_meta = _plot_exif_rgb_io(_src_img_path(elsa_polos_row), ASSETS_DIR / "proc_exif_rgb_io.png")
 
-    # Compute exact Train-only RGB channel mean & std on 213 Train Letterbox images [0, 1]
+    # Compute exact Train-only RGB channel mean & std on Train Letterbox images [0, 1]
     tr_sum = np.zeros(3, dtype=np.float64)
     tr_sq = np.zeros(3, dtype=np.float64)
     n_px_total = 0
-    for rel_f in df_tr["file"]:
-        with Image.open(FROZEN_DIR / rel_f) as im:
-            lb = ImageOps.pad(ImageOps.exif_transpose(im).convert("RGB"), (IMG_SIZE, IMG_SIZE), color=PAD_COLOR)
+    for _, row_tr in df_tr.iterrows():
+        with Image.open(_src_img_path(row_tr)) as im:
+            lb = ImageOps.pad(ImageOps.exif_transpose(im).convert("RGB"), (IMG_SIZE, IMG_SIZE), color=PAD_COLOR, method=Image.Resampling.LANCZOS)
             arr = np.asarray(lb, dtype=np.float64) / 255.0
             tr_sum += arr.sum(axis=(0, 1))
             tr_sq += (arr ** 2).sum(axis=(0, 1))
@@ -542,44 +631,58 @@ def main() -> None:
     tr_mean = (tr_sum / n_px_total).tolist()
     tr_std = np.sqrt(np.maximum(1e-9, (tr_sq / n_px_total) - (tr_sum / n_px_total) ** 2)).tolist()
 
-    # Extract 1 real 3x3 patch from Elsa Letterbox (center dress area) for S21 uint8 -> float32 table
-    el_arr = proc_polos["lb_array"]
-    sample_px = el_arr[118:121, 108:111, 0]  # R channel 3x3
-    px_uint8 = [[int(round(float(sample_px[r, c]))) for c in range(3)] for r in range(3)]
+    # Extract real 3x3 patch from Elsa blue dress (scaled cleanly to IMG_SIZE, B channel) and render visual guide
+    el_arr = proc_polos["lb_array"].astype(np.uint8)
+    r0 = int(round(140 * IMG_SIZE / 224))
+    c0 = int(round(104 * IMG_SIZE / 224))
+    patch_rgb = el_arr[r0 : r0 + 3, c0 : c0 + 3, :]
+    sample_px = patch_rgb[:, :, 2]  # Blue channel of Elsa's blue dress
+    px_uint8 = [[int(sample_px[r, c]) for c in range(3)] for r in range(3)]
     px_01 = [[round(float(sample_px[r, c]) / 255.0, 2) for c in range(3)] for r in range(3)]
-    px_m11 = [[round((float(sample_px[r, c]) / 127.5) - 1.0, 2) for c in range(3)] for r in range(3)]
+
+    from matplotlib.patches import Rectangle
+    fig, axes = plt.subplots(1, 4, figsize=(12.4, 3.25))
+    # Panel 1: Elsa photo with zoom box on blue dress
+    axes[0].imshow(el_arr)
+    axes[0].add_patch(Rectangle((c0 - 16, r0 - 16), 36, 36, fill=False, edgecolor="#EA4335", linewidth=2.4))
+    axes[0].set_title(f"1. Foto Asli Elsa ({IMG_SIZE}x{IMG_SIZE})\nFokus 3x3 titik warna gaun", fontsize=9.2, fontweight="bold", color=COLORS["dark"], pad=7)
+    # Panel 2: 3x3 color swatches + uint8 numbers
+    axes[1].imshow(patch_rgb, interpolation="nearest")
+    for rr in range(3):
+        for cc in range(3):
+            lum = float(patch_rgb[rr, cc].mean())
+            tcol = "white" if lum < 145 else "#202124"
+            axes[1].text(cc, rr, f"{px_uint8[rr][cc]}", ha="center", va="center", fontsize=11.5, fontweight="bold", color=tcol)
+    axes[1].set_title("2. INPUT: Angka Warna [0..255]\n(Nilai kanal biru sebelum dibagi)", fontsize=9.2, fontweight="bold", color=COLORS["red_dark"], pad=7)
+    # Panel 3: Exact same 3x3 color swatches + float32 [0.0, 1.0] numbers
+    axes[2].imshow(patch_rgb, interpolation="nearest")
+    for rr in range(3):
+        for cc in range(3):
+            lum = float(patch_rgb[rr, cc].mean())
+            tcol = "white" if lum < 145 else "#202124"
+            axes[2].text(cc, rr, f"{px_01[rr][cc]:.2f}", ha="center", va="center", fontsize=11.0, fontweight="bold", color=tcol)
+    axes[2].set_title("3. OUTPUT: Dibagi 255 -> [0.0, 1.0]\n(Warna sama, angka mengecil)", fontsize=9.2, fontweight="bold", color=COLORS["green_dark"], pad=7)
+    # Panel 4: Normalized photo preview
+    axes[3].imshow(el_arr.astype(np.float32) / 255.0)
+    axes[3].set_title("4. Foto Setelah Normalisasi\nTampilan SAMA, siap masuk CNN!", fontsize=9.2, fontweight="bold", color=COLORS["blue_dark"], pad=7)
+
+    panel_colors = [COLORS["dark"], COLORS["red"], COLORS["green"], COLORS["blue"]]
+    for ax_n, col_n in zip(axes, panel_colors):
+        for sp_b in ax_n.spines.values():
+            sp_b.set_edgecolor(col_n)
+            sp_b.set_linewidth(2.0)
+        ax_n.set_xticks([]); ax_n.set_yticks([])
+    fig.tight_layout(pad=0.9)
+    _save_fig(fig, ASSETS_DIR / "proc_pixel_norm_io.png")
 
     # -------------------------------------------------------------------------
-    # STAGE 6: DATA AUGMENTATION (SAFE TRAIN-ONLY PIPELINE)
+    # STAGE 6: DATA AUGMENTATION (HIDDEN / DISABLED FOR THIS PROJECT STAGE)
     # -------------------------------------------------------------------------
-    data_augmentation = tf.keras.Sequential(
-        [
-            tf.keras.layers.RandomFlip("horizontal", seed=SEED),
-            tf.keras.layers.RandomRotation(0.08, fill_mode="nearest", seed=SEED),
-            tf.keras.layers.RandomZoom(0.10, fill_mode="nearest", seed=SEED),
-            tf.keras.layers.RandomContrast(0.15, seed=SEED),
-            tf.keras.layers.RandomBrightness(0.12, seed=SEED),
-        ],
-        name="frozen_train_augmentation",
-    )
-    _plot_augmentation_grid(proc_polos["lb_array"], data_augmentation, ASSETS_DIR / "02_augmentation_grid.png")
-
-    # Individual deterministic previews for Interactive Sim #4 (Augmentation Studio)
-    lb_pil = Image.open(ASSETS_DIR / "proc_polos_letterbox.jpg").convert("RGB")
-    lb_pil.save(ASSETS_DIR / "aug_orig.jpg", quality=90)
-    ImageOps.mirror(lb_pil).save(ASSETS_DIR / "aug_flip.jpg", quality=90)
-    lb_pil.rotate(16, resample=Image.Resampling.BICUBIC, fillcolor=PAD_COLOR).save(ASSETS_DIR / "aug_rot.jpg", quality=90)
-    z_crop = lb_pil.crop((14, 14, IMG_SIZE - 14, IMG_SIZE - 14)).resize((IMG_SIZE, IMG_SIZE), Image.Resampling.LANCZOS)
-    z_crop.save(ASSETS_DIR / "aug_zoom.jpg", quality=90)
-    ImageEnhance.Brightness(lb_pil).enhance(0.76).save(ASSETS_DIR / "aug_bright.jpg", quality=90)
-    ImageEnhance.Contrast(lb_pil).enhance(1.32).save(ASSETS_DIR / "aug_contrast.jpg", quality=90)
-    # Bad/Extreme augmentation example (upside-down + heavy dark + over-zoomed crop)
-    ext = ImageOps.flip(lb_pil).crop((46, 52, IMG_SIZE - 46, IMG_SIZE - 40)).resize((IMG_SIZE, IMG_SIZE), Image.Resampling.LANCZOS)
-    ext = ImageEnhance.Brightness(ext).enhance(0.35)
-    ext.save(ASSETS_DIR / "aug_extreme.jpg", quality=90)
+    for stale_aug in list(ASSETS_DIR.glob("aug_*.jpg")) + [ASSETS_DIR / "02_augmentation_grid.png"]:
+        stale_aug.unlink(missing_ok=True)
 
     # -------------------------------------------------------------------------
-    # STAGE 7: DATASET FINAL — PHYSICAL EXPORT + tf.data VERIFICATION
+    # STAGE 7: DATASET FINAL — PHYSICAL EXPORT + tf.data VERIFICATION (NO AUG)
     # -------------------------------------------------------------------------
     if SPLIT_DIR.exists():
         shutil.rmtree(SPLIT_DIR)
@@ -589,7 +692,7 @@ def main() -> None:
 
     exported_rows: list[dict] = []
     for _, row in df_sp.iterrows():
-        src = FROZEN_DIR / row["file"]
+        src = _src_img_path(row)
         sp_name = str(row["split"])
         cls_name = str(row["kelas"])
         dst_name = Path(str(row["file"])).name
@@ -616,13 +719,14 @@ def main() -> None:
             }
         )
 
+    export_mb = round(sum(p.stat().st_size for p in SPLIT_DIR.rglob("*.jpg")) / (1024 * 1024), 2)
+
     split_log_df = pd.DataFrame(exported_rows)
     split_log_path = SPLIT_DIR / "split_log.csv"
     split_log_df.to_csv(split_log_path, index=False)
-    # Also save a small tracked copy in results/ for reference
     split_log_df.to_csv(RESULTS_DIR / "p06_split_log.csv", index=False)
 
-    # Build real tf.data pipelines via Keras image_dataset_from_directory
+    # Build real tf.data pipelines via Keras image_dataset_from_directory (NO augmentation yet)
     rescale = tf.keras.layers.Rescaling(1.0 / 255.0)
     AUTOTUNE = tf.data.AUTOTUNE
 
@@ -658,11 +762,7 @@ def main() -> None:
         verbose=0,
     )
 
-    train_ds = (
-        raw_train_ds.map(lambda x, y: (data_augmentation(x, training=True), y), num_parallel_calls=AUTOTUNE)
-        .map(lambda x, y: (rescale(x), y), num_parallel_calls=AUTOTUNE)
-        .prefetch(AUTOTUNE)
-    )
+    train_ds = raw_train_ds.map(lambda x, y: (rescale(x), y), num_parallel_calls=AUTOTUNE).cache().prefetch(AUTOTUNE)
     val_ds = raw_val_ds.map(lambda x, y: (rescale(x), y), num_parallel_calls=AUTOTUNE).cache().prefetch(AUTOTUNE)
     test_ds = raw_test_ds.map(lambda x, y: (rescale(x), y), num_parallel_calls=AUTOTUNE).cache().prefetch(AUTOTUNE)
 
@@ -686,7 +786,7 @@ def main() -> None:
         ax.imshow(im_t)
         ax.set_title(f"{lbl}\n({cnt} foto)", fontsize=9.5, fontweight="bold", color=COLORS["dark"])
         ax.set_xticks([]); ax.set_yticks([])
-    fig.suptitle(f"Audit Collection: {len(df)} Foto Valid | 0 Corrupt | 0 Duplikat SHA-256 | 13 Sesi", fontsize=10.5, fontweight="bold", color=COLORS["blue_dark"], y=1.03)
+    fig.suptitle(f"Audit Collection: {len(df)} Foto Valid | 0 Corrupt | 0 Duplikat SHA-256 | {df['sesi_foto'].nunique()} Lokasi Foto", fontsize=10.5, fontweight="bold", color=COLORS["blue_dark"], y=1.03)
     fig.tight_layout()
     _save_fig(fig, ASSETS_DIR / "ho_step1_collection.png")
 
@@ -714,36 +814,87 @@ def main() -> None:
         for c_i in range(len(CLASSES)):
             v = mat_sp[r, c_i]
             ax.text(c_i, r, str(v), ha="center", va="center", fontsize=10.5, fontweight="bold", color="white" if v > 34 else COLORS["dark"])
-    ax.set_title("Stratified Group Split (SEED=42): Overlap Sesi = 0 | Overlap Hash = 0", fontsize=10.2, fontweight="bold", color=COLORS["green_dark"], pad=8)
+    ax.set_title("Stratified Group Split (SEED=42): 0 Lokasi Terpecah | 0 Foto Duplikat", fontsize=10.2, fontweight="bold", color=COLORS["green_dark"], pad=8)
     fig.tight_layout()
     _save_fig(fig, ASSETS_DIR / "ho_step3_split_audit.png")
 
-    # HO Step 5: Stretch vs Letterbox 224x224 visual comparison
+    # HO Step 5: Stretch vs Letterbox 512x512 visual comparison
     fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.0))
     for ax, (fname, ttl, col) in zip(axes, [
-        ("proc_polos_orig.jpg", "Asli (567x768 | 3:4)", COLORS["dark"]),
-        ("proc_polos_stretch.jpg", "Stretch 224x224 (Gepeng - Hindari)", COLORS["red_dark"]),
-        ("proc_polos_letterbox.jpg", "Letterbox 224x224 (Utuh - Pakai)", COLORS["green_dark"]),
+        ("proc_polos_orig.jpg", f"Asli ({proc_polos['orig_size']} | 3:4)", COLORS["dark"]),
+        ("proc_polos_stretch.jpg", f"Stretch {IMG_SIZE}x{IMG_SIZE} (Gepeng - Hindari)", COLORS["red_dark"]),
+        ("proc_polos_letterbox.jpg", f"Letterbox {IMG_SIZE}x{IMG_SIZE} (Utuh - Pakai)", COLORS["green_dark"]),
     ]):
         ax.imshow(Image.open(ASSETS_DIR / fname))
         ax.set_title(ttl, fontsize=9.5, fontweight="bold", color=col)
         ax.set_xticks([]); ax.set_yticks([])
         for sp_b in ax.spines.values():
             sp_b.set_edgecolor(col); sp_b.set_linewidth(1.8)
-    fig.suptitle(f"Data Processing: Letterbox 224×224 + Train-Only RGB Mean={[round(v, 3) for v in tr_mean]}", fontsize=10, fontweight="bold", color=COLORS["dark"], y=1.02)
+    fig.suptitle(f"Data Processing: Letterbox {IMG_SIZE}×{IMG_SIZE} + Train-Only RGB Mean={[round(v, 3) for v in tr_mean]}", fontsize=10, fontweight="bold", color=COLORS["dark"], y=1.02)
     fig.tight_layout()
     _save_fig(fig, ASSETS_DIR / "ho_step5_letterbox_compare.png")
 
+    # HO Step 4: Numbered Grouping Gallery (Train / Valid / Test with counts & %)
+    fig, axes = plt.subplots(3, 5, figsize=(12.6, 5.45))
+    split_specs = [
+        ("train", "1. TRAIN", "Target 70%", COLORS["blue_dark"], "#E8F0FE"),
+        ("val", "2. VALID", "Target 20%", COLORS["yellow_dark"], "#FEF7E0"),
+        ("test", "3. TEST", "Target 10%", COLORS["green_dark"], "#E6F4EA"),
+    ]
+    photo_num = 1
+    for r_idx, (sp_key, sp_title, tgt_lbl, col, bg_col) in enumerate(split_specs):
+        sub_sp = df_sp[df_sp["split"] == sp_key]
+        s_m = splits_meta[sp_key]
+        for c_idx, (c_name, c_lbl) in enumerate(zip(CLASSES, CLS_LABELS)):
+            ax = axes[r_idx, c_idx]
+            # Mix polos and ramai samples visibly across columns
+            want_cond = "ramai" if (c_idx % 2 == 1) else "polos"
+            cand = sub_sp[(sub_sp["kelas"] == c_name) & (sub_sp["kondisi"] == want_cond)]
+            if len(cand) == 0:
+                cand = sub_sp[sub_sp["kelas"] == c_name]
+            row_s = cand.iloc[0]
+            with Image.open(FROZEN_DIR / row_s["file"]) as im_g:
+                sq = _center_crop_square(ImageOps.exif_transpose(im_g).convert("RGB")).resize((180, 180), Image.Resampling.LANCZOS)
+            ax.imshow(sq)
+            ax.text(
+                8, 18, f"#{photo_num:02d}",
+                fontsize=9.0, fontweight="bold", color="white",
+                bbox={"boxstyle": "round,pad=0.22", "fc": col, "ec": "white", "lw": 0.9},
+            )
+            loc_idx = sorted(df_sp["sesi_foto"].unique()).index(str(row_s["sesi_foto"])) + 1
+            ax.set_xlabel(f"{c_lbl} · Lok {loc_idx:02d} ({row_s['kondisi']})", fontsize=8.0, fontweight="bold", color=COLORS["dark"], labelpad=3)
+            for sp_b in ax.spines.values():
+                sp_b.set_edgecolor(col)
+                sp_b.set_linewidth(1.8)
+            ax.set_xticks([]); ax.set_yticks([])
+            if c_idx == 0:
+                ax.set_ylabel(
+                    f"{sp_title}\n{s_m['total']} foto\n({s_m['pct']}% | {tgt_lbl})\n{len(s_m['sessions'])} lokasi",
+                    fontsize=8.6, fontweight="bold", color=col, rotation=0, labelpad=48, va="center",
+                    bbox={"boxstyle": "round,pad=0.35", "fc": bg_col, "ec": col, "lw": 1.2},
+                )
+            photo_num += 1
+    fig.suptitle(
+        f"Galeri Grouping Split (Target 70/20/10): Train {splits_meta['train']['total']} ({splits_meta['train']['pct']}%) · "
+        f"Valid {splits_meta['val']['total']} ({splits_meta['val']['pct']}%) · Test {splits_meta['test']['total']} ({splits_meta['test']['pct']}%)",
+        fontsize=10.6, fontweight="bold", color=COLORS["dark"], y=0.985,
+    )
+    fig.subplots_adjust(left=0.145, right=0.985, top=0.905, bottom=0.055, hspace=0.30, wspace=0.09)
+    _save_fig(fig, ASSETS_DIR / "ho_step4_split_gallery.png")
+
     ready_manifest = {
-        "project": "Klasifikasi Karakter Frozen (Half-Project: Ready to Train)",
+        "project": "Klasifikasi Karakter Frozen (P06 Half-Project: Ready to Train)",
+        "methodology": "CRISP-DM (Cross-Industry Standard Process for Data Mining) — Phase 1 to Phase 3",
         "dataset_display_name": "Dataset Frozen Final",
         "seed": SEED,
         "img_size": IMG_SIZE,
         "batch_size": BATCH_SIZE,
         "classes": CLASSES,
         "total_images": int(len(df_sp)),
+        "dataset_final_size_mb": export_mb,
+        "target_split_ratio": {"train": 0.70, "val": 0.20, "test": 0.10},
         "quarantined_files": ds_summary.get("excluded_files", {"IMG_7030.HEIC": "Foto dinding kosong tanpa karakter figurin"}),
-        "splits": {k: {"total": v["total"], "polos": v["polos"], "ramai": v["ramai"], "sessions": len(v["sessions"])} for k, v in splits_meta.items()},
+        "splits": {k: {"total": v["total"], "pct": v["pct"], "polos": v["polos"], "ramai": v["ramai"], "sessions": len(v["sessions"])} for k, v in splits_meta.items()},
         "leakage_audit": {"overlap_sesi": overlap_sesi, "overlap_hash": overlap_hash, "corrupt_files": corrupt_count, "duplicate_files": duplicate_count},
         "processing": {
             "exif_corrected": True,
@@ -755,9 +906,10 @@ def main() -> None:
             "train_only_rgb_std": [round(v, 4) for v in tr_std],
         },
         "augmentation": {
-            "applied_to": ["train"],
+            "enabled": False,
+            "applied_to": [],
             "val_test_augmentation": False,
-            "layers": ["RandomFlip(horizontal)", "RandomRotation(0.08)", "RandomZoom(0.10)", "RandomContrast(0.15)", "RandomBrightness(0.12)"],
+            "note": "Data augmentation disembunyikan/belum dijalankan pada tahap P06 Half-Project ini.",
         },
         "tf_data_batch_verified": {
             "images_shape": list(imgs_np.shape),
@@ -779,6 +931,9 @@ def main() -> None:
     # -------------------------------------------------------------------------
     p06_data = {
         "dataset_name": "Dataset Frozen Final",
+        "material_folder": SESSION.dir_name,
+        "material_rel_dir": f"courses/{SESSION.course_slug}/materials/{SESSION.dir_name}",
+        "dataset_final_size_mb": export_mb,
         "seed": SEED,
         "img_size": IMG_SIZE,
         "batch_size": BATCH_SIZE,
@@ -788,6 +943,14 @@ def main() -> None:
         "classes": CLASSES,
         "class_labels": CLS_LABELS,
         "by_class": {c: int((df_sp["kelas"] == c).sum()) for c in CLASSES},
+        "by_class_cond": {
+            c: {
+                "polos": int(((df_sp["kelas"] == c) & (df_sp["kondisi"] == "polos")).sum()),
+                "ramai": int(((df_sp["kelas"] == c) & (df_sp["kondisi"] == "ramai")).sum()),
+                "total": int((df_sp["kelas"] == c).sum()),
+            }
+            for c in CLASSES
+        },
         "condition_counts": {
             "polos": int((df_sp["kondisi"] == "polos").sum()),
             "ramai": int((df_sp["kondisi"] == "ramai").sum()),
@@ -803,6 +966,7 @@ def main() -> None:
             "count": int(ds_summary.get("excluded_raw_count", 1)),
             "file": "IMG_7030.HEIC",
             "reason": "Foto dinding kosong tanpa karakter figurin (dikarantina saat audit Annotation)",
+            "img": quarantine_thumb_rel,
         },
         "running_example": {
             "orig_file": str(elsa_run_row["orig_file"]),
@@ -812,7 +976,7 @@ def main() -> None:
             "kondisi": str(elsa_run_row["kondisi"]),
             "sesi_foto": str(elsa_run_row["sesi_foto"]),
             "orig_size": f"{int(elsa_run_row['orig_w'])}x{int(elsa_run_row['orig_h'])}",
-            "clean_size": f"{int(elsa_run_row['w'])}x{int(elsa_run_row['h'])}",
+            "clean_size": proc_ramai["orig_size"],
             "sha256_short": str(elsa_run_row["disk_sha256"])[:14] + "...",
             "brightness": round(float(elsa_run_row["brightness"]), 1),
             "contrast": round(float(elsa_run_row["contrast"]), 1),
@@ -824,6 +988,7 @@ def main() -> None:
         "split_thumbs": split_thumbs,
         "leakage_audit": {"overlap_sesi": overlap_sesi, "overlap_hash": overlap_hash},
         "random_split_compare": random_cmp,
+        "eda_all": eda_all,
         "eda_train": eda_train,
         "processing": {
             "polos": {k: v for k, v in proc_polos.items() if k != "lb_array"},
@@ -840,11 +1005,11 @@ def main() -> None:
                 "contrast": round(float(elsa_run_row["contrast"]), 1),
                 "edge_density": round(float(elsa_run_row["edge_density"]), 4),
             },
-            "train_mean": [round(v, 3) for v in tr_mean],
-            "train_std": [round(v, 3) for v in tr_std],
+            "train_mean": [round(v, 4) for v in tr_mean],
+            "train_std": [round(v, 4) for v in tr_std],
             "patch_uint8": px_uint8,
             "patch_01": px_01,
-            "patch_m11": px_m11,
+            "rgb_io": rgb_io_meta,
         },
         "ready_manifest": ready_manifest,
     }

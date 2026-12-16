@@ -1,4 +1,4 @@
-const CACHE_NAME = 'halotech-pwa-v27';
+const CACHE_NAME = 'halotech-pwa-v31';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,9 @@ const PRECACHE_ASSETS = [
   './courses/deep-learning/materials/P03/P03_data_preparation_pipeline.html',
   './courses/deep-learning/materials/P04/P04_cnn_architectures_transfer_learning.html',
   './courses/deep-learning/materials/P05/P05_model_selection_training_evaluation.html',
-  './courses/deep-learning/materials/Half-Project/half-guideline-project.html',
+  './courses/deep-learning/materials/P06 Half-Project/half-guideline-project.html',
+  './courses/deep-learning/materials/P07 Half-Project 2/half-guideline-project-2.html',
+  './courses/deep-learning/materials/P08 Final Project/final-guideline-project.html',
   './courses/website-portfolio-ai/sessions.json',
   './courses/website-portfolio-ai/materials/P01/P01_building_website_portfolio_with_ai.html'
 ];

@@ -1,0 +1,354 @@
+{
+  "session_id": "P08",
+  "material_folder": "P08 Final Project",
+  "model_name": "Frozen-CNN-C2-runA",
+  "model_size_mb": 1.19,
+  "params": 98085,
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "class_labels": [
+    "Anna",
+    "Christoph",
+    "Elsa",
+    "Olaf",
+    "Sven"
+  ],
+  "img_size": 512,
+  "test_summary": {
+    "accuracy": 37.5,
+    "macro_f1": 30.91,
+    "polos_accuracy": 50.0,
+    "ramai_accuracy": 25.0,
+    "gap_accuracy_pp": 25.0
+  },
+  "error_summary": {
+    "total_test": 40,
+    "total_errors": 25,
+    "overconfident_errors_ge_50pct": 5,
+    "error_categories": {
+      "Blind Spot (Polos / Sinyal GAP Lemah)": 8,
+      "Blind Spot di Latar Ramai": 6,
+      "Latar Ramai + Overconfident": 5,
+      "Margin Tipis / Model Ragu": 3,
+      "Cahaya Redup / Gangguan Latar": 2,
+      "Kemiripan Warna & Siluet": 1
+    },
+    "gradcam_target_layer": "relu_4",
+    "gradcam_feature_shape": [
+      16,
+      16,
+      128
+    ],
+    "peak_in_border_bg_pct": 35.0,
+    "polos_peak_in_center_pct": 65.0,
+    "ramai_peak_in_center_pct": 65.0,
+    "polos_center_energy_pct": 51.1,
+    "ramai_center_energy_pct": 45.6,
+    "gradcam_disclaimer": "Grad-CAM adalah penjelasan visual kasar berbasis korelasi gradien, bukan bukti kausal."
+  },
+  "attention_extra": {
+    "ok_center_energy_pct": 52.0,
+    "err_center_energy_pct": 46.1,
+    "ok_peak_in_center_pct": 60.0,
+    "err_peak_in_center_pct": 68.0
+  },
+  "top_overconfident": [
+    {
+      "filename": "IMG_6846.jpg",
+      "kondisi": "ramai",
+      "true_label": "Elsa",
+      "pred_label": "Anna",
+      "confidence": 56.9,
+      "true_prob": 10.3,
+      "top2_label": "Christoph",
+      "top2_prob": 17.7,
+      "category": "Latar Ramai + Overconfident",
+      "orig_thumb": "assets/P08/oc_0_orig.jpg",
+      "gc_thumb": "assets/P08/oc_0_gc.jpg"
+    },
+    {
+      "filename": "IMG_6854.jpg",
+      "kondisi": "ramai",
+      "true_label": "Olaf",
+      "pred_label": "Anna",
+      "confidence": 54.7,
+      "true_prob": 1.8,
+      "top2_label": "Sven",
+      "top2_prob": 17.6,
+      "category": "Latar Ramai + Overconfident",
+      "orig_thumb": "assets/P08/oc_1_orig.jpg",
+      "gc_thumb": "assets/P08/oc_1_gc.jpg"
+    },
+    {
+      "filename": "IMG_6859.jpg",
+      "kondisi": "ramai",
+      "true_label": "Sven",
+      "pred_label": "Anna",
+      "confidence": 52.0,
+      "true_prob": 18.8,
+      "top2_label": "Sven",
+      "top2_prob": 18.8,
+      "category": "Latar Ramai + Overconfident",
+      "orig_thumb": "assets/P08/oc_2_orig.jpg",
+      "gc_thumb": "assets/P08/oc_2_gc.jpg"
+    },
+    {
+      "filename": "IMG_6849.jpg",
+      "kondisi": "ramai",
+      "true_label": "Christoph",
+      "pred_label": "Anna",
+      "confidence": 51.6,
+      "true_prob": 34.0,
+      "top2_label": "Christoph",
+      "top2_prob": 34.0,
+      "category": "Latar Ramai + Overconfident",
+      "orig_thumb": "assets/P08/oc_3_orig.jpg",
+      "gc_thumb": "assets/P08/oc_3_gc.jpg"
+    },
+    {
+      "filename": "IMG_6851.jpg",
+      "kondisi": "ramai",
+      "true_label": "Christoph",
+      "pred_label": "Anna",
+      "confidence": 51.4,
+      "true_prob": 15.9,
+      "top2_label": "Sven",
+      "top2_prob": 17.6,
+      "category": "Latar Ramai + Overconfident",
+      "orig_thumb": "assets/P08/oc_4_orig.jpg",
+      "gc_thumb": "assets/P08/oc_4_gc.jpg"
+    }
+  ],
+  "gradcam_quadrants": [
+    {
+      "key": "ok_polos",
+      "label": "Benar · Polos",
+      "correct": true,
+      "kondisi": "polos",
+      "filename": "IMG_6869.jpg",
+      "true_label": "Christoph",
+      "pred_label": "Christoph",
+      "confidence": 82.8,
+      "center_energy_pct": 100.0,
+      "border_energy_pct": 0.0,
+      "peak_in_center": true,
+      "orig_img": "assets/P08/quad_ok_polos_orig.jpg",
+      "gc_img": "assets/P08/quad_ok_polos_gc.jpg",
+      "note": "Model fokus ke figurin pada latar bersih dan berhasil menebak tepat."
+    },
+    {
+      "key": "ok_ramai",
+      "label": "Benar · Ramai",
+      "correct": true,
+      "kondisi": "ramai",
+      "filename": "IMG_6850.jpg",
+      "true_label": "Christoph",
+      "pred_label": "Christoph",
+      "confidence": 88.2,
+      "center_energy_pct": 65.2,
+      "border_energy_pct": 34.8,
+      "peak_in_center": true,
+      "orig_img": "assets/P08/quad_ok_ramai_orig.jpg",
+      "gc_img": "assets/P08/quad_ok_ramai_gc.jpg",
+      "note": "Meski latar ramai, fitur warna & siluet dominan masih tertangkap tepat."
+    },
+    {
+      "key": "err_polos",
+      "label": "Salah · Polos",
+      "correct": false,
+      "kondisi": "polos",
+      "filename": "IMG_6867.jpg",
+      "true_label": "Elsa",
+      "pred_label": "Olaf",
+      "confidence": 42.6,
+      "center_energy_pct": 27.6,
+      "border_energy_pct": 72.4,
+      "peak_in_center": true,
+      "orig_img": "assets/P08/quad_err_polos_orig.jpg",
+      "gc_img": "assets/P08/quad_err_polos_gc.jpg",
+      "note": "Pada latar polos, rata-rata GAP masih mudah menarik karakter blind spot ke kelas dominan."
+    },
+    {
+      "key": "err_ramai",
+      "label": "Salah · Ramai",
+      "correct": false,
+      "kondisi": "ramai",
+      "filename": "IMG_6846.jpg",
+      "true_label": "Elsa",
+      "pred_label": "Anna",
+      "confidence": 56.9,
+      "center_energy_pct": 64.3,
+      "border_energy_pct": 35.7,
+      "peak_in_center": true,
+      "orig_img": "assets/P08/quad_err_ramai_orig.jpg",
+      "gc_img": "assets/P08/quad_err_ramai_gc.jpg",
+      "note": "Overconfident Error di latar ramai: garis rak & cahaya redup ikut memicu aktivasi kelas keliru."
+    }
+  ],
+  "benchmark": {
+    "device": "CPU",
+    "model_file": "models/model_final.keras",
+    "model_size_mb": 1.19,
+    "params": 98085,
+    "img_size": 512,
+    "n_measured": 10,
+    "predict_only_mean_ms": 37.4,
+    "predict_only_p95_ms": 49.3,
+    "predict_plus_gradcam_mean_ms": 96.1,
+    "predict_plus_gradcam_p95_ms": 138.9,
+    "throughput_img_per_sec": 26.8,
+    "default_threshold_pct": 50.0,
+    "threshold_curve": [
+      {
+        "threshold_pct": 30,
+        "kept_n": 34,
+        "abstained_n": 6,
+        "coverage_pct": 85.0,
+        "accuracy_kept_pct": 44.1
+      },
+      {
+        "threshold_pct": 35,
+        "kept_n": 33,
+        "abstained_n": 7,
+        "coverage_pct": 82.5,
+        "accuracy_kept_pct": 45.5
+      },
+      {
+        "threshold_pct": 40,
+        "kept_n": 27,
+        "abstained_n": 13,
+        "coverage_pct": 67.5,
+        "accuracy_kept_pct": 51.9
+      },
+      {
+        "threshold_pct": 45,
+        "kept_n": 15,
+        "abstained_n": 25,
+        "coverage_pct": 37.5,
+        "accuracy_kept_pct": 53.3
+      },
+      {
+        "threshold_pct": 50,
+        "kept_n": 11,
+        "abstained_n": 29,
+        "coverage_pct": 27.5,
+        "accuracy_kept_pct": 54.5
+      },
+      {
+        "threshold_pct": 55,
+        "kept_n": 5,
+        "abstained_n": 35,
+        "coverage_pct": 12.5,
+        "accuracy_kept_pct": 80.0
+      },
+      {
+        "threshold_pct": 60,
+        "kept_n": 3,
+        "abstained_n": 37,
+        "coverage_pct": 7.5,
+        "accuracy_kept_pct": 100.0
+      },
+      {
+        "threshold_pct": 70,
+        "kept_n": 2,
+        "abstained_n": 38,
+        "coverage_pct": 5.0,
+        "accuracy_kept_pct": 100.0
+      },
+      {
+        "threshold_pct": 80,
+        "kept_n": 2,
+        "abstained_n": 38,
+        "coverage_pct": 5.0,
+        "accuracy_kept_pct": 100.0
+      }
+    ],
+    "skew_check_max_diff_pct": 0.46
+  },
+  "guardrail": {
+    "default_confidence_threshold_pct": 50.0,
+    "coverage_at_50pct": 27.5,
+    "accuracy_kept_at_50pct": 54.5,
+    "fallback_action": "Tampilkan peringatan 'RAGU' dan sarankan pengambilan ulang foto lebih dekat/terang atau verifikasi manusia."
+  },
+  "input_contract": {
+    "accepted_formats": [
+      "JPG",
+      "PNG",
+      "PIL Image"
+    ],
+    "preprocessing_required": "EXIF transpose -> RGB -> Letterbox 512x512 (pad=[215, 215, 215])",
+    "internal_rescaling": "1/255 inside model_final.keras",
+    "training_serving_skew_verified_diff_pct": 0.46
+  },
+  "report_map": [
+    {
+      "bab_laporan": "Bab 1 · Pendahuluan",
+      "fase_crisp_dm": "Fase 1 Business Understanding",
+      "sumber_sesi": "P06",
+      "artefak_rujukan": "ready_to_train.json (tujuan, 5 kelas, SEED=42)"
+    },
+    {
+      "bab_laporan": "Bab 3 · Metode (Data & Split)",
+      "fase_crisp_dm": "Fase 2–3 Data Prep",
+      "sumber_sesi": "P06",
+      "artefak_rujukan": "01_collection_audit.csv, 03_eda_summary.json, split_log.csv (240/63/40)"
+    },
+    {
+      "bab_laporan": "Bab 3 · Metode (Arsitektur & Latih)",
+      "fase_crisp_dm": "Fase 4 Modeling",
+      "sumber_sesi": "P07",
+      "artefak_rujukan": "02_model_selection.csv (5 CNN), 03_training_history_runA/B.csv, model_card.json"
+    },
+    {
+      "bab_laporan": "Bab 4 · Hasil Evaluasi",
+      "fase_crisp_dm": "Fase 5 Evaluation",
+      "sumber_sesi": "P07",
+      "artefak_rujukan": "04_eval_report.json, 04_per_class.csv, 04_per_condition.csv, Confusion Matrix & CI 95%"
+    },
+    {
+      "bab_laporan": "Bab 5 · Diskusi & Interpretabilitas",
+      "fase_crisp_dm": "Fase 5 (Pendalaman)",
+      "sumber_sesi": "P08",
+      "artefak_rujukan": "05_error_analysis.csv, 05_gradcam_attention.csv, 05_gradcam_matrix_2x2.png & blindspot"
+    },
+    {
+      "bab_laporan": "Bab 5 · Keterbatasan & Saran",
+      "fase_crisp_dm": "Fase 5–6",
+      "sumber_sesi": "P07 + P08",
+      "artefak_rujukan": "04_analysis_and_recommendations.json (P1–P4), batasan Grad-CAM, CI lebar"
+    },
+    {
+      "bab_laporan": "Lampiran · Demo & Deployment",
+      "fase_crisp_dm": "Fase 6 Deployment",
+      "sumber_sesi": "P08",
+      "artefak_rujukan": "app_gradio.py, inference_utils.py, 06_deployment_benchmark.json, deployment_manifest.json"
+    }
+  ],
+  "deploy_zip_mb": 8.96,
+  "extra_visuals": {
+    "skew_live_preds": {
+      "rot90": [
+        "Anna",
+        38.93445134162903
+      ],
+      "stretch": [
+        "Christoph",
+        76.6714096069336
+      ],
+      "dbl": [
+        "Olaf",
+        29.06944453716278
+      ],
+      "clean": [
+        "Christoph",
+        83.80038738250732
+      ]
+    }
+  }
+}

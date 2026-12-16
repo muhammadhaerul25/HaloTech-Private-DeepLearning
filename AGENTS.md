@@ -49,9 +49,9 @@ Nuansa: cerah, ramah, playful tapi rapi; bentuk geometris berwarna; kartu bersud
 
 ## Standar notebook (.ipynb via `tools/core/notebook_builder.py`)
 - **Cell-by-cell ultra ramah pemula:** 5–15 baris per sel kode, 1 sel = 1 aksi sederhana, komentar Bahasa Indonesia (`# ...`), sel Markdown penjelasan **sebelum** setiap sel kode dengan rujukan nomor slide (`Sesuai Slide XX–YY`).
-- **Setup 3 tahap:** Import + cetak versi → Deteksi Colab/Lokal (`try: import google.colab`) + `SEED = 42` (`random`, `numpy`, `tensorflow` jika dipakai) → Konfigurasi (`IMG_SIZE = 224`, `CLASS_NAMES`, `SMOKE_TEST`, auto-detect `BASE_DIR`, `DATA_DIR`, `RESULTS_DIR`).
+- **Setup 3 tahap:** Import + cetak versi → Deteksi Colab/Lokal (`try: import google.colab`) + `SEED = 42` (`random`, `numpy`, `tensorflow` jika dipakai) → Konfigurasi (`IMG_SIZE = 512` untuk proyek utama `P06+` / `224` pada sesi dasar `P01–P05`, `CLASS_NAMES`, `SMOKE_TEST`, auto-detect `BASE_DIR`, `DATA_DIR`, `RESULTS_DIR`).
 - Total hands-on ±50 menit; materi tambahan diberi label **Opsional**.
-- TensorFlow/Keras 3, model disimpan `.keras`. `MobileNetV2` memakai `preprocess_input`; saat fine-tuning panggil base dengan `training=False`.
+- TensorFlow/Keras 3, model disimpan `.keras`. **Kebijakan Arsitektur Proyek (CNN-Only):** seluruh materi, slide, dan kode proyek berfokus pada **100% CNN standar (`Conv2D`)** dengan input `[0.0, 1.0]` (`Rescaling(1./255)`). Jangan menyinggung atau memakai arsitektur lain (`MobileNetV2`, `ResNet`, `EfficientNet`, `ViT`, dll.), *transfer learning*, maupun *fine-tuning* agar peserta tetap fokus pada CNN.
 - Variabel `SMOKE_TEST`: baca dari `os.environ.get("SMOKE_TEST", "0") == "1"` (1–2 epoch / data sampel agar validasi cepat).
 - Versi peserta: 6–10 latihan `# TODO` dengan `assert` + sel `<details>` Hint & Jawaban tepat setelahnya. Versi kunci: semua terisi, tanpa `<details>`, lolos semua `assert`.
 - Visualisasi: label sumbu, judul, ukuran figur terbaca; simpan ke `results/`. Tidak ada kredensial atau path pribadi.

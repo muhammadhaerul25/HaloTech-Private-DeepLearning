@@ -29,8 +29,9 @@ pillow_heif.register_heif_opener()
 COURSE_DIR = Path(__file__).resolve().parent.parent
 ROOT_DIR = COURSE_DIR.parent.parent
 ZIP_CANDIDATES = [
-    ROOT_DIR / "Frozen final -20261209T045057Z-1-001.zip",
+    COURSE_DIR / "data" / "raw" / "Frozen final -20261209T045057Z-1-001.zip",
     COURSE_DIR / "data" / "Frozen final -20261209T045057Z-1-001.zip",
+    ROOT_DIR / "Frozen final -20261209T045057Z-1-001.zip",
 ]
 OUT_DIR = COURSE_DIR / "data" / "frozen_v1"
 BACKUP_DIR = COURSE_DIR / "data" / "backup" / "frozen_v1_rf199"

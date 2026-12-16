@@ -36,6 +36,8 @@ class SessionConfig:
     duration_minutes: float = 120.0
     is_legacy_p01: bool = False
     has_notebooks: bool = True
+    has_presenter_script: bool = True
+    standalone_notebook: str = ""  # Optional complete project notebook (e.g. P06/P07 Half-Project)
     folder_name: str = ""    # Optional custom materials folder name (defaults to id)
     code_folder_name: str = ""  # Optional custom scripts/sessions folder name (defaults to id)
     file_stem: str = ""      # Optional custom file stem (defaults to "{id}_{file_slug}")
@@ -109,6 +111,10 @@ class SessionConfig:
     @property
     def notebook_solution_path(self) -> Path:
         return self.solutions_dir / f"{self.stem}.ipynb"
+
+    @property
+    def standalone_notebook_path(self) -> Path | None:
+        return (self.material_dir / self.standalone_notebook) if self.standalone_notebook else None
 
     @property
     def rel_html(self) -> str:
@@ -202,39 +208,53 @@ SESSIONS: dict[str, SessionConfig] = {
         url_slug="/half-project",
         file_slug="half-guideline-project",
         title="Half Project",
-        short_title="Half Project — CRISP-DM Dataset Preparation",
+        short_title="P06 Half-Project — Step-by-Step Dataset Preparation Guide",
         phase="Eksperimen",
         color="#EA4335",
         tint="#FCE8E6",
-        plan_ref="Half Project Frozen (CRISP-DM Phase 1-3: Business Understanding -> Data Understanding -> Data Preparation -> dataset-final)",
+        plan_ref="P06 Half-Project Frozen (Data Collection -> Data Annotation -> EDA -> Data Splitting -> Data Processing -> dataset-final)",
         has_notebooks=False,
-        folder_name="Half-Project",
+        has_presenter_script=False,
+        standalone_notebook="half-code-project.ipynb",
+        folder_name="P06 Half-Project",
         code_folder_name="P06",
         file_stem="half-guideline-project",
     ),
     "P07": SessionConfig(
         id="P07",
         num=7,
-        url_slug="/p7",
-        file_slug="training_finetuning",
-        title="Training Lengkap & Fine-tuning",
-        short_title="Training Lengkap & Fine-tuning MobileNetV2",
+        url_slug="/half-project-2",
+        file_slug="half-guideline-project-2",
+        title="Half Project 2",
+        short_title="P07 Half-Project 2 — Model Selection, Training & Evaluation",
         phase="Eksperimen",
         color="#FBBC04",
         tint="#FEF7E0",
-        plan_ref="P10",
+        plan_ref="P07 Half-Project 2 (CRISP-DM Fase 4-5: Model Selection -> Model Training -> Model Evaluation)",
+        has_notebooks=False,
+        has_presenter_script=False,
+        standalone_notebook="half-code-project-2.ipynb",
+        folder_name="P07 Half-Project 2",
+        code_folder_name="P07",
+        file_stem="half-guideline-project-2",
     ),
     "P08": SessionConfig(
         id="P08",
         num=8,
-        url_slug="/p8",
-        file_slug="evaluation_error_analysis_gradcam",
-        title="Evaluasi Metrics, Analisis Error & Grad-CAM",
-        short_title="Evaluasi Metrics, Analisis Error & Grad-CAM",
+        url_slug="/final-project",
+        file_slug="final-guideline-project",
+        title="Final Project",
+        short_title="P08 Final Project — Error Analysis, Grad-CAM & Deployment",
         phase="Analisis & Pelaporan",
         color="#34A853",
         tint="#E6F4EA",
-        plan_ref="P11-P12",
+        plan_ref="P08 Final Project (Pendalaman CRISP-DM Fase 5: Error Analysis & Grad-CAM + Fase 6: Model Deployment & Mock Defense)",
+        has_notebooks=False,
+        has_presenter_script=False,
+        standalone_notebook="final-code-project.ipynb",
+        folder_name="P08 Final Project",
+        code_folder_name="P08",
+        file_stem="final-guideline-project",
     ),
 }
 

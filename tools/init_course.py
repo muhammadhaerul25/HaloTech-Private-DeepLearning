@@ -88,6 +88,19 @@ def create_course(slug: str, title: str, subtitle: str, instructor: str, n_sessi
     if not prog_path.exists():
         prog_path.write_text(f"# PROGRESS.md — {title}\n\n- Kursus diinisialisasi di `courses/{slug}/`.\n", encoding="utf-8")
 
+    readme_path = cdir / "README.md"
+    if not readme_path.exists():
+        readme_path.write_text(
+            f"# {title} (`courses/{slug}/`)\n\n"
+            f"{subtitle}\n\n"
+            f"## Struktur Materi (`materials/`)\n"
+            f"Setiap pertemuan disimpan per folder (`materials/P01/`, `materials/P02/`, dst.) berisi Slide HTML/PDF/PPTX & Notebook.\n\n"
+            f"## Daftar Pertemuan\n"
+            + "\n".join(f"- **P{i:02d}:** `(Belum tersedia)`" for i in range(1, n_sessions + 1))
+            + "\n",
+            encoding="utf-8",
+        )
+
     # Register in root courses.json
     catalog = json.loads(COURSES_JSON.read_text(encoding="utf-8")) if COURSES_JSON.exists() else {"brand": "HaloTech", "courses": []}
     if not any(c.get("slug") == slug for c in catalog["courses"]):

@@ -140,6 +140,11 @@ def validate_pdf_and_pptx(session: SessionConfig) -> dict:
 
 
 def validate_presenter_script(session: SessionConfig, html_slide_count: int) -> dict:
+    if not session.has_presenter_script:
+        assert not session.presenter_script_path.exists(), (
+            f"Presenter Script tidak seharusnya ada untuk {session.id}: {session.presenter_script_path}"
+        )
+        return {"skipped_non_presenter_session": True}
     assert session.presenter_script_path.exists(), f"Missing Presenter Script PDF: {session.presenter_script_path}"
     pages = count_pdf_pages(session.presenter_script_path)
     assert pages >= html_slide_count, (
@@ -156,6 +161,48 @@ def validate_presenter_script(session: SessionConfig, html_slide_count: int) -> 
 
 def validate_notebooks(session: SessionConfig, execute: bool = True) -> dict:
     if not session.has_notebooks:
+        # Standalone complete project notebook (e.g. P06/P07 Half-Project)
+        if session.standalone_notebook_path is not None:
+            import nbformat
+
+            nb_path = session.standalone_notebook_path
+            assert nb_path.exists(), f"Missing Standalone Project Notebook: {nb_path}"
+            nb = nbformat.read(nb_path, as_version=4)
+            n_cells = len(nb.cells)
+            assert n_cells >= 10, f"Standalone notebook terlalu sedikit sel ({n_cells})"
+            todo_cells = [i + 1 for i, c in enumerate(nb.cells) if c.cell_type == "code" and "# TODO" in c.source]
+            assert not todo_cells, f"Standalone project notebook tidak boleh mengandung # TODO (sel: {todo_cells})"
+
+            # Verify SEL XX references in HTML match actual notebook cell indices
+            sel_checked = 0
+            if session.html_path.exists():
+                html_txt = session.html_path.read_text(encoding="utf-8")
+                body = html_txt.split('<div id="stage-wrap">', 1)[1].split('<div id="controls">', 1)[0]
+                for m in re.finditer(r"\bSel\s+(\d+)(?:[–\-](\d+))?", body, flags=re.IGNORECASE):
+                    a = int(m.group(1))
+                    b = int(m.group(2)) if m.group(2) else a
+                    assert 1 <= a <= n_cells and 1 <= b <= n_cells, (
+                        f"Referensi '{m.group(0)}' di HTML melebihi jumlah sel notebook ({n_cells})"
+                    )
+                    sel_checked += 1
+                # Single-cell slide header badges (e.g. 'SEL 21 · ...') must point to a code cell
+                for m in re.finditer(
+                    r'<span class="pill blue"[^>]*>SEL\s+(\d+)(?:\s*·[^<]*)?</span>',
+                    body,
+                ):
+                    idx1 = int(m.group(1))
+                    assert nb.cells[idx1 - 1].cell_type == "code", (
+                        f"Header badge 'SEL {idx1}' menunjuk sel {nb.cells[idx1 - 1].cell_type}, bukan sel code!"
+                    )
+
+            return {
+                "standalone_notebook": nb_path.name,
+                "cells": n_cells,
+                "todo_count": 0,
+                "sel_refs_checked": sel_checked,
+                "sel_sync_ok": True,
+            }
+
         # Non-notebook course (e.g. Web & AI workshop): check optional playbook PDF/MD if linked
         sjson = json.loads(session.sessions_json_path.read_text(encoding="utf-8"))
         entry = next((s for s in sjson.get("sessions", []) if s.get("id") == session.id), {})

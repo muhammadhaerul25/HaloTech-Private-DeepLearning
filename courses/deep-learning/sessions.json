@@ -1,7 +1,7 @@
 {
   "courseSlug": "deep-learning",
   "courseTitle": "Deep Learning Untuk Pemula",
-  "subtitle": "Project: Klasifikasi Karakter Disney dengan CNN & Transfer Learning (MobileNetV2)",
+  "subtitle": "Project: Klasifikasi Figur Karakter Disney Frozen dengan CNN",
   "instructor": "Muhammad Haerul",
   "sessions": [
     {
@@ -101,48 +101,60 @@
     },
     {
       "id": "P06",
-      "displayId": "Half Project",
+      "displayId": "P06 Half-Project",
       "slug": "/half-project",
       "phase": "Eksperimen",
       "color": "#EA4335",
       "tint": "#FCE8E6",
-      "title": "Half Project",
-      "description": "Panduan & kode proyek nyata Klasifikasi Karakter Frozen berbasis CRISP-DM (Fase 1–3: Business Understanding, Data Understanding, Data Preparation) dari arsip mentah Frozen Final hingga dataset-final siap model.fit().",
-      "topics": ["CRISP-DM", "dataset-final", "Guideline PDF", "Project Code"],
+      "title": "P06 Half-Project",
+      "description": "Panduan step-by-step & kode siap Google Colab (3 Output: dataset_frozen_raw.zip, notebook, & slide): ekstrak .HEIC → .JPG, Data Collection, Annotation, EDA, Group Split 70/20/10, Letterbox 512×512, hingga dataset-final/ & verifikasi tf.data siap model.fit().",
+      "topics": ["Data Collection", "Annotation & EDA", "Group Split", "dataset-final"],
       "duration": "Project",
       "status": "available",
       "links": {
-        "slidesHtml": "courses/deep-learning/materials/Half-Project/half-guideline-project.html",
-        "slidesPdf": "courses/deep-learning/materials/Half-Project/half-guideline-project.pdf",
-        "slidesPptx": "courses/deep-learning/materials/Half-Project/half-guideline-project.pptx",
-        "notebook": "courses/deep-learning/materials/Half-Project/half-code-project.ipynb"
+        "slidesHtml": "courses/deep-learning/materials/P06 Half-Project/half-guideline-project.html",
+        "slidesPdf": "courses/deep-learning/materials/P06 Half-Project/half-guideline-project.pdf",
+        "slidesPptx": "courses/deep-learning/materials/P06 Half-Project/half-guideline-project.pptx",
+        "notebook": "courses/deep-learning/materials/P06 Half-Project/half-code-project.ipynb"
       }
     },
     {
       "id": "P07",
-      "slug": "/p7",
+      "displayId": "P07 Half-Project 2",
+      "slug": "/half-project-2",
       "phase": "Eksperimen",
       "color": "#FBBC04",
       "tint": "#FEF7E0",
-      "title": "Training Lengkap & Fine-tuning",
-      "description": "Strategi fine-tuning dua tahap dengan learning rate kecil, callbacks (EarlyStopping, ReduceLROnPlateau, ModelCheckpoint).",
-      "topics": ["Fine-Tuning", "Callbacks", "LR Schedule"],
-      "duration": "120 menit",
-      "status": "coming_soon",
-      "links": {}
+      "title": "P07 Half-Project 2",
+      "description": "Kelanjutan P06 (CRISP-DM Fase 4–5 · 100% CNN): input dataset_frozen_final.zip, Model Selection 5 kandidat CNN, Model Training (Augmentasi Train-Only & 3 Callbacks), hingga evaluasi jujur Test Set 1× (Confusion Matrix, Macro-F1, Polos vs Ramai, Bootstrap CI 95%) & paket p07-model-results.zip.",
+      "topics": ["Model Selection", "Model Training", "Model Evaluation", "100% CNN"],
+      "duration": "Project",
+      "status": "available",
+      "links": {
+        "slidesHtml": "courses/deep-learning/materials/P07 Half-Project 2/half-guideline-project-2.html",
+        "slidesPdf": "courses/deep-learning/materials/P07 Half-Project 2/half-guideline-project-2.pdf",
+        "slidesPptx": "courses/deep-learning/materials/P07 Half-Project 2/half-guideline-project-2.pptx",
+        "notebook": "courses/deep-learning/materials/P07 Half-Project 2/half-code-project-2.ipynb"
+      }
     },
     {
       "id": "P08",
-      "slug": "/p8",
+      "displayId": "P08 Final Project",
+      "slug": "/final-project",
       "phase": "Analisis & Pelaporan",
       "color": "#34A853",
       "tint": "#E6F4EA",
-      "title": "Evaluasi Metrics, Analisis Error & Grad-CAM",
-      "description": "Evaluasi test set polos vs ramai, confusion matrix, analisis kesalahan prediksi, dan visualisasi Grad-CAM beserta batasannya.",
-      "topics": ["Confusion Matrix", "Error Analysis", "Grad-CAM"],
-      "duration": "120 menit",
-      "status": "coming_soon",
-      "links": {}
+      "title": "P08 Final Project",
+      "description": "Penutup proyek 100% CNN (Pendalaman CRISP-DM Fase 5 + Fase 6 Deployment): bedah 25 kesalahan & Overconfident Errors, Grad-CAM nyata pada 40 foto uji (conv_4) beserta batasannya, Inference Pipeline bebas Training-Serving Skew, aplikasi web Gradio, pemetaan laporan & Mock Defense.",
+      "topics": ["Error Analysis", "Grad-CAM", "Deployment & Gradio", "Mock Defense"],
+      "duration": "Project",
+      "status": "available",
+      "links": {
+        "slidesHtml": "courses/deep-learning/materials/P08 Final Project/final-guideline-project.html",
+        "slidesPdf": "courses/deep-learning/materials/P08 Final Project/final-guideline-project.pdf",
+        "slidesPptx": "courses/deep-learning/materials/P08 Final Project/final-guideline-project.pptx",
+        "notebook": "courses/deep-learning/materials/P08 Final Project/final-code-project.ipynb"
+      }
     }
   ]
 }

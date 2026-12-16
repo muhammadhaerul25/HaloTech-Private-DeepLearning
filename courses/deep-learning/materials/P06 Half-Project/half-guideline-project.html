@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#202124" />
+  <link rel="manifest" href="../../../../manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="../../../../assets/icon-192.png" />
+  <title>P06 - Half Project (35 Slides)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto+Mono:wght@400;500;600&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+
+    :root {
+      --blue: #4285F4;
+      --blue-text: #1A73E8;
+      --red: #EA4335;
+      --yellow: #FBBC04;
+      --green: #34A853;
+      --dark: #202124;
+      --muted: #5F6368;
+      --border: #DADCE0;
+      --surface: #F8F9FA;
+      --white: #FFFFFF;
+      --tint-blue: #E8F0FE;
+      --tint-red: #FCE8E6;
+      --tint-yellow: #FEF7E0;
+      --tint-green: #E6F4EA;
+      --font-title: 'Poppins', Arial, sans-serif;
+      --font-body: 'Roboto', Arial, sans-serif;
+      --font-code: 'Roboto Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #111317;
+      color: var(--dark);
+      font-family: var(--font-body);
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      gap: 10px;
+      user-select: none;
+    }
+    body.is-fullscreen, :fullscreen body {
+      padding: 0;
+      gap: 0;
+      background: #0B0D11;
+    }
+
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--red), var(--yellow), var(--green));
+      width: 2%; transition: width 0.25s ease; z-index: 100;
+    }
+    body.is-fullscreen #progress-bar, :fullscreen #progress-bar { height: 3px; }
+
+    #stage-scaler {
+      width: 1152px;
+      height: 648px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    #stage-wrap {
+      width: 1152px;
+      height: 648px;
+      position: relative;
+      transform-origin: top left;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.45);
+      background: var(--white);
+      will-change: transform;
+    }
+    body.is-fullscreen #stage-wrap, :fullscreen #stage-wrap {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .slide {
+      position: absolute; inset: 0;
+      padding: 34px 50px 46px;
+      display: none; flex-direction: column;
+      background: var(--white); overflow: hidden;
+    }
+    .slide.active { display: flex; animation: fadeSlide 0.22s ease; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide.dark { background: var(--dark); color: var(--white); }
+    .slide.bg-blue { background: var(--blue); color: var(--white); }
+    .slide.bg-green { background: var(--green); color: var(--dark); }
+    .slide.bg-yellow { background: var(--yellow); color: var(--dark); }
+    .slide.bg-red { background: var(--red); color: var(--white); }
+
+    .kicker {
+      font-family: var(--font-title); font-size: 12.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--blue-text); margin-bottom: 5px;
+    }
+    .slide.dark .kicker { color: var(--yellow); }
+    .slide.bg-blue .kicker, .slide.bg-red .kicker { color: rgba(255,255,255,0.92); }
+    .slide.bg-green .kicker, .slide.bg-yellow .kicker { color: var(--dark); }
+
+    h1, h2 { font-family: var(--font-title); font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; }
+    h1 { font-size: 37px; }
+    h2 { font-size: 26px; margin-bottom: 8px; }
+    .subtitle { font-size: 14.8px; color: var(--muted); line-height: 1.48; margin-bottom: 12px; }
+    .slide.dark .subtitle { color: #BDC1C6; }
+
+    .hl-blue { color: var(--blue-text); }
+    .hl-red { color: var(--red); }
+    .hl-green { color: #1E8E3E; }
+    .hl-yellow { color: #E37400; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px;
+      font-family: var(--font-title); font-size: 12px; font-weight: 600;
+      width: fit-content;
+    }
+    .pill.blue { background: var(--tint-blue); color: var(--blue-text); }
+    .pill.red { background: var(--tint-red); color: #C5221F; }
+    .pill.yellow { background: var(--tint-yellow); color: #B06000; }
+    .pill.green { background: var(--tint-green); color: #137333; }
+    .pill.dark { background: #303134; color: var(--white); }
+    .pill.solid-blue { background: var(--blue); color: var(--white); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-height: 0; }
+    .split-60-40 { display: grid; grid-template-columns: 1.38fr 1fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
+    .split-40-60 { display: grid; grid-template-columns: 1fr 1.38fr; gap: 18px; flex: 1; min-height: 0; align-items: stretch; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 15px; padding: 18px 22px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 3px 10px rgba(32,33,36,0.05);
+      position: relative; overflow: hidden;
+    }
+    .card.surface { background: var(--surface); }
+    .card.tint-blue { background: var(--tint-blue); border-color: #C6DAFC; }
+    .card.tint-red { background: var(--tint-red); border-color: #F6AEA9; }
+    .card.tint-yellow { background: var(--tint-yellow); border-color: #FDE293; }
+    .card.tint-green { background: var(--tint-green); border-color: #A8DAB5; }
+
+    .card-top-bar { position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .bar-blue { background: var(--blue); }
+    .bar-red { background: var(--red); }
+    .bar-yellow { background: var(--yellow); }
+    .bar-green { background: var(--green); }
+
+    .card-title { font-family: var(--font-title); font-size: 16.4px; font-weight: 700; color: var(--dark); }
+    .card-body { font-size: 13.8px; line-height: 1.54; color: #3C4043; }
+    .card-body ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .card .callout { margin-top: auto; }
+
+    .callout {
+      background: var(--tint-blue); border-left: 4px solid var(--blue);
+      border-radius: 0 11px 11px 0; padding: 10px 14px;
+      font-size: 12.8px; line-height: 1.46; color: var(--dark);
+    }
+    .callout.red { background: var(--tint-red); border-left-color: var(--red); }
+    .callout.yellow { background: var(--tint-yellow); border-left-color: var(--yellow); }
+    .callout.green { background: var(--tint-green); border-left-color: var(--green); }
+
+    .big-num { font-family: var(--font-title); font-size: 35px; font-weight: 700; line-height: 1.05; }
+
+    pre.code {
+      background: #1E2025; color: #E8EAED; font-family: var(--font-code);
+      font-size: 11.4px; line-height: 1.48;
+      padding: 12px 15px; border-radius: 11px; overflow-x: auto; border: 1px solid #3C4043;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    code { font-family: var(--font-code); background: #F1F3F4; padding: 1px 5px; border-radius: 5px; font-size: 0.9em; color: #C5221F; }
+    .slide.dark code { background: rgba(255,255,255,0.13); color: #FDE293; }
+    .slide.bg-blue code, .slide.bg-red code { background: rgba(255,255,255,0.18); color: #FFFFFF; }
+    .slide.bg-yellow code, .slide.bg-green code { background: rgba(32,33,36,0.12); color: #202124; }
+    pre.code code { background: none; padding: 0; color: inherit; }
+
+    .img-box {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; height: 100%;
+    }
+    .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+
+    .step-list { display: flex; flex-direction: column; gap: 9px; flex: 1; justify-content: center; }
+    .step-item {
+      display: grid; grid-template-columns: 44px 1fr; gap: 13px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 14px;
+    }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--blue); color: var(--white);
+      font-family: var(--font-title); font-weight: 700; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-num.red { background: var(--red); }
+    .step-num.yellow { background: var(--yellow); color: var(--dark); }
+    .step-num.green { background: var(--green); }
+    .step-title { font-family: var(--font-title); font-weight: 700; font-size: 14.5px; color: var(--dark); }
+    .step-desc { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+    table.io-table { width: 100%; border-collapse: collapse; font-size: 14.5px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    table.io-table th { background: var(--dark); color: var(--white); font-family: var(--font-title); text-align: left; padding: 12px 16px; }
+    table.io-table td { padding: 12px 16px; border-top: 1px solid var(--border); color: #3C4043; line-height: 1.45; }
+    table.io-table tr:nth-child(even) td { background: var(--surface); }
+    table.io-table.spacious th, table.io-table.spacious td { padding: 11px 18px; font-size: 15px; line-height: 1.42; }
+
+    .cluster-4 { position: absolute; right: 42px; top: 38px; display: grid; grid-template-columns: 36px 36px; gap: 10px; }
+    .c-circle { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); }
+    .c-square { width: 34px; height: 34px; border-radius: 8px; background: var(--red); }
+    .c-tri { width: 0; height: 0; border-left: 17px solid transparent; border-right: 17px solid transparent; border-bottom: 32px solid var(--yellow); }
+    .c-pill { width: 38px; height: 22px; border-radius: 999px; background: var(--green); align-self: center; }
+
+    .slide-footer {
+      position: absolute; bottom: 12px; left: 50px; right: 50px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; color: var(--muted);
+      border-top: 1px solid rgba(218,220,224,0.6); padding-top: 6px;
+    }
+    .slide.dark .slide-footer { color: #9AA0A6; border-top-color: rgba(255,255,255,0.12); }
+    .slide.bg-blue .slide-footer, .slide.bg-red .slide-footer { color: rgba(255,255,255,0.88); border-top-color: rgba(255,255,255,0.22); }
+    .slide.bg-green .slide-footer, .slide.bg-yellow .slide-footer { color: rgba(32,33,36,0.82); border-top-color: rgba(32,33,36,0.18); }
+
+    .divider-center { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 820px; }
+    .divider-center h1 { font-size: 48px; margin-top: 10px; }
+    .divider-center p { font-size: 18px; margin-top: 14px; opacity: 0.93; line-height: 1.5; }
+
+    /* Interactive Question -> Answer Reveal */
+    .qa-box { display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: center; }
+    .qa-question {
+      background: var(--tint-blue); border: 1.5px solid #C6DAFC; border-radius: 16px;
+      padding: 18px 22px; font-family: var(--font-title); font-size: 18px;
+      font-weight: 600; color: var(--dark); line-height: 1.4;
+    }
+    .qa-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .qa-choice {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 11px 14px; font-size: 14px; color: #3C4043; line-height: 1.4;
+    }
+    .qa-choice.clickable {
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+      user-select: none;
+    }
+    .qa-choice.clickable:hover {
+      border-color: var(--blue); background: #F4F8FF;
+      box-shadow: 0 3px 10px rgba(66,133,244,0.12); transform: translateY(-1px);
+    }
+    .qa-choice.picked-correct {
+      background: var(--tint-green) !important; border-color: var(--green) !important;
+      color: #137333 !important; box-shadow: 0 3px 12px rgba(52,168,83,0.18) !important;
+    }
+    .qa-choice.picked-wrong {
+      background: var(--tint-red) !important; border-color: var(--red) !important;
+      color: #C5221F !important; box-shadow: 0 3px 10px rgba(234,67,53,0.15) !important;
+    }
+    .qa-choice-badge {
+      display: none; flex-shrink: 0; font-family: var(--font-title); font-size: 11px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .qa-choice.picked-correct .qa-choice-badge { display: inline-block; background: var(--green); color: #FFFFFF; }
+    .qa-choice.picked-wrong .qa-choice-badge { display: inline-block; background: var(--red); color: #FFFFFF; }
+    .qa-answer {
+      display: none; background: var(--tint-green); border: 1.5px solid #A8DAB5;
+      border-left: 6px solid var(--green); border-radius: 14px; padding: 16px 20px;
+      font-size: 13.8px; line-height: 1.5; color: var(--dark);
+      animation: fadeSlide 0.2s ease;
+    }
+    .qa-answer.shown { display: block; }
+    .vis-a { display: none; }
+
+    .btn-ui {
+      background: var(--blue-text); color: white; border: none; border-radius: 10px;
+      padding: 8px 16px; font-family: var(--font-title); font-size: 13px; font-weight: 600;
+      cursor: pointer; width: fit-content; transition: opacity 0.15s;
+    }
+    .btn-ui:hover { opacity: 0.9; }
+    .btn-ui.outline { background: var(--white); color: var(--blue-text); border: 1.5px solid var(--blue-text); }
+    .btn-ui.green { background: #1E8E3E; color: white; }
+
+    .quiz-item { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px; }
+    .quiz-ans { display: none; background: var(--tint-green); border-left: 4px solid var(--green); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.45; }
+    .quiz-ans.shown { display: block; }
+
+    .ref-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .ref-item {
+      display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start;
+      padding: 9px 12px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      text-decoration: none; color: inherit; user-select: text;
+      transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+    .ref-item:hover {
+      border-color: var(--blue); background: var(--tint-blue);
+      transform: translateY(-1.5px); box-shadow: 0 4px 12px rgba(26,115,232,0.12);
+    }
+    .ref-item.featured { background: #FFFDF5; border: 1.5px solid var(--yellow); }
+    .ref-item.featured:hover { background: var(--tint-yellow); border-color: #E37400; }
+    .ref-num {
+      width: 26px; height: 26px; border-radius: 8px; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-title); font-size: 12px; font-weight: 700;
+      color: var(--white); background: var(--blue); flex-shrink: 0;
+    }
+    .ref-num.yellow { background: var(--yellow); color: var(--dark); }
+    .ref-num.green { background: var(--green); }
+    .ref-num.red { background: var(--red); }
+    .ref-content { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .ref-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .ref-title { font-family: var(--font-title); font-size: 12.6px; font-weight: 700; color: var(--dark); line-height: 1.28; }
+    .ref-tag {
+      font-family: var(--font-code); font-size: 9.8px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; background: var(--tint-red); color: #C5221F;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .ref-tag.doc { background: var(--tint-blue); color: var(--blue-text); }
+    .ref-tag.code { background: var(--tint-green); color: #137333; }
+    .ref-tag.must { background: var(--yellow); color: var(--dark); }
+    .ref-desc { font-size: 11.4px; color: #3C4043; line-height: 1.38; }
+    .ref-url { font-family: var(--font-code); font-size: 9.8px; color: var(--blue-text); opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Controls bar */
+    #controls {
+      flex-shrink: 0; display: flex; align-items: center; gap: 10px; z-index: 20;
+      background: #202124; color: #E8EAED; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid #3C4043; font-size: 12.5px;
+    }
+    #page-jump {
+      width: 46px; background: #303134; color: #FFFFFF; border: 1px solid #5F6368;
+      border-radius: 7px; padding: 2px 5px; text-align: center;
+      font-family: var(--font-code); font-size: 12.5px; font-weight: 600;
+    }
+    #page-jump:focus { outline: none; border-color: var(--blue); }
+    body.is-fullscreen #controls, :fullscreen #controls {
+      position: fixed; bottom: 8px; left: 50%; right: auto; transform: translateX(-50%); z-index: 90;
+      width: max-content; white-space: nowrap;
+      background: rgba(32, 33, 36, 0.88);
+      backdrop-filter: blur(10px);
+      opacity: 0.08; transition: opacity 0.22s ease;
+    }
+    body.is-fullscreen #controls:hover, body.is-fullscreen #controls:focus-within,
+    :fullscreen #controls:hover, :fullscreen #controls:focus-within { opacity: 1; }
+    .ctrl-btn {
+      background: #303134; color: #E8EAED; border: 1px solid #5F6368;
+      border-radius: 999px; padding: 4px 12px; cursor: pointer; font-family: var(--font-title); font-size: 12px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ctrl-btn:hover { background: var(--blue); border-color: var(--blue); color: white; }
+    .ctrl-btn.timer-active { background: #C5221F; border-color: #EA4335; color: #FFFFFF; }
+    .ctrl-btn.timer-active:hover { background: #A50E0E; border-color: #EA4335; }
+
+    /* Persistent session timer inside #stage-wrap */
+    #session-timer {
+      position: absolute; top: 12px; right: 16px; z-index: 80;
+      display: none; align-items: center; gap: 8px;
+      background: rgba(32, 33, 36, 0.88); color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px; padding: 5px 10px 5px 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      font-family: var(--font-code); font-size: 13px; font-weight: 600;
+      user-select: none;
+    }
+    #session-timer.active { display: inline-flex; }
+    #session-timer.overtime { border-color: rgba(251, 188, 4, 0.7); background: rgba(60, 24, 24, 0.92); }
+    .timer-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #34A853;
+      box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.28);
+      animation: timerPulse 1.6s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    #session-timer.overtime .timer-dot { background: #FBBC04; box-shadow: 0 0 0 3px rgba(251, 188, 4, 0.3); }
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.85); }
+    }
+    .timer-end-mini {
+      background: rgba(234, 67, 53, 0.9); color: #FFFFFF; border: none;
+      border-radius: 999px; padding: 2px 8px; cursor: pointer;
+      font-family: var(--font-title); font-size: 10.5px; font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .timer-end-mini:hover { background: #C5221F; }
+
+    #notes-drawer {
+      position: fixed; right: 18px; bottom: 58px; width: min(440px, 90vw); max-height: 44vh;
+      background: #202124; color: #E8EAED; border: 1px solid #3C4043; border-radius: 14px;
+      padding: 16px; box-shadow: 0 18px 45px rgba(0,0,0,0.5); display: none;
+      flex-direction: column; gap: 8px; overflow-y: auto; z-index: 95; font-size: 13px; line-height: 1.52; user-select: text;
+    }
+    #notes-drawer.open { display: flex; }
+    #notes-drawer h4 { font-family: var(--font-title); color: var(--yellow); font-size: 14px; }
+
+    #grid-modal { position: fixed; inset: 0; background: rgba(17,19,23,0.95); z-index: 120; display: none; padding: 26px; overflow-y: auto; }
+    #grid-modal.open { display: block; }
+    .grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; max-width: 1300px; margin: 16px auto; }
+    .g-item { background: #292A2D; color: #E8EAED; border: 1px solid #3C4043; border-radius: 11px; padding: 12px; cursor: pointer; }
+    .g-item:hover { border-color: var(--blue); background: #303134; }
+    .g-num { font-family: var(--font-code); font-size: 11.5px; color: var(--yellow); }
+    .g-ttl { font-family: var(--font-title); font-size: 13px; font-weight: 600; margin-top: 3px; }
+
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      body { background: white; height: auto; overflow: visible; display: block; padding: 0; gap: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #progress-bar, #controls, #notes-drawer, #grid-modal, #session-timer { display: none !important; }
+      #stage-scaler { width: auto !important; height: auto !important; display: block !important; }
+      #stage-wrap { width: 13.333in !important; height: auto !important; transform: none !important; box-shadow: none; border-radius: 0; overflow: visible; }
+      .slide { position: relative !important; display: flex !important; width: 13.333in; height: 7.5in; page-break-after: always; break-after: page; animation: none !important; opacity: 1 !important; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+      .qa-answer, .quiz-ans { display: block !important; animation: none !important; opacity: 1 !important; }
+      .card:not(.keep-vis-q) .vis-q { display: none !important; }
+      .keep-vis-q .vis-q { display: block !important; }
+      .vis-a { display: block !important; }
+      .btn-ui { display: none !important; }
+      .gloss-search-wrap, .ho-copy-btn { display: none !important; }
+    }
+
+    /* P02 Standard Reusable Layout & Component Patterns (P03-P08 Ready) */
+    .sim-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .sim-slider-row { display: grid; grid-template-columns: 120px 1fr 56px; gap: 8px; align-items: center; font-size: 12.2px; }
+    .sim-slider-row input[type="range"] { width: 100%; accent-color: var(--blue-text); cursor: pointer; }
+    .sim-val { font-family: var(--font-code); font-weight: 700; text-align: right; color: var(--dark); font-size: 12.2px; }
+    .formula-box { background: var(--surface); border: 1.5px solid #C6DAFC; border-radius: 12px; padding: 8px 14px; font-family: var(--font-code); font-size: 12.8px; color: var(--dark); text-align: center; font-weight: 600; }
+    .canvas-box { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 9px 11px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; height: 100%; }
+    .canvas-box canvas { width: 100%; height: auto; max-height: 100%; display: block; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .kpi-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 11px; padding: 7px 9px; text-align: center; }
+    .kpi-mini .k-num { font-family: var(--font-title); font-size: 17.5px; font-weight: 700; color: var(--blue-text); line-height: 1.1; }
+    .kpi-mini .k-lbl { font-size: 10.2px; color: var(--muted); margin-top: 2px; }
+    .mini-box { background: #FFFFFF; border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px; font-size: 12.4px; line-height: 1.44; color: #3C4043; }
+
+    /* Synced Left Card + Active Badge Choreography */
+    .sync-card { position: relative; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, border-color 0.16s ease; will-change: transform, box-shadow, opacity; }
+    .sync-card .card-top-bar { transition: height 0.24s ease; }
+    .sync-card.sync-dim { opacity: 0.48; transform: translateY(0) scale(0.992); }
+    .sync-card.sync-on { opacity: 1 !important; transform: translateY(-3.5px) scale(1.012); z-index: 4; }
+    .sync-card.sync-on .card-top-bar { height: 5.5px; }
+    .sync-card.sync-blue   { box-shadow: 0 0 0 2.5px rgba(66,133,244,0.72), 0 8px 18px rgba(66,133,244,0.22) !important; border-color: #4285F4 !important; }
+    .sync-card.sync-yellow { box-shadow: 0 0 0 2.5px rgba(251,188,4,0.84), 0 8px 18px rgba(227,116,0,0.22) !important; border-color: #FBBC04 !important; }
+    .sync-card.sync-green  { box-shadow: 0 0 0 2.5px rgba(52,168,83,0.72), 0 8px 18px rgba(52,168,83,0.22) !important; border-color: #34A853 !important; }
+    .sync-card.sync-red    { box-shadow: 0 0 0 2.5px rgba(234,67,53,0.72), 0 8px 18px rgba(234,67,53,0.22) !important; border-color: #EA4335 !important; }
+    .sync-card::after { content: '● AKTIF'; position: absolute; top: 6px; right: 7px; font-family: var(--font-title); font-size: 7.4px; font-weight: 800; letter-spacing: 0.04em; padding: 1.5px 5.5px; border-radius: 999px; opacity: 0; transform: scale(0.8); transition: opacity 0.14s ease, transform 0.14s ease; pointer-events: none; }
+    .sync-card.sync-on::after { opacity: 1; transform: scale(1); }
+    .sync-card.sync-no-badge::after { display: none; }
+    .sync-card.sync-blue::after   { background: #4285F4; color: #FFFFFF; }
+    .sync-card.sync-yellow::after { background: #FBBC04; color: #202124; }
+    .sync-card.sync-green::after  { background: #34A853; color: #FFFFFF; }
+    .sync-card.sync-red::after    { background: #EA4335; color: #FFFFFF; }
+    .sync-bullet { transition: background 0.24s ease, box-shadow 0.24s ease, transform 0.24s ease, opacity 0.24s ease; border-radius: 7px; padding: 2.5px 6px; margin: 0 -6px; }
+    .sync-bullet.sync-dim { opacity: 0.45; }
+    .sync-bullet.sync-on  { background: #FFFFFF; opacity: 1; transform: translateX(3px); }
+
+    /* Cover Roadmaps (bg-yellow Evaluasi / bg-blue Hands-On) */
+    .cover-roadmap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .cover-roadmap-3x2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 740px; margin-top: 20px; }
+    .cover-chip { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 13px; border: 1.5px solid rgba(0,0,0,0.10); }
+    .bg-yellow .cover-chip { background: rgba(255,255,255,0.62); border-color: rgba(32,33,36,0.16); color: #202124; }
+    .bg-blue   .cover-chip { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.34); color: #FFFFFF; }
+    .bg-green  .cover-chip { background: rgba(255,255,255,0.68); border-color: rgba(32,33,36,0.16); color: #202124; }
+    .bg-red    .cover-chip { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.34); color: #FFFFFF; }
+    .cover-chip-num { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 12px; font-weight: 800; flex-shrink: 0; }
+    .bg-yellow .cover-chip-num { background: #202124; color: #FBBC04; }
+    .bg-blue   .cover-chip-num { background: #FFFFFF; color: #1A73E8; }
+    .bg-green  .cover-chip-num { background: #202124; color: #34A853; }
+    .bg-red    .cover-chip-num { background: #FFFFFF; color: #C5221F; }
+    .cover-chip-ttl { font-family: var(--font-title); font-size: 12.2px; font-weight: 700; line-height: 1.2; }
+    .cover-chip-sub { font-size: 10.6px; opacity: 0.86; line-height: 1.25; margin-top: 1px; }
+    .cover-env-strip { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; font-family: var(--font-code); font-size: 11px; font-weight: 600; background: rgba(32,33,36,0.22); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.28); }
+
+    /* Visual-First Hands-On + Stepper */
+    .ho-layout { display: grid; grid-template-columns: 0.92fr 1.28fr; gap: 15px; flex: 1; min-height: 0; align-items: stretch; }
+    .ho-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .ho-stepper { display: flex; align-items: center; gap: 3.5px; background: #F8F9FA; border: 1px solid #E0E3E7; border-radius: 999px; padding: 3px 5.5px; flex-shrink: 0; }
+    .ho-step-dot { font-family: var(--font-title); font-size: 9.3px; font-weight: 700; padding: 3px 7.5px; border-radius: 999px; color: #5F6368; white-space: nowrap; }
+    .ho-step-dot.done { background: #E6F4EA; color: #137333; }
+    .ho-step-dot.cur  { background: #1A73E8; color: #FFFFFF; box-shadow: 0 2px 6px rgba(26,115,232,0.28); }
+    .ho-left-card { justify-content: flex-start !important; gap: 9px; padding: 13px 15px !important; }
+    .ho-sub-list { list-style: none !important; padding-left: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: 7px; }
+    .ho-sub-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 12.2px; line-height: 1.40; color: #3C4043; }
+    .ho-sub-tag { font-family: var(--font-code); font-size: 9.8px; font-weight: 700; padding: 1.5px 6.5px; border-radius: 6px; background: #E8F0FE; color: #1A73E8; border: 1px solid #C6DAFC; flex-shrink: 0; margin-top: 1px; }
+    .ho-sub-tag.green  { background: #E6F4EA; color: #137333; border-color: #A8DAB5; }
+    .ho-sub-tag.red    { background: #FCE8E6; color: #C5221F; border-color: #F6AEA9; }
+    .ho-sub-tag.yellow { background: #FEF7E0; color: #B06000; border-color: #FDE293; }
+    .ho-theory-chip { display: inline-flex; align-items: center; gap: 6px; background: #F1F3F4; border: 1px solid #DADCE0; border-radius: 8px; padding: 4.5px 9px; font-size: 11px; color: #3C4043; width: fit-content; }
+    .ho-right-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+    .ho-code-card { background: #181A1F; border: 1px solid #3C4043; border-radius: 13px; padding: 9px 13px !important; gap: 6px; justify-content: flex-start !important; flex: 0 0 auto; }
+    .ho-win-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid #2D3036; }
+    .ho-dots { display: inline-flex; gap: 5px; align-items: center; margin-right: 6px; }
+    .ho-dots span { width: 8.5px; height: 8.5px; border-radius: 50%; display: inline-block; }
+    .ho-copy-btn { font-family: var(--font-title); font-size: 9.8px; font-weight: 600; padding: 2.5px 8.5px; border-radius: 7px; border: 1px solid #4A4E57; background: #262930; color: #E8EAED; cursor: pointer; }
+    .ho-copy-btn:hover { background: #353942; }
+    .ho-pre { margin: 0 !important; flex: 0 0 auto !important; border: none !important; background: transparent !important; padding: 2px 1px !important; font-size: 11px !important; line-height: 1.42 !important; color: #E8EAED; }
+    .ho-check-box { background: #FFFFFF; border: 1.2px solid #DADCE0; border-radius: 10px; padding: 7.5px 10px; display: flex; flex-direction: column; gap: 3px; }
+    .ho-check-ttl { font-family: var(--font-title); font-size: 9.6px; font-weight: 800; color: #137333; letter-spacing: 0.03em; }
+    .ho-check-items { font-size: 11px; color: #3C4043; line-height: 1.38; }
+    .tok-todo { color: #FDD663; font-weight: 700; font-style: normal; background: rgba(253,214,99,0.12); padding: 0 4px; border-radius: 4px; }
+    .tok-cm  { color: #7F8794; font-style: italic; }
+    .tok-kw  { color: #8AB4F8; font-weight: 600; }
+    .tok-str { color: #81C995; }
+    .tok-num { color: #FDD663; }
+    .tok-fn  { color: #F28B82; }
+    .ho-vis-card { flex: 1; min-height: 0; background: #FFFFFF; border: 1.5px solid #DADCE0; border-radius: 13px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 2px 8px rgba(32,33,36,0.05); }
+    .ho-vis-bar { background: #F8F9FA; border-bottom: 1px solid #E8EAED; padding: 5px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+    .ho-vis-body { flex: 1; min-height: 0; padding: 6px 8px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; }
+    .ho-vis-body img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; border-radius: 6px; }
+    .ho-vis-cap { font-size: 10.4px; color: #5F6368; background: #FAFBFD; border-top: 1px solid #EEF0F3; padding: 4.5px 11px; flex-shrink: 0; line-height: 1.3; }
+
+    /* Interactive 2-Column Grouped Dictionary */
+    .gloss-head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .gloss-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .gloss-search-wrap { position: relative; display: flex; align-items: center; }
+    .gloss-search { font-family: var(--font-body); font-size: 11px; color: #202124; background: #F8F9FA; border: 1.4px solid #DADCE0; border-radius: 999px; padding: 4px 11px 4px 26px; width: 158px; outline: none; transition: all 0.16s ease; }
+    .gloss-search:focus { background: #FFFFFF; border-color: #4285F4; width: 185px; box-shadow: 0 0 0 3px rgba(66,133,244,0.14); }
+    .gloss-search-ico { position: absolute; left: 9px; font-size: 10.5px; color: #5F6368; pointer-events: none; }
+    .gloss-filter-bar { display: flex; gap: 5px; flex-wrap: wrap; }
+    .gloss-fbtn { font-family: var(--font-title); font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1.4px solid #DADCE0; background: #FFFFFF; color: #5F6368; cursor: pointer; transition: all 0.14s ease; }
+    .gloss-fbtn:hover { border-color: #4285F4; color: #1A73E8; }
+    .gloss-fbtn.active { background: #202124; color: #FFFFFF; border-color: #202124; }
+    .dict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; flex: 1; min-height: 0; align-items: stretch; }
+    .dict-col { display: flex; flex-direction: column; gap: 9px; min-height: 0; }
+    .dict-group { background: #FFFFFF; border: 1.4px solid #DADCE0; border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+    .dict-group.grow { flex: 1; }
+    .dict-group-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; font-family: var(--font-title); font-size: 10.6px; font-weight: 800; letter-spacing: 0.02em; border-bottom: 1px solid #E8EAED; }
+    .dict-group-head.b1 { background: #E8F0FE; color: #1A73E8; border-bottom-color: #D2E3FC; }
+    .dict-group-head.b2 { background: #FCE8E6; color: #C5221F; border-bottom-color: #FAD2CF; }
+    .dict-group-head.b3 { background: #E6F4EA; color: #137333; border-bottom-color: #CEEAD6; }
+    .dict-group-head.b4 { background: #FEF7E0; color: #B06000; border-bottom-color: #FDE293; }
+    .dict-group-cnt { font-size: 9.4px; font-weight: 700; padding: 1.5px 7px; border-radius: 999px; background: rgba(255,255,255,0.82); }
+    .dict-list { display: flex; flex-direction: column; flex: 1; }
+    .dict-row { display: grid; grid-template-columns: 146px 1fr auto; gap: 9px; align-items: center; padding: 4.5px 12px; border-bottom: 1px solid #EEF0F3; flex: 1; transition: background 0.14s ease, opacity 0.18s ease; }
+    .dict-row:nth-child(even) { background: #FAFBFD; }
+    .dict-row:last-child { border-bottom: none; }
+    .dict-row:hover { background: #F1F6FE; }
+    .dict-row.ch-dim { opacity: 0.20; }
+    .dict-term { font-family: var(--font-title); font-size: 11px; font-weight: 700; line-height: 1.2; }
+    .dict-term.b1 { color: #1A73E8; }
+    .dict-term.b2 { color: #C5221F; }
+    .dict-term.b3 { color: #137333; }
+    .dict-term.b4 { color: #B06000; }
+    .dict-def { font-size: 10.6px; line-height: 1.28; color: #3C4043; }
+    .dict-slide-btn { font-family: var(--font-code); font-size: 9.4px; font-weight: 700; padding: 2.5px 7px; border-radius: 7px; border: 1px solid #DADCE0; background: #FFFFFF; color: #5F6368; cursor: pointer; white-space: nowrap; transition: all 0.14s ease; }
+    .dict-slide-btn:hover { background: #1A73E8; border-color: #1A73E8; color: #FFFFFF; }
+
+    /* Balanced Full-Height 2x3 Reference Cards + Self-Study Route Bar */
+    .ref-grid-full { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 9px; flex: 1; min-height: 0; margin-top: 2px; }
+    .ref-card-rich { display: flex; flex-direction: column; justify-content: space-between; gap: 5px; padding: 9px 13px; border-radius: 12px; min-width: 0; overflow: hidden; background: #FFFFFF; border: 1px solid #DADCE0; border-left: 4px solid #4285F4; text-decoration: none; color: inherit; user-select: text; transition: border-color 0.16s ease, transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease; }
+    .ref-card-rich.acc-blue { border-left-color: #4285F4; }
+    .ref-card-rich.acc-green { border-left-color: #34A853; }
+    .ref-card-rich.acc-yellow { border-left-color: #FBBC04; }
+    .ref-card-rich.acc-red { border-left-color: #EA4335; }
+    .ref-card-rich.featured { background: #FFFDF4; border-color: #F6C343; border-left: 4px solid #FBBC04; }
+    .ref-card-rich:hover { border-color: #4285F4; background: #F4F8FF; transform: translateY(-1.5px); box-shadow: 0 5px 14px rgba(26,115,232,0.12); }
+    .ref-card-top { display: flex; align-items: flex-start; gap: 9px; min-width: 0; }
+    .ref-card-top .ref-num { width: 25px; height: 25px; font-size: 11.6px; margin-top: 0; }
+    .ref-card-head { flex: 1; min-width: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; }
+    .ref-card-rich .ref-title { font-size: 12.6px; line-height: 1.24; }
+    .ref-card-rich .ref-desc { font-size: 11.4px; line-height: 1.38; color: #3C4043; padding-left: 34px; }
+    .ref-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 5px; padding-left: 34px; border-top: 1px dashed #E8EAED; min-width: 0; }
+    .ref-card-rich .ref-url { font-size: 9.9px; font-weight: 600; color: #1A73E8; min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ref-ctx-pill { font-family: var(--font-title); font-size: 9.2px; font-weight: 700; padding: 2px 7.5px; border-radius: 999px; background: #F1F3F4; color: #3C4043; white-space: nowrap; flex-shrink: 0; }
+    .ref-route-bar { margin-top: 10px; background: #F8F9FA; border: 1.5px solid #E0E3E7; border-radius: 12px; padding: 8px 13px; display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .ref-route-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-title); font-size: 11.2px; font-weight: 700; color: #202124; }
+    .ref-route-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .ref-step-box { background: #FFFFFF; border: 1px solid #DADCE0; border-radius: 9px; padding: 6.5px 10px; font-size: 10.8px; line-height: 1.34; color: #3C4043; }
+
+    /* White Google I/O 3-Pillar Finale */
+    .finale-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1; min-height: 0; margin-top: 8px; }
+    .finale-card { background: #FFFFFF; border: 1.5px solid #DADCE0; border-radius: 15px; padding: 14px 16px; color: #202124; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; position: relative; overflow: hidden; box-shadow: 0 3px 12px rgba(32,33,36,0.05); }
+    .finale-top { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+    .finale-pts { margin: 0; padding-left: 15px; display: flex; flex-direction: column; gap: 9px; font-size: 12.2px; line-height: 1.44; color: #3C4043; }
+    .finale-pts strong { color: #202124; }
+    .finale-strip { background: #F8F9FA; border: 1.2px solid #E0E3E7; border-radius: 9px; padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .finale-pill { background: #F8F9FA; border: 1.2px solid #DADCE0; border-radius: 9px; padding: 7px 10px; font-size: 11px; color: #202124; line-height: 1.32; }
+    .finale-pill.blue { background: #E8F0FE; border-color: #C6DAFC; color: #174EA6; }
+    .finale-pill.green { background: #E6F4EA; border-color: #A8DAB5; color: #137333; }
+    .finale-pill.yellow { background: #FEF7E0; border-color: #FDE293; color: #202124; }
+    .finale-banner { margin-top: 10px; background: #F8F9FA; border: 1.4px solid #DADCE0; border-left: 5px solid #34A853; border-radius: 13px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+
+    .cover-grid { display: grid; gap: 22px; align-items: center; flex: 1; min-height: 0; }
+    .badge-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.92); border: 1px solid #DADCE0;
+      box-shadow: 0 2px 8px rgba(32,33,36,0.06);
+      font-family: var(--font-title); font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; color: #3C4043;
+    }
+    .dot-group { display: inline-flex; align-items: center; gap: 4px; }
+    .dot-group span { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .d-b { background: #4285F4; } .d-r { background: #EA4335; } .d-y { background: #FBBC04; } .d-g { background: #34A853; }
+    .bar-4color {
+      position: absolute; top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, #4285F4 0% 25%, #EA4335 25% 50%, #FBBC04 50% 75%, #34A853 75% 100%);
+    }
+    .cover-orb-br {
+      position: absolute; right: -80px; bottom: -80px; width: 260px; height: 260px;
+      border-radius: 50%; border: 26px solid rgba(66,133,244,0.06); pointer-events: none;
+    }
+    .card.tint-blue .pill.blue { background: #FFFFFF; border: 1px solid #C6DAFC; }
+    .card.tint-red .pill.red { background: #FFFFFF; border: 1px solid #F6AEA9; }
+    .card.tint-yellow .pill.yellow { background: #FFFFFF; border: 1px solid #FDE293; }
+    .card.tint-green .pill.green { background: #FFFFFF; border: 1px solid #A8DAB5; }
+    .card.tint-green code, .card.tint-blue code, .card.tint-yellow code { background: rgba(255,255,255,0.88); }
+    .gate-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; font-family: var(--font-code); font-size: 10.2px; font-weight: 700; }
+    .gate-ok { background: #E6F4EA; color: #137333; border: 1px solid #A8DAB5; }
+    .gate-bad { background: #FCE8E6; color: #C5221F; border: 1px solid #F6AEA9; }
+
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <div id="stage-scaler">
+  <div id="stage-wrap">
+    <div id="session-timer" role="timer" aria-live="off" title="Timer sesi berjalan (tidak ter-reset saat pindah slide/refresh)">
+      <span class="timer-dot"></span>
+      <span id="session-timer-val">00:00</span>
+      <button type="button" class="timer-end-mini" onclick="endSessionTimer()" title="Klik untuk mengakhiri timer">End</button>
+    </div>
+
+
+    <section class="slide active" data-title="Cover — P06 Half-Project" data-notes="Alokasi waktu: 3.0 menit. Cover P06 Half-Project berbasis metodologi CRISP-DM Fase 1 sampai 3 menuju dataset-final/." style="background: radial-gradient(circle at 86% 24%, rgba(66,133,244,0.11) 0%, rgba(234,67,53,0.06) 36%, rgba(52,168,83,0.06) 68%, #FFFFFF 100%); justify-content: space-between;">
+      <div class="cover-orb-br"></div>
+      <div class="cluster-4" aria-hidden="true">
+        <div class="c-circle"></div><div class="c-square"></div><div class="c-tri"></div><div class="c-pill"></div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; z-index:2;">
+        <div class="badge-pill"><span class="dot-group"><span class="d-b"></span><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></span>DEEP LEARNING TRACK &middot; P06 HALF-PROJECT &middot; CRISP-DM FASE 1&ndash;3</div>
+      </div>
+      <div class="cover-grid" style="z-index:2; grid-template-columns:1.04fr 0.96fr; gap:26px;">
+        <div>
+          <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; letter-spacing:0.08em; color:#1A73E8; text-transform:uppercase; margin-bottom:6px;">Panduan Persiapan Data Proyek CNN</div>
+          <h1 style="font-size:43px; line-height:1.08; margin:0; color:#202124;">
+            <span class="hl-blue">P06</span> &ndash; <span class="hl-green">Half Project</span>
+          </h1>
+          <div style="font-family:var(--font-title); font-size:21px; font-weight:700; color:#202124; margin-top:8px; line-height:1.25;">
+            Klasifikasi <span class="hl-red">Figur</span> Karakter Frozen
+          </div>
+          <p class="lead" style="max-width:520px; margin-top:12px; font-size:14.2px; line-height:1.58; color:#3C4043;">
+            Alur langkah demi langkah mengolah foto mentah menjadi <code style="white-space:nowrap;">dataset-final/</code> siap latih CNN dengan metodologi standar <strong>CRISP-DM</strong>.
+          </p>
+          <div style="display:flex; flex-wrap:nowrap; gap:6px; margin-top:16px;">
+            <span class="pill blue" style="font-size:10.5px; padding:4px 10px; white-space:nowrap;">1. Collection &amp; Label</span>
+            <span class="pill red" style="font-size:10.5px; padding:4px 10px; white-space:nowrap;">2. EDA &amp; Split 70/20/10</span>
+            <span class="pill green" style="font-size:10.5px; padding:4px 10px; white-space:nowrap;">3. Processing &amp; tf.data</span>
+          </div>
+          <div style="margin-top:20px; padding-top:12px; border-top:1px solid #E0E3E7; display:flex; align-items:center; gap:10px; font-size:13px; color:#5F6368;">
+            <span>Presented by <strong style="color:#202124;">Muhammad Haerul</strong></span>
+            <span>&middot;</span>
+            <span>Fokus 100% CNN</span>
+            <span>&middot;</span>
+            <span>Standar CRISP-DM</span>
+          </div>
+        </div>
+        <div class="card" style="padding:16px; border:1.5px solid #DADCE0; border-radius:20px; box-shadow:0 14px 34px rgba(32,33,36,0.09); gap:10px; background:rgba(255,255,255,0.96);">
+          <div class="bar-4color"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+            <span style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124;">Dataset Frozen Final</span>
+            <span class="pill blue" style="font-size:10px; padding:2px 9px;">343 Foto &middot; 5 Karakter</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+            <div style="background:#E8F0FE; border:1px solid #C6DAFC; border-radius:10px; padding:7px; display:flex; align-items:center; gap:9px;">
+              <img src="assets/P06/proc_polos_orig.jpg" alt="Polos" style="width:52px; height:64px; object-fit:cover; border-radius:7px; border:1.5px solid #4285F4;"/>
+              <div>
+                <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#1A73E8;">Latar Polos</div>
+                <div style="font-family:var(--font-code); font-size:11px; color:#202124; font-weight:700;">244 foto</div>
+              </div>
+            </div>
+            <div style="background:#FCE8E6; border:1px solid #F6AEA9; border-radius:10px; padding:7px; display:flex; align-items:center; gap:9px;">
+              <img src="assets/P06/proc_ramai_orig.jpg" alt="Ramai" style="width:52px; height:64px; object-fit:cover; border-radius:7px; border:1.5px solid #EA4335;"/>
+              <div>
+                <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#C5221F;">Latar Ramai</div>
+                <div style="font-family:var(--font-code); font-size:11px; color:#202124; font-weight:700;">99 foto</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:6px;">
+            <div style="background:#FFF; border-radius:9px; overflow:hidden; border:1px solid #DADCE0; border-top:3px solid #4285F4; text-align:center;"><img src="assets/P06/thumb_anna.jpg" alt="Anna" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;"/><div style="font-family:var(--font-title); font-size:9.2px; font-weight:700; color:#202124; padding:3px 2px;">Anna</div></div><div style="background:#FFF; border-radius:9px; overflow:hidden; border:1px solid #DADCE0; border-top:3px solid #EA4335; text-align:center;"><img src="assets/P06/thumb_christoph.jpg" alt="Christoph" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;"/><div style="font-family:var(--font-title); font-size:9.2px; font-weight:700; color:#202124; padding:3px 2px;">Christoph</div></div><div style="background:#FFF; border-radius:9px; overflow:hidden; border:1px solid #DADCE0; border-top:3px solid #1A73E8; text-align:center;"><img src="assets/P06/thumb_elsa.jpg" alt="Elsa" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;"/><div style="font-family:var(--font-title); font-size:9.2px; font-weight:700; color:#202124; padding:3px 2px;">Elsa</div></div><div style="background:#FFF; border-radius:9px; overflow:hidden; border:1px solid #DADCE0; border-top:3px solid #34A853; text-align:center;"><img src="assets/P06/thumb_olaf.jpg" alt="Olaf" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;"/><div style="font-family:var(--font-title); font-size:9.2px; font-weight:700; color:#202124; padding:3px 2px;">Olaf</div></div><div style="background:#FFF; border-radius:9px; overflow:hidden; border:1px solid #DADCE0; border-top:3px solid #FBBC04; text-align:center;"><img src="assets/P06/thumb_sven.jpg" alt="Sven" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;"/><div style="font-family:var(--font-title); font-size:9.2px; font-weight:700; color:#202124; padding:3px 2px;">Sven</div></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-family:var(--font-code); font-size:9.8px; font-weight:700; background:#F8F9FA; border:1px solid #E0E3E7; border-radius:9px; padding:6px 10px;">
+            <span style="color:#1A73E8;">dataset-collected/</span><span style="color:#9AA0A6;">&rarr;</span>
+            <span style="color:#C5221F;">dataset-stages/</span><span style="color:#9AA0A6;">&rarr;</span>
+            <span style="color:#137333;">dataset-final/ &#10003;</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>01 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Metodologi Resmi: CRISP-DM" data-notes="Alokasi waktu: 3.5 menit. Memperkenalkan kerangka standar CRISP-DM (Cross-Industry Standard Process for Data Mining) dan batas cakupan Half-Project pada Fase 1 hingga 3." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">KERANGKA METODOLOGI &middot; SIAP RUJUKAN PAPER</div><h2 style="margin-bottom:0;">Standar Global: <span class="hl-blue">CRISP-DM</span> (Fase 1&ndash;3 di Half-Project)</h2></div></div></div>
+      <div class="card" style="padding:16px; flex:1; min-height:0; margin-top:10px; justify-content:center;">
+        <svg viewBox="0 0 960 250" style="width:100%; height:auto;">
+          <rect x="8" y="8" width="474" height="232" rx="16" fill="#E8F0FE" fill-opacity="0.45" stroke="#1A73E8" stroke-width="2" stroke-dasharray="7,4"/>
+          <text x="245" y="30" text-anchor="middle" font-family="Poppins, Arial" font-size="12.5" font-weight="700" fill="#1A73E8">CAKUPAN P06 HALF-PROJECT (FASE 1 &ndash; FASE 3)</text>
+          <rect x="494" y="8" width="458" height="232" rx="16" fill="#F8F9FA" stroke="#DADCE0" stroke-width="1.6"/>
+          <text x="723" y="30" text-anchor="middle" font-family="Poppins, Arial" font-size="12.5" font-weight="700" fill="#5F6368">TAHAP LANJUTAN &middot; P07 (FASE 4&ndash;5) &amp; P08 (FASE 6)</text>
+
+          <rect x="22" y="48" width="136" height="172" rx="12" fill="#FFF" stroke="#4285F4" stroke-width="2"/>
+          <rect x="22" y="48" width="136" height="28" rx="10" fill="#4285F4"/>
+          <text x="90" y="67" text-anchor="middle" font-family="Poppins, Arial" font-size="10.5" font-weight="700" fill="#FFF">FASE 1</text>
+          <text x="90" y="98" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#1A73E8">Business</text>
+          <text x="90" y="114" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#1A73E8">Understanding</text>
+          <text x="90" y="144" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#3C4043">Tujuan, kriteria,</text>
+          <text x="90" y="160" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#3C4043">&amp; setup SEED=42</text>
+          <text x="90" y="202" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#137333">&#10003; Step 0</text>
+          <text x="167" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#1A73E8">&rarr;</text>
+
+          <rect x="177" y="48" width="136" height="172" rx="12" fill="#FFF" stroke="#EA4335" stroke-width="2"/>
+          <rect x="177" y="48" width="136" height="28" rx="10" fill="#EA4335"/>
+          <text x="245" y="67" text-anchor="middle" font-family="Poppins, Arial" font-size="10.5" font-weight="700" fill="#FFF">FASE 2</text>
+          <text x="245" y="98" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#C5221F">Data</text>
+          <text x="245" y="114" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#C5221F">Understanding</text>
+          <text x="245" y="144" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#3C4043">Collection, Label,</text>
+          <text x="245" y="160" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#3C4043">Karantina &amp; EDA</text>
+          <text x="245" y="202" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#137333">&#10003; Step 1&ndash;3</text>
+          <text x="322" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#137333">&rarr;</text>
+
+          <rect x="332" y="48" width="136" height="172" rx="12" fill="#FFF" stroke="#34A853" stroke-width="2.2"/>
+          <rect x="332" y="48" width="136" height="28" rx="10" fill="#34A853"/>
+          <text x="400" y="67" text-anchor="middle" font-family="Poppins, Arial" font-size="10.5" font-weight="700" fill="#FFF">FASE 3</text>
+          <text x="400" y="98" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#137333">Data</text>
+          <text x="400" y="114" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#137333">Preparation</text>
+          <text x="400" y="144" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#3C4043">Splitting, Letterbox,</text>
+          <text x="400" y="160" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#3C4043">&amp; dataset-final/</text>
+          <text x="400" y="202" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" font-weight="700" fill="#137333">&#10003; Step 4&ndash;7</text>
+          <text x="488" y="138" text-anchor="middle" font-size="16" font-weight="700" fill="#5F6368">&rarr;</text>
+
+          <rect x="506" y="48" width="134" height="172" rx="12" fill="#FFF" stroke="#DADCE0" stroke-width="1.5"/>
+          <rect x="506" y="48" width="134" height="28" rx="10" fill="#5F6368"/>
+          <text x="573" y="67" text-anchor="middle" font-family="Poppins, Arial" font-size="10.5" font-weight="700" fill="#FFF">FASE 4</text>
+          <text x="573" y="102" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#3C4043">Modeling</text>
+          <text x="573" y="144" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#5F6368">Latih model CNN</text>
+          <text x="573" y="160" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#5F6368">memakai dataset-final/</text>
+          <text x="573" y="202" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" fill="#5F6368">P07</text>
+          <text x="649" y="138" text-anchor="middle" font-size="16" fill="#9AA0A6">&rarr;</text>
+
+          <rect x="658" y="48" width="134" height="172" rx="12" fill="#FFF" stroke="#DADCE0" stroke-width="1.5"/>
+          <rect x="658" y="48" width="134" height="28" rx="10" fill="#5F6368"/>
+          <text x="725" y="67" text-anchor="middle" font-family="Poppins, Arial" font-size="10.5" font-weight="700" fill="#FFF">FASE 5</text>
+          <text x="725" y="102" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#3C4043">Evaluation</text>
+          <text x="725" y="144" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#5F6368">Uji Test Set 1&times;</text>
+          <text x="725" y="160" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#5F6368">&amp; Confusion Matrix</text>
+          <text x="725" y="202" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" fill="#5F6368">P07</text>
+          <text x="801" y="138" text-anchor="middle" font-size="16" fill="#9AA0A6">&rarr;</text>
+
+          <rect x="810" y="48" width="130" height="172" rx="12" fill="#FFF" stroke="#DADCE0" stroke-width="1.5"/>
+          <rect x="810" y="48" width="130" height="28" rx="10" fill="#5F6368"/>
+          <text x="875" y="67" text-anchor="middle" font-family="Poppins, Arial" font-size="10.5" font-weight="700" fill="#FFF">FASE 6</text>
+          <text x="875" y="102" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#3C4043">Deployment</text>
+          <text x="875" y="144" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#5F6368">Ekspor model</text>
+          <text x="875" y="160" text-anchor="middle" font-family="Roboto, Arial" font-size="10" fill="#5F6368">&amp; inferensi nyata</text>
+          <text x="875" y="202" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="9.5" fill="#5F6368">P08</text>
+        </svg>
+      </div>
+      <div class="callout" style="margin-top:10px; font-size:12px;">
+        <strong>CRISP-DM</strong> (<em>Cross-Industry Standard Process for Data Mining</em>) memastikan data bersih, teraudit, &amp; bebas kebocoran sebelum Modeling dimulai.
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>02 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Peta Eksekusi: Step 0–7 ↔ Sel Notebook" data-notes="Alokasi waktu: 3.5 menit. Peta eksekusi 1-to-1 antara 8 langkah kerja Step 0 sampai Step 7 dengan nomor sel pada half-code-project.ipynb." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">OVERVIEW &middot; SINKRONISASI PANDUAN &harr; NOTEBOOK</div><h2 style="margin-bottom:0;">Urutan Kerja <span class="hl-blue">Step 0 &rarr; Step 7</span> &amp; <span class="hl-green">Sel Eksekusi</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">NOTEBOOK · 24 SEL</span></div></div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:11px; flex:1; align-content:center; margin:6px 0;">
+        <div class="card surface" style="padding:13px; border:1.5px solid #4285F4; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill blue" style="font-size:10px;">STEP 0</span><code>Sel 03–04</code></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#1A73E8;">Setup &amp; Path</div>
+          <div style="font-size:11.2px; color:#3C4043;">Install <code>pillow-heif</code>, upload <code>.zip</code> Colab, &amp; kunci <code>SEED=42</code>.</div>
+        </div>
+        <div class="card tint-red" style="padding:13px; border:1.5px solid #EA4335; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill red" style="font-size:10px;">STEP 1</span><code>Sel 06–08</code></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#C5221F;">Data Collection</div>
+          <div style="font-size:11.2px; color:#202124;">Unzip <code>.zip</code>, <code>.HEIC→.JPG</code> + EXIF, <code>verify()</code>, &amp; <code>SHA-256</code>.</div>
+        </div>
+        <div class="card tint-red" style="padding:13px; border:1.5px solid #EA4335; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill red" style="font-size:10px;">STEP 2</span><code>Sel 10</code></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#C5221F;">Data Annotation</div>
+          <div style="font-size:11.2px; color:#202124;">Label <code>0..4</code>, karantina, &amp; simpan metadata CSV.</div>
+        </div>
+        <div class="card tint-yellow" style="padding:13px; border:1.5px solid #FBBC04; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill yellow" style="font-size:10px;">STEP 3</span><code>Sel 12–13</code></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#B06000;">EDA &amp; Statistik</div>
+          <div style="font-size:11.2px; color:#202124;">Hitung distribusi, piksel &amp; plot Canny.</div>
+        </div>
+        <div class="card tint-blue" style="padding:13px; border:1.5px solid #4285F4; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill blue" style="font-size:10px;">STEP 4</span><code>Sel 15–16</code></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#1A73E8;">Data Splitting</div>
+          <div style="font-size:11.2px; color:#202124;">Bagi <code>70/20/10</code> per lokasi foto (<code>0</code> bocor).</div>
+        </div>
+        <div class="card tint-green" style="padding:13px; border:1.5px solid #34A853; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill green" style="font-size:10px;">STEP 5</span><code>Sel 18–19</code></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#137333;">Data Processing</div>
+          <div style="font-size:11.2px; color:#202124;">EXIF + RGB, Letterbox <code>512&times;512</code>, skala <code>[0,1]</code>, RGB Train.</div>
+        </div>
+        <div class="card tint-green" style="padding:13px; border:1.5px solid #34A853; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill green" style="font-size:10px;">STEP 6</span><code>Sel 21–22</code></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#137333;">Export &amp; tf.data</div>
+          <div style="font-size:11.2px; color:#202124;">Ekspor <code>dataset-final/</code> &amp; cek 1 batch.</div>
+        </div>
+        <div class="card" style="padding:13px; border:1.8px solid #202124; background:#202124; color:#FFF; gap:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><span class="pill dark" style="background:#3C4043; font-size:10px;">STEP 7</span><span style="font-family:var(--font-code); font-size:10px; color:#81C995; font-weight:700;">Sel 24</span></div>
+          <div style="font-family:var(--font-title); font-size:14.5px; font-weight:700; color:#8AB4F8;">Checklist Akhir</div>
+          <div style="font-size:11.2px; color:#E8EAED;">Cek 6 syarat siap &rarr; Modeling CNN!</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#E8F0FE; border:1px solid #C6DAFC; border-radius:11px; padding:9px 14px; font-size:11.2px;">
+        <span><strong>Alur Google Colab (3 Output):</strong> <code>dataset_frozen_raw.zip</code> &rarr; <code>dataset-raw/</code> &rarr; <code>dataset-collected/</code> &rarr; <code>dataset-stages/</code> &rarr; <code>dataset-final/</code></span>
+        <span class="gate-pill gate-ok" style="font-size:10px;">Augmentasi: OFF</span>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>03 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="CRISP-DM Fase 1: Business Understanding" data-notes="Alokasi waktu: 3.5 menit. CRISP-DM Fase 1 Business Understanding: menetapkan tujuan tugas klasifikasi 5 karakter Frozen pada kondisi Polos vs Ramai dan definisi selesai Half-Project." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 1 &middot; BUSINESS UNDERSTANDING</div><h2 style="margin-bottom:0;">Tujuan Proyek &amp; <span class="hl-blue">Kondisi Pengujian Nyata</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">RUANG LINGKUP PROYEK</span></div></div>
+      <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:16px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card tint-blue" style="padding:18px; border:1.5px solid #4285F4; justify-content:center; gap:14px;">
+          <span class="pill blue">MASALAH &amp; TUJUAN PROYEK</span>
+          <div style="background:#FFF; border-radius:11px; padding:14px 16px; border:1px solid #C6DAFC; font-size:12.8px; line-height:1.58;">
+            <strong>Tugas AI:</strong> <em>Multi-Class Image Classification</em> untuk mengenali <strong>5 karakter Disney Frozen</strong> (<code>Anna, Christoph, Elsa, Olaf, Sven</code>) dari foto kamera HP.
+          </div>
+          <div style="background:#FFF; border-radius:11px; padding:14px 16px; border:1px solid #C6DAFC; font-size:12.5px; line-height:1.58;">
+            <strong>Target Half-Project:</strong> Membangun dataset bersih <code>dataset-final/</code> yang bebas duplikat, bebas foto kosong, bebas <em>Data Leakage</em>, &amp; siap masuk <code>model.fit()</code>.
+          </div>
+        </div>
+        <div class="card" style="padding:15px; justify-content:center; gap:12px;">
+          <div class="card-top-bar bar-red"></div>
+          <div style="font-family:var(--font-title); font-size:13.5px; font-weight:700; color:#202124; text-align:center;">Dua Kondisi Lingkungan yang Harus Dikenali Model</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="card tint-blue" style="padding:10px; border:1.5px solid #4285F4; text-align:center; gap:8px;">
+              <img src="assets/P06/proc_polos_orig.jpg" alt="Polos" style="width:100%; height:220px; object-fit:cover; border-radius:8px;"/>
+              <div><strong style="color:#1A73E8; font-size:12.5px;">Kondisi POLOS</strong><br/><span style="font-size:10.5px; color:#3C4043;">Latar dinding bersih &amp; terang</span></div>
+            </div>
+            <div class="card tint-red" style="padding:10px; border:1.5px solid #EA4335; text-align:center; gap:8px;">
+              <img src="assets/P06/proc_ramai_orig.jpg" alt="Ramai" style="width:100%; height:220px; object-fit:cover; border-radius:8px;"/>
+              <div><strong style="color:#C5221F; font-size:12.5px;">Kondisi RAMAI</strong><br/><span style="font-size:10.5px; color:#3C4043;">Banyak objek &amp; cahaya redup</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>04 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 0: Setup Lingkungan &amp; SEED=42" data-notes="Alokasi waktu: 3.5 menit. Step 0 pada Sel 03-04: auto-install pillow-heif di Google Colab, memunculkan upload dataset_frozen_raw.zip, kunci SEED=42 dan IMG_SIZE=512, lalu siapkan folder kerja." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 1 &middot; STEP 0 SETUP COLAB</div><h2 style="margin-bottom:0;">Pasang <span class="hl-blue"><code>pillow-heif</code></span>, Upload <code>.zip</code> &amp; Kunci <span class="hl-red"><code>SEED=42</code></span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 03–04</span></div></div>
+      <div style="display:grid; grid-template-columns:0.95fr 1.05fr; gap:14px; flex:1; min-height:0; margin-top:12px;">
+        <div style="display:flex; flex-direction:column; gap:11px;">
+          <div class="card tint-blue" style="flex:1; padding:14px 17px; border:1.5px solid #4285F4; justify-content:center; gap:5px;">
+            <div style="display:flex; justify-content:space-between;"><strong style="color:#1A73E8; font-size:13.5px;">0.1 Auto-Install Colab &amp; SEED=42</strong><code>Sel 03</code></div>
+            <div style="font-size:12px;">Saat jalan di Google Colab, notebook otomatis pasang <code>pillow-heif</code> lalu mengunci <code>SEED = 42</code> agar hasil selalu konsisten.</div>
+          </div>
+          <div class="card tint-yellow" style="flex:1; padding:14px 17px; border:1.5px solid #FBBC04; justify-content:center; gap:5px;">
+            <div style="display:flex; justify-content:space-between;"><strong style="color:#B06000; font-size:13.5px;">0.2 Tetapkan Konstanta Baku</strong><code>Sel 04</code></div>
+            <div style="font-size:12px;"><code>IMG_SIZE = 512</code>, <code>BATCH_SIZE = 16</code>, <code>PAD_COLOR = (215,215,215)</code>, &amp; 5 nama kelas alfabetis.</div>
+          </div>
+          <div class="card tint-green" style="flex:1; padding:14px 17px; border:1.5px solid #34A853; justify-content:center; gap:5px;">
+            <div style="display:flex; justify-content:space-between;"><strong style="color:#137333; font-size:13.5px;">0.3 Upload <code>.zip</code> &amp; Siapkan Folder</strong><code>Sel 04</code></div>
+            <div style="font-size:12px;">Jika di Colab belum ada <code>dataset_frozen_raw.zip</code>, muncul dialog <code>files.upload()</code> lalu menyiapkan folder kerja.</div>
+          </div>
+        </div>
+        <div class="card" style="padding:18px; background:#202124; color:#E8EAED; justify-content:center; gap:12px;">
+          <div style="font-family:var(--font-title); font-size:12px; font-weight:700; color:#8AB4F8;">EKSEKUSI DI SEL 03 &amp; SEL 04 (SIAP COLAB)</div>
+          <pre style="font-family:var(--font-code); font-size:10.4px; line-height:1.64; margin:0; color:#E8EAED;">if IN_COLAB: pip_install("pillow-heif")
+SEED = 42; IMG_SIZE = 512; BATCH_SIZE = 16
+CLASS_NAMES = ["anna", "christoph", "elsa", "olaf", "sven"]
+
+if IN_COLAB and not zip_candidates:
+    files.upload()  # Upload dataset_frozen_raw.zip
+
+RAW_EXTRACTED_DIR = WORK_DIR / "dataset-raw"
+COLLECTED_DIR     = WORK_DIR / "dataset-collected"
+STAGES_DIR        = WORK_DIR / "dataset-stages"
+DATASET_FINAL_DIR = WORK_DIR / "dataset-final"</pre>
+          <div style="background:#303134; border-radius:8px; padding:9px 12px; font-family:var(--font-code); font-size:10.3px; color:#81C995;">
+            Status: Google Colab siap mengekstrak &amp; memproses .zip dari awal!
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>05 / 35</span></div>
+    </section>
+
+
+    <section class="slide bg-red" data-title="CRISP-DM Fase 2 — Data Understanding" data-notes="Alokasi waktu: 2.5 menit. Pembatas masuk ke CRISP-DM Fase 2 Data Understanding (Step 1 sampai Step 3).">
+      <div class="divider-center" style="position:relative; z-index:1;">
+        <div class="kicker">CRISP-DM &middot; FASE 2 DARI 6</div>
+        <h1>Data Understanding</h1>
+        <p>Mengumpulkan foto kamera, menstandarisasi format &amp; label, mengkarantina foto rusak/kosong, serta membedah statistik visual sebelum data dibagi.</p>
+        <div class="cover-roadmap">
+          <div class="cover-chip"><span class="cover-chip-num">1</span><div><div class="cover-chip-ttl">Data Collection (Sel 06–08)</div><div class="cover-chip-sub">Susun folder kelas, .HEIC→.JPG + EXIF, verify() & SHA-256</div></div></div>
+          <div class="cover-chip"><span class="cover-chip-num">2</span><div><div class="cover-chip-ttl">Data Annotation (Sel 10)</div><div class="cover-chip-sub">Label 0..4, karantina IMG_7030, & 02_annotation_metadata.csv</div></div></div>
+          <div class="cover-chip"><span class="cover-chip-num">3</span><div><div class="cover-chip-ttl">EDA & Statistik (Sel 12–13)</div><div class="cover-chip-sub">Jumlah kelas/kondisi/sesi & statistik piksel Polos vs Ramai</div></div></div>
+        </div>
+        
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>06 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 1.1: Kumpulkan Foto ke Folder Kelas" data-notes="Alokasi waktu: 3.5 menit. Step 1.1: memotret figurin langsung lalu mengelompokkan seluruh foto ke 5 folder kelas masing-masing ditambah _quarantine/." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 1.1 DATA COLLECTION</div><h2 style="margin-bottom:0;">Kumpulkan Foto &amp; Susun per <span class="hl-blue">Folder Kelas</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 06 · BAGIAN 1</span></div></div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card" style="padding:12px; text-align:center; border-top:4px solid #4285F4; justify-content:center; gap:10px;"><img src="assets/P06/thumb_anna.jpg" alt="Anna" style="width:100%; height:186px; object-fit:cover; border-radius:9px;"/><div style="font-family:var(--font-title); font-size:14px; font-weight:700; color:#202124;">Anna</div><div style="font-family:var(--font-code); font-size:11.2px; font-weight:700; color:#4285F4; background:#F8F9FA; border-radius:6px; padding:4px;">dataset-collected/anna/</div></div><div class="card" style="padding:12px; text-align:center; border-top:4px solid #EA4335; justify-content:center; gap:10px;"><img src="assets/P06/thumb_christoph.jpg" alt="Christoph" style="width:100%; height:186px; object-fit:cover; border-radius:9px;"/><div style="font-family:var(--font-title); font-size:14px; font-weight:700; color:#202124;">Christoph</div><div style="font-family:var(--font-code); font-size:11.2px; font-weight:700; color:#EA4335; background:#F8F9FA; border-radius:6px; padding:4px;">dataset-collected/christoph/</div></div><div class="card" style="padding:12px; text-align:center; border-top:4px solid #1A73E8; justify-content:center; gap:10px;"><img src="assets/P06/thumb_elsa.jpg" alt="Elsa" style="width:100%; height:186px; object-fit:cover; border-radius:9px;"/><div style="font-family:var(--font-title); font-size:14px; font-weight:700; color:#202124;">Elsa</div><div style="font-family:var(--font-code); font-size:11.2px; font-weight:700; color:#1A73E8; background:#F8F9FA; border-radius:6px; padding:4px;">dataset-collected/elsa/</div></div><div class="card" style="padding:12px; text-align:center; border-top:4px solid #34A853; justify-content:center; gap:10px;"><img src="assets/P06/thumb_olaf.jpg" alt="Olaf" style="width:100%; height:186px; object-fit:cover; border-radius:9px;"/><div style="font-family:var(--font-title); font-size:14px; font-weight:700; color:#202124;">Olaf</div><div style="font-family:var(--font-code); font-size:11.2px; font-weight:700; color:#34A853; background:#F8F9FA; border-radius:6px; padding:4px;">dataset-collected/olaf/</div></div><div class="card" style="padding:12px; text-align:center; border-top:4px solid #FBBC04; justify-content:center; gap:10px;"><img src="assets/P06/thumb_sven.jpg" alt="Sven" style="width:100%; height:186px; object-fit:cover; border-radius:9px;"/><div style="font-family:var(--font-title); font-size:14px; font-weight:700; color:#202124;">Sven</div><div style="font-family:var(--font-code); font-size:11.2px; font-weight:700; color:#B06000; background:#F8F9FA; border-radius:6px; padding:4px;">dataset-collected/sven/</div></div>
+      </div>
+      <div class="callout" style="margin-top:12px; display:flex; justify-content:space-between; align-items:center; font-size:11.6px;">
+        <span><strong>Aksi 1.1:</strong> Foto kamera HP disusun ke 5 folder kelas + <code>_quarantine/</code> &amp; <code>capture_registry.csv</code> lalu dikemas dalam <code>dataset_frozen_raw.zip</code> untuk diekstrak ke <code>dataset-raw/</code> di Colab.</span>
+        <span class="pill blue" style="background:#FFF; border:1px solid #C6DAFC; font-size:10.5px; white-space:nowrap;">344 .HEIC Asli</span>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>07 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 1.2: Ekstrak .zip &amp; Konversi EXIF" data-notes="Alokasi waktu: 3.5 menit. Step 1.2 pada Sel 06: mengekstrak file .HEIC dari arsip .zip menjadi .JPG berkoreksi orientasi EXIF 768x1024 agar dapat dibaca TensorFlow dengan tajam." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 1.2 DATA COLLECTION</div><h2 style="margin-bottom:0;">Ekstrak <code>.zip</code>: <span class="hl-red"><code>.HEIC</code></span> &rarr; <span class="hl-green"><code>.JPG</code></span> &amp; Koreksi EXIF</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 06–07</span></div></div>
+      <div style="display:grid; grid-template-columns:0.95fr 1.05fr; gap:16px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card tint-blue" style="padding:18px; border:1.5px solid #4285F4; justify-content:center; gap:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill blue">TRANSFORMASI 1 FILE NYATA</span>
+            <code>IMG_6691.HEIC</code>
+          </div>
+          <div style="display:flex; gap:16px; align-items:center; justify-content:center;">
+            <img src="assets/P06/proc_ramai_orig.jpg" alt="Elsa" style="height:236px; border-radius:11px; object-fit:cover; background:#FFF; border:2px solid #4285F4;"/>
+            <div style="display:flex; flex-direction:column; gap:12px; flex:1;">
+              <div style="background:#FCE8E6; border:1px solid #F6AEA9; border-radius:10px; padding:12px 14px;">
+                <div style="font-size:10px; font-weight:700; color:#C5221F;">SEBELUM (.ZIP MENTAH)</div>
+                <div style="font-family:var(--font-code); font-weight:700; font-size:14px; color:#C5221F; margin-top:3px;">.HEIC &middot; 3024x4032</div>
+              </div>
+              <div style="text-align:center; color:#1A73E8; font-weight:700; font-size:14px;">&darr; pillow_heif + EXIF</div>
+              <div style="background:#E6F4EA; border:1px solid #A8DAB5; border-radius:10px; padding:12px 14px;">
+                <div style="font-size:10px; font-weight:700; color:#137333;">SESUDAH (TERKOREKSI)</div>
+                <div style="font-family:var(--font-code); font-weight:700; font-size:14px; color:#137333; margin-top:3px;">.JPG &middot; 768x1024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card" style="flex:1; padding:15px 18px; border-left:4px solid #EA4335; justify-content:center; gap:5px;">
+            <div style="font-family:var(--font-title); font-weight:700; font-size:14px; color:#C5221F;">Kenapa Tidak Memakai <code>.HEIC</code> Langsung?</div>
+            <div style="font-size:12.2px; color:#3C4043;">TensorFlow/Keras tidak membaca format <code>.HEIC</code> bawaan kamera ponsel dan sering memutar foto miring akibat tag EXIF.</div>
+          </div>
+          <div class="card" style="flex:1; padding:15px 18px; border-left:4px solid #4285F4; justify-content:center; gap:5px;">
+            <div style="font-family:var(--font-title); font-weight:700; font-size:14px; color:#1A73E8;">Aksi 1.2 di <code>Sel 06–07</code> (Mulai dari <code>.zip</code> Colab)</div>
+            <div style="font-size:12px; color:#3C4043;">Unzip <code>dataset_frozen_raw.zip</code> ke <code>dataset-raw/</code>, jalankan <code>ImageOps.exif_transpose()</code> agar tegak, ubah ke <code>RGB 768&times;1024</code>, &amp; simpan ke <code>dataset-collected/</code>.</div>
+          </div>
+          <div class="card tint-green" style="padding:12px 16px; border:1px solid #A8DAB5; font-family:var(--font-code); font-size:11px; color:#137333;">
+            Output Step 1.2: 343 .JPG siap di dataset-collected/&lt;kelas&gt;/ (48.8 MB)
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>08 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 1.3: Audit Integritas &amp; SHA-256" data-notes="Alokasi waktu: 3.5 menit. Step 1.3 pada Sel 06 bagian 2: memeriksa file korup dengan Image.verify(), mengecek duplikat via SHA-256, dan menyimpan 01_collection_audit.csv." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 1.3 DATA COLLECTION</div><h2 style="margin-bottom:0;">Audit Integritas <span class="hl-red"><code>verify()</code></span>, <span class="hl-green"><code>SHA-256</code></span> &amp; Log CSV</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 08 · BAGIAN 1</span></div></div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:12px;">
+        <div class="card tint-red" style="padding:16px; border:1.5px solid #EA4335; justify-content:center; gap:8px;">
+          <span class="pill red">1.3A UJI FILE KORUP</span>
+          <div style="font-family:var(--font-title); font-size:28px; font-weight:700; color:#137333;">0 Corrupt</div>
+          <div style="font-size:11.8px; color:#202124;">Semua file diuji <code>Image.verify()</code> + <code>assert len(corrupt_files) == 0</code>.</div>
+        </div>
+        <div class="card tint-yellow" style="padding:16px; border:1.5px solid #FBBC04; justify-content:center; gap:8px;">
+          <span class="pill yellow">1.3B CEK FOTO DUPLIKAT</span>
+          <div style="font-family:var(--font-title); font-size:28px; font-weight:700; color:#137333;">0 Duplikat</div>
+          <div style="font-size:11.8px; color:#202124;"><code>hitung_sha256(p)</code> memeriksa 343/343 kode hash <code>SHA-256</code> unik.</div>
+        </div>
+        <div class="card tint-blue" style="padding:16px; border:1.5px solid #4285F4; justify-content:center; gap:8px;">
+          <span class="pill blue">1.3C LOG AUDIT CSV</span>
+          <div style="font-family:var(--font-title); font-size:28px; font-weight:700; color:#1A73E8;">343 Valid</div>
+          <div style="font-size:11.8px; color:#202124;">Simpan semua path &amp; hash ke <code>01_collection_audit.csv</code>.</div>
+        </div>
+      </div>
+      <div class="card" style="padding:16px 18px; background:#202124; color:#E8EAED; flex:1; min-height:0; margin-top:12px; justify-content:center; gap:8px;">
+        <div style="font-family:var(--font-title); font-size:12px; font-weight:700; color:#81C995;">KODE PENGECEKAN DI SEL 08</div>
+        <pre style="font-family:var(--font-code); font-size:11px; line-height:1.62; margin:0; color:#E8EAED;">with Image.open(p) as im: im.verify()
+sha = hitung_sha256(p)
+df_col.to_csv(STAGES_DIR / "01_collection_audit.csv", index=False)
+
+assert len(corrupt_files) == 0, "Ditemukan file rusak!"
+assert duplicate_count == 0,    "Ditemukan foto duplikat identik!"</pre>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>09 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 1.4: Verifikasi Galeri 5 Kelas" data-notes="Alokasi waktu: 3.0 menit. Step 1.4 pada Sel 08: memplot sampel langsung dari dataset-collected/ untuk memastikan orientasi tegak dan label folder sudah sesuai." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 1.4 DATA COLLECTION</div><h2 style="margin-bottom:0;">Verifikasi Visual <span class="hl-blue">Galeri 5 Kelas</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 08 · VISUAL CHECK</span></div></div>
+      <div class="card" style="padding:14px; flex:1; min-height:0; margin-top:10px; display:flex; align-items:center; justify-content:center;">
+        <div class="card-top-bar bar-blue"></div>
+        <img src="assets/P06/ho_step1_collection.png" alt="Galeri Koleksi 5 Kelas" style="width:100%; max-height:290px; object-fit:contain; margin-top:4px;"/>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 56px 1fr; gap:10px; margin-top:10px; align-items:center;">
+        <div class="card tint-blue" style="display:block; padding:10px 14px; border:1px solid #C6DAFC; font-size:11.6px;">
+          <strong>Input (Sel 08):</strong> Baca 1 sampel dari masing-masing folder di <code>dataset-collected/&lt;kelas&gt;/</code>.
+        </div>
+        <div style="text-align:center; font-family:var(--font-title); font-weight:800; font-size:20px; color:#1A73E8;">&rarr;</div>
+        <div class="card tint-green" style="display:block; padding:10px 14px; border:1px solid #A8DAB5; font-size:11.6px;">
+          <strong>Output:</strong> Terlihat jelas <code>343</code> foto valid tegak (<code>768&times;1024</code>) &amp; figurin cocok dengan nama foldernya!
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>10 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 2.1: Mapping Label 0..4 &amp; Atribut" data-notes="Alokasi waktu: 3.5 menit. Step 2.1 pada Sel 10: memetakan nama kelas ke label_id 0..4 (alfabetis baku Keras), menggabungkan keterangan latar dan lokasi pemotretan, serta memeriksa 0 nilai kosong." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 2.1 DATA ANNOTATION</div><h2 style="margin-bottom:0;">Mapping Label <span class="hl-blue"><code>0..4</code></span> &amp; Gabung Info Latar Foto</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 10 · BAGIAN 1</span></div></div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:10px;">
+        <div class="card tint-blue" style="padding:10px; border:1.5px solid #C6DAFC; text-align:center; gap:2px;"><div style="font-family:var(--font-code); font-size:18px; font-weight:700; color:#1A73E8;">0</div><div style="font-family:var(--font-title); font-weight:700; font-size:12.5px; color:#202124;">anna</div></div><div class="card tint-blue" style="padding:10px; border:1.5px solid #C6DAFC; text-align:center; gap:2px;"><div style="font-family:var(--font-code); font-size:18px; font-weight:700; color:#1A73E8;">1</div><div style="font-family:var(--font-title); font-weight:700; font-size:12.5px; color:#202124;">christoph</div></div><div class="card tint-blue" style="padding:10px; border:1.5px solid #C6DAFC; text-align:center; gap:2px;"><div style="font-family:var(--font-code); font-size:18px; font-weight:700; color:#1A73E8;">2</div><div style="font-family:var(--font-title); font-weight:700; font-size:12.5px; color:#202124;">elsa</div></div><div class="card tint-blue" style="padding:10px; border:1.5px solid #C6DAFC; text-align:center; gap:2px;"><div style="font-family:var(--font-code); font-size:18px; font-weight:700; color:#1A73E8;">3</div><div style="font-family:var(--font-title); font-weight:700; font-size:12.5px; color:#202124;">olaf</div></div><div class="card tint-blue" style="padding:10px; border:1.5px solid #C6DAFC; text-align:center; gap:2px;"><div style="font-family:var(--font-code); font-size:18px; font-weight:700; color:#1A73E8;">4</div><div style="font-family:var(--font-title); font-weight:700; font-size:12.5px; color:#202124;">sven</div></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card tint-green" style="padding:16px; border:1.5px solid #34A853; justify-content:center; gap:10px;">
+          <span class="pill green">AKSI BERURUTAN (SEL 10)</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="background:#FFF; border-radius:8px; padding:9px 13px; border:1px solid #A8DAB5; font-size:11.6px;"><strong>2.1 Merge Catatan Pemotretan:</strong> Gabung <code>capture_registry.csv</code> (catatan manual lokasi &amp; latar yang ikut di dalam <code>.zip</code>)</div>
+            <div style="background:#FFF; border-radius:8px; padding:9px 13px; border:1px solid #A8DAB5; font-size:11.6px;"><strong>2.2 Mapping ID:</strong> <code>df["label_id"] = df["kelas"].map(CLS_TO_ID)</code></div>
+            <div style="background:#FFF; border-radius:8px; padding:9px 13px; border:1px solid #A8DAB5; font-size:11.6px;"><strong>2.3 Tag Kondisi &amp; Lokasi:</strong> Catat <code>polos/ramai</code> &amp; <code>13</code> tempat foto</div>
+            <div style="background:#FFF; border-radius:8px; padding:9px 13px; border:1px solid #A8DAB5; font-size:11.6px;"><strong>2.4 Assert 0 NaN:</strong> Pastikan seluruh kolom wajib terisi penuh</div>
+          </div>
+        </div>
+        <div class="card tint-blue" style="padding:16px; border:1.5px solid #4285F4; justify-content:center; gap:12px;">
+          <span class="pill blue">CONTOH RECORD HASIL ANOTASI</span>
+          <div style="display:flex; gap:14px; align-items:center;">
+            <img src="assets/P06/proc_ramai_orig.jpg" alt="Contoh" style="height:208px; border-radius:10px; border:2px solid #4285F4; background:#FFF;"/>
+            <pre style="font-family:var(--font-code); font-size:10.8px; line-height:1.78; background:#FFF; border:1px solid #C6DAFC; border-radius:10px; padding:12px; margin:0; flex:1; color:#202124;">orig_file : IMG_6691.HEIC
+file      : elsa/ramai/elsa_ramai_01.jpg
+kelas     : "elsa"
+label_id  : 2
+kondisi   : "ramai"
+sesi_foto : "S01_ramai_terang"</pre>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>11 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 2.2: Karantina Foto Kosong IMG_7030" data-notes="Alokasi waktu: 3.5 menit. Step 2.2: inspeksi visual menemukan 1 foto tembok kosong IMG_7030.HEIC tanpa karakter figurin yang harus dikarantina ke _quarantine/." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 2.2 DATA ANNOTATION</div><h2 style="margin-bottom:0;">Audit Kualitas Label: Karantina <span class="hl-red"><code>IMG_7030.HEIC</code></span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 10 · QUARANTINE</span></div></div>
+      <div style="display:grid; grid-template-columns:0.85fr 1.15fr; gap:16px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card tint-red" style="padding:16px; border:1.5px solid #EA4335; align-items:center; justify-content:center; gap:12px;">
+          <span class="pill red">FOTO NYATA DIKARANTINA</span>
+          <img src="assets/P06/quarantine_img7030.jpg" alt="IMG_7030" style="height:268px; width:auto; border-radius:12px; border:2.5px solid #EA4335; background:#FFF;"/>
+          <div style="font-family:var(--font-code); font-size:11.5px; font-weight:700; color:#C5221F;">_quarantine/IMG_7030.jpg</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card" style="flex:1; padding:16px 18px; border-left:4px solid #EA4335; justify-content:center; gap:5px;">
+            <div style="font-family:var(--font-title); font-weight:700; font-size:14.5px; color:#C5221F;">Temuan Saat Inspeksi Dataset</div>
+            <div style="font-size:12.5px; color:#3C4043;">Dari <strong>344</strong> file mentah, ditemukan <strong>1 foto dinding kosong</strong> tanpa objek figurin karakter sama sekali.</div>
+          </div>
+          <div class="card" style="flex:1; padding:16px 18px; border-left:4px solid #FBBC04; justify-content:center; gap:5px;">
+            <div style="font-family:var(--font-title); font-weight:700; font-size:14.5px; color:#B06000;">Mengapa Wajib Dikeluarkan?</div>
+            <div style="font-size:12.5px; color:#3C4043;">Melabeli foto kosong sebagai Anna atau Elsa akan membuat model salah belajar (<em>label noise</em>).</div>
+          </div>
+          <div class="card tint-green" style="flex:1; padding:16px 18px; border:1.5px solid #34A853; justify-content:center; gap:5px;">
+            <div style="font-family:var(--font-title); font-weight:700; font-size:14.5px; color:#137333;">Catatan di <code>Sel 10</code></div>
+            <div style="font-size:12.2px; color:#202124;">Dipindah ke <code>_quarantine/</code> &amp; dicatat dalam <code>quarantined_files</code> (<code>344 &rarr; 343 valid</code>).</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>12 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 2.3: Simpan 02_annotation_metadata.csv" data-notes="Alokasi waktu: 3.0 menit. Step 2.3 pada Sel 10: menyimpan tabel metadata resmi 02_annotation_metadata.csv sebanyak 343 baris bebas nilai kosong sebagai input utama EDA dan Splitting." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 2.3 DATA ANNOTATION</div><h2 style="margin-bottom:0;">Output Resmi: <span class="hl-blue"><code>02_annotation_metadata.csv</code></span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 10 · OUTPUT CSV</span></div></div>
+      <div style="display:grid; grid-template-columns:1.18fr 0.82fr; gap:14px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card" style="padding:16px; justify-content:center; gap:12px;">
+          <div class="card-top-bar bar-blue"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill blue">STRUKTUR KOLOM INTI (343 BARIS)</span>
+            <span class="gate-pill gate-ok">&#10003; 0 Nilai NaN</span>
+          </div>
+          <div style="display:grid; grid-template-columns:160px 1fr; gap:8px 12px; font-size:11.8px; background:#F8F9FA; border:1px solid #E0E3E7; border-radius:10px; padding:13px 15px;">
+            <code>collected_path</code><span>Lokasi file bersih di <code>dataset-collected/</code></span>
+            <code>orig_file</code><span>Nama file asli kamera HP (<code>.HEIC</code>)</span>
+            <code>kelas / label_id</code><span>Nama karakter &amp; integer baku <code>0..4</code></span>
+            <code>kondisi / sub_kondisi</code><span>Latar <code>polos/ramai</code> &amp; detail cahaya</span>
+            <code>sesi_foto</code><span>ID kelompok sesi pemotretan (Step 4)</span>
+            <code>disk_sha256</code><span>Nilai hash <code>SHA-256</code> unik dari Step 1</span>
+          </div>
+        </div>
+        <div class="card tint-blue" style="padding:18px; border:1.5px solid #4285F4; justify-content:center; gap:14px;">
+          <span class="pill blue">ALUR DATA STEP 1 &rarr; STEP 3</span>
+          <div style="background:#FFF; border-radius:9px; padding:11px 13px; border:1px solid #C6DAFC; font-family:var(--font-code); font-size:11px;">
+            <strong>Input:</strong><br/>01_collection_audit.csv + capture_registry.csv
+          </div>
+          <div style="text-align:center; font-weight:700; color:#1A73E8; font-size:15px;">&darr; merge() + map(CLS_TO_ID)</div>
+          <div style="background:#E6F4EA; border-radius:9px; padding:11px 13px; border:1px solid #A8DAB5; font-family:var(--font-code); font-size:11px; color:#137333;">
+            <strong>Output (Sel 10):</strong><br/>dataset-stages/02_annotation_metadata.csv
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>13 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 3.1 EDA: Distribusi Kelas, Latar &amp; Lokasi" data-notes="Alokasi waktu: 3.5 menit. Step 3.1 pada Sel 12: menghitung jumlah foto tiap kelas, proporsi Polos vs Ramai, dan 13 kelompok lokasi tempat pemotretan dilakukan." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 3.1 EDA</div><h2 style="margin-bottom:0;">Hitung Jumlah per <span class="hl-blue">Kelas</span>, <span class="hl-red">Latar</span> &amp; <span class="hl-yellow">Lokasi Foto</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 12</span></div></div>
+      <div style="display:grid; grid-template-columns:1.14fr 0.86fr; gap:14px; flex:1; min-height:0; margin-top:10px; align-items:stretch;">
+        <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px;">
+            <div class="card" style="padding:8px; text-align:center; gap:4px; border-top:3px solid #4285F4;"><img src="assets/P06/thumb_anna.jpg" alt="Anna" style="width:100%; height:102px; object-fit:cover; border-radius:7px;"/><div style="font-family:var(--font-title); font-weight:700; font-size:12px;">Anna: <span style="color:#4285F4;">68</span></div><div style="font-family:var(--font-code); font-size:9.5px; color:#5F6368;">48P / 20R</div></div><div class="card" style="padding:8px; text-align:center; gap:4px; border-top:3px solid #EA4335;"><img src="assets/P06/thumb_christoph.jpg" alt="Christoph" style="width:100%; height:102px; object-fit:cover; border-radius:7px;"/><div style="font-family:var(--font-title); font-weight:700; font-size:12px;">Christoph: <span style="color:#EA4335;">67</span></div><div style="font-family:var(--font-code); font-size:9.5px; color:#5F6368;">48P / 19R</div></div><div class="card" style="padding:8px; text-align:center; gap:4px; border-top:3px solid #1A73E8;"><img src="assets/P06/thumb_elsa.jpg" alt="Elsa" style="width:100%; height:102px; object-fit:cover; border-radius:7px;"/><div style="font-family:var(--font-title); font-weight:700; font-size:12px;">Elsa: <span style="color:#1A73E8;">76</span></div><div style="font-family:var(--font-code); font-size:9.5px; color:#5F6368;">51P / 25R</div></div><div class="card" style="padding:8px; text-align:center; gap:4px; border-top:3px solid #34A853;"><img src="assets/P06/thumb_olaf.jpg" alt="Olaf" style="width:100%; height:102px; object-fit:cover; border-radius:7px;"/><div style="font-family:var(--font-title); font-weight:700; font-size:12px;">Olaf: <span style="color:#34A853;">65</span></div><div style="font-family:var(--font-code); font-size:9.5px; color:#5F6368;">49P / 16R</div></div><div class="card" style="padding:8px; text-align:center; gap:4px; border-top:3px solid #FBBC04;"><img src="assets/P06/thumb_sven.jpg" alt="Sven" style="width:100%; height:102px; object-fit:cover; border-radius:7px;"/><div style="font-family:var(--font-title); font-weight:700; font-size:12px;">Sven: <span style="color:#B06000;">67</span></div><div style="font-family:var(--font-code); font-size:9.5px; color:#5F6368;">48P / 19R</div></div>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;">
+            <div class="card tint-blue" style="padding:12px 6px; border:1px solid #C6DAFC; text-align:center; gap:2px;"><div style="font-family:var(--font-title); font-size:23px; font-weight:700; color:#1A73E8;">343</div><div style="font-size:10.3px;">Total Valid</div></div>
+            <div class="card tint-green" style="padding:12px 6px; border:1px solid #A8DAB5; text-align:center; gap:2px;"><div style="font-family:var(--font-title); font-size:23px; font-weight:700; color:#137333;">244</div><div style="font-size:10.3px;">Polos (71.1%)</div></div>
+            <div class="card tint-red" style="padding:12px 6px; border:1px solid #F6AEA9; text-align:center; gap:2px;"><div style="font-family:var(--font-title); font-size:23px; font-weight:700; color:#C5221F;">99</div><div style="font-size:10.3px;">Ramai (28.9%)</div></div>
+            <div class="card tint-yellow" style="padding:12px 6px; border:1px solid #FDE293; text-align:center; gap:2px;"><div style="font-family:var(--font-title); font-size:23px; font-weight:700; color:#B06000;">13</div><div style="font-size:10.3px;">Lokasi Foto</div></div>
+          </div>
+          <div class="callout" style="font-size:11.3px; padding:9px 13px;">
+            <strong>Aksi Sel 12:</strong> <code>pd.crosstab(kelas, kondisi)</code> &amp; cek <code>13</code> kelompok lokasi/cahaya pemotretan &mdash; kelas seimbang (<code>65&ndash;76</code> foto).
+          </div>
+        </div>
+        <div class="card" style="padding:12px; justify-content:center; align-items:center;">
+          <div class="card-top-bar bar-yellow"></div>
+          <img src="assets/P06/ho_step2_annotation.png" alt="Matriks Kelas x Kondisi" style="width:100%; max-height:365px; object-fit:contain; margin-top:4px;"/>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>14 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 3.2 EDA: Bandingkan Polos vs Ramai" data-notes="Alokasi waktu: 3.5 menit. Step 3.2 pada Sel 13: membandingkan tingkat terang, kontras warna, dan keramaian garis latar antara foto Latar Polos dan Latar Ramai lalu menyimpan 03_eda_summary.json." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 3.2 EDA</div><h2 style="margin-bottom:0;">Bandingkan Kondisi Foto: <span class="hl-blue">Polos</span> vs <span class="hl-red">Ramai</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 13 · EDA CITRA</span></div></div>
+      <div class="callout" style="margin-top:6px; padding:7px 12px; font-size:11.3px;">
+        <strong>Tujuan Slide Ini:</strong> Mengukur seberapa jauh perbedaan cahaya dan keramaian latar antara foto <strong>Polos</strong> dan <strong>Ramai</strong> agar kita tahu tantangan apa yang akan dihadapi CNN.
+      </div>
+      <div class="card" style="padding:8px 10px; flex:1; min-height:0; margin-top:7px; display:flex; align-items:center; justify-content:center;">
+        <div class="card-top-bar bar-blue"></div>
+        <img src="assets/P06/01_eda_polos_vs_ramai.png" alt="Perbandingan Polos vs Ramai" style="width:100%; max-height:252px; object-fit:contain; margin-top:4px;"/>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:7px;">
+        <div class="card tint-blue" style="display:block; padding:8px 12px; border:1px solid #C6DAFC; font-size:10.9px; line-height:1.42;">
+          <strong style="color:#1A73E8;">1. Tingkat Terang (140.5 vs 98.3)</strong><br/>
+          Foto <strong>Polos jauh lebih terang</strong>; foto <strong>Ramai</strong> cenderung lebih redup &amp; berbayang.
+        </div>
+        <div class="card tint-yellow" style="display:block; padding:8px 12px; border:1px solid #FDE293; font-size:10.9px; line-height:1.42;">
+          <strong style="color:#B06000;">2. Kontras Warna (35.2 vs 49.0)</strong><br/>
+          Foto <strong>Ramai punya beda gelap–terang lebih tajam</strong> karena banyak benda berwarna di latar.
+        </div>
+        <div class="card tint-red" style="display:block; padding:8px 12px; border:1px solid #F6AEA9; font-size:10.9px; line-height:1.42;">
+          <strong style="color:#C5221F;">3. Garis Latar (0.0254 vs 0.0545)</strong><br/>
+          Latar <strong>Ramai 2.14&times; lebih penuh garis pengganggu</strong> di belakang figurin daripada Polos.
+        </div>
+      </div>
+      <div class="callout green" style="margin-top:7px; padding:7px 12px; font-size:11.2px; background:#E6F4EA; border-left:4px solid #34A853; border-radius:8px;">
+        <strong>Kesimpulan (Sel 13 &rarr; <code>03_eda_summary.json</code>):</strong> Foto Latar Ramai jauh lebih menantang &mdash; saat menguji model CNN nanti, skor <strong>Polos</strong> dan <strong>Ramai</strong> wajib dilihat terpisah!
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>15 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 3.3 EDA Visual: Peta Tepi Canny" data-notes="Alokasi waktu: 3.5 menit. Step 3.3 membandingkan langsung sampel foto Polos vs Ramai beserta peta tepi Canny yang menjelaskan kenapa latar Ramai lebih sulit." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 2 &middot; STEP 3.3 INSIGHT VISUAL</div><h2 style="margin-bottom:0;">Kenapa Latar <span class="hl-red">Ramai</span> Lebih Sulit daripada <span class="hl-blue">Polos</span>?</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 13 · VISUAL CHECK</span></div></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; min-height:0; margin-top:10px;">
+        <div class="card tint-blue" style="padding:15px; border:1.5px solid #4285F4; justify-content:center; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill blue">SAMPEL POLOS</span>
+            <code style="font-size:10.5px;">Bright 163.6 &middot; Edge 0.0075</code>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:center;">
+            <img src="assets/P06/proc_polos_orig.jpg" alt="Elsa Polos" style="height:266px; width:auto; margin:0 auto; border-radius:9px; border:2px solid #4285F4; background:#FFF;"/>
+            <img src="assets/P06/proc_polos_canny.jpg" alt="Canny Polos" style="height:266px; width:auto; margin:0 auto; border-radius:9px; border:2px solid #4285F4; background:#181E2C;"/>
+          </div>
+          <div style="background:#FFF; border-radius:8px; padding:8px 11px; font-size:11.2px; border:1px solid #C6DAFC;"><strong>Temuan:</strong> Garis tepi terfokus bersih pada bentuk figurin Elsa.</div>
+        </div>
+        <div class="card tint-red" style="padding:15px; border:1.5px solid #EA4335; justify-content:center; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill red">SAMPEL RAMAI</span>
+            <code style="font-size:10.5px;">Bright 135.2 &middot; Edge 0.0628</code>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:center;">
+            <img src="assets/P06/proc_ramai_orig.jpg" alt="Elsa Ramai" style="height:266px; width:auto; margin:0 auto; border-radius:9px; border:2px solid #EA4335; background:#FFF;"/>
+            <img src="assets/P06/proc_ramai_canny.jpg" alt="Canny Ramai" style="height:266px; width:auto; margin:0 auto; border-radius:9px; border:2px solid #EA4335; background:#181E2C;"/>
+          </div>
+          <div style="background:#FFF; border-radius:8px; padding:8px 11px; font-size:11.2px; border:1px solid #F6AEA9;"><strong>Keputusan Fase 3:</strong> Pisahkan foto beruntun dari tempat yang sama sebelum melatih CNN &amp; rapikan ukuran pakai <em>Letterbox</em>.</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>16 / 35</span></div>
+    </section>
+
+
+    <section class="slide bg-green" data-title="CRISP-DM Fase 3 — Data Preparation" data-notes="Alokasi waktu: 2.5 menit. Pembatas masuk ke CRISP-DM Fase 3 Data Preparation (Step 4 sampai Step 7).">
+      <div class="divider-center" style="position:relative; z-index:1;">
+        <div class="kicker">CRISP-DM &middot; FASE 3 DARI 6</div>
+        <h1>Data Preparation</h1>
+        <p>Mengubah dataset bersih hasil Data Understanding menjadi folder dataset-final/ yang bebas Data Leakage, seragam 512×512, dan terverifikasi tf.data.</p>
+        <div class="cover-roadmap">
+          <div class="cover-chip"><span class="cover-chip-num">4</span><div><div class="cover-chip-ttl">Data Splitting (Sel 15–16)</div><div class="cover-chip-sub">Bagi 70/20/10 per lokasi foto -> 0 foto mirip bocor</div></div></div>
+          <div class="cover-chip"><span class="cover-chip-num">5</span><div><div class="cover-chip-ttl">Data Processing (Sel 18–19)</div><div class="cover-chip-sub">5 langkah berurutan (EXIF/RGB, Letterbox, [0,1], Stats, Aug OFF)</div></div></div>
+          <div class="cover-chip"><span class="cover-chip-num">6+</span><div><div class="cover-chip-ttl">Packaging & Cek Akhir (Sel 21–24)</div><div class="cover-chip-sub">Ekspor dataset-final/, ready_to_train.json & 6 syarat siap</div></div></div>
+        </div>
+        
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>17 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 4.1: Masalah Data Leakage (Random Split)" data-notes="Alokasi waktu: 3.5 menit. Step 4.1: menjelaskan kenapa foto beruntun dari tempat dan sudut yang sama bisa membocorkan hasil evaluasi jika dibagi acak ke Train dan Test." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 4.1 DATA SPLITTING</div><h2 style="margin-bottom:0;">Masalah yang Harus Dicegah: <span class="hl-red">Data Leakage</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 15 · KENAPA TIDAK BOLEH ACAK</span></div></div>
+      <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:16px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card tint-red" style="padding:16px; border:1.5px solid #EA4335; justify-content:center; gap:12px;">
+          <span class="pill red">CONTOH NYATA: 2 FOTO BERUNTUN DI TEMPAT YANG SAMA</span>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:7px; border:1px solid #F6AEA9;">
+              <img src="assets/P06/same_sesi_1.jpg" alt="Foto 1" style="width:100%; height:200px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-family:var(--font-code); font-size:10px; margin-top:5px;">IMG_6691.HEIC</div>
+            </div>
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:7px; border:1px solid #F6AEA9;">
+              <img src="assets/P06/same_sesi_2.jpg" alt="Foto 2" style="width:100%; height:200px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-family:var(--font-code); font-size:10px; margin-top:5px;">IMG_6692.HEIC</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card" style="flex:1; padding:16px 18px; border-left:4px solid #EA4335; justify-content:center; gap:5px;">
+            <div style="font-family:var(--font-title); font-weight:700; font-size:14.5px; color:#C5221F;">Bahaya Membagi Foto Secara Acak</div>
+            <div style="font-size:12.4px; color:#3C4043;">Foto beruntun dari tempat yang sama (seperti 2 foto Elsa di rak mainan ini) sangat mirip. Jika satu masuk Train &amp; satunya masuk Test, model cuma menghafal latar yang sama!</div>
+          </div>
+          <div class="card tint-red" style="flex:1; padding:16px 18px; border:1.5px solid #EA4335; justify-content:center; gap:5px;">
+            <div style="font-family:var(--font-title); font-weight:700; font-size:25px; color:#C5221F;">100.0% Lokasi Foto Bocor (13/13)</div>
+            <div style="font-size:12px; color:#202124;">Semua 13 kelompok tempat pemotretan terpecah ke Train &amp; Test jika dibagi acak di <code>Sel 15</code>.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>18 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 4.2: Solusi Stratified Group Split" data-notes="Alokasi waktu: 4.0 menit. Step 4.2 pada Sel 15: mengunci seluruh foto dari tempat dan cahaya pemotretan yang sama agar masuk utuh ke Train, Valid, atau Test tanpa terpecah." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 4.2 DATA SPLITTING</div><h2 style="margin-bottom:0;">Solusi: Bagi per <span class="hl-green">Kelompok Lokasi Foto</span> (70/20/10)</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 15 · STRATIFIED GROUP SPLIT</span></div></div>
+      <div style="display:grid; grid-template-columns:1.25fr 0.75fr; gap:14px; flex:1; min-height:0; margin-top:10px;">
+        <div class="card" style="padding:14px; justify-content:center;">
+          <div class="card-top-bar bar-green"></div>
+          <svg viewBox="0 0 478 262" style="width:100%; height:100%; max-height:365px;">
+            <text x="122" y="17" text-anchor="middle" font-family="Poppins, Arial" font-size="10.2" font-weight="700" fill="#202124">13 Kelompok Lokasi Foto</text>
+            <text x="384" y="17" text-anchor="middle" font-family="Poppins, Arial" font-size="10.2" font-weight="700" fill="#202124">3 Bagian Split Data</text>
+            <rect x="296" y="32" width="176" height="76" rx="10" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.6"/>
+            <text x="384" y="64" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#1A73E8">TRAIN (240 · 70.0%)</text>
+            <text x="384" y="83" text-anchor="middle" font-family="Roboto, Arial" font-size="9.5" fill="#3C4043">8 lokasi &middot; Target 70% &middot; 0 bocor</text>
+            <rect x="296" y="120" width="176" height="60" rx="10" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.6"/>
+            <text x="384" y="146" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#B06000">VAL (63 · 18.4%)</text>
+            <text x="384" y="164" text-anchor="middle" font-family="Roboto, Arial" font-size="9.5" fill="#3C4043">3 lokasi &middot; Target 20% &middot; 0 bocor</text>
+            <rect x="296" y="192" width="176" height="60" rx="10" fill="#E6F4EA" stroke="#34A853" stroke-width="1.6"/>
+            <text x="384" y="218" text-anchor="middle" font-family="Poppins, Arial" font-size="11.5" font-weight="700" fill="#137333">TEST (40 · 11.7%)</text>
+            <text x="384" y="236" text-anchor="middle" font-family="Roboto, Arial" font-size="9.5" fill="#3C4043">2 lokasi &middot; Target 10% &middot; 0 bocor</text>
+            <rect x="4" y="30" width="114" height="24" rx="5" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.2"/><text x="61" y="45" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 01 · Rak Terang</text><path d="M 118 42 C 260 42, 270 152, 296 152" fill="none" stroke="#FBBC04" stroke-width="1.5" opacity="0.82"/><rect x="4" y="61" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="61" y="76" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 02 · Polos Redup</text><path d="M 118 73 C 260 73, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/><rect x="4" y="92" width="114" height="24" rx="5" fill="#E6F4EA" stroke="#34A853" stroke-width="1.2"/><text x="61" y="107" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 03 · Rak Redup</text><path d="M 118 104 C 260 104, 270 224, 296 224" fill="none" stroke="#34A853" stroke-width="1.5" opacity="0.82"/><rect x="4" y="123" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="61" y="138" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 04 · Polos Terang</text><path d="M 118 135 C 260 135, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/><rect x="4" y="154" width="114" height="24" rx="5" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.2"/><text x="61" y="169" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 05 · Dinding Warm</text><path d="M 118 166 C 260 166, 270 152, 296 152" fill="none" stroke="#FBBC04" stroke-width="1.5" opacity="0.82"/><rect x="4" y="185" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="61" y="200" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 06 · Polos Cerah</text><path d="M 118 197 C 260 197, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/><rect x="4" y="216" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="61" y="231" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 07 · Lampu Samping</text><path d="M 118 228 C 260 228, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/><rect x="124" y="30" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="181" y="45" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 08 · Atas Meja</text><path d="M 238 42 C 260 42, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/><rect x="124" y="61" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="181" y="76" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 09 · Tembok Terang</text><path d="M 238 73 C 260 73, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/><rect x="124" y="92" width="114" height="24" rx="5" fill="#E6F4EA" stroke="#34A853" stroke-width="1.2"/><text x="181" y="107" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 10 · Tembok Pagi</text><path d="M 238 104 C 260 104, 270 224, 296 224" fill="none" stroke="#34A853" stroke-width="1.5" opacity="0.82"/><rect x="124" y="123" width="114" height="24" rx="5" fill="#FEF7E0" stroke="#FBBC04" stroke-width="1.2"/><text x="181" y="138" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 11 · Tembok Redup</text><path d="M 238 135 C 260 135, 270 152, 296 152" fill="none" stroke="#FBBC04" stroke-width="1.5" opacity="0.82"/><rect x="124" y="154" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="181" y="169" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 12 · Kasir Terang</text><path d="M 238 166 C 260 166, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/><rect x="124" y="185" width="114" height="24" rx="5" fill="#E8F0FE" stroke="#4285F4" stroke-width="1.2"/><text x="181" y="200" text-anchor="middle" font-family="Roboto, Arial" font-size="7.8" font-weight="700" fill="#202124">Lok 13 · Kasir Redup</text><path d="M 238 197 C 260 197, 270 72, 296 72" fill="none" stroke="#4285F4" stroke-width="1.5" opacity="0.82"/>
+          </svg>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:11px;">
+          <div class="card tint-green" style="flex:1; padding:15px; border:1.5px solid #34A853; justify-content:center; gap:6px;">
+            <span class="pill green">AKSI DI SEL 15</span>
+            <div style="font-size:12px;">Semua foto yang diambil di <strong>1 tempat &amp; sudut sama</strong> dikunci agar selalu masuk utuh ke satu kelompok (Train, Valid, atau Test).</div>
+          </div>
+          <div class="card" style="flex:1; padding:15px; background:#202124; color:#E8EAED; justify-content:center; gap:6px;">
+            <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#81C995;">CEK ANTI-LEAKAGE</div>
+            <pre style="font-family:var(--font-code); font-size:10.3px; margin:0; line-height:1.55; color:#E8EAED;">assert overlap_sesi == 0
+assert overlap_hash == 0</pre>
+            <span class="gate-pill gate-ok" style="width:fit-content;">&#10003; 0/13 Lokasi Terpecah</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>19 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 4.3: Hasil Split 70/20/10 &amp; CSV" data-notes="Alokasi waktu: 3.5 menit. Step 4.3 pada Sel 15 bagian 2: memverifikasi pembagian target 70% Train, 20% Valid, 10% Test dengan hasil Group Split Train (240), Val (63), Test (40) lalu menyimpan 04_split_plan.csv." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 4.3 DATA SPLITTING</div><h2 style="margin-bottom:0;">Hasil Split <span class="hl-blue">70% / 20% / 10%</span> &amp; <span class="hl-green"><code>04_split_plan.csv</code></span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 15 · TARGET 70/20/10</span></div></div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; flex:1; min-height:0; margin-top:10px;">
+        
+        <div class="card tint-blue" style="padding:14px; border:1.5px solid #4285F4; justify-content:center; gap:13px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-title); font-size:15px; font-weight:700; color:#1A73E8;">1. TRAIN SET</span>
+              <span style="font-family:var(--font-code); font-size:13px; font-weight:700; color:#1A73E8;">240 (70.0%)</span>
+            </div>
+            <div style="font-size:11px; color:#5F6368; margin-top:3px;">Target 70% · Dipakai melatih model CNN</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:6px; border:1px solid #DADCE0;">
+              <img src="assets/P06/split_train_polos.jpg" alt="Polos" style="width:100%; height:170px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-size:9.8px; font-family:var(--font-code); margin-top:5px; color:#1A73E8; font-weight:700;">Polos (182)</div>
+            </div>
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:6px; border:1px solid #DADCE0;">
+              <img src="assets/P06/split_train_ramai.jpg" alt="Ramai" style="width:100%; height:170px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-size:9.8px; font-family:var(--font-code); margin-top:5px; color:#C5221F; font-weight:700;">Ramai (58)</div>
+            </div>
+          </div>
+          <div style="background:#FFF; border-radius:8px; padding:8px 10px; font-family:var(--font-code); font-size:10px; color:#202124; border:1px solid #E0E3E7; text-align:center;">
+            8 Lokasi &middot; An:48 &middot; Ch:47 &middot; El:54 &middot; Ol:45 &middot; Sv:46
+          </div>
+        </div>
+        
+        
+        <div class="card tint-yellow" style="padding:14px; border:1.5px solid #FBBC04; justify-content:center; gap:13px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-title); font-size:15px; font-weight:700; color:#B06000;">2. VALIDATION SET</span>
+              <span style="font-family:var(--font-code); font-size:13px; font-weight:700; color:#B06000;">63 (18.4%)</span>
+            </div>
+            <div style="font-size:11px; color:#5F6368; margin-top:3px;">Target 20% · Pantau overfitting tiap epoch</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:6px; border:1px solid #DADCE0;">
+              <img src="assets/P06/split_val_polos.jpg" alt="Polos" style="width:100%; height:170px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-size:9.8px; font-family:var(--font-code); margin-top:5px; color:#1A73E8; font-weight:700;">Polos (42)</div>
+            </div>
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:6px; border:1px solid #DADCE0;">
+              <img src="assets/P06/split_val_ramai.jpg" alt="Ramai" style="width:100%; height:170px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-size:9.8px; font-family:var(--font-code); margin-top:5px; color:#C5221F; font-weight:700;">Ramai (21)</div>
+            </div>
+          </div>
+          <div style="background:#FFF; border-radius:8px; padding:8px 10px; font-family:var(--font-code); font-size:10px; color:#202124; border:1px solid #E0E3E7; text-align:center;">
+            3 Lokasi &middot; An:12 &middot; Ch:12 &middot; El:14 &middot; Ol:12 &middot; Sv:13
+          </div>
+        </div>
+        
+        
+        <div class="card tint-green" style="padding:14px; border:1.5px solid #34A853; justify-content:center; gap:13px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-family:var(--font-title); font-size:15px; font-weight:700; color:#137333;">3. TEST SET</span>
+              <span style="font-family:var(--font-code); font-size:13px; font-weight:700; color:#137333;">40 (11.7%)</span>
+            </div>
+            <div style="font-size:11px; color:#5F6368; margin-top:3px;">Target 10% · Disimpan untuk evaluasi akhir</div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:6px; border:1px solid #DADCE0;">
+              <img src="assets/P06/split_test_polos.jpg" alt="Polos" style="width:100%; height:170px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-size:9.8px; font-family:var(--font-code); margin-top:5px; color:#1A73E8; font-weight:700;">Polos (20)</div>
+            </div>
+            <div style="text-align:center; background:#FFF; border-radius:9px; padding:6px; border:1px solid #DADCE0;">
+              <img src="assets/P06/split_test_ramai.jpg" alt="Ramai" style="width:100%; height:170px; object-fit:cover; border-radius:6px;"/>
+              <div style="font-size:9.8px; font-family:var(--font-code); margin-top:5px; color:#C5221F; font-weight:700;">Ramai (20)</div>
+            </div>
+          </div>
+          <div style="background:#FFF; border-radius:8px; padding:8px 10px; font-family:var(--font-code); font-size:10px; color:#202124; border:1px solid #E0E3E7; text-align:center;">
+            2 Lokasi &middot; An:8 &middot; Ch:8 &middot; El:8 &middot; Ol:8 &middot; Sv:8
+          </div>
+        </div>
+        
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; background:#F8F9FA; border:1px solid #DADCE0; border-radius:11px; padding:9px 14px; margin-top:10px; font-size:11px;">
+        <span><strong>Aturan Ketat Test Set (40 foto = 20 Polos + 20 Ramai seimbang):</strong> Dilarang dipakai saat melatih CNN &mdash; hanya dipakai <strong>1&times;</strong> di akhir untuk menguji Polos vs Ramai terpisah.</span>
+        <span class="gate-pill gate-ok" style="white-space:nowrap;">&#10003; SPLIT LOLOS</span>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>20 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 4.4: Galeri Grouping Foto Train / Val / Test" data-notes="Alokasi waktu: 3.5 menit. Step 4.4 pada Sel 16: menampilkan galeri grouping foto bernomor (#01 sampai #15) untuk Train (240 foto / 70.0%), Valid (63 foto / 18.4%), dan Test (40 foto / 11.7%)." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 4.4 GALERI GROUPING SPLIT</div><h2 style="margin-bottom:0;">Galeri Grouping: <span class="hl-blue">Train</span>, <span class="hl-yellow">Valid</span> &amp; <span class="hl-green">Test</span> (Bernomor)</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 16 · GALERI SPLIT</span></div></div>
+      <div class="card" style="padding:10px; flex:1; min-height:0; margin-top:8px; display:flex; align-items:center; justify-content:center;">
+        <div class="card-top-bar bar-blue"></div>
+        <img src="assets/P06/ho_step4_split_gallery.png" alt="Galeri Grouping Train Valid Test Bernomor" style="width:100%; max-height:338px; object-fit:contain; margin-top:4px;"/>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px;">
+        <div class="card tint-blue" style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding:8px 13px; border:1px solid #C6DAFC; font-size:11.3px;">
+          <strong style="color:#1A73E8;">#1 Train (#01&ndash;#05)</strong>
+          <span style="font-family:var(--font-code); font-weight:700; color:#1A73E8;">240 foto (70.0%)</span>
+        </div>
+        <div class="card tint-yellow" style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding:8px 13px; border:1px solid #FDE293; font-size:11.3px;">
+          <strong style="color:#B06000;">#2 Valid (#06&ndash;#10)</strong>
+          <span style="font-family:var(--font-code); font-weight:700; color:#B06000;">63 foto (18.4%)</span>
+        </div>
+        <div class="card tint-green" style="display:flex; flex-direction:row; justify-content:space-between; align-items:center; padding:8px 13px; border:1px solid #A8DAB5; font-size:11.3px;">
+          <strong style="color:#137333;">#3 Test (#11&ndash;#15)</strong>
+          <span style="font-family:var(--font-code); font-weight:700; color:#137333;">40 foto (11.7%)</span>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>21 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 5.0: Peta 5 Langkah Data Processing" data-notes="Alokasi waktu: 3.5 menit. Step 5.0: pengantar 5 operasi Data Processing yang dijalankan berurutan agar foto mentah menjadi tensor bersih siap input CNN." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 5.0 DATA PROCESSING</div><h2 style="margin-bottom:0;">5 Langkah <span class="hl-blue">Data Processing</span> (Satu per Satu)</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">ALUR INPUT &rarr; OUTPUT</span></div></div>
+      <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px; flex:1; align-content:center; margin-top:10px;">
+        <div class="card tint-red" style="padding:14px 12px; border:1.5px solid #EA4335; justify-content:space-between; gap:8px;">
+          <span class="pill red" style="font-size:9.5px;">5.1 ORIENTASI &amp; RGB</span>
+          <div style="font-family:var(--font-title); font-weight:700; font-size:13.5px; color:#C5221F;">Tegak 3-Channel</div>
+          <div style="font-size:11px; color:#3C4043;">Putar sesuai EXIF &amp; pastikan format <code>RGB (3 channel)</code>.</div>
+          <div style="background:#FFF; border-radius:7px; padding:6px 8px; font-family:var(--font-code); font-size:9.8px; color:#202124;">&rarr; (1024, 768, 3)</div>
+        </div>
+        <div class="card tint-blue" style="padding:14px 12px; border:1.5px solid #4285F4; justify-content:space-between; gap:8px;">
+          <span class="pill blue" style="font-size:9.5px;">5.2 LETTERBOX</span>
+          <div style="font-family:var(--font-title); font-weight:700; font-size:13.5px; color:#1A73E8;">Ukuran 512&times;512</div>
+          <div style="font-size:11px; color:#3C4043;">Kecilkan proporsional + padding abu-abu agar tidak gepeng.</div>
+          <div style="background:#FFF; border-radius:7px; padding:6px 8px; font-family:var(--font-code); font-size:9.8px; color:#202124;">&rarr; (512, 512, 3)</div>
+        </div>
+        <div class="card tint-green" style="padding:14px 12px; border:1.5px solid #34A853; justify-content:space-between; gap:8px;">
+          <span class="pill green" style="font-size:9.5px;">5.3 NORMALISASI</span>
+          <div style="font-family:var(--font-title); font-weight:700; font-size:13.5px; color:#137333;">Skala [0.0, 1.0]</div>
+          <div style="font-size:11px; color:#3C4043;">Bagi setiap piksel dengan <code>255.0</code> agar stabil dilatih CNN.</div>
+          <div style="background:#FFF; border-radius:7px; padding:6px 8px; font-family:var(--font-code); font-size:9.8px; color:#202124;">&rarr; float32 [0, 1]</div>
+        </div>
+        <div class="card tint-yellow" style="padding:14px 12px; border:1.5px solid #FBBC04; justify-content:space-between; gap:8px;">
+          <span class="pill yellow" style="font-size:9.5px;">5.4 STATS TRAIN</span>
+          <div style="font-family:var(--font-title); font-weight:700; font-size:13.5px; color:#B06000;">Mean &amp; Std RGB</div>
+          <div style="font-size:11px; color:#3C4043;">Hitung rata-rata RGB hanya dari <code>Train (240)</code>.</div>
+          <div style="background:#FFF; border-radius:7px; padding:6px 8px; font-family:var(--font-code); font-size:9.8px; color:#202124;">&rarr; 05_stats.json</div>
+        </div>
+        <div class="card surface" style="padding:14px 12px; border:1.5px solid #5F6368; justify-content:space-between; gap:8px;">
+          <span class="pill dark" style="font-size:9.5px;">5.5 AUGMENTASI</span>
+          <div style="font-family:var(--font-title); font-weight:700; font-size:13.5px; color:#202124;">Status: OFF</div>
+          <div style="font-size:11px; color:#3C4043;">Tidak mengubah atau menambah foto di <code>dataset-final/</code>.</div>
+          <div style="background:#FFF; border-radius:7px; padding:6px 8px; font-family:var(--font-code); font-size:9.8px; color:#202124;">&rarr; enabled: false</div>
+        </div>
+      </div>
+      <div class="callout green" style="font-size:12px;">
+        <strong>Prinsip Penting:</strong> Setiap operasi kita bedah satu per satu beserta contoh nyata <strong>Input &rarr; Proses &rarr; Output</strong> di slide berikutnya.
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>22 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 5.1: Processing 1 — Orientasi EXIF &amp; RGB" data-notes="Alokasi waktu: 3.5 menit. Step 5.1 pada Sel 17: operasi processing pertama memastikan foto berdiri tegak sesuai tag EXIF dan selalu memiliki 3 channel warna RGB sebelum diubah ukurannya." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 5.1 DATA PROCESSING (1/5)</div><h2 style="margin-bottom:0;">Processing 1: <span class="hl-red">Orientasi EXIF</span> &amp; <span class="hl-blue">RGB 3-Channel</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 18 · EXIF + RGB</span></div></div>
+      <div class="card" style="padding:12px; flex:1; min-height:0; margin-top:10px; display:flex; align-items:center; justify-content:center;">
+        <div class="card-top-bar bar-blue"></div>
+        <img src="assets/P06/proc_exif_rgb_io.png" alt="EXIF Transpose dan Pemisahan Channel RGB" style="width:100%; max-height:262px; object-fit:contain; margin-top:4px;"/>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 52px 1fr 52px 1fr; gap:8px; margin-top:10px; align-items:center;">
+        <div class="card tint-red" style="display:block; padding:10px 12px; border:1px solid #F6AEA9; font-size:11.2px;">
+          <strong>Input Foto Kamera:</strong><br/>Bisa miring karena tag EXIF atau berformat <code>RGBA</code> (4 channel) / abu-abu (1 channel).
+        </div>
+        <div style="text-align:center; font-family:var(--font-title); font-weight:800; font-size:18px; color:#1A73E8;">&rarr;</div>
+        <div class="card tint-yellow" style="display:block; padding:10px 12px; border:1px solid #FDE293; font-size:11px;">
+          <strong>Proses (Sel 18):</strong><br/><code>ImageOps.exif_transpose(im)</code><br/><code>.convert("RGB")</code>
+        </div>
+        <div style="text-align:center; font-family:var(--font-title); font-weight:800; font-size:18px; color:#137333;">&rarr;</div>
+        <div class="card tint-green" style="display:block; padding:10px 12px; border:1px solid #A8DAB5; font-size:11.2px;">
+          <strong>Output Siap Resize:</strong><br/>Figurin tegak dengan tepat <code>3 channel (R, G, B)</code> ukuran <code>768&times;1024 px</code> (bentuk tensor <code>(1024, 768, 3)</code>).
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>23 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 5.2: Processing 2 — Letterbox 512x512 vs Stretch" data-notes="Alokasi waktu: 4.0 menit. Step 5.2 pada Sel 17: operasi processing kedua menyeragamkan ukuran gambar ke 512x512 menggunakan letterbox_512() tanpa merusak proporsi figurin." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 5.2 DATA PROCESSING (2/5)</div><h2 style="margin-bottom:0;">Processing 2: <span class="hl-green"><code>letterbox_512()</code></span> vs Stretch</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 18 · RESIZE + PAD</span></div></div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; flex:1; min-height:0; margin-top:10px;">
+        <div class="card" style="padding:12px; align-items:center; justify-content:center; gap:9px; text-align:center;">
+          <div class="card-top-bar bar-blue"></div>
+          <span class="pill blue">INPUT · ASLI (768&times;1024 · 3:4)</span>
+          <img src="assets/P06/proc_polos_orig.jpg" alt="Asli" style="height:208px; object-fit:contain; border-radius:10px; border:1.5px solid #DADCE0;"/>
+          <div style="background:#F8F9FA; border:1px solid #DADCE0; border-radius:8px; padding:6px 10px; font-size:11px; color:#3C4043;">Tinggi &gt; lebar &mdash; belum persegi untuk input CNN.</div>
+        </div>
+        <div class="card tint-red" style="padding:12px; align-items:center; justify-content:center; gap:9px; text-align:center; border:1.5px solid #EA4335;">
+          <span class="pill red">CARA SALAH · STRETCH 512&times;512 &#10005;</span>
+          <img src="assets/P06/proc_polos_stretch.jpg" alt="Stretch" style="height:208px; width:208px; object-fit:cover; border-radius:10px; border:2px solid #EA4335;"/>
+          <div style="background:#FFF; border:1px solid #F6AEA9; border-radius:8px; padding:6px 10px; font-size:11px; color:#C5221F;"><code>resize((512,512))</code> &mdash; figurin tampak gepeng/melebar!</div>
+        </div>
+        <div class="card tint-green" style="padding:12px; align-items:center; justify-content:center; gap:9px; text-align:center; border:1.8px solid #34A853;">
+          <span class="pill green">OUTPUT BENAR · LETTERBOX 512&times;512 &#10003;</span>
+          <div style="display:flex; gap:8px; align-items:center; justify-content:center;">
+            <img src="assets/P06/proc_polos_letterbox.jpg" alt="Letterbox Polos" style="height:208px; width:208px; object-fit:cover; border-radius:10px; border:2px solid #34A853;"/>
+            <img src="assets/P06/proc_ramai_letterbox.jpg" alt="Letterbox Ramai" style="height:110px; width:110px; object-fit:cover; border-radius:8px; border:1.5px solid #34A853;"/>
+          </div>
+          <div style="background:#FFF; border:1px solid #A8DAB5; border-radius:8px; padding:6px 10px; font-size:10.8px; color:#137333;">Skala ke <code>384&times;512</code> + pad abu-abu <code>(215,215,215)</code> kiri-kanan <code>64+64px</code> &rarr; <strong><code>512&times;512&times;3</code></strong> utuh!</div>
+        </div>
+      </div>
+      <div style="background:#202124; color:#E8EAED; border-radius:10px; padding:8px 14px; margin-top:8px; font-family:var(--font-code); font-size:10.4px; display:flex; justify-content:space-between; align-items:center;">
+        <span>ImageOps.pad(rgb, (512, 512), color=(215, 215, 215), method=Image.Resampling.LANCZOS)</span>
+        <span style="color:#81C995; font-weight:700;">Polos &amp; Ramai sama rapi</span>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>24 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 5.3: Processing 3 — Kecilkan Angka Warna (0–255 → 0.0–1.0)" data-notes="Alokasi waktu: 3.5 menit. Step 5.3: menjelaskan kenapa angka warna piksel 0 sampai 255 dibagi 255 menjadi rentang 0.0 sampai 1.0 tanpa mengubah tampilan gambar, agar CNN mudah dan stabil belajar." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 5.3 DATA PROCESSING (3/5)</div><h2 style="margin-bottom:0;">Processing 3: Kecilkan Angka Warna <span class="hl-green">(0&ndash;255 &rarr; 0.0&ndash;1.0)</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">RESCALING(1./255)</span></div></div>
+      <div class="card" style="padding:12px; flex:1; min-height:0; margin-top:10px; display:flex; align-items:center; justify-content:center;">
+        <div class="card-top-bar bar-green"></div>
+        <img src="assets/P06/proc_pixel_norm_io.png" alt="Visual Normalisasi Nilai Piksel Gaun Elsa" style="width:100%; max-height:262px; object-fit:contain; margin-top:4px;"/>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px;">
+        <div class="card tint-red" style="display:block; padding:10px 13px; border:1px solid #F6AEA9; font-size:11.4px; line-height:1.45;">
+          <strong style="color:#C5221F;">1. Kenapa Perlu Dikecilkan?</strong><br/>Setiap titik warna disimpan sebagai angka <code>0&ndash;255</code>. Angka terlalu besar membuat model CNN lambat belajar.
+        </div>
+        <div class="card tint-blue" style="display:block; padding:10px 13px; border:1px solid #C6DAFC; font-size:11.4px; line-height:1.45;">
+          <strong style="color:#1A73E8;">2. Apa yang Dilakukan Kode?</strong><br/>Semua piksel dibagi <code>255</code> lewat <code>Rescaling(1./255)</code>. Contoh titik biru <code>92</code> &rarr; <code>0.36</code>.
+        </div>
+        <div class="card tint-green" style="display:block; padding:10px 13px; border:1px solid #A8DAB5; font-size:11.4px; line-height:1.45;">
+          <strong style="color:#137333;">3. Hasilnya Apa?</strong><br/>Tampilan foto tetap sama persis, hanya angkanya menjadi seragam di <code>0.0&ndash;1.0</code> agar CNN stabil saat dilatih.
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>25 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 5.4: Processing 4 — Statistik RGB Train-Only" data-notes="Alokasi waktu: 3.5 menit. Step 5.4 pada Sel 17: operasi processing keempat menghitung rata-rata dan standar deviasi RGB hanya dari 240 foto Train ke 05_processing_stats.json." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 5.4 DATA PROCESSING (4/5)</div><h2 style="margin-bottom:0;">Processing 4: Statistik RGB <span class="hl-blue">Hanya dari Train Set</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 19 · 05_processing_stats.json</span></div></div>
+      <div class="callout" style="margin-top:8px; padding:7px 12px; font-size:11.2px;">
+        <strong>Tujuan Slide Ini:</strong> Mencatat profil terang-gelap warna merah, hijau, &amp; biru (<em>RGB Mean &amp; Std</em>) milik data latih sebagai acuan laporan/paper &amp; cek konsistensi data baru &mdash; tanpa mengintip data Validasi maupun Uji.
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 52px 1fr; gap:12px; flex:1; min-height:0; margin-top:8px; align-items:stretch;">
+        <div class="card tint-yellow" style="padding:16px; border:1.5px solid #FBBC04; justify-content:center; gap:12px;">
+          <span class="pill yellow">INPUT · HANYA TRAIN SET (n=240)</span>
+          <div style="background:#FFF; border-radius:10px; padding:14px; border:1px solid #FDE293; font-size:12.2px; line-height:1.55;">
+            Hanya <strong>240 foto Train</strong> (<code>Letterbox 512&times;512</code> skala <code>[0.0, 1.0]</code>) yang dihitung nilai rata-rata dan sebarannya.
+          </div>
+          <div style="background:#FCE8E6; border-radius:9px; padding:11px 13px; border:1px solid #F6AEA9; font-size:11.6px; color:#C5221F;">
+            <strong>Anti-Leakage:</strong> Data <code>Val (63)</code> &amp; <code>Test (40)</code> <strong>tidak boleh</strong> ikut dihitung!
+          </div>
+        </div>
+        <div style="text-align:center; font-family:var(--font-title); font-weight:800; font-size:22px; color:#1A73E8; align-self:center;">&rarr;</div>
+        <div class="card tint-green" style="padding:16px; border:1.5px solid #34A853; justify-content:center; gap:12px;">
+          <span class="pill green">OUTPUT · 05_processing_stats.json</span>
+          <div style="background:#FFF; border-radius:10px; padding:14px 16px; font-family:var(--font-code); font-size:11.8px; line-height:1.8; border:1px solid #A8DAB5;">
+            <div style="color:#1A73E8; font-weight:700;">train_only_rgb_mean = [0.605, 0.5784, 0.5481]</div>
+            <div style="color:#137333; font-weight:700;">train_only_rgb_std  = [0.2272, 0.2379, 0.2462]</div>
+          </div>
+          <div style="background:#FFF; border-radius:9px; padding:11px 13px; border:1px solid #A8DAB5; font-size:11.6px; color:#202124;">
+            <strong>Untuk Apa?</strong> Bukti profil warna data latih untuk paper (<em>rata-rata kecerahan ~58%</em>) &amp; patokan standar bila nanti memakai normalisasi lanjutan.
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>26 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 5.5: Processing 5 — Data Augmentation OFF" data-notes="Alokasi waktu: 3.5 menit. Step 5.5: menjelaskan kebijakan bahwa Data Augmentation dinonaktifkan pada P06 Half-Project agar dataset-final/ bersih tanpa manipulasi buatan." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 5.5 DATA PROCESSING (5/5)</div><h2 style="margin-bottom:0;">Processing 5: Kebijakan <span class="hl-blue">Data Augmentation OFF</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">TANPA AUGMENTASI DI P06</span></div></div>
+      <div style="display:grid; grid-template-columns:1fr 56px 1fr; gap:12px; flex:1; min-height:0; margin-top:12px; align-items:center;">
+        <div class="card tint-blue" style="padding:18px; border:1.5px solid #4285F4; justify-content:center; align-items:center; gap:12px; height:100%; text-align:center;">
+          <span class="pill blue">INPUT · 1 FOTO LETTERBOX 512&times;512</span>
+          <img src="assets/P06/proc_polos_letterbox.jpg" alt="Elsa Letterbox Utuh" style="height:210px; width:210px; object-fit:cover; border-radius:10px; border:2px solid #4285F4;"/>
+          <div style="font-size:11.6px; color:#3C4043;">Foto hasil <code>letterbox_512()</code> dari <code>Train Set</code>.</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+          <div style="font-family:var(--font-title); font-weight:800; font-size:22px; color:#202124;">&rarr;</div>
+          <span class="pill dark" style="font-size:9px;">OFF</span>
+        </div>
+        <div class="card tint-green" style="padding:18px; border:1.5px solid #34A853; justify-content:center; gap:11px; height:100%;">
+          <span class="pill green">OUTPUT · TETAP 1 FOTO ASLI (1:1)</span>
+          <div style="background:#FFF; border-radius:9px; padding:12px 14px; border:1px solid #A8DAB5; font-size:12px; line-height:1.52;">
+            <strong>Kenapa Dinonaktifkan?</strong> Agar <code>dataset-final/</code> murni berisi foto nyata hasil Letterbox (<code>240/63/40</code>) tanpa duplikasi hasil flip/rotate.
+          </div>
+          <div style="background:#FEF7E0; border-radius:9px; padding:11px 14px; border:1px solid #FDE293; font-size:11.6px; color:#202124;">
+            <strong>Aturan Jika Nanti Dipakai:</strong> Augmentasi hanya boleh dijalankan <em>saat training</em> di <code>Train Set</code>, <code>0%</code> pada <code>Val/Test</code>.
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>27 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 5.6: Ringkasan Transformasi 1 Foto ke CNN" data-notes="Alokasi waktu: 3.5 menit. Step 5.6: merangkum perjalanan 1 contoh foto nyata melewati seluruh langkah Data Processing hingga siap menjadi input CNN." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 5.6 RINGKASAN PROCESSING</div><h2 style="margin-bottom:0;">Jejak Lengkap <span class="hl-blue">1 Foto</span>: Mentah &rarr; <span class="hl-green">Siap Input CNN</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">CONTOH NYATA END-TO-END</span></div></div>
+      <div style="display:grid; grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr; gap:6px; flex:1; align-items:center; margin-top:10px;">
+        <div class="card tint-red" style="padding:14px 12px; border:1.5px solid #EA4335; justify-content:space-between; height:290px;">
+          <span class="pill red" style="font-size:9.2px;">TAHAP AWAL</span>
+          <img src="assets/P06/proc_ramai_orig.jpg" alt="Foto Awal" style="height:132px; width:auto; margin:0 auto; border-radius:8px; object-fit:cover; border:1.5px solid #EA4335;"/>
+          <div style="background:#FFF; border-radius:8px; padding:8px; font-family:var(--font-code); font-size:9.6px; line-height:1.45;">
+            File: <code>IMG_6691.HEIC</code><br/>Format: <code>.HEIC</code> (~1.5 MB)
+          </div>
+        </div>
+        <div style="text-align:center; font-weight:800; font-size:20px; color:#1A73E8;">&rarr;</div>
+        <div class="card tint-blue" style="padding:14px 12px; border:1.5px solid #4285F4; justify-content:space-between; height:290px;">
+          <span class="pill blue" style="font-size:9.2px;">+ EXIF &amp; RGB</span>
+          <img src="assets/P06/proc_ramai_orig.jpg" alt="Foto Tegak RGB" style="height:132px; width:auto; margin:0 auto; border-radius:8px; object-fit:cover; border:1.5px solid #4285F4;"/>
+          <div style="background:#FFF; border-radius:8px; padding:8px; font-family:var(--font-code); font-size:9.6px; line-height:1.45;">
+            Tegak <code>.JPG RGB</code><br/>Shape: <code>(1024, 768, 3)</code>
+          </div>
+        </div>
+        <div style="text-align:center; font-weight:800; font-size:20px; color:#1A73E8;">&rarr;</div>
+        <div class="card tint-yellow" style="padding:14px 12px; border:1.5px solid #FBBC04; justify-content:space-between; height:290px;">
+          <span class="pill yellow" style="font-size:9.2px;">+ LETTERBOX 512</span>
+          <img src="assets/P06/proc_ramai_letterbox.jpg" alt="Foto Letterbox" style="height:132px; width:132px; margin:0 auto; border-radius:8px; object-fit:cover; border:2px solid #FBBC04;"/>
+          <div style="background:#FFF; border-radius:8px; padding:8px; font-family:var(--font-code); font-size:9.6px; line-height:1.45;">
+            Shape: <code>(512, 512, 3)</code><br/>Tipe: <code>uint8 [0..255]</code>
+          </div>
+        </div>
+        <div style="text-align:center; font-weight:800; font-size:20px; color:#137333;">&rarr;</div>
+        <div class="card tint-green" style="padding:14px 12px; border:2px solid #34A853; justify-content:space-between; height:290px;">
+          <span class="pill green" style="font-size:9.2px;">SIAP INPUT CNN &#10003;</span>
+          <div style="background:#202124; color:#81C995; border-radius:9px; padding:14px 10px; font-family:var(--font-code); font-size:10px; line-height:1.58; text-align:center;">
+            Tensor X:<br/><strong>(512, 512, 3)</strong><br/>float32 [0.0, 1.0]<br/><br/>Label y:<br/><strong>2 ("elsa")</strong>
+          </div>
+          <div style="background:#FFF; border-radius:8px; padding:8px; font-family:var(--font-code); font-size:9.6px; line-height:1.45;">
+            Siap digabung jadi batch <code>(16, 512, 512, 3)</code>!
+          </div>
+        </div>
+      </div>
+      <div class="callout" style="font-size:11.8px;">
+        <strong>Hasil:</strong> Seluruh <code>343</code> foto melewati alur identik ini sehingga <code>dataset-final/</code> siap langsung dilatih dengan CNN.
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>28 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 6.1: Ekspor Fisik dataset-final/" data-notes="Alokasi waktu: 3.5 menit. Step 6.1 pada Sel 19: mengekspor 343 foto Letterbox 512x512 ke folder fisik dataset-final/train, val, dan test beserta metadata_clean.csv dan split_log.csv." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 6.1 PACKAGING</div><h2 style="margin-bottom:0;">Ekspor Fisik <span class="hl-green"><code>dataset-final/</code></span> (15.01 MB)</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 21</span></div></div>
+      <div style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:16px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card" style="padding:18px 20px; background:#202124; color:#E8EAED; justify-content:center; gap:12px;">
+          <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; color:#8AB4F8;">POHON FOLDER HASIL EKSEKUSI (SEL 21)</div>
+          <pre style="font-family:var(--font-code); font-size:11.2px; line-height:1.72; margin:0; color:#E8EAED;">courses/deep-learning/materials/P06 Half-Project/
+├── dataset-collected/       (Step 1: 343 JPG + _quarantine/)
+├── dataset-stages/          (Log Step 1–5: csv &amp; json)
+└── dataset-final/           (Step 6: 15.01 MB · 512×512)
+    ├── train/ (240) · anna(48) ch(47) el(54) ol(45) sv(46)
+    ├── val/   (63 foto · 5 kelas)
+    ├── test/  (40 foto · 5 kelas)
+    ├── metadata_clean.csv   (343 baris)
+    ├── split_log.csv        (log split + SHA-256)
+    └── ready_to_train.json  (manifest resmi)</pre>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div class="card tint-green" style="flex:1; padding:16px; border:1.5px solid #34A853; justify-content:center; gap:6px;">
+            <span class="pill green">AKSI SEL 21</span>
+            <div style="font-size:12.2px;">Rebuild folder bersih, jalankan <code>letterbox_512()</code> ke tiap foto di <code>train|val|test/&lt;kelas&gt;/</code>, lalu tulis <code>metadata_clean.csv</code> &amp; <code>split_log.csv</code>.</div>
+          </div>
+          <div class="card tint-blue" style="flex:1; padding:16px; border:1.5px solid #4285F4; justify-content:center; gap:6px;">
+            <span class="pill blue">UKURAN RINGKAS (15.01 MB)</span>
+            <div style="font-size:12.2px;">Ukuran arsip <strong>15.01 MB</strong> (turun ~99% dari 507 MB <code>.zip</code> mentah) &mdash; sangat cepat diunggah ke Google Colab / Drive!</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>29 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 6.2: Ringkasan ready_to_train.json" data-notes="Alokasi waktu: 3.5 menit. Step 6.2 pada Sel 20: menyimpan ready_to_train.json yang mencatat metodologi CRISP-DM, seed, pembagian split, audit 0 leakage, dan status ready_to_train true." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 6.2 RINGKASAN OUTPUT</div><h2 style="margin-bottom:0;">File Ringkasan <span class="hl-green"><code>ready_to_train.json</code></span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 22 · JSON</span></div></div>
+      <div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:16px; flex:1; min-height:0; margin-top:12px;">
+        <div class="card tint-green" style="padding:18px; border:1.8px solid #34A853; justify-content:center; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill green">ISI DATASET-FINAL/ready_to_train.json</span>
+            <span class="gate-pill gate-ok">ready_to_train: true</span>
+          </div>
+          <pre style="background:#FFF; border:1px solid #A8DAB5; border-radius:10px; padding:14px 16px; font-family:var(--font-code); font-size:10.6px; line-height:1.6; color:#202124; margin:0; white-space:pre-wrap; word-break:break-word;">{
+  "methodology": "CRISP-DM (Cross-Industry Standard Process for Data Mining)",
+  "seed": 42, "img_size": 512, "batch_size": 16,
+  "total_images": 343, "dataset_final_size_mb": 15.01,
+  "splits": {"train": 240, "val": 63, "test": 40},
+  "leakage_audit": {"overlap_sesi": 0, "overlap_hash": 0},
+  "processing": {"resize": "letterbox_pad", "range": [0.0, 1.0]},
+  "augmentation": {"enabled": false},
+  "tf_data_batch_verified": {"images_shape": [16, 512, 512, 3]}
+}</pre>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:11px;">
+          <div class="card" style="flex:1; padding:15px; border-left:4px solid #4285F4; justify-content:center; gap:4px;">
+            <strong style="color:#1A73E8; font-size:13.5px;">Dipakai Langsung di Modeling (Fase 4)</strong>
+            <div style="font-size:12px; color:#3C4043;">Notebook modeling cukup membaca file JSON ini untuk memakai <code>seed=42</code>, <code>img_size=512</code>, &amp; daftar kelas yang sama.</div>
+          </div>
+          <div class="card" style="flex:1; padding:15px; border-left:4px solid #34A853; justify-content:center; gap:4px;">
+            <strong style="color:#137333; font-size:13.5px;">Dokumentasi Lengkap untuk Paper</strong>
+            <div style="font-size:12px; color:#3C4043;">Seluruh angka metodologi CRISP-DM, jumlah split, karantina, &amp; bukti <code>0 leakage</code> terdokumentasi rapi di 1 file.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>30 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 6.3: Membentuk Batch Tensor tf.data" data-notes="Alokasi waktu: 3.5 menit. Step 6.3 pada Sel 20: menjelaskan contoh Input folder JPG 512x512 dan Output tensor batch (16, 512, 512, 3) float32 serta label (16,) yang dihasilkan pipeline tf.data." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 6.3 VERIFIKASI PIPELINE</div><h2 style="margin-bottom:0;">Membentuk Batch Tensor via <span class="hl-blue"><code>tf.data</code></span> (Input &rarr; Output)</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 22 · TF.DATA</span></div></div>
+      <div style="display:grid; grid-template-columns:1fr 48px 1.15fr 48px 1fr; gap:10px; flex:1; align-items:center; margin-top:10px;">
+        <div class="card tint-blue" style="padding:18px; border:1.5px solid #4285F4; justify-content:center; gap:10px; height:290px;">
+          <span class="pill blue">INPUT · FOLDER DISK</span>
+          <div style="background:#FFF; border-radius:9px; padding:12px; border:1px solid #C6DAFC; font-family:var(--font-code); font-size:10.5px; line-height:1.6;">
+            dataset-final/train/<br/>
+            &nbsp;&nbsp;├── anna/ (48 .jpg)<br/>
+            &nbsp;&nbsp;├── christoph/ (47)<br/>
+            &nbsp;&nbsp;├── elsa/ (54)<br/>
+            &nbsp;&nbsp;├── olaf/ (45)<br/>
+            &nbsp;&nbsp;└── sven/ (46)
+          </div>
+          <div style="font-size:11.5px; color:#3C4043;">Gambar <code>512&times;512 uint8 [0..255]</code> tersusun per folder kelas.</div>
+        </div>
+        <div style="text-align:center; font-weight:800; font-size:20px; color:#1A73E8;">&rarr;</div>
+        <div class="card" style="padding:18px; background:#202124; color:#E8EAED; justify-content:center; gap:10px; height:290px;">
+          <span class="pill green" style="width:fit-content;">PROSES PIPELINE TF.DATA</span>
+          <pre style="font-family:var(--font-code); font-size:10px; line-height:1.62; margin:0; color:#E8EAED;">ds = image_dataset_from_directory(
+  "dataset-final/train",
+  class_names=CLASS_NAMES,
+  image_size=(512, 512),
+  batch_size=16, seed=42
+).map(lambda x, y: (rescale(x), y))
+ .cache().prefetch(AUTOTUNE)</pre>
+        </div>
+        <div style="text-align:center; font-weight:800; font-size:20px; color:#137333;">&rarr;</div>
+        <div class="card tint-green" style="padding:18px; border:2px solid #34A853; justify-content:center; gap:10px; height:290px;">
+          <span class="pill green">OUTPUT · 1 BATCH CNN</span>
+          <div style="background:#FFF; border-radius:9px; padding:12px; border:1px solid #A8DAB5; font-family:var(--font-code); font-size:10.8px; line-height:1.68; color:#137333;">
+            <strong>images (X):</strong><br/>
+            shape = [16, 512, 512, 3]<br/>
+            dtype = float32<br/>
+            range = [0.0, 1.0]<br/><br/>
+            <strong>labels (y):</strong><br/>
+            shape = (16,) int32 [0..4]
+          </div>
+        </div>
+      </div>
+      <div class="callout green" style="font-size:12px;">
+        <strong>Fungsi <code>.cache().prefetch()</code>:</strong> Menyimpan gambar di memori setelah dibaca pertama kali agar proses training CNN cepat dan lancar.
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>31 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 6.4: Bukti Visual 1 Batch Nyata" data-notes="Alokasi waktu: 3.5 menit. Step 6.4 pada Sel 20 bagian 2: memplot langsung 1 batch nyata (16 foto Letterbox 512x512) lengkap dengan label 0..4 dan memastikan seluruh assert lolos." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &middot; STEP 6.4 VERIFIKASI VISUAL BATCH</div><h2 style="margin-bottom:0;">Bukti Nyata <span class="hl-green">1 Batch Tensor</span> Siap Input CNN</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 22 · ASSERT LOLOS</span></div></div>
+      <div class="card" style="padding:10px; flex:1; min-height:0; margin-top:8px; display:flex; align-items:center; justify-content:center;">
+        <div class="card-top-bar bar-green"></div>
+        <img src="assets/P06/03_ready_to_train_batch.png" alt="1 Batch Nyata tf.data" style="width:100%; max-height:336px; object-fit:contain; margin-top:4px;"/>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:8px; text-align:center;">
+        <div class="gate-pill gate-ok" style="justify-content:center;">&#10003; 0 Corrupt</div>
+        <div class="gate-pill gate-ok" style="justify-content:center;">&#10003; 0 Duplikat</div>
+        <div class="gate-pill gate-ok" style="justify-content:center;">&#10003; 0 Lokasi Bocor</div>
+        <div class="gate-pill gate-ok" style="justify-content:center;">&#10003; (16,512,512,3)</div>
+        <div class="gate-pill gate-ok" style="justify-content:center;">&#10003; float32 [0,1]</div>
+        <div class="gate-pill gate-ok" style="justify-content:center;">&#10003; Aug OFF</div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>32 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 7.1: Eksekusi Notebook &amp; Handoff Modeling" data-notes="Alokasi waktu: 3.5 menit. Step 7.1: peta eksekusi Run All seluruh 24 sel pada half-code-project.ipynb beserta contoh kode langsung memuat dataset-final/ untuk melatih model CNN." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">CRISP-DM FASE 3 &rarr; FASE 4 &middot; STEP 7.1</div><h2 style="margin-bottom:0;">Jalankan <span class="hl-blue"><code>half-code-project.ipynb</code></span> (<em>Run All</em>)</h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 01–24</span></div></div>
+      <div style="display:grid; grid-template-columns:1.06fr 0.94fr; gap:14px; flex:1; min-height:0; margin-top:10px;">
+        <div class="card" style="padding:14px; justify-content:flex-start; gap:8px;">
+          <div class="card-top-bar bar-blue"></div>
+          <span class="pill blue" style="margin-top:4px;">URUTAN EKSEKUSI (24 SEL)</span>
+          <div style="display:flex; flex-direction:column; gap:7px; font-size:11.6px; flex:1;">
+            <div style="flex:1; display:flex; align-items:center; padding:7px 12px; background:#F8F9FA; border-radius:8px; border-left:4px solid #5F6368;"><div><strong>Sel 03–04 · Step 0 Setup Colab:</strong> Install <code>pillow-heif</code>, upload <code>dataset_frozen_raw.zip</code> &amp; <code>SEED=42</code>.</div></div>
+            <div style="flex:1; display:flex; align-items:center; padding:7px 12px; background:#E8F0FE; border-radius:8px; border-left:4px solid #4285F4;"><div><strong>Sel 06–08 · Step 1 Collection:</strong> Unzip <code>.HEIC→.JPG</code>, verify, <code>SHA-256</code> &amp; galeri.</div></div>
+            <div style="flex:1; display:flex; align-items:center; padding:7px 12px; background:#FCE8E6; border-radius:8px; border-left:4px solid #EA4335;"><div><strong>Sel 10 · Step 2 Annotation:</strong> Label <code>0..4</code>, karantina, &amp; metadata CSV.</div></div>
+            <div style="flex:1; display:flex; align-items:center; padding:7px 12px; background:#FEF7E0; border-radius:8px; border-left:4px solid #FBBC04;"><div><strong>Sel 12–13 · Step 3 EDA:</strong> Hitung jumlah, statistik &amp; 3 boxplot.</div></div>
+            <div style="flex:1; display:flex; align-items:center; padding:7px 12px; background:#E8F0FE; border-radius:8px; border-left:4px solid #4285F4;"><div><strong>Sel 15–16 · Step 4 Split:</strong> Group split <code>70/20/10</code> &amp; galeri <code>#01–#15</code>.</div></div>
+            <div style="flex:1; display:flex; align-items:center; padding:7px 12px; background:#E6F4EA; border-radius:8px; border-left:4px solid #34A853;"><div><strong>Sel 18–24 · Step 5–7 Akhir:</strong> Letterbox 512, <code>dataset-final/</code>, &amp; Cek 6 Syarat.</div></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
+          <div class="card" style="padding:16px 18px; background:#202124; color:#E8EAED; flex:1; justify-content:center; gap:10px;">
+            <div style="font-family:var(--font-title); font-size:12px; font-weight:700; color:#81C995;">PAKAI DI CRISP-DM FASE 4 (MODELING CNN)</div>
+            <pre style="font-family:var(--font-code); font-size:10.6px; line-height:1.62; margin:0; color:#E8EAED;">CLASS_NAMES = ["anna", "christoph", "elsa", "olaf", "sven"]
+rescale = tf.keras.layers.Rescaling(1.0 / 255.0)
+
+train_ds = tf.keras.utils.image_dataset_from_directory(
+    "dataset-final/train", class_names=CLASS_NAMES,
+    image_size=(512, 512), batch_size=16, seed=42
+).map(lambda x, y: (rescale(x), y)).cache().prefetch(tf.data.AUTOTUNE)
+
+val_ds = tf.keras.utils.image_dataset_from_directory(
+    "dataset-final/val", class_names=CLASS_NAMES,
+    image_size=(512, 512), batch_size=16, shuffle=False
+).map(lambda x, y: (rescale(x), y)).cache().prefetch(tf.data.AUTOTUNE)
+
+model.fit(train_ds, validation_data=val_ds, epochs=15)</pre>
+          </div>
+          <div class="card tint-yellow" style="display:block; padding:10px 14px; border:1px solid #FDE293; font-size:11.1px;">
+            <strong>Siap Run All di Colab:</strong> Upload <code>dataset_frozen_raw.zip</code> &rarr; <em>Run All</em> 24 sel selesai &rarr; arsip <code>dataset_frozen_final.zip</code> siap! (<code>Test Set</code> 20P+20R disimpan untuk evaluasi akhir).
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>33 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Step 7.2: Checklist Akhir 6 Syarat Siap Latih CNN" data-notes="Alokasi waktu: 3.5 menit. Step 7.2 pada Sel 24: pemeriksaan otomatis terakhir memastikan ke-6 syarat kualitas dataset sudah terpenuhi sebelum kita melatih model CNN di Fase 4." style="justify-content:space-between;">
+      <div><div style="display:flex; justify-content:space-between; align-items:flex-end; gap:12px;"><div><div class="kicker">TAHAP AKHIR PERSIAPAN DATA &middot; PENGECEKAN OTOMATIS (SEL 24)</div><h2 style="margin-bottom:0;">Checklist Akhir: <span class="hl-green">6 Syarat Dataset Siap Latih CNN</span></h2></div><span class="pill blue" style="font-family:var(--font-code); font-size:10.5px; white-space:nowrap; flex-shrink:0;">SEL 24 · VERIFIKASI AKHIR</span></div></div>
+      <div class="callout" style="margin-top:8px; font-size:11.8px; padding:8px 13px;">
+        <strong>Tujuan Slide Ini:</strong> Saat <code>Sel 24</code> dijalankan, notebook otomatis mengecek 6 pertanyaan di bawah ini. Jika semua <strong>&#10003; Siap</strong>, dataset aman dipakai melatih CNN!
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:11px; flex:1; min-height:0; margin-top:8px;">
+        <div class="card tint-blue" style="padding:13px 16px; border:1.5px solid #4285F4; justify-content:center; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#1A73E8; font-size:13.5px;">1. Semua foto terbaca &amp; bebas duplikat?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
+          <div style="font-size:11.6px; color:#202124;"><strong>343</strong> foto <code>.JPG</code> berhasil dibuka &middot; <strong>0</strong> file rusak &amp; <strong>0</strong> foto kembar.</div>
+        </div>
+        <div class="card tint-red" style="padding:13px 16px; border:1.5px solid #EA4335; justify-content:center; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#C5221F; font-size:13.5px;">2. Semua foto sudah punya label benar?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
+          <div style="font-size:11.6px; color:#202124;">Masuk <strong>5 karakter (0&ndash;4)</strong>, <strong>0</strong> label kosong, &amp; foto dinding (<code>IMG_7030.HEIC</code>) dipisah.</div>
+        </div>
+        <div class="card tint-yellow" style="padding:13px 16px; border:1.5px solid #FBBC04; justify-content:center; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#B06000; font-size:13.5px;">3. Variasi &amp; jumlah foto sudah seimbang?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
+          <div style="font-size:11.6px; color:#202124;"><strong>65&ndash;76</strong> foto/karakter dari <strong>13 lokasi</strong> latar Polos (244) &amp; Ramai (99).</div>
+        </div>
+        <div class="card tint-blue" style="padding:13px 16px; border:1.5px solid #4285F4; justify-content:center; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#1A73E8; font-size:13.5px;">4. Pembagian Train / Valid / Test bebas bocor?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
+          <div style="font-size:11.6px; color:#202124;">Train <strong>240 (70.0%)</strong> &middot; Valid <strong>63 (18.4%)</strong> &middot; Test <strong>40 (11.7%)</strong> &middot; <strong>0</strong> lokasi terpecah.</div>
+        </div>
+        <div class="card tint-green" style="padding:13px 16px; border:1.5px solid #34A853; justify-content:center; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#137333; font-size:13.5px;">5. Ukuran &amp; angka piksel sudah seragam?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
+          <div style="font-size:11.6px; color:#202124;">Semua foto tegak <strong>512&times;512</strong> tanpa gepeng, angka warna <strong>0.0&ndash;1.0</strong> (Augmentasi OFF).</div>
+        </div>
+        <div class="card tint-green" style="padding:13px 16px; border:1.5px solid #34A853; justify-content:center; gap:5px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#137333; font-size:13.5px;">6. Dataset siap langsung dibaca oleh CNN?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
+          <div style="font-size:11.6px; color:#202124;">Folder <code>dataset-final/</code> (15.01 MB) &amp; uji baca <strong>16 foto per batch</strong> sukses tanpa error.</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>34 / 35</span></div>
+    </section>
+
+
+    <section class="slide" data-title="Closing &amp; Key Quote" data-notes="Alokasi waktu: 3.5 menit. Penutup panduan CRISP-DM P06 Half-Project menuju Fase 4 Modeling CNN." style="background: radial-gradient(circle at 84% 24%, rgba(66,133,244,0.09) 0%, rgba(234,67,53,0.05) 36%, rgba(52,168,83,0.06) 68%, #FFFFFF 100%); justify-content: space-between;">
+      <svg viewBox="0 0 960 540" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0;">
+        <circle cx="885" cy="84" r="24" fill="#E8F0FE" stroke="#4285F4" stroke-width="2" opacity="0.8"/>
+        <rect x="64" y="408" width="22" height="22" rx="7" transform="rotate(18 75 419)" fill="#FCE8E6" stroke="#EA4335" stroke-width="2" opacity="0.78"/>
+        <polygon points="884,412 899,438 869,438" fill="#E6F4EA" stroke="#34A853" stroke-width="2" opacity="0.82"/>
+        <circle cx="96" cy="96" r="12" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2" opacity="0.85"/>
+      </svg>
+      <div style="position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-family:var(--font-title); font-size:12px; font-weight:700; letter-spacing:1.8px; color:#5F6368;">CLOSING · P06 Half-Project</span>
+          <span style="background:#E6F4EA; border:1px solid #A8DAB5; color:#137333; font-family:var(--font-title); font-size:10.5px; font-weight:700; padding:3px 10px; border-radius:999px;">&#10003; CRISP-DM Fase 1–3 Tuntas — dataset-final/ Ready to Train!</span>
+        </div>
+        <div style="display:flex; gap:7px; align-items:center;">
+          <span style="width:10px; height:10px; border-radius:50%; background:#4285F4;"></span>
+          <span style="width:10px; height:10px; border-radius:50%; background:#EA4335;"></span>
+          <span style="width:10px; height:10px; border-radius:50%; background:#FBBC04;"></span>
+          <span style="width:10px; height:10px; border-radius:50%; background:#34A853;"></span>
+        </div>
+      </div>
+      <div style="position:relative; z-index:1; margin:auto 0; display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px; padding:0 48px;">
+        <h1 style="font-family:var(--font-title); font-size:clamp(25px,2.55vw,32px); font-weight:700; line-height:1.38; color:#202124; max-width:850px; margin:0; letter-spacing:-0.3px;"><span class="hl-blue">CRISP-DM Fase 1&ndash;3</span> Selesai: <span class="hl-green"><code>dataset-final/</code></span> Siap Masuk <span class="hl-blue">Fase 4 Modeling CNN</span>!</h1>
+        <div style="height:4px; width:240px; border-radius:999px; background:linear-gradient(90deg, #4285F4 0%, #EA4335 35%, #FBBC04 70%, #34A853 100%); margin:2px 0;"></div>
+        <p style="font-size:15.5px; color:#5F6368; max-width:820px; line-height:1.5; margin:0;">3 Final Output siap dijalankan di Google Colab dari awal hingga <code>dataset-final/</code> (240/63/40 &middot; <code>512&times;512</code> &middot; <code>15.01 MB</code>).<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px;"><span class="pill green">&#10003; 1. dataset_frozen_raw.zip</span><span class="pill blue">&#10003; 2. half-code-project.ipynb</span><span class="pill red">&#10003; 3. half-guideline-project.pdf</span></div></p>
+      </div>
+      <div class="slide-footer"><span>P06 Half-Project — Step-by-Step Dataset Preparation Guide</span><span>35 / 35</span></div>
+    </section>
+
+  </div>
+  </div>
+
+  <div id="controls">
+    <button class="ctrl-btn" onclick="prevSlide()">← Prev</button>
+    <span id="counter" style="display:inline-flex; align-items:center; gap:5px;">
+      <input id="page-jump" type="number" min="1" max="35" value="1" title="Ketik nomor slide (1-35) lalu tekan Enter" onchange="jumpToSlide(this.value)" onkeydown="if(event.key==='Enter'){jumpToSlide(this.value); this.blur();}" />
+      <span>/ 35</span>
+    </span>
+    <button class="ctrl-btn" onclick="nextSlide()">Next →</button>
+    <button class="ctrl-btn" onclick="toggleNotes()">Notes (N)</button>
+    <button class="ctrl-btn" onclick="toggleGrid()">Grid (G)</button>
+    <button id="full-btn" class="ctrl-btn" onclick="toggleFull()">Fullscreen (F)</button>
+    <button id="timer-btn" class="ctrl-btn" onclick="toggleSessionTimer()">▶ Start Timer</button>
+  </div>
+
+  <div id="notes-drawer">
+    <h4>Catatan Pengajar (Speaker Notes)</h4>
+    <div id="notes-text"></div>
+  </div>
+
+  <div id="grid-modal">
+    <div style="max-width:1300px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; color:white;">
+      <h3 style="font-family:var(--font-title);">Daftar Semua Slide (35 Slides)</h3>
+      <button class="ctrl-btn" onclick="toggleGrid()">Tutup (Esc)</button>
+    </div>
+    <div id="grid-cards" class="grid-cards"></div>
+  </div>
+
+
+
+  <script>
+
+    window.SLIDE_PDF_EXPANDERS = window.SLIDE_PDF_EXPANDERS || [];
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+
+    function showSlide(n, syncHash = true) {
+      idx = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      const pj = document.getElementById('page-jump');
+      if (pj) pj.value = String(idx + 1);
+      document.getElementById('progress-bar').style.width = ((idx + 1) / slides.length * 100) + '%';
+      document.getElementById('notes-text').textContent = slides[idx].dataset.notes || 'Tidak ada catatan.';
+      if (syncHash) {
+        try { history.replaceState(null, '', '#slide-' + (idx + 1)); } catch (e) {}
+        try { localStorage.setItem('deep-learning_p06_slide_idx', String(idx)); } catch (e) {}
+      }
+    }
+    function jumpToSlide(val) {
+      const num = parseInt(val, 10);
+      if (!isNaN(num)) showSlide(num - 1);
+    }
+    function nextSlide() { showSlide(idx + 1); }
+    function prevSlide() { showSlide(idx - 1); }
+    function toggleNotes() { document.getElementById('notes-drawer').classList.toggle('open'); }
+    function toggleGrid() { document.getElementById('grid-modal').classList.toggle('open'); }
+    const BASE_STAGE_W = 1152;
+    const BASE_STAGE_H = 648;
+    window.__STAGE_SCALE__ = 1;
+
+    function fitStage() {
+      const scaler = document.getElementById('stage-scaler');
+      const stage = document.getElementById('stage-wrap');
+      if (!scaler || !stage) return;
+      const isFull = Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        (window.innerWidth >= screen.width - 2 && window.innerHeight >= screen.height - 2)
+      );
+      document.body.classList.toggle('is-fullscreen', isFull);
+      const fBtn = document.getElementById('full-btn');
+      if (fBtn) fBtn.textContent = isFull ? 'Exit Full (F)' : 'Fullscreen (F)';
+
+      const availW = isFull ? window.innerWidth : Math.max(320, window.innerWidth - 32);
+      const availH = isFull ? window.innerHeight : Math.max(200, window.innerHeight - 76);
+      const scale = Math.min(availW / BASE_STAGE_W, availH / BASE_STAGE_H);
+      window.__STAGE_SCALE__ = scale;
+
+      scaler.style.width = Math.round(BASE_STAGE_W * scale) + 'px';
+      scaler.style.height = Math.round(BASE_STAGE_H * scale) + 'px';
+      stage.style.transform = `scale(${scale.toFixed(5)})`;
+    }
+
+    function toggleFull() {
+      if (!document.fullscreenElement) {
+        const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+        if (req) req.call(document.documentElement);
+      } else {
+        const ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if (ex) ex.call(document);
+      }
+    }
+    window.addEventListener('resize', fitStage);
+    document.addEventListener('fullscreenchange', () => {
+      fitStage();
+      setTimeout(() => { fitStage(); window.dispatchEvent(new Event('resize')); }, 60);
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      fitStage();
+      setTimeout(() => { fitStage(); window.dispatchEvent(new Event('resize')); }, 60);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (e.key === 'n' || e.key === 'N') toggleNotes();
+      else if (e.key === 'g' || e.key === 'G') toggleGrid();
+      else if (e.key === 'f' || e.key === 'F') toggleFull();
+      else if (e.key === 'j' || e.key === 'J') { e.preventDefault(); const pj = document.getElementById('page-jump'); if (pj) { pj.focus(); pj.select(); } }
+      else if (e.key === 'Escape') document.getElementById('grid-modal').classList.remove('open');
+    });
+
+    window.addEventListener('hashchange', () => {
+      const m = window.location.hash.match(/^#slide-(\d+)$/);
+      if (m) showSlide(parseInt(m[1], 10) - 1, false);
+    });
+
+    // Build grid overview
+    const gc = document.getElementById('grid-cards');
+    if (gc) {
+      slides.forEach((s, i) => {
+        const d = document.createElement('div');
+        d.className = 'g-item';
+        d.innerHTML = `<div class="g-num">SLIDE ${String(i + 1).padStart(2, '0')}</div><div class="g-ttl">${s.dataset.title || ''}</div>`;
+        d.onclick = () => { showSlide(i); toggleGrid(); };
+        gc.appendChild(d);
+      });
+    }
+
+    function syncVisualReveal(id, shown) {
+      const vis = document.getElementById(id + '-vis');
+      if (!vis) return;
+      const keepQ = vis.classList.contains('keep-vis-q');
+      vis.querySelectorAll('.vis-q').forEach((n) => { n.style.display = (shown && !keepQ) ? 'none' : ''; });
+      vis.querySelectorAll('.vis-a').forEach((n) => { n.style.display = shown ? 'block' : 'none'; });
+    }
+    function pickQAChoice(choiceEl, qaId) {
+      if (!choiceEl) return;
+      const isCorrect = choiceEl.dataset.correct === 'true';
+      choiceEl.classList.remove('picked-correct', 'picked-wrong');
+      choiceEl.classList.add(isCorrect ? 'picked-correct' : 'picked-wrong');
+      const badge = choiceEl.querySelector('.qa-choice-badge');
+      if (badge) badge.textContent = isCorrect ? '✓ Tepat!' : '✕ Belum tepat';
+    }
+    function toggleQA(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const shown = el.classList.toggle('shown');
+      syncVisualReveal(id, shown);
+      const box = el.closest('.qa-box');
+      if (box) {
+        box.querySelectorAll('.qa-choice.clickable').forEach((ch) => {
+          const badge = ch.querySelector('.qa-choice-badge');
+          if (shown) {
+            if (ch.dataset.correct === 'true') {
+              ch.classList.remove('picked-wrong');
+              ch.classList.add('picked-correct');
+              if (badge) badge.textContent = '✓ Tepat!';
+            }
+          } else {
+            ch.classList.remove('picked-correct', 'picked-wrong');
+            if (badge) badge.textContent = '';
+          }
+        });
+      }
+      if (btn) btn.textContent = shown ? 'Sembunyikan Jawaban' : 'Klik untuk Lihat Jawaban & Penjelasan';
+    }
+    function toggleAns(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const shown = el.classList.toggle('shown');
+      syncVisualReveal(id, shown);
+      if (btn) btn.textContent = shown ? 'Sembunyikan Jawaban' : 'Lihat Jawaban';
+    }
+    function copyHandsOnCode(btn, codeId) {
+      const el = document.getElementById(codeId);
+      if (!el) return;
+      const text = el.innerText || el.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (!btn) return;
+          const orig = btn.textContent;
+          btn.textContent = '✓ Tersalin';
+          setTimeout(() => { btn.textContent = orig; }, 1400);
+        }).catch(() => {});
+      }
+    }
+    function filterDictRows(btnEl, chKey, rootId) {
+      const root = document.getElementById(rootId || 'dict-root');
+      if (!root) return;
+      root.querySelectorAll('.gloss-fbtn').forEach((b) => b.classList.toggle('active', b === btnEl));
+      root.querySelectorAll('.dict-row').forEach((row) => {
+        const match = chKey === 'all' || row.dataset.ch === chKey;
+        row.classList.toggle('ch-dim', !match);
+      });
+    }
+    function searchDictRows(query, rootId) {
+      const root = document.getElementById(rootId || 'dict-root');
+      if (!root) return;
+      const q = (query || '').trim().toLowerCase();
+      root.querySelectorAll('.dict-row').forEach((row) => {
+        const hay = (row.dataset.kw || row.textContent || '').toLowerCase();
+        row.classList.toggle('ch-dim', Boolean(q) && !hay.includes(q));
+      });
+    }
+
+    // Persistent Session Timer (namespaced per session)
+    const TIMER_STORAGE_KEY = 'deep-learning_p06_session_timer_v1';
+    let sessionTimerInterval = null;
+    let memoryTimerState = null;
+
+    function formatTimerDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+    function readTimerState() {
+      try {
+        const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+        if (raw) { memoryTimerState = JSON.parse(raw); return memoryTimerState; }
+      } catch (e) {}
+      return memoryTimerState;
+    }
+    function writeTimerState(state) {
+      memoryTimerState = state;
+      try {
+        if (state) localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify(state));
+        else localStorage.removeItem(TIMER_STORAGE_KEY);
+      } catch (e) {}
+    }
+    function renderSessionTimer() {
+      const badge = document.getElementById('session-timer');
+      const valEl = document.getElementById('session-timer-val');
+      const btn = document.getElementById('timer-btn');
+      const st = readTimerState();
+      if (st && st.running && typeof st.startEpoch === 'number') {
+        const elapsedMs = Math.max(0, Date.now() - st.startEpoch);
+        if (valEl) valEl.textContent = formatTimerDuration(elapsedMs);
+        if (badge) {
+          badge.classList.add('active');
+          badge.classList.toggle('overtime', elapsedMs >= 120 * 60 * 1000);
+        }
+        if (btn) { btn.textContent = '■ End Timer'; btn.classList.add('timer-active'); }
+      } else {
+        if (badge) badge.classList.remove('active', 'overtime');
+        if (valEl) valEl.textContent = '00:00';
+        if (btn) { btn.textContent = '▶ Start Timer'; btn.classList.remove('timer-active'); }
+      }
+    }
+    function startSessionTimer() {
+      const cur = readTimerState();
+      if (cur && cur.running && typeof cur.startEpoch === 'number') return;
+      writeTimerState({ running: true, startEpoch: Date.now() });
+      renderSessionTimer();
+      if (!sessionTimerInterval) sessionTimerInterval = setInterval(renderSessionTimer, 1000);
+    }
+    function endSessionTimer() {
+      writeTimerState({ running: false, startEpoch: null });
+      if (sessionTimerInterval) { clearInterval(sessionTimerInterval); sessionTimerInterval = null; }
+      renderSessionTimer();
+    }
+    function toggleSessionTimer() {
+      const st = readTimerState();
+      if (st && st.running) endSessionTimer();
+      else startSessionTimer();
+    }
+    window.addEventListener('storage', (e) => {
+      if (e.key === TIMER_STORAGE_KEY) renderSessionTimer();
+    });
+
+
+
+    (function initSlide() {
+      fitStage();
+      const st = readTimerState();
+      if (st && st.running && typeof st.startEpoch === 'number') {
+        renderSessionTimer();
+        sessionTimerInterval = setInterval(renderSessionTimer, 1000);
+      } else {
+        renderSessionTimer();
+      }
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        navigator.serviceWorker.register('../../../../sw.js', { scope: '../../../../' }).catch(() => {});
+      }
+      const m = window.location.hash.match(/^#slide-(\d+)$/);
+      if (m) { showSlide(parseInt(m[1], 10) - 1); return; }
+      try {
+        const saved = localStorage.getItem('deep-learning_p06_slide_idx');
+        if (saved !== null) { showSlide(parseInt(saved, 10)); return; }
+      } catch (e) {}
+      showSlide(0);
+    })();
+
+  </script>
+</body>
+</html>
