@@ -883,9 +883,9 @@ def main() -> None:
     _save_fig(fig, ASSETS_DIR / "ho_step4_split_gallery.png")
 
     ready_manifest = {
-        "project": "Klasifikasi Karakter Frozen (P06 Half-Project: Ready to Train)",
+        "project": "FrozenVision — Data Preparation (CRISP-DM Fase 1–3)",
         "methodology": "CRISP-DM (Cross-Industry Standard Process for Data Mining) — Phase 1 to Phase 3",
-        "dataset_display_name": "Dataset Frozen Final",
+        "dataset_display_name": "FrozenVision Dataset",
         "seed": SEED,
         "img_size": IMG_SIZE,
         "batch_size": BATCH_SIZE,
@@ -909,7 +909,7 @@ def main() -> None:
             "enabled": False,
             "applied_to": [],
             "val_test_augmentation": False,
-            "note": "Data augmentation disembunyikan/belum dijalankan pada tahap P06 Half-Project ini.",
+            "note": "Data augmentation dinonaktifkan pada tahap Data Preparation FrozenVision (diaktifkan saat tahap Modeling).",
         },
         "tf_data_batch_verified": {
             "images_shape": list(imgs_np.shape),

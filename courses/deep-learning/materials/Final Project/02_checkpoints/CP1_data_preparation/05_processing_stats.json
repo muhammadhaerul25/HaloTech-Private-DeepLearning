@@ -1,0 +1,23 @@
+{
+  "img_size": 512,
+  "resize_method": "letterbox_pad",
+  "pad_color_rgb": [
+    215,
+    215,
+    215
+  ],
+  "pixel_range": [
+    0.0,
+    1.0
+  ],
+  "train_only_rgb_mean": [
+    0.6052,
+    0.5785,
+    0.5483
+  ],
+  "train_only_rgb_std": [
+    0.2269,
+    0.2376,
+    0.2459
+  ]
+}

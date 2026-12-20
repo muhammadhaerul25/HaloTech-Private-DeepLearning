@@ -1,0 +1,30 @@
+{
+  "product": "FrozenVision",
+  "version": "1.0-final-reference",
+  "model_name": "FrozenVision-CNN-C2-runA",
+  "model_size_mb": 1.19,
+  "languages": [
+    "id",
+    "en",
+    "de"
+  ],
+  "i18n_keys": 140,
+  "tabs": [
+    "Homepage",
+    "Train",
+    "Validation",
+    "Test"
+  ],
+  "files_count": 66,
+  "bundle_zip": "FrozenVision.zip",
+  "bundle_zip_mb": 2.81,
+  "quality_gates": {
+    "1_antiskew_10_of_10": true,
+    "2_i18n_3_languages_parity": true,
+    "3_model_and_artifacts_ready": true,
+    "4_test_images_40_ready": true,
+    "5_cloud_configs_ready": true,
+    "6_github_web_upload_safe": true
+  },
+  "all_gates_passed": true
+}

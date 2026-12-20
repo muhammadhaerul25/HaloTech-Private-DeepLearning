@@ -1,0 +1,46 @@
+{
+  "findings_why": [
+    {
+      "topic": "1. Data Latih Kecil (240 foto) & CNN 100% dari Nol",
+      "evidence": "Test Acc 37.5% & Macro-F1 30.9% (melampaui Baseline 20.0% / 6.7%).",
+      "why": "Bobot awal acak pada ~48 foto/kelas baru menangkap siluet & warna utama di 2 lokasi uji asing (Group Split bebas bocor)."
+    },
+    {
+      "topic": "2. Ketimpangan Polos vs Ramai di Train",
+      "evidence": "Polos 50.0% vs Ramai 25.0% (Gap +25.0 pp Acc / +17.4 pp F1).",
+      "why": "Train didominasi Polos (75.8%) dibanding Ramai (24.2%), sementara latar Ramai lebih gelap & padat garis latar."
+    },
+    {
+      "topic": "3. Blind Spot Kelas & Bias Tebakan",
+      "evidence": "Blind spot (F1=0%): ['Elsa', 'Sven'] | Tebakan dominan: Anna (16x) & Olaf (16x).",
+      "why": "Head GAP merata-ratakan seluruh peta fitur termasuk latar luas. Pasangan tertukar utama: Sven->Olaf (7x), Christoph->Anna (5x)."
+    },
+    {
+      "topic": "4. Selisih Val vs Test & Lebarnya CI 95%",
+      "evidence": "Val Acc 54.0% -> Test Acc 37.5% (-16.5 pp) | CI 95%: [25.0%, 52.5%].",
+      "why": "Validation lebih banyak Polos (66.7%) sedangkan Test 50:50. Pada n=40 foto, 1 foto menggeser akurasi 2.5%."
+    }
+  ],
+  "recommendations_100pct_cnn": [
+    {
+      "priority": "P1 (Data-Centric)",
+      "action": "Seimbangkan foto Ramai & tambah lokasi baru",
+      "detail": "Tambah foto latar Ramai hingga proporsi mendekati 50:50 & tambah pose kelas blind spot (Elsa, Sven)."
+    },
+    {
+      "priority": "P2 (Framing)",
+      "action": "Perdekat framing figurin (close-up / crop longgar)",
+      "detail": "Perbesar porsi piksel figurin di dalam kanvas 512x512 agar peta Conv2D & GAP fokus ke objek."
+    },
+    {
+      "priority": "P3 (Tuning 100% CNN)",
+      "action": "Augmentasi dosis tipis bertahap, GAP+GMP tanpa BN & Label Smoothing",
+      "detail": "Uji augmentasi ringan satu per satu (Flip + Rotasi 3% + Zoom 5%) dan Label Smoothing 0.05."
+    },
+    {
+      "priority": "P4 (Validasi Visual)",
+      "action": "Audit kesalahan pakai Grad-CAM (CP5) sebelum iterasi v2",
+      "detail": "Gunakan layer 'relu_4' di CP5 untuk memastikan area fokus CNN pada kasus error."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "checkpoint": "CP2",
+  "title": "Model Selection (5 Kandidat 100% CNN)",
+  "status": "PASSED",
+  "run_mode": "FULL_SEED42",
+  "seed": 42,
+  "metrics": {
+    "winner_code": "C2",
+    "val_acc": 41.27,
+    "val_macro_f1": 41.79,
+    "params": 98085
+  },
+  "verified_files": [
+    "01_baseline_majority.json",
+    "02_model_selection.csv",
+    "02_selection_histories.json",
+    "02_winner_selection.json"
+  ]
+}

@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 SLIDE_EXPLANATIONS: dict[int, list[str]] = {
-    1: ["Cover P07 Half-Project 2 — kelanjutan resmi P06 berstandar CRISP-DM (Fase 4 Modeling & Fase 5 Evaluation) dengan input tunggal dataset_frozen_final.zip."],
+    1: ["Cover FrozenVision — Model Selection, Training & Evaluation (CRISP-DM Fase 4–5) dengan input tunggal FrozenVision_dataset.zip."],
     2: ["Metodologi CRISP-DM (6 Fase Baku) — P06 mencakup Fase 1–3, P07 menuntaskan Fase 4 Modeling dan Fase 5 Evaluation, sementara P08 mendalami Error Analysis & Grad-CAM (Evaluation) lalu masuk Fase 6 Deployment."],
     3: ["Peta Alur 4 Bagian & Sinkronisasi Sel (Sel 01–30) — membagi P07 menjadi 4 bagian terstruktur: Fase 4A Model Selection, Fase 4B Model Training, Fase 5 Model Evaluation + Analisis, serta Penutup & Paket Output."],
     4: ["Tujuan Proyek, 3 Kriteria Sukses & Ekspektasi Realistis — menetapkan prinsip eksperimen jujur tanpa target akurasi palsu karena CNN dilatih dari nol pada 240 foto latih dengan uji lokasi baru."],
     5: ["Pembatas Bagian 1: CRISP-DM Fase 4A (Persiapan & Model Selection) — peta 3 langkah: Verifikasi & Kunci Test (Sel 03–06), Konsep CNN & Baseline (Sel 08–09), serta Adu 5 Kandidat CNN (Sel 11–14)."],
-    6: ["Step 0 Setup Colab & Input dataset_frozen_final.zip (Sel 03–04) — kunci SEED=42, cek T4 GPU Colab, opsi Google Drive & upload aman anti-cache basi, dan baca ready_to_train.json secara dinamis."],
+    6: ["Step 0 Setup Colab & Input FrozenVision_dataset.zip (Sel 03–04) — kunci SEED=42, cek T4 GPU Colab, opsi Google Drive & upload aman anti-cache basi, dan baca ready_to_train.json secara dinamis."],
     7: ["Step 1 Verifikasi Ulang Dataset, Cache uint8 & Kunci Test Set (Sel 06) — audit 240/63/40 dengan 0 overlap lokasi & hash, cache uint8 4x hemat RAM, serta mengunci Test Set (TEST_SET_USED=False) hingga Step 6."],
     8: ["Konsep Anatomi 100% CNN Standar (Sel 11) — alur 1 foto 512x512 melewati Rescaling internal, 4 blok Conv2D + MaxPool2D bertahap (tepi, tekstur/warna, bentuk karakter), Head, hingga Softmax 5 kelas."],
     9: ["Konsep Kunci: GAP vs GAP+GMP vs Flatten & BatchNorm — membandingkan tiga cara meringkas peta fitur 8x8x128 (98K vs 99K vs 2,2 juta params) lewat diagram visual serta risiko BatchNorm domain shift pada batch kecil."],
@@ -44,7 +44,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     39: ["Step 6.11 Analisis Hasil Model: Kenapa Hasilnya Seperti Ini? (Sel 27) — membedah 4 akar masalah nyata: data latih kecil 240 foto dari nol, ketimpangan Train Polos vs Ramai (75.8% vs 24.2%), efek GAP + blind spot Elsa/Sven, serta komposisi Test yang lebih berat dari Val."],
     40: ["Step 6.12 Rekomendasi Perbaikan Model Prioritas P1–P4 (Sel 27) — strategi konkret 100% CNN: Data-Centric (seimbangkan latar Ramai & kelas blind spot), Framing lebih dekat (close-up/crop), Tuning CNN (augmentasi tipis bertahap, GAP+GMP tanpa BN / GroupNorm, Label Smoothing), serta validasi visual Grad-CAM di P08."],
     41: ["Cek Pemahaman #3: Model Evaluation — Q&A Reveal mengenai bahaya melaporkan satu angka Accuracy saja tanpa 4 lapisan evaluasi (Baseline, Confusion Matrix/Per-Class F1, Polos vs Ramai, & Bootstrap CI 95%)."],
-    42: ["Step 7.1 Isi Paket p07-model-results.zip (Sel 29 & 30) — memetakan seluruh struktur file output (model_final.keras, CSV/JSON, 04_analysis_and_recommendations.json, 6 grafik PNG, dan model_card.json) siap P08."],
+    42: ["Step 7.1 Isi Paket FrozenVision_model_results.zip (Sel 29 & 30) — memetakan seluruh struktur file output (model_final.keras, CSV/JSON, 04_analysis_and_recommendations.json, 6 grafik PNG, dan model_card.json) siap Deployment FrozenVision."],
     43: ["Step 7.2 Jalankan half-code-project-2.ipynb (Run All, Sel 01–30) — panduan menjalankan 30 sel di Google Colab T4 GPU (~2–3 menit, termasuk opsi Google Drive & auto-download) beserta cuplikan kode P08."],
     44: ["Step 7.3 Checklist Akhir 6 Syarat Kelulusan (Sel 30) — verifikasi otomatis 6 gerbang kualitas modeling dan evaluasi sebelum hasil dilaporkan atau dilanjutkan ke P08."],
     45: ["Kamus Istilah Kunci P07 — kamus 14 istilah esensial (Selection, Training, Evaluation) yang bisa difilter, dicari, dan diklik untuk melompat langsung ke slide penjelasan asalnya."],

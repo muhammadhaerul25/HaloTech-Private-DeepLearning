@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 SLIDE_EXPLANATIONS: dict[int, list[str]] = {
-    1: ["Cover P06 Half-Project — panduan proyek berstandar CRISP-DM (Fase 1–3) yang memandu langkah demi langkah hingga dataset-final/ siap latih CNN."],
+    1: ["Cover FrozenVision — Data Preparation (CRISP-DM Fase 1–3) yang memandu langkah demi langkah hingga FrozenVision_dataset.zip (dataset-final/) siap latih CNN."],
     2: ["Metodologi Resmi CRISP-DM (Cross-Industry Standard Process for Data Mining) — menjelaskan pembagian 6 fase standar dan cakupan Half-Project pada Fase 1–3."],
     3: ["Peta Eksekusi 1-to-1 (Step 0–7 ↔ Sel Notebook) — menghubungkan setiap tahap di slide dengan nomor sel exact pada half-code-project.ipynb serta alur 3 output Google Colab."],
     4: ["CRISP-DM Fase 1: Business Understanding — menetapkan tujuan klasifikasi 5 karakter Frozen (Polos vs Ramai) menggunakan CNN dan definisi selesai Half-Project."],
@@ -35,7 +35,7 @@ SLIDE_EXPLANATIONS: dict[int, list[str]] = {
     30: ["Step 6.2 Ringkasan Output ready_to_train.json (Sel 22) — mencatat metodologi CRISP-DM, seed=42, pembagian 70/20/10, audit 0 leakage, dan status ready_to_train: true."],
     31: ["Step 6.3 Membentuk Batch Tensor via tf.data (Sel 22) — contoh Input folder JPG 512x512 -> Rescaling(1./255) + prefetch -> Output Tensor X (16, 512, 512, 3) & y (16,)."],
     32: ["Step 6.4 Bukti Visual 1 Batch Nyata & Assert (Sel 22) — menampilkan grid 16 foto nyata dalam 1 batch beserta seluruh pengecekan kelulusan."],
-    33: ["Step 7.1 Eksekusi Run All (24 Sel) di Google Colab & Kode Modeling CNN — panduan menjalankan notebook dari upload .zip hingga arsip dataset_frozen_final.zip siap dipakai di Fase 4 Modeling CNN."],
+    33: ["Step 7.1 Eksekusi Run All (24 Sel) di Google Colab & Kode Modeling CNN — panduan menjalankan notebook dari upload arsip mentah hingga FrozenVision_dataset.zip siap dipakai di Fase 4 Modeling CNN."],
     34: ["Step 7.2 Checklist Akhir 6 Syarat Siap Latih CNN (Sel 24) — pemeriksaan otomatis terakhir untuk memastikan foto, label, split 70/20/10, ukuran 512x512, dan batch tf.data siap 100% masuk tahap Modeling CNN."],
-    35: ["Closing CRISP-DM Fase 1–3 Tuntas — konfirmasi 3 Final Output (dataset_frozen_raw.zip, half-code-project.ipynb, half-guideline-project.pdf) siap dijalankan di Google Colab."],
+    35: ["Closing CRISP-DM Fase 1–3 Tuntas — konfirmasi 3 Final Output FrozenVision Data Preparation (FrozenVision_dataset.zip, half-code-project.ipynb, half-guideline-project.pdf) siap dijalankan di Google Colab."],
 }

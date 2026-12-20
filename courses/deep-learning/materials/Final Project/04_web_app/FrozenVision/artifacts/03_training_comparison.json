@@ -1,0 +1,69 @@
+{
+  "winner_arch": {
+    "key": "c2_sedang_gap",
+    "code": "C2",
+    "label": "CNN Sedang (4 Blok \u00b7 GAP)",
+    "lesson": "GAP mencairkan sinyal figurin kecil di latar luas",
+    "filters": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "strides": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "use_bn": false,
+    "head": "gap",
+    "dense_units": 0,
+    "dropout": 0.3,
+    "l2": 0.0,
+    "lr": 0.001,
+    "params": 98085,
+    "size_mb": 0.37
+  },
+  "runA": {
+    "run_tag": "runA",
+    "label": "Run A \u00b7 Tanpa Augmentasi",
+    "augmentation": false,
+    "epochs_ran": 44,
+    "best_epoch": 32,
+    "best_train_acc": 48.75,
+    "best_train_loss": 1.0839,
+    "best_val_loss": 1.1973,
+    "val_acc": 53.97,
+    "val_macro_f1": 49.46,
+    "lr_start": 0.0010000000474974513,
+    "lr_end": 0.0002500000118743628,
+    "lr_drops": 2,
+    "train_sec": 157.0,
+    "ckpt_path": "models/model_runA.keras",
+    "csv_path": "03_training_history_runA.csv"
+  },
+  "runB": {
+    "run_tag": "runB",
+    "label": "Run B \u00b7 Augmentasi Train-Only",
+    "augmentation": true,
+    "epochs_ran": 21,
+    "best_epoch": 9,
+    "best_train_acc": 28.75,
+    "best_train_loss": 1.6028,
+    "best_val_loss": 1.5944,
+    "val_acc": 30.16,
+    "val_macro_f1": 17.4,
+    "lr_start": 0.0010000000474974513,
+    "lr_end": 0.0002500000118743628,
+    "lr_drops": 2,
+    "train_sec": 180.4,
+    "ckpt_path": "models/model_runB.keras",
+    "csv_path": "03_training_history_runB.csv"
+  },
+  "selected_run": "runA",
+  "selected_label": "Run A \u00b7 Tanpa Augmentasi",
+  "final_model_file": "model_final.keras",
+  "final_model_size_mb": 1.19,
+  "include_optimizer": false
+}

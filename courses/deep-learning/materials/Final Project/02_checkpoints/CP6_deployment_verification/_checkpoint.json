@@ -1,0 +1,19 @@
+{
+  "checkpoint": "CP6",
+  "title": "Model Deployment & FrozenVision 4-Tab Web App (CRISP-DM Fase 6)",
+  "status": "PASSED",
+  "run_mode": "RESUME_FROM_CHECKPOINT",
+  "seed": 42,
+  "metrics": {
+    "antiskew_match_pct": 100.0,
+    "plain_ms": 32.3,
+    "gradcam_ms": 92.6,
+    "i18n_keys": 140,
+    "bundle_zip_mb": 2.81
+  },
+  "verified_files": [
+    "06_antiskew_check.json",
+    "06_deployment_benchmark.json",
+    "06_deployment_manifest.json"
+  ]
+}

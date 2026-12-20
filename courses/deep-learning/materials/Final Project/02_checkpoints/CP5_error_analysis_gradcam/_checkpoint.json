@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP5",
+  "title": "Error Analysis & Grad-CAM Visual Audit (CRISP-DM Fase 5B)",
+  "status": "PASSED",
+  "run_mode": "RESUME_FROM_CHECKPOINT",
+  "seed": 42,
+  "metrics": {
+    "total_errors": 25,
+    "overconfident_errors": 5,
+    "center_energy_polos_pct": 51.1,
+    "center_energy_ramai_pct": 45.6,
+    "border_peak_pct": 35.0
+  },
+  "verified_files": [
+    "05_error_analysis.csv",
+    "05_gradcam_attention.csv"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "checkpoint": "CP3",
+  "title": "Model Training & Clean .keras Export",
+  "status": "PASSED",
+  "run_mode": "FULL_SEED42",
+  "seed": 42,
+  "metrics": {
+    "selected_run": "runA",
+    "best_epoch": 32,
+    "val_acc": 53.97,
+    "val_macro_f1": 49.46,
+    "model_size_mb": 1.19,
+    "last_conv_layer": "conv_4",
+    "last_conv_activation": "relu_4"
+  },
+  "verified_files": [
+    "model_final.keras",
+    "03_training_comparison.json",
+    "03_training_history_runA.csv",
+    "03_training_history_runB.csv"
+  ]
+}

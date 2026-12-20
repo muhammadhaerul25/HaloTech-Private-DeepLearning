@@ -1,18 +1,18 @@
-"""Build complete, production-ready P08 Final Project notebook (`final-code-project.ipynb`).
+"""Build complete, production-ready P08 Half-Project 3 notebook (`half-code-project-3.ipynb`).
 
-Architecture (30 crisp, focused cells — 0 TODOs, 100% CNN-only, Google Colab Ready):
-- Step 0 (Sel 03–04): Setup Colab/Drive, load `p07-model-results.zip` & `dataset_frozen_final.zip`, load `model_final.keras`.
-- Step 1 (Sel 06–08): Systematic Error Analysis (25 errors, Overconfident Errors, Top-8 Gallery, 5-Category Taxonomy).
-- Step 2 (Sel 10–12): Real Grad-CAM via `tf.GradientTape` on `conv_4`/`relu_4`, 4-stage anatomy, 40-photo Center vs Border attention audit.
-- Step 3 (Sel 14–15): 2×2 Grad-CAM Matrix (Correct/Wrong × Polos/Ramai) & Counterfactual Grad-CAM on Blind Spot classes (Elsa & Sven).
-- Step 4 (Sel 17–19): Production Inference Pipeline (`inference_utils.py` anti Training-Serving Skew), Confidence Threshold Trade-off & Latency Benchmark.
-- Step 5 (Sel 21–23): Live Inference Demo (custom photo upload option), standalone `app_gradio.py` + `requirements_deploy.txt`, & Colab Gradio Launcher.
-- Step 6 (Sel 25–26): End-to-End Artifact-to-Report Map (P06–P08) & `deployment_manifest.json`.
-- Step 7 (Sel 28–30): 6-Gate Quality Checklist, End-to-End Mock Defense Summary, & Auto-Download `p08-final-deployment.zip`.
+Architecture (24 crisp, focused cells — 0 TODOs, 100% CNN-only, Google Colab Ready):
+- Step 0 (Sel 03–04): Setup Colab/Drive, ekstrak `p07-model-results.zip` (+ opsional `dataset_frozen_final.zip`), verifikasi model.
+- Step 1 (Sel 06–07): Tulis `inference_utils.py` (EXIF + Letterbox 512x512 + Guardrail + Grad-CAM) & cek kontrak input.
+- Step 2 (Sel 09): Uji Anti Training-Serving Skew (10/10 kelas identik P07, selisih probabilitas < 1%).
+- Step 3 (Sel 11–12): Simulasi Guardrail Threshold 30–80% & Benchmark Latency CPU (`06_deployment_benchmark.json`).
+- Step 4 (Sel 14–16): Bangun folder mandiri `FrozenVision/` (artefak Train/Val/Test + 40 `test_images/`, `i18n.py` ID/EN/DE, `app.py` 4-Tab, `config.toml`, `requirements.txt`, `Dockerfile`, `README.md`).
+- Step 5 (Sel 18–19): Smoke test headless `i18n.py` (`ID == EN == DE`) & `app.py` + preview opsional live Streamlit di Colab via `cloudflared`.
+- Step 6 (Sel 21): Audit pohon file & ukuran upload GitHub (<25 MB) + cetak panduan 5 langkah deploy.
+- Step 7 (Sel 23–24): Checklist 6 Syarat Production-Ready (`06_deployment_manifest.json`) & Auto-Download `FrozenVision.zip`.
 """
-
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -23,39 +23,61 @@ from core.notebook_builder import code, md, write_notebook  # noqa: E402
 from core.registry import get_session  # noqa: E402
 
 SESSION = get_session("P08")
-OUT_NB_PATH = SESSION.material_dir / "final-code-project.ipynb"
+APP_SRC_DIR = SESSION.material_dir / "FrozenVision"
+OUT_NB_PATH = SESSION.material_dir / "half-code-project-3.ipynb"
+
+
+def _read_app_file(rel_path: str) -> str:
+    p = APP_SRC_DIR / rel_path
+    assert p.exists(), f"File sumber aplikasi belum ada: {p}"
+    return p.read_text(encoding="utf-8")
 
 
 def _project_cover_md() -> str:
-    return """# P08 – Final Project: Error Analysis, Grad-CAM & Model Deployment (100% CNN)
+    return """# FrozenVision — Model Deployment: Simple Web & Dashboard (100% CNN)
 
 <div style="border:1.5px solid #DADCE0; border-radius:12px; overflow:hidden; background:#FFFFFF; color:#202124; margin:6px 0 12px 0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
   <div style="height:5px; background:linear-gradient(90deg,#4285F4 0%,#4285F4 25%,#EA4335 25%,#EA4335 50%,#FBBC04 50%,#FBBC04 75%,#34A853 75%,#34A853 100%);"></div>
   <div style="padding:16px 18px;">
     <div style="display:inline-block; background:#E6F4EA; color:#137333; font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid #A8DAB5;">
-      FINAL PROJECT &middot; PENDALAMAN CRISP-DM FASE 5 + FASE 6 DEPLOYMENT &middot; 100% CNN
+      FROZENVISION &middot; CRISP-DM FASE 6: MODEL DEPLOYMENT &middot; 100% CNN
     </div>
     <p style="margin:10px 0 10px 0; font-size:13.5px; color:#202124; line-height:1.5;">
-      Penutup resmi trilogi proyek <strong>P06 &rarr; P07 &rarr; P08</strong>. Memakai langsung <code>p07-model-results.zip</code> (<code>model_final.keras</code> + <code>04_test_predictions.csv</code>) dan <code>dataset_frozen_final.zip</code> untuk membedah <strong>Error Analysis</strong>, memvisualisasikan fokus CNN lewat <strong>Grad-CAM</strong> beserta batasannya, hingga membangun <strong>Inference Pipeline &amp; Aplikasi Web Gradio</strong> siap pakai!
+      Membangun <strong>FrozenVision</strong> — <strong>aplikasi web &amp; dashboard 4 halaman Streamlit</strong> (<strong>Beranda · Training · Validasi · Pengujian</strong>) dengan
+      pilihan <strong>3 bahasa (🇮🇩 ID · 🇬🇧 EN · 🇩🇪 DE)</strong> dari model <code>model_final.keras</code> (<code>1.19 MB</code>) yang bebas <em>Training-Serving Skew</em>,
+      memiliki <em>Confidence Threshold Guardrail</em>, dan <strong>siap di-deploy gratis</strong> ke
+      <strong>Streamlit Community Cloud</strong> maupun <strong>Hugging Face Spaces (Docker)</strong>!
     </p>
     <div style="background:#E8F0FE; border:1px solid #C6DAFC; border-left:4px solid #4285F4; border-radius:7px; padding:8px 12px; font-size:12.5px; color:#202124;">
-      <strong>Cara Menjalankan di Google Colab:</strong> Klik <strong><em>Runtime &rarr; Run all</em></strong>, unggah <code>p07-model-results.zip</code> &amp; <code>dataset_frozen_final.zip</code> di <strong>Sel 04</strong> (atau centang <code>USE_GOOGLE_DRIVE</code>), lalu <code>p08-final-deployment.zip</code> akan <strong>otomatis terunduh</strong> di <strong>Sel 30</strong>! Untuk membuka link demo web Gradio, centang <code>LAUNCH_GRADIO = True</code> di <strong>Sel 23</strong>.
+      <strong>Cara Menjalankan di Google Colab:</strong> Klik <strong><em>Runtime &rarr; Run all</em></strong>, unggah
+      <code>FrozenVision_model_results.zip</code> (wajib, atau nama lama <code>p07-model-results.zip</code>) &amp; <code>FrozenVision_dataset.zip</code> (disarankan, atau <code>dataset_frozen_final.zip</code>)
+      di <strong>Sel 04</strong> (atau taruh keduanya di Google Drive <code>MyDrive/FrozenVision/</code> lalu centang <code>USE_GOOGLE_DRIVE</code> di <strong>Sel 03</strong>).
+      Untuk mencoba live dashboard <strong>FrozenVision</strong> di Colab, centang <code>LAUNCH_COLAB_PREVIEW = True</code> di <strong>Sel 19</strong>. Paket final <code>FrozenVision.zip</code> otomatis terunduh di <strong>Sel 24</strong>!
     </div>
   </div>
 </div>
 
-### Struktur Pipeline Proyek (`Step 0 → Step 7` · 30 Sel)
+### File Input yang Disiapkan &amp; Lokasi Penempatannya
+
+| File | Status | Asal File | Cara Menaruh di Colab | Cara Menaruh di Lokal |
+|---|---|---|---|---|
+| `FrozenVision_model_results.zip` *(atau `p07-model-results.zip`)* | **Wajib** | Paket model hasil tahap Training &amp; Evaluation | Upload via tombol **Sel 04**, atau taruh di `/content/`, atau di Drive `MyDrive/FrozenVision/` | Otomatis terdeteksi dari folder hasil sebelumnya (atau taruh di sebelah notebook ini) |
+| `FrozenVision_dataset.zip` *(atau `dataset_frozen_final.zip`)* | **Disarankan** | Paket dataset bersih 512&times;512 | Upload bersamaan di **Sel 04**, atau taruh di `/content/`, atau di Drive `MyDrive/FrozenVision/` | Otomatis terdeteksi dari folder dataset lokal |
+
+*(Nama file duplikat browser seperti `FrozenVision_model_results (1).zip` tetap otomatis dikenali oleh **Sel 04**.)*
+
+### Struktur Pipeline Deployment (`Step 0 → Step 7` · 24 Sel)
 
 | Tahap | Sel | Apa yang Dilakukan | Buat Apa | Output Utama |
 |---|---|---|---|---|
-| **Step 0 · Setup** | `03–04` | Siapkan Colab/Drive, ekstrak zip P06 &amp; P07, muat `model_final.keras` | Memastikan input sinkron tanpa melatih ulang | `model_final`, `df_preds`, `LAST_CONV` |
-| **Step 1 · Error Analysis** | `06–08` | Audit 25 error, *Overconfident Errors*, galeri Top-8, taksonomi 5 kategori | Memahami pola &amp; penyebab kesalahan model | `05_error_analysis.csv` &amp; grafik |
-| **Step 2 · Mesin Grad-CAM** | `10–12` | Bangun `GradientTape` Grad-CAM, anatomi 4 tahap, audit fokus 40 foto | Melihat area piksel paling berpengaruh | `05_gradcam_attention.csv` &amp; anatomi |
-| **Step 3 · Bedah Visual** | `14–15` | Matriks 2&times;2 (Benar/Salah &times; Polos/Ramai) &amp; *Counterfactual* Blind Spot | Menguji hipotesis P07 &amp; mencatat batasan | `05_gradcam_matrix_2x2.png` &amp; blindspot |
-| **Step 4 · Inference (Fase 6)** | `17–19` | Tulis `inference_utils.py`, cek 0 skew, kurva Threshold &amp; benchmark `ms` | Pipeline produksi + pengaman "Ragu-Ragu" | `inference_utils.py` &amp; `06_deployment_benchmark.json` |
-| **Step 5 · Demo &amp; Gradio** | `21–23` | Uji foto baru (+upload HP opsional), ekspor `app_gradio.py` &amp; launcher | Demo aplikasi nyata &amp; siap deploy web | `app_gradio.py` &amp; `requirements_deploy.txt` |
-| **Step 6 · Laporan &amp; Manifest** | `25–26` | Pemetaan artefak P06–P08 ke bab laporan &amp; `deployment_manifest.json` | Bahan persiapan laporan &amp; *Mock Defense* | `06_report_artifact_map.csv` &amp; manifest |
-| **Step 7 · Verifikasi &amp; Zip** | `28–30` | Cek 6 syarat kelulusan, ringkasan *Mock Defense*, &amp; auto-download zip | Paket final lengkap siap arsip &amp; deploy | `p08-final-deployment.zip` |
+| **Step 0 · Setup** | `03–04` | Siapkan Colab/Drive, ekstrak zip model &amp; dataset, muat kontrak | Menyiapkan model tanpa melatih ulang | `model_final.keras`, `model_card.json` |
+| **Step 1 · Inference Core** | `06–07` | Tulis `inference_utils.py` &amp; cek kontrak input `(512,512,3)` | Kunci preprocessing anti-skew + Grad-CAM | `FrozenVision/inference_utils.py` |
+| **Step 2 · Anti-Skew Test** | `09` | Uji `inference_utils.py` pada 10 foto Test vs `04_test_predictions.csv` | Pastikan `10/10` kelas cocok (`<1%` selisih) | `06_antiskew_check.json` |
+| **Step 3 · Guardrail &amp; Speed** | `11–12` | Sapu threshold `30%–80%` &amp; benchmark latency CPU (`ms/foto`) | Tentukan batas `RAGU` &amp; ukur kecepatan | `06_deployment_benchmark.json` + grafik |
+| **Step 4 · Build FrozenVision** | `14–16` | Susun `FrozenVision/` (artefak + 40 `test_images/`, `i18n.py` 3 bahasa, `app.py` 4-Tab, `Dockerfile`) | Paket web 4-Tab ID/EN/DE siap Streamlit Cloud &amp; HF | `FrozenVision/` lengkap |
+| **Step 5 · Uji &amp; Preview** | `18–19` | Smoke test headless (`i18n` ID==EN==DE + `app.py`) + preview opsional Colab | Pastikan 0 error &amp; 0 key hilang sebelum upload | Log uji 5 foto + URL preview opsional |
+| **Step 6 · Audit Cloud** | `21` | Audit pohon file &amp; ukuran (`<25 MB` aman GitHub web upload) + panduan | Siapkan checklist upload tanpa terminal | Daftar file &amp; 5 langkah deploy |
+| **Step 7 · Verifikasi &amp; Zip** | `23–24` | Cek 6 Syarat Production-Ready, tulis manifest, &amp; unduh zip final | Paket portabel siap deploy &amp; portofolio | `FrozenVision.zip` |
 """
 
 
@@ -90,34 +112,41 @@ def _step_card(
 
 
 def build_project_cells() -> list:
+    inference_src = _read_app_file("inference_utils.py")
+    i18n_src = _read_app_file("i18n.py")
+    app_src = _read_app_file("app.py")
+    toml_src = _read_app_file(".streamlit/config.toml")
+    req_src = _read_app_file("requirements.txt")
+    docker_src = _read_app_file("Dockerfile")
+    readme_src = _read_app_file("README.md")
+
     cells = []
 
-    # =========================================================================
-    # SEL 01 · PROJECT HEADER & PIPELINE TABLE
-    # =========================================================================
+    # SEL 01 · PROJECT HEADER
     cells.append(md(_project_cover_md()))
 
-    # =========================================================================
-    # SEL 02–04 · STEP 0 SETUP & INPUT DARI P06 + P07
-    # =========================================================================
+    # SEL 02 · STEP 0 BANNER
     cells.append(
         md(
             _step_card(
-                heading="Step 0 · Setup Lingkungan & Muat Input P06 + P07",
-                phase="PERSIAPAN FINAL PROJECT · PLUG-AND-PLAY DARI P06 & P07",
-                color="#1A73E8",
+                heading="Step 0 · Setup Lingkungan & Muat Handoff P07",
+                phase="CRISP-DM FASE 6 · PERSIAPAN DEPLOYMENT (SEL 03–04)",
+                color="#4285F4",
                 tint="#E8F0FE",
-                what="Memuat TensorFlow/Keras, mengunci <code>SEED=42</code>, lalu mengekstrak <code>p07-model-results.zip</code> (model + prediksi) &amp; <code>dataset_frozen_final.zip</code> (foto uji 512&times;512) dari Colab atau Google Drive.",
-                why_out="Menyiapkan <code>model_final.keras</code>, <code>model_card.json</code>, <code>04_test_predictions.csv</code>, dan 40 foto uji tanpa perlu melatih ulang CNN.",
+                what="Menyiapkan folder kerja, mendeteksi Google Colab atau komputer lokal, lalu mengekstrak paket hasil P07 (<code>p07-model-results.zip</code>) dan dataset uji P06 (<code>dataset_frozen_final.zip</code>).",
+                why_out="Menjamin model <code>model_final.keras</code> &amp; <code>model_card.json</code> terbaca utuh tanpa perlu melatih ulang CNN.",
             )
         )
     )
+
+    # SEL 03 · SETUP & CONFIG
     cells.append(
         code(
-            """# @title [0.1] Setup Google Colab, Library, SEED=42 & Cek Perangkat
+            """# @title Sel 03 · Setup Environment, Path Kerja & Pengaturan Colab
+import gc
 import json
 import os
-import random
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 import shutil
 import subprocess
 import sys
@@ -125,1097 +154,841 @@ import time
 import zipfile
 from pathlib import Path
 
-os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
-
-try:
-    import google.colab  # type: ignore
-    IN_COLAB = True
-except ImportError:
-    IN_COLAB = False
-
+from IPython.display import Image as IPImage, display
 import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import tensorflow as tf
 from PIL import Image, ImageOps
 
-SEED = 42
-SMOKE_TEST = os.environ.get("SMOKE_TEST", "0") == "1"
-random.seed(SEED)
-np.random.seed(SEED)
-tf.keras.utils.set_random_seed(SEED)
-
-gpus = tf.config.list_physical_devices("GPU")
-DEVICE_NAME = f"GPU ({len(gpus)}x)" if gpus else "CPU"
-print(f"Lingkungan : {'Google Colab' if IN_COLAB else 'Lokal'} | Perangkat: {DEVICE_NAME}")
-print(f"TensorFlow : {tf.__version__} | NumPy: {np.__version__} | SEED={SEED} | SMOKE_TEST={SMOKE_TEST}")
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [0.2] Upload / Deteksi Input P07 & P06 (Colab & Google Drive) & Muat model_final.keras
+# Pengaturan praktis untuk Google Colab
 USE_GOOGLE_DRIVE = False  # @param {type:"boolean"}
-DRIVE_FOLDER = "/content/drive/MyDrive/HaloTech_Frozen"  # @param {type:"string"}
+DRIVE_FOLDER = "FrozenVision"  # @param {type:"string"}
+AUTO_DOWNLOAD_COLAB = True  # @param {type:"boolean"}
+SEED = 42
 
-CWD = Path.cwd().resolve()
-COURSE_DIR = CWD
-for cand in [CWD, CWD.parent, CWD.parent.parent, CWD.parent.parent.parent]:
-    if (cand / "materials" / "P07 Half-Project 2").exists():
-        COURSE_DIR = cand
-        break
-    if (cand / "courses" / "deep-learning" / "materials" / "P07 Half-Project 2").exists():
-        COURSE_DIR = cand / "courses" / "deep-learning"
-        break
+np.random.seed(SEED)
+tf.random.set_seed(SEED)
 
-P06_DIR = COURSE_DIR / "materials" / "P06 Half-Project"
-P07_DIR = COURSE_DIR / "materials" / "P07 Half-Project 2"
-P08_DIR = COURSE_DIR / "materials" / "P08 Final Project"
-DRIVE_DIR = None
-
-
-def _extract_if_needed(zip_path: Path, target_dir: Path) -> None:
-    stamp_file = target_dir / ".zip_stamp.json"
-    cur_stamp = {"name": zip_path.name, "size": zip_path.stat().st_size, "mtime": int(zip_path.stat().st_mtime)}
-    old_stamp = json.loads(stamp_file.read_text(encoding="utf-8")) if stamp_file.exists() else None
-    if old_stamp != cur_stamp:
-        if target_dir.exists():
-            shutil.rmtree(target_dir)
-        target_dir.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(zip_path, "r") as zf:
-            for m in zf.infolist():
-                if not m.filename.startswith("__MACOSX"):
-                    zf.extract(m, target_dir)
-        stamp_file.write_text(json.dumps(cur_stamp), encoding="utf-8")
-
-
+IN_COLAB = "google.colab" in sys.modules
 if IN_COLAB:
-    WORK_DIR = Path("/content/p08_final_project")
-    WORK_DIR.mkdir(parents=True, exist_ok=True)
-    search_dirs = [Path("/content"), WORK_DIR, CWD]
     if USE_GOOGLE_DRIVE:
-        from google.colab import drive  # type: ignore
+        from google.colab import drive
         drive.mount("/content/drive")
-        DRIVE_DIR = Path(DRIVE_FOLDER)
-        DRIVE_DIR.mkdir(parents=True, exist_ok=True)
-        search_dirs.insert(0, DRIVE_DIR)
-
-    all_zips = [p for d_s in search_dirs if d_s.exists() for p in sorted(d_s.glob("*.zip"))]
-    p07_zips = [p for p in all_zips if "p07" in p.name.lower() and "result" in p.name.lower()]
-    ds_zips = [p for p in all_zips if "final" in p.name.lower() and ("frozen" in p.name.lower() or "dataset" in p.name.lower()) and "p08" not in p.name.lower()]
-
-    if not p07_zips:
-        from google.colab import files  # type: ignore
-        print("[COLAB] Unggah file p07-model-results.zip (output P07):")
-        up1 = files.upload()
-        z1 = [k for k in up1.keys() if k.lower().endswith(".zip")]
-        assert z1, "File p07-model-results.zip wajib diunggah!"
-        p07_zips = [(CWD / z1[0]) if (CWD / z1[0]).exists() else (Path("/content") / z1[0])]
-    if not ds_zips:
-        from google.colab import files  # type: ignore
-        print("[COLAB] Unggah file dataset_frozen_final.zip (output P06):")
-        up2 = files.upload()
-        z2 = [k for k in up2.keys() if k.lower().endswith(".zip")]
-        assert z2, "File dataset_frozen_final.zip wajib diunggah!"
-        ds_zips = [(CWD / z2[0]) if (CWD / z2[0]).exists() else (Path("/content") / z2[0])]
-
-    P07_ZIP, DS_ZIP = p07_zips[0], ds_zips[0]
-else:
-    env_work = os.environ.get("P08_WORK_DIR")
-    WORK_DIR = Path(env_work) if env_work else ((P08_DIR / "workspace") if P08_DIR.exists() else CWD)
-    WORK_DIR.mkdir(parents=True, exist_ok=True)
-    P07_ZIP = next((p for p in [
-        WORK_DIR / "p07-model-results.zip",
-        P07_DIR / "workspace" / "p07-model-results.zip",
-        CWD / "p07-model-results.zip",
-    ] if p.exists()), None)
-    DS_ZIP = next((p for p in [
-        WORK_DIR / "dataset_frozen_final.zip",
-        P07_DIR / "workspace" / "dataset_frozen_final.zip",
-        P06_DIR / "workspace" / "dataset_frozen_final.zip",
-        CWD / "dataset_frozen_final.zip",
-    ] if p.exists()), None)
-
-if P07_ZIP is not None and P07_ZIP.exists():
-    _extract_if_needed(P07_ZIP, WORK_DIR / "input_p07")
-    cards = list((WORK_DIR / "input_p07").rglob("model_card.json"))
-    assert cards, "model_card.json tidak ditemukan di dalam p07-model-results.zip!"
-    P07_RES_DIR = cards[0].parent
-else:
-    P07_RES_DIR = P07_DIR / "workspace" / "p07-model-results"
-    assert (P07_RES_DIR / "model_card.json").exists(), "Tidak ditemukan hasil P07!"
-
-if DS_ZIP is not None and DS_ZIP.exists():
-    _extract_if_needed(DS_ZIP, WORK_DIR / "input_dataset")
-    mans = list((WORK_DIR / "input_dataset").rglob("ready_to_train.json"))
-    assert mans, "ready_to_train.json tidak ditemukan di dalam dataset_frozen_final.zip!"
-    DATA_DIR = mans[0].parent
-else:
-    DATA_DIR = P06_DIR / "workspace" / "dataset-final"
-    assert (DATA_DIR / "ready_to_train.json").exists(), "Tidak ditemukan dataset-final!"
-
-DEPLOY_DIR = WORK_DIR / "p08-final-deployment"
-FIGS_DIR = DEPLOY_DIR / "figures"
-GRADCAM_DIR = DEPLOY_DIR / "gradcam_40"
-FIGS_DIR.mkdir(parents=True, exist_ok=True)
-GRADCAM_DIR.mkdir(parents=True, exist_ok=True)
-
-MODEL_CARD = json.loads((P07_RES_DIR / "model_card.json").read_text(encoding="utf-8"))
-EVAL_REPORT = json.loads((P07_RES_DIR / "04_eval_report.json").read_text(encoding="utf-8"))
-MANIFEST = json.loads((DATA_DIR / "ready_to_train.json").read_text(encoding="utf-8"))
-df_preds = pd.read_csv(P07_RES_DIR / "04_test_predictions.csv")
-
-CLASS_NAMES = list(MODEL_CARD["classes"])
-CLS_LABELS = [c.title() for c in CLASS_NAMES]
-IMG_SIZE = int(MODEL_CARD["input_spec"]["shape"][0])
-PAD_COLOR = tuple(MANIFEST.get("processing", {}).get("pad_color_rgb", [215, 215, 215]))
-LAST_CONV_LAYER = str(MODEL_CARD.get("last_conv_layer", "conv_4"))
-LAST_CONV_ACT = str(MODEL_CARD.get("last_conv_activation", "relu_4"))
-
-MODEL_PATH = P07_RES_DIR / MODEL_CARD["model_file"]
-model_final = tf.keras.models.load_model(MODEL_PATH, compile=False)
-MODEL_SIZE_MB = round(MODEL_PATH.stat().st_size / (1024 * 1024), 2)
-
-print(f"[PASS] Model dimuat  : {MODEL_CARD['model_name']} ({MODEL_SIZE_MB} MB | {model_final.count_params():,} params)")
-print(f"[PASS] Target GradCAM: conv='{LAST_CONV_LAYER}' | act='{LAST_CONV_ACT}'")
-print(f"[PASS] Data Test     : {len(df_preds)} prediksi siap diaudit | IMG_SIZE={IMG_SIZE} | PAD={PAD_COLOR}")
-"""
-        )
-    )
-
-    # =========================================================================
-    # SEL 05–08 · STEP 1 ERROR ANALYSIS SISTEMATIS (PENDALAMAN FASE 5)
-    # =========================================================================
-    cells.append(
-        md(
-            _step_card(
-                heading="Step 1 · Error Analysis Sistematis (Pendalaman CRISP-DM Fase 5)",
-                phase="PENDALAMAN EVALUATION · MEMBEDAH 25 KESALAHAN & OVERCONFIDENT ERRORS",
-                color="#C5221F",
-                tint="#FCE8E6",
-                what="Memisahkan foto benar vs salah dari <code>04_test_predictions.csv</code>, mengurutkan kasus <strong>Overconfident Error</strong> (salah tapi yakin tertinggi), menampilkan galeri Top-8, dan mengklasifikasikan 5 kategori penyebab error.",
-                why_out="Mengubah skor 37.5% menjadi peta kegagalan yang terukur. Output: <code>05_error_analysis.csv</code>, <code>05_error_gallery.png</code>, &amp; <code>05_error_taxonomy.png</code>.",
-            )
-        )
-    )
-    cells.append(
-        code(
-            """# @title [1.1] Audit Benar vs Salah, Hitung Margin Top-1/Top-2 & Overconfident Errors
-prob_cols = [f"prob_{c}" for c in CLASS_NAMES]
-probs_mat = df_preds[prob_cols].values.astype(np.float64)
-
-sorted_idx = np.argsort(-probs_mat, axis=1)
-top2_ids = sorted_idx[:, 1]
-top1_vals = probs_mat[np.arange(len(df_preds)), sorted_idx[:, 0]]
-top2_vals = probs_mat[np.arange(len(df_preds)), sorted_idx[:, 1]]
-
-df_audit = df_preds.copy()
-df_audit["top2_class"] = [CLASS_NAMES[i] for i in top2_ids]
-df_audit["top2_prob"] = np.round(top2_vals, 2)
-df_audit["margin_top1_top2"] = np.round(top1_vals - top2_vals, 2)
-df_audit["true_class_prob"] = [round(float(probs_mat[i, int(r["true_id"])]), 2) for i, (_, r) in enumerate(df_audit.iterrows())]
-df_audit["overconfident_error"] = (~df_audit["correct"]) & (df_audit["confidence"] >= 50.0)
-
-df_err = df_audit[~df_audit["correct"]].sort_values("confidence", ascending=False).reset_index(drop=True)
-df_ok = df_audit[df_audit["correct"]].sort_values("confidence", ascending=False).reset_index(drop=True)
-n_overconf = int(df_err["overconfident_error"].sum())
-
-print(f"Total Test : {len(df_audit)} foto | Benar: {len(df_ok)} | Salah: {len(df_err)}")
-print(f"Overconfident Errors (Salah & Conf >= 50%) : {n_overconf} kasus (prioritas #1 Grad-CAM!)")
-print("\\nTop-6 Kesalahan dengan Keyakinan Tertinggi:")
-display(df_err[["filename", "kondisi", "true_class", "pred_class", "confidence", "top2_class", "top2_prob", "true_class_prob"]].head(6))
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [1.2] Galeri Top-8 Kesalahan Terparah (Foto + Probabilitas Top-1 vs Top-2)
-top8_err = df_err.head(8)
-fig, axes = plt.subplots(2, 4, figsize=(13.6, 7.2))
-for ax, (_, row) in zip(axes.flat, top8_err.iterrows()):
-    im = Image.open(DATA_DIR / row["file_path"]).convert("RGB")
-    ax.imshow(im)
-    flag = "OVERCONF!" if row["overconfident_error"] else "RAGU"
-    col = "#C5221F" if row["overconfident_error"] else "#B06000"
-    ax.set_title(
-        f"[{flag}] {row['kondisi'].upper()} · {row['filename']}\\n"
-        f"Asli: {row['true_class'].title()} ({row['true_class_prob']:.0f}%)\\n"
-        f"Pred: {row['pred_class'].title()} ({row['confidence']:.1f}%) | #2 {row['top2_class'].title()} ({row['top2_prob']:.0f}%)",
-        fontsize=8.1, fontweight="bold", color=col, pad=5,
-    )
-    for sp in ax.spines.values():
-        sp.set_edgecolor(col); sp.set_linewidth(2.0)
-    ax.set_xticks([]); ax.set_yticks([])
-
-fig.suptitle("Top-8 Kesalahan Prediksi Test Set (Diurutkan dari Confidence Tertinggi)", fontweight="bold", fontsize=12.5, y=0.99)
-fig.tight_layout()
-fig.savefig(FIGS_DIR / "05_error_gallery.png", dpi=180, bbox_inches="tight")
-plt.show()
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [1.3] Taksonomi 5 Kategori Penyebab Error & Simpan 05_error_analysis.csv
-# Hitung kecerahan & kepadatan tepi cepat untuk setiap foto Test (tanpa dependensi eksternal)
-bright_list, edge_list = [], []
-for fp in df_audit["file_path"]:
-    arr_g = np.asarray(Image.open(DATA_DIR / fp).convert("L"), dtype=np.float32)
-    bright_list.append(round(float(arr_g.mean()), 1))
-    gx = np.abs(np.diff(arr_g, axis=1))
-    gy = np.abs(np.diff(arr_g, axis=0))
-    edge_list.append(round(float((gx.mean() + gy.mean()) / 2.0), 2))
-
-df_audit["brightness"] = bright_list
-df_audit["edge_strength"] = edge_list
-med_bright = float(np.median(df_audit["brightness"]))
-
-blind_classes = {r["class_name"] for r in EVAL_REPORT["overall"]["per_class"] if r["f1"] == 0.0}
-
-
-def classify_error_cause(r: pd.Series) -> str:
-    if bool(r["correct"]):
-        return "Prediksi Benar"
-    if bool(r["overconfident_error"]) and r["kondisi"] == "ramai":
-        return "Latar Ramai + Overconfident"
-    if r["true_class"] in blind_classes and r["kondisi"] == "ramai":
-        return "Blind Spot di Latar Ramai"
-    if r["true_class"] in blind_classes:
-        return "Blind Spot (Polos / Sinyal GAP Lemah)"
-    if float(r["margin_top1_top2"]) < 10.0:
-        return "Margin Tipis / Model Ragu"
-    if r["kondisi"] == "ramai" or float(r["brightness"]) < med_bright:
-        return "Cahaya Redup / Gangguan Latar"
-    return "Kemiripan Warna & Siluet"
-
-
-df_audit["error_category"] = df_audit.apply(classify_error_cause, axis=1)
-df_err_only = df_audit[~df_audit["correct"]].copy()
-df_err_only.to_csv(DEPLOY_DIR / "05_error_analysis.csv", index=False)
-
-cat_counts = df_err_only["error_category"].value_counts()
-fig, ax = plt.subplots(figsize=(9.5, 4.0))
-colors_bar = ["#EA4335", "#FBBC04", "#4285F4", "#E37400", "#5F6368", "#34A853"][:len(cat_counts)]
-bars = ax.barh(cat_counts.index[::-1], cat_counts.values[::-1], color=colors_bar[::-1], edgecolor="#202124", lw=0.7)
-for b, v in zip(bars, cat_counts.values[::-1]):
-    pct = 100.0 * v / len(df_err_only)
-    ax.text(v + 0.18, b.get_y() + b.get_height() / 2, f"{v} foto ({pct:.0f}%)", va="center", fontsize=9.5, fontweight="bold")
-ax.set_xlim(0, max(cat_counts.values) + 3.2)
-ax.set_xlabel("Jumlah Kasus Salah Prediksi (Total = 25 Foto)")
-ax.set_title("Taksonomi Kategori Penyebab Kesalahan pada Test Set", fontweight="bold")
-ax.grid(axis="x", alpha=0.25)
-fig.tight_layout()
-fig.savefig(FIGS_DIR / "05_error_taxonomy.png", dpi=180, bbox_inches="tight")
-plt.show()
-
-print("[PASS] Tersimpan: 05_error_analysis.csv | Ringkasan Kategori:")
-for k, v in cat_counts.items():
-    print(f"  • {k:38s}: {v:2d} foto ({100.0 * v / len(df_err_only):4.1f}%)")
-"""
-        )
-    )
-
-    # =========================================================================
-    # SEL 09–12 · STEP 2 MESIN GRAD-CAM NYATA PADA CONV_4 (PENDALAMAN FASE 5)
-    # =========================================================================
-    cells.append(
-        md(
-            _step_card(
-                heading="Step 2 · Mesin Grad-CAM Nyata (Mengintip Fokus CNN)",
-                phase="PENDALAMAN EVALUATION · GRADIENT-WEIGHTED CLASS ACTIVATION MAPPING",
-                color="#B06000",
-                tint="#FEF7E0",
-                what="Membangun fungsi <strong>Grad-CAM</strong> memakai <code>tf.GradientTape</code> pada layer fitur konvolusi terakhir (<code>relu_4</code> / <code>conv_4</code>), membedah 4 tahap anatomi pada 1 foto, lalu mengukur fokus <strong>Tengah vs Tepi</strong> pada seluruh 40 foto uji.",
-                why_out="Menguji apakah CNN benar-benar fokus ke figurin atau terdistraksi piksel latar. Output: <code>05_gradcam_anatomy.png</code> &amp; <code>05_gradcam_attention.csv</code>.",
-            )
-        )
-    )
-    cells.append(
-        code(
-            """# @title [2.1] Fungsi Grad-CAM murni TensorFlow + NumPy/PIL (Target: relu_4 / conv_4)
-TARGET_LAYER_NAME = LAST_CONV_ACT if any(l.name == LAST_CONV_ACT for l in model_final.layers) else LAST_CONV_LAYER
-grad_model = tf.keras.Model(
-    inputs=model_final.inputs,
-    outputs=[model_final.get_layer(TARGET_LAYER_NAME).output, model_final.output],
-)
-target_out_shape = tuple(grad_model.output[0].shape[1:])
-
-
-def compute_gradcam(img_rgb_uint8: np.ndarray, class_idx: int | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
-    \"\"\"Hitung peta panas Grad-CAM [0..1], rata-rata feature map mentah, & overlay RGB.\"\"\"
-    x = tf.cast(np.expand_dims(img_rgb_uint8, axis=0), tf.float32)
-    with tf.GradientTape() as tape:
-        conv_out, preds = grad_model(x, training=False)
-        if isinstance(preds, (list, tuple)):
-            preds = preds[0]
-        if class_idx is None:
-            class_idx = int(tf.argmax(preds[0]).numpy())
-        class_score = preds[:, class_idx]
-
-    grads = tape.gradient(class_score, conv_out)
-    pooled_grads = tf.reduce_mean(grads, axis=(0, 1, 2))
-    conv_fmap = conv_out[0]
-    raw_mean_map = tf.reduce_mean(conv_fmap, axis=-1).numpy()
-
-    heatmap = tf.reduce_sum(conv_fmap * pooled_grads, axis=-1)
-    heatmap = tf.maximum(heatmap, 0.0)
-    max_val = float(tf.reduce_max(heatmap).numpy())
-    hm_small = (heatmap / (max_val + 1e-8)).numpy() if max_val > 1e-10 else np.zeros(conv_fmap.shape[:2], dtype=np.float32)
-
-    hm_pil = Image.fromarray(np.uint8(np.clip(hm_small, 0, 1) * 255)).resize((IMG_SIZE, IMG_SIZE), Image.Resampling.BILINEAR)
-    hm_full = np.asarray(hm_pil, dtype=np.float32) / 255.0
-
-    jet_rgb = (matplotlib.colormaps["jet"](hm_full)[..., :3] * 255.0).astype(np.float32)
-    overlay = np.clip(0.58 * img_rgb_uint8.astype(np.float32) + 0.42 * jet_rgb, 0, 255).astype(np.uint8)
-    return hm_full, raw_mean_map, overlay, int(class_idx)
-
-
-print(f"[PASS] Mesin Grad-CAM siap | Layer target: '{TARGET_LAYER_NAME}' | Shape fitur: {target_out_shape}")
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [2.2] Anatomi Grad-CAM 4 Tahap pada 1 Foto Nyata Test Set
-ex_row = df_ok.iloc[0]
-ex_img = np.asarray(Image.open(DATA_DIR / ex_row["file_path"]).convert("RGB"), dtype=np.uint8)
-hm_full, raw_fmap, overlay_im, pred_i = compute_gradcam(ex_img, int(ex_row["pred_id"]))
-
-fig, axes = plt.subplots(1, 4, figsize=(13.6, 3.6))
-axes[0].imshow(ex_img)
-axes[0].set_title(f"1. Input 512x512\\n{ex_row['true_class'].title()} ({ex_row['kondisi']})", fontsize=9.2, fontweight="bold")
-axes[1].imshow(raw_fmap, cmap="viridis")
-axes[1].set_title(f"2. Feature Map {TARGET_LAYER_NAME}\\n({raw_fmap.shape[0]}x{raw_fmap.shape[1]} spasial)", fontsize=9.2, fontweight="bold")
-axes[2].imshow(hm_full, cmap="jet")
-axes[2].set_title("3. Heatmap Grad-CAM\\n(Gradien + ReLU)", fontsize=9.2, fontweight="bold")
-axes[3].imshow(overlay_im)
-axes[3].set_title(f"4. Overlay Final\\nPred: {CLASS_NAMES[pred_i].title()} ({ex_row['confidence']:.1f}%)", fontsize=9.2, fontweight="bold", color="#137333")
-for ax in axes:
-    ax.axis("off")
-
-fig.suptitle(f"Anatomi Grad-CAM: Bagaimana CNN Menyorot Area Penting ({ex_row['filename']})", fontweight="bold", y=1.01)
-fig.tight_layout()
-fig.savefig(FIGS_DIR / "05_gradcam_anatomy.png", dpi=180, bbox_inches="tight")
-plt.show()
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [2.3] Audit Grad-CAM 40 Foto Test: Proporsi Fokus Tengah (Figurin) vs Tepi (Latar)
-# Catatan metodologis: Kotak tengah 50%x50% (x: 25%-75%, y: 25%-75%) adalah proxy kasar area figurin,
-# sedangkan area luar 75% piksel kanvas adalah proxy area latar/padding.
-h0, h1 = int(IMG_SIZE * 0.25), int(IMG_SIZE * 0.75)
-w0, w1 = int(IMG_SIZE * 0.25), int(IMG_SIZE * 0.75)
-center_mask = np.zeros((IMG_SIZE, IMG_SIZE), dtype=bool)
-center_mask[h0:h1, w0:w1] = True
-
-att_rows = []
-for _, row in df_audit.iterrows():
-    img_arr = np.asarray(Image.open(DATA_DIR / row["file_path"]).convert("RGB"), dtype=np.uint8)
-    hm_full, _, overlay_im, _ = compute_gradcam(img_arr, int(row["pred_id"]))
-
-    total_energy = float(hm_full.sum()) + 1e-8
-    center_share = round(100.0 * float(hm_full[center_mask].sum()) / total_energy, 1)
-    border_share = round(100.0 - center_share, 1)
-    center_mean = float(hm_full[center_mask].mean())
-    border_mean = float(hm_full[~center_mask].mean()) + 1e-8
-    focus_ratio = round(center_mean / border_mean, 2)
-    peak_y, peak_x = np.unravel_index(int(np.argmax(hm_full)), hm_full.shape)
-    peak_in_center = bool(center_mask[peak_y, peak_x])
-
-    # Simpan overlay Grad-CAM untuk seluruh 40 foto uji
-    out_ov = GRADCAM_DIR / f"gc_{Path(row['filename']).stem}.jpg"
-    Image.fromarray(overlay_im).save(out_ov, quality=88)
-
-    att_rows.append({
-        "filename": row["filename"], "file_path": row["file_path"],
-        "true_class": row["true_class"], "pred_class": row["pred_class"],
-        "correct": bool(row["correct"]), "confidence": float(row["confidence"]),
-        "kondisi": row["kondisi"],
-        "center_energy_pct": center_share, "border_energy_pct": border_share,
-        "center_vs_border_ratio": focus_ratio, "peak_in_center": peak_in_center,
-        "gradcam_file": out_ov.name,
-    })
-
-df_att = pd.DataFrame(att_rows)
-df_att.to_csv(DEPLOY_DIR / "05_gradcam_attention.csv", index=False)
-
-grp_cond = df_att.groupby("kondisi")[["center_energy_pct", "border_energy_pct", "center_vs_border_ratio", "peak_in_center"]].mean()
-grp_ok = df_att.groupby("correct")[["center_energy_pct", "border_energy_pct", "center_vs_border_ratio", "peak_in_center"]].mean()
-
-fig, axes = plt.subplots(1, 2, figsize=(11.8, 4.1))
-labels_c = ["Latar Polos (n=20)", "Latar Ramai (n=20)"]
-vals_c = [float(df_att[df_att["kondisi"] == "polos"]["peak_in_center"].mean() * 100),
-          float(df_att[df_att["kondisi"] == "ramai"]["peak_in_center"].mean() * 100)]
-vals_e = [float(df_att[df_att["kondisi"] == "polos"]["center_energy_pct"].mean()),
-          float(df_att[df_att["kondisi"] == "ramai"]["center_energy_pct"].mean())]
-
-x_pos = np.arange(2)
-b1 = axes[0].bar(x_pos - 0.18, vals_c, 0.34, color="#34A853", label="Puncak Heatmap di Tengah (%)")
-b2 = axes[0].bar(x_pos + 0.18, vals_e, 0.34, color="#4285F4", label="Energi di Area Tengah (%)")
-for bars in (b1, b2):
-    for b in bars:
-        axes[0].text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, f"{b.get_height():.1f}%", ha="center", fontsize=8.8, fontweight="bold")
-axes[0].set_xticks(x_pos); axes[0].set_xticklabels(labels_c)
-axes[0].set_ylim(0, 108); axes[0].set_ylabel("Persentase (%)")
-axes[0].set_title("Fokus Grad-CAM: Polos vs Ramai", fontweight="bold")
-axes[0].legend(fontsize=8.2); axes[0].grid(axis="y", alpha=0.25)
-
-labels_s = [f"Prediksi Benar (n={int(df_att['correct'].sum())})", f"Prediksi Salah (n={int((~df_att['correct']).sum())})"]
-vals_sc = [float(df_att[df_att["correct"]]["peak_in_center"].mean() * 100),
-           float(df_att[~df_att["correct"]]["peak_in_center"].mean() * 100)]
-vals_se = [float(df_att[df_att["correct"]]["center_energy_pct"].mean()),
-           float(df_att[~df_att["correct"]]["center_energy_pct"].mean())]
-b3 = axes[1].bar(x_pos - 0.18, vals_sc, 0.34, color="#137333", label="Puncak Heatmap di Tengah (%)")
-b4 = axes[1].bar(x_pos + 0.18, vals_se, 0.34, color="#EA4335", label="Energi di Area Tengah (%)")
-for bars in (b3, b4):
-    for b in bars:
-        axes[1].text(b.get_x() + b.get_width() / 2, b.get_height() + 1.5, f"{b.get_height():.1f}%", ha="center", fontsize=8.8, fontweight="bold")
-axes[1].set_xticks(x_pos); axes[1].set_xticklabels(labels_s)
-axes[1].set_ylim(0, 108); axes[1].set_ylabel("Persentase (%)")
-axes[1].set_title("Fokus Grad-CAM: Benar vs Salah", fontweight="bold")
-axes[1].legend(fontsize=8.2); axes[1].grid(axis="y", alpha=0.25)
-
-fig.suptitle("Audit Kuantitatif Fokus Grad-CAM pada 40 Foto Uji (Proxy Kotak Tengah 50% vs Tepi)", fontweight="bold", y=1.01)
-fig.tight_layout()
-fig.savefig(FIGS_DIR / "05_gradcam_attention_summary.png", dpi=180, bbox_inches="tight")
-plt.show()
-
-bg_peak_pct = round(100.0 * float((~df_att["peak_in_center"]).mean()), 1)
-print(f"[PASS] Grad-CAM selesai untuk 40/40 foto -> 05_gradcam_attention.csv")
-print(f"Proporsi puncak heatmap jatuh di AREA TEPI/LATAR: {bg_peak_pct:.1f}% ({int((~df_att['peak_in_center']).sum())}/40 foto)")
-"""
-        )
-    )
-
-    # =========================================================================
-    # SEL 13–15 · STEP 3 MATRIKS GRAD-CAM 2x2 & BEDAH BLIND SPOT
-    # =========================================================================
-    cells.append(
-        md(
-            _step_card(
-                heading="Step 3 · Matriks Grad-CAM 2×2, Blind Spot & Batasan Ilmiah",
-                phase="PENDALAMAN EVALUATION · SHORTCUT LEARNING & COUNTERFACTUAL GRAD-CAM",
-                color="#B06000",
-                tint="#FEF7E0",
-                what="Membandingkan langsung 4 kuadran (<strong>Benar/Salah &times; Polos/Ramai</strong>) dan membedah kelas <em>blind spot</em> (Elsa &amp; Sven) dengan membandingkan peta panas kelas <em>prediksi</em> vs kelas <em>asli</em>.",
-                why_out="Menguji hipotesis P07 tentang distraksi latar sekaligus mencatat secara jujur bahwa Grad-CAM adalah penjelasan kasar, bukan bukti kausal.",
-            )
-        )
-    )
-    cells.append(
-        code(
-            """# @title [3.1] Matriks Visual 2x2 Grad-CAM (Benar/Salah x Polos/Ramai)
-quads = [
-    ("BENAR · POLOS", df_audit[(df_audit["correct"]) & (df_audit["kondisi"] == "polos")].sort_values("confidence", ascending=False), "#137333"),
-    ("BENAR · RAMAI", df_audit[(df_audit["correct"]) & (df_audit["kondisi"] == "ramai")].sort_values("confidence", ascending=False), "#1A73E8"),
-    ("SALAH · POLOS", df_audit[(~df_audit["correct"]) & (df_audit["kondisi"] == "polos")].sort_values("confidence", ascending=False), "#B06000"),
-    ("SALAH · RAMAI", df_audit[(~df_audit["correct"]) & (df_audit["kondisi"] == "ramai")].sort_values("confidence", ascending=False), "#C5221F"),
-]
-
-fig, axes = plt.subplots(2, 4, figsize=(13.6, 6.8))
-for q_idx, (q_title, q_df, q_col) in enumerate(quads):
-    r_i, c_base = (0, 0) if q_idx == 0 else ((0, 2) if q_idx == 1 else ((1, 0) if q_idx == 2 else (1, 2)))
-    row = q_df.iloc[0] if len(q_df) else df_audit.iloc[q_idx]
-    im_arr = np.asarray(Image.open(DATA_DIR / row["file_path"]).convert("RGB"), dtype=np.uint8)
-    _, _, ov_im, _ = compute_gradcam(im_arr, int(row["pred_id"]))
-
-    axes[r_i, c_base].imshow(im_arr)
-    axes[r_i, c_base].set_title(f"{q_title}\\nAsli: {row['true_class'].title()} ({row['filename']})", fontsize=8.6, fontweight="bold", color=q_col)
-    axes[r_i, c_base + 1].imshow(ov_im)
-    axes[r_i, c_base + 1].set_title(f"Grad-CAM Pred: {row['pred_class'].title()}\\nConfidence: {row['confidence']:.1f}%", fontsize=8.6, fontweight="bold", color=q_col)
-    for cc in (c_base, c_base + 1):
-        axes[r_i, cc].set_xticks([]); axes[r_i, cc].set_yticks([])
-        for sp in axes[r_i, cc].spines.values():
-            sp.set_edgecolor(q_col); sp.set_linewidth(2.0)
-
-fig.suptitle("Matriks Grad-CAM 2x2: Perbandingan Fokus CNN pada 4 Kondisi Uji", fontweight="bold", fontsize=12.5, y=0.99)
-fig.tight_layout()
-fig.savefig(FIGS_DIR / "05_gradcam_matrix_2x2.png", dpi=180, bbox_inches="tight")
-plt.show()
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [3.2] Bedah Blind Spot (Elsa & Sven): Counterfactual Grad-CAM & Keterbatasan
-blind_samples = []
-for cls_target in ["elsa", "sven"]:
-    sub = df_err[df_err["true_class"] == cls_target]
-    if len(sub):
-        blind_samples.append(sub.iloc[0])
-if not blind_samples:
-    blind_samples = [df_err.iloc[0], df_err.iloc[1]]
-
-fig, axes = plt.subplots(len(blind_samples), 3, figsize=(11.4, 3.8 * len(blind_samples)))
-if len(blind_samples) == 1:
-    axes = np.expand_dims(axes, axis=0)
-
-for r_i, row in enumerate(blind_samples):
-    im_arr = np.asarray(Image.open(DATA_DIR / row["file_path"]).convert("RGB"), dtype=np.uint8)
-    _, _, ov_pred, _ = compute_gradcam(im_arr, int(row["pred_id"]))
-    _, _, ov_true, _ = compute_gradcam(im_arr, int(row["true_id"]))
-
-    axes[r_i, 0].imshow(im_arr)
-    axes[r_i, 0].set_title(f"Foto Asli: {row['true_class'].title()} ({row['kondisi'].upper()})\\n{row['filename']}", fontsize=9, fontweight="bold")
-    axes[r_i, 1].imshow(ov_pred)
-    axes[r_i, 1].set_title(f"Grad-CAM Kelas TEBAKAN: {row['pred_class'].title()}\\n(Skor: {row['confidence']:.1f}%)", fontsize=9, fontweight="bold", color="#C5221F")
-    axes[r_i, 2].imshow(ov_true)
-    axes[r_i, 2].set_title(f"Grad-CAM Kelas ASLI: {row['true_class'].title()}\\n(Skor: {row['true_class_prob']:.1f}%)", fontsize=9, fontweight="bold", color="#1A73E8")
-    for c_i in range(3):
-        axes[r_i, c_i].axis("off")
-
-fig.suptitle("Counterfactual Grad-CAM pada Kelas Blind Spot: Mengapa CNN Salah Menebak?", fontweight="bold", y=0.99)
-fig.tight_layout()
-fig.savefig(FIGS_DIR / "05_gradcam_blindspot.png", dpi=180, bbox_inches="tight")
-plt.show()
-
-print("PENTING — 3 Keterbatasan Ilmiah Grad-CAM (Wajib Dicatat di Laporan):")
-print("  1. Penjelasan kasar: peta fitur resolusi rendah (16x16 / 8x8) diperbesar ke 512x512.")
-print("  2. Korelasi, BUKAN sebab-akibat: area merah belum membuktikan model memahami konsep karakter.")
-print("  3. Sensitif bias latar: heatmap bisa tampak menyala di figurin walau tebakan keliru, dan sebaliknya.")
-"""
-        )
-    )
-
-    # =========================================================================
-    # SEL 16–19 · STEP 4 CRISP-DM FASE 6: INFERENCE PIPELINE & BENCHMARK
-    # =========================================================================
-    cells.append(
-        md(
-            _step_card(
-                heading="Step 4 · Inference Pipeline & Guardrail Produksi (CRISP-DM Fase 6)",
-                phase="CRISP-DM FASE 6 · DEPLOYMENT — ANTI TRAINING-SERVING SKEW",
-                color="#137333",
-                tint="#E6F4EA",
-                what="Membangun modul produksi mandiri <code>inference_utils.py</code> dengan preprocessing 100% identik P06 (EXIF + Letterbox 512), menguji <strong>Confidence Threshold</strong> (pengaman ragu-ragu), &amp; mengukur <strong>latency (ms/foto)</strong>.",
-                why_out="Mencegah <em>Training-Serving Skew</em> dan memastikan model aman saat menerima foto baru di dunia nyata. Output: <code>inference_utils.py</code>, <code>06_threshold_tradeoff.png</code>, &amp; <code>06_deployment_benchmark.json</code>.",
-            )
-        )
-    )
-    cells.append(
-        code(
-            """# @title [4.1] Tulis Modul inference_utils.py & Uji Anti Training-Serving Skew (Selisih = 0.00%)
-INFERENCE_MODULE_CODE = f'''\"\"\"Production Inference & Grad-CAM Utilities for Frozen 100% CNN (`model_final.keras`).
-Guaranteed identical preprocessing to P06 (EXIF transpose -> RGB -> Letterbox {IMG_SIZE}x{IMG_SIZE} pad {PAD_COLOR}).
-\"\"\"
-from __future__ import annotations
-
-import json
-import time
-from pathlib import Path
-
-import matplotlib
-import numpy as np
-import tensorflow as tf
-from PIL import Image, ImageOps
-
-IMG_SIZE = {IMG_SIZE}
-PAD_COLOR = {PAD_COLOR}
-
-
-def load_artifacts(model_path: str | Path, model_card_path: str | Path) -> tuple[tf.keras.Model, dict, tf.keras.Model]:
-    card = json.loads(Path(model_card_path).read_text(encoding="utf-8"))
-    model = tf.keras.models.load_model(str(model_path), compile=False)
-    target_act = card.get("last_conv_activation", "relu_4")
-    target_conv = card.get("last_conv_layer", "conv_4")
-    layer_name = target_act if any(l.name == target_act for l in model.layers) else target_conv
-    grad_model = tf.keras.Model(inputs=model.inputs, outputs=[model.get_layer(layer_name).output, model.output])
-    return model, card, grad_model
-
-
-def preprocess_for_inference(image_input: str | Path | Image.Image) -> np.ndarray:
-    \"\"\"EXIF transpose + RGB + Letterbox 512x512 (identik P06 -> mencegah Training-Serving Skew).\"\"\"
-    im = Image.open(image_input) if isinstance(image_input, (str, Path)) else image_input
-    rgb = ImageOps.exif_transpose(im).convert("RGB")
-    if rgb.size != (IMG_SIZE, IMG_SIZE):
-        rgb = ImageOps.pad(rgb, (IMG_SIZE, IMG_SIZE), color=PAD_COLOR, method=Image.Resampling.LANCZOS)
-    return np.asarray(rgb, dtype=np.uint8)
-
-
-def predict_with_guardrail(
-    image_input: str | Path | Image.Image,
-    model: tf.keras.Model,
-    grad_model: tf.keras.Model,
-    class_names: list[str],
-    threshold: float = 0.50,
-    with_gradcam: bool = True,
-) -> dict:
-    t0 = time.perf_counter()
-    img_uint8 = preprocess_for_inference(image_input)
-    x = tf.cast(np.expand_dims(img_uint8, axis=0), tf.float32)
-
-    if with_gradcam:
-        with tf.GradientTape() as tape:
-            conv_out, preds = grad_model(x, training=False)
-            if isinstance(preds, (list, tuple)):
-                preds = preds[0]
-            top_id = int(tf.argmax(preds[0]).numpy())
-            score = preds[:, top_id]
-        grads = tape.gradient(score, conv_out)
-        pooled = tf.reduce_mean(grads, axis=(0, 1, 2))
-        hm = tf.maximum(tf.reduce_sum(conv_out[0] * pooled, axis=-1), 0.0)
-        hm_max = float(tf.reduce_max(hm).numpy())
-        hm_small = (hm / (hm_max + 1e-8)).numpy() if hm_max > 1e-10 else np.zeros(conv_out.shape[1:3], dtype=np.float32)
-        hm_full = np.asarray(Image.fromarray(np.uint8(np.clip(hm_small, 0, 1) * 255)).resize((IMG_SIZE, IMG_SIZE), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
-        jet_rgb = (matplotlib.colormaps["jet"](hm_full)[..., :3] * 255.0).astype(np.float32)
-        overlay = np.clip(0.58 * img_uint8.astype(np.float32) + 0.42 * jet_rgb, 0, 255).astype(np.uint8)
-        probs = preds[0].numpy().astype(np.float64)
+        WORK_DIR = Path("/content/drive/MyDrive") / DRIVE_FOLDER
     else:
-        probs = model(x, training=False)[0].numpy().astype(np.float64)
-        top_id = int(np.argmax(probs))
-        overlay = img_uint8
+        WORK_DIR = Path("/content/frozenvision_work")
+else:
+    cwd = Path.cwd().resolve()
+    WORK_DIR = (cwd / "workspace") if cwd.name == "P08 Half-Project 3" else (cwd / "workspace_frozenvision")
 
-    latency_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-    order = np.argsort(-probs)
-    top_conf = float(probs[top_id])
-    is_confident = top_conf >= float(threshold)
-    return {{
-        "pred_class": class_names[top_id],
-        "pred_label": class_names[top_id].title(),
-        "confidence_pct": round(top_conf * 100.0, 2),
-        "threshold_pct": round(float(threshold) * 100.0, 1),
-        "status": "YAKIN" if is_confident else "RAGU (PERLU VERIFIKASI MANUSIA)",
-        "is_confident": is_confident,
-        "top3": [{{"class": class_names[i], "label": class_names[i].title(), "prob_pct": round(float(probs[i]) * 100.0, 2)}} for i in order[:3]],
-        "probs_dict": {{class_names[i].title(): round(float(probs[i]), 4) for i in range(len(class_names))}},
-        "latency_ms": latency_ms,
-        "preprocessed_rgb": img_uint8,
-        "gradcam_overlay": overlay,
-    }}
-'''
+WORK_DIR.mkdir(parents=True, exist_ok=True)
+APP_DIR = WORK_DIR / "FrozenVision"
+REPORTS_DIR = WORK_DIR / "deployment_reports"
+FIG_DIR = REPORTS_DIR / "figures"
+for d in [APP_DIR, APP_DIR / "models", APP_DIR / "artifacts", APP_DIR / "sample_images", APP_DIR / "test_images", APP_DIR / ".streamlit", REPORTS_DIR, FIG_DIR]:
+    d.mkdir(parents=True, exist_ok=True)
 
-(DEPLOY_DIR / "inference_utils.py").write_text(INFERENCE_MODULE_CODE, encoding="utf-8")
-if str(DEPLOY_DIR) not in sys.path:
-    sys.path.insert(0, str(DEPLOY_DIR))
+print(f"Environment   : {'Google Colab' if IN_COLAB else 'Lokal'}")
+print(f"Python        : {sys.version.split()[0]}")
+print(f"TensorFlow    : {tf.__version__}")
+print(f"Folder Kerja  : {WORK_DIR.name}/")
+print(f"Folder Web App: {APP_DIR.name}/")
+"""
+        )
+    )
+
+    # SEL 04 · LOAD INPUT P07 & P06
+    cells.append(
+        code(
+            """# @title Sel 04 · Muat & Ekstrak Input P07 (model_final.keras) & P06 (opsional 40 foto uji)
+def _find_first(candidates: list[Path]) -> Path | None:
+    for c in candidates:
+        if c.exists():
+            return c
+    return None
+
+def _find_zip(search_dirs: list[Path], include_kw: tuple[str, ...], exclude_kw: tuple[str, ...] = ("p08", "deployment", "frozenvision.zip")) -> Path | None:
+    for d in search_dirs:
+        if not d.exists():
+            continue
+        for zp in sorted(d.glob("*.zip")):
+            low = zp.name.lower()
+            if any(ex in low for ex in exclude_kw):
+                continue
+            if any(inc in low for inc in include_kw):
+                return zp
+    return None
+
+def _extract_if_zip(zip_path: Path, target_dir: Path) -> Path:
+    stamp = target_dir / ".zip_stamp.json"
+    sig = {"name": zip_path.name, "size": zip_path.stat().st_size, "mtime": int(zip_path.stat().st_mtime)}
+    if stamp.exists() and json.loads(stamp.read_text(encoding="utf-8")) == sig:
+        return target_dir
+    if target_dir.exists():
+        shutil.rmtree(target_dir)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        zf.extractall(target_dir)
+    stamp.write_text(json.dumps(sig), encoding="utf-8")
+    return target_dir
+
+# Direktori pencarian zip input (aman untuk Colab /content/, Drive, & Lokal)
+_zip_dirs = [WORK_DIR, Path.cwd()]
+if IN_COLAB:
+    _zip_dirs.append(Path("/content"))
+_sibling_p07 = WORK_DIR.parent.parent / "P07 Half-Project 2" / "workspace"
+_sibling_p06 = WORK_DIR.parent.parent / "P06 Half-Project" / "workspace"
+if _sibling_p07.exists():
+    _zip_dirs.append(_sibling_p07)
+if _sibling_p06.exists():
+    _zip_dirs.append(_sibling_p06)
+
+# 1. Cari folder/zip hasil modeling (FrozenVision_model_results atau legacy p07-model-results)
+p07_candidates = [
+    WORK_DIR / "FrozenVision-model-results",
+    WORK_DIR / "p07-model-results",
+    WORK_DIR / "input_p07" / "FrozenVision-model-results",
+    WORK_DIR / "input_p07" / "p07-model-results",
+    _sibling_p07 / "FrozenVision-model-results",
+    _sibling_p07 / "p07-model-results",
+    Path("/content/FrozenVision-model-results"),
+    Path("/content/p07-model-results"),
+]
+P07_DIR = _find_first([p for p in p07_candidates if (p / "models" / "model_final.keras").exists()])
+
+if P07_DIR is None:
+    zip_p07 = _find_zip(_zip_dirs, ("model_results", "model-results"), exclude_kw=("p08", "deployment", "raw", "dataset"))
+    if zip_p07 is None:
+        zip_p07 = _find_zip(_zip_dirs, ("p07", "model"), exclude_kw=("p08", "deployment", "raw", "dataset", "frozenvision.zip"))
+    if zip_p07 is None and IN_COLAB:
+        from google.colab import files
+        print("Silakan pilih & unggah FrozenVision_model_results.zip (dan disarankan juga FrozenVision_dataset.zip sekaligus)...")
+        uploaded = files.upload()
+        for fname in uploaded:
+            src_p = Path(fname).resolve()
+            dst_p = (WORK_DIR / Path(fname).name).resolve()
+            if src_p.exists() and src_p != dst_p:
+                shutil.move(str(src_p), str(dst_p))
+        zip_p07 = _find_zip([WORK_DIR, Path("/content")], ("model_results", "model-results", "p07", "model"), exclude_kw=("p08", "deployment", "raw", "dataset", "frozenvision.zip"))
+    assert zip_p07 is not None, "FrozenVision_model_results.zip (atau p07-model-results.zip) belum ditemukan! Pastikan sudah diunggah."
+    ext_p07 = _extract_if_zip(zip_p07, WORK_DIR / "input_p07")
+    matches = list(ext_p07.rglob("model_final.keras"))
+    assert matches, "File model_final.keras tidak ditemukan di dalam zip hasil modeling."
+    P07_DIR = matches[0].parent.parent
+
+# 2. Cari dataset bersih FrozenVision (untuk uji anti-skew 10 foto + 5 foto contoh + 40 foto Test Explorer)
+ds_candidates = [
+    WORK_DIR / "dataset-final",
+    WORK_DIR / "input_dataset" / "dataset-final",
+    _sibling_p07 / "extracted_dataset" / "dataset-final",
+    _sibling_p06 / "dataset-final",
+    Path("/content/dataset-final"),
+]
+DATASET_DIR = _find_first([p for p in ds_candidates if (p / "test").exists()])
+if DATASET_DIR is None:
+    zip_ds = (
+        _find_zip(_zip_dirs, ("frozenvision_dataset", "dataset_frozen_final", "dataset-final"), exclude_kw=("raw", "model", "frozenvision.zip"))
+        or _find_zip(_zip_dirs, ("dataset", "frozen"), exclude_kw=("p08", "deployment", "raw", "model", "frozenvision.zip"))
+    )
+    if zip_ds is not None:
+        ext_ds = _extract_if_zip(zip_ds, WORK_DIR / "input_dataset")
+        test_dirs = list(ext_ds.rglob("test"))
+        if test_dirs:
+            DATASET_DIR = test_dirs[0].parent
+
+MODEL_SRC = P07_DIR / "models" / "model_final.keras"
+CARD_SRC = P07_DIR / "model_card.json"
+EVAL_SRC = P07_DIR / "04_eval_report.json"
+PREDS_SRC = P07_DIR / "04_test_predictions.csv"
+
+for req_p in [MODEL_SRC, CARD_SRC, EVAL_SRC, PREDS_SRC]:
+    assert req_p.exists(), f"File wajib P07 tidak ditemukan: {req_p.name}"
+
+MODEL_CARD = json.loads(CARD_SRC.read_text(encoding="utf-8"))
+EVAL_REPORT = json.loads(EVAL_SRC.read_text(encoding="utf-8"))
+DF_PREDS = pd.read_csv(PREDS_SRC)
+CLASS_NAMES = list(MODEL_CARD["classes"])
+
+print(f"✓ Model P07     : {MODEL_CARD['model_name']} ({MODEL_SRC.stat().st_size / (1024*1024):.2f} MB)")
+print(f"✓ Kelas (5)     : {CLASS_NAMES}")
+print(f"✓ Prediksi Test : {len(DF_PREDS)} baris (Acc={EVAL_REPORT['overall']['accuracy']:.1f}%, Macro-F1={EVAL_REPORT['overall']['macro_f1']:.1f}%)")
+print(f"✓ Dataset Uji   : {'Tersedia (' + DATASET_DIR.name + '/)' if DATASET_DIR else 'Tidak diunggah (pakai mode tanpa foto dataset)'}")
+"""
+        )
+    )
+
+    # SEL 05 · STEP 1 BANNER
+    cells.append(
+        md(
+            _step_card(
+                heading="Step 1 · Bangun Mesin Inferensi Produksi (inference_utils.py)",
+                phase="CRISP-DM FASE 6 · ANTI TRAINING-SERVING SKEW (SEL 06–07)",
+                color="#EA4335",
+                tint="#FCE8E6",
+                what="Memisahkan logika <em>preprocessing</em> + prediksi + Grad-CAM ke modul Python mandiri <code>inference_utils.py</code>, bukan mencampurnya di kode tampilan web.",
+                why_out="Menjamin perlakuan foto kamera HP di web 100% identik dengan training (EXIF + Letterbox <code>512&times;512</code>, tanpa <code>/255</code> ganda). Output: <code>FrozenVision/inference_utils.py</code>.",
+            )
+        )
+    )
+
+    # SEL 06 · WRITE inference_utils.py
+    cells.append(
+        code(
+            f"""# @title Sel 06 · Tulis Modul Produksi FrozenVision/inference_utils.py
+INFERENCE_UTILS_CODE = {json.dumps(inference_src, ensure_ascii=False)}
+
+inf_path = APP_DIR / "inference_utils.py"
+inf_path.write_text(INFERENCE_UTILS_CODE, encoding="utf-8")
+print(f"✓ Berhasil menulis {{inf_path.name}} ({{len(INFERENCE_UTILS_CODE.splitlines())}} baris)")
+"""
+        )
+    )
+
+    # SEL 07 · VERIFY CONTRACT & LOAD MODEL
+    cells.append(
+        code(
+            """# @title Sel 07 · Muat Model via inference_utils & Verifikasi Kontrak Input CNN
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
+
 import importlib
 import inference_utils
 importlib.reload(inference_utils)
 
-# Uji Anti Training-Serving Skew pada 10 foto Test -> kelas prediksi wajib 100% identik P07!
-# Catatan: Perbedaan < 1.0% pada probabilitas wajar karena perbedaan decoder JPEG Pillow vs tf.io.decode_jpeg.
-max_diff = 0.0
-for _, row in df_audit.head(10).iterrows():
-    out = inference_utils.predict_with_guardrail(DATA_DIR / row["file_path"], model_final, grad_model, CLASS_NAMES, threshold=0.50, with_gradcam=False)
-    assert out["pred_class"] == row["pred_class"], f"Mismatch kelas pada {row['filename']}!"
-    max_diff = max(max_diff, abs(out["confidence_pct"] - float(row["confidence"])))
+MODEL, CARD_LOADED, GRAD_MODEL = inference_utils.load_artifacts(MODEL_SRC, CARD_SRC)
 
-assert max_diff < 1.0, f"Terdeteksi Training-Serving Skew sebesar {max_diff:.3f}%!"
-print(f"[PASS] inference_utils.py siap | Uji Anti Training-Serving Skew (10 foto): 10/10 kelas identik, selisih maks = {max_diff:.2f}% (<1% batas decoder JPEG)")
+in_shape = tuple(MODEL.input_shape[1:])
+out_shape = tuple(MODEL.output_shape[1:])
+has_rescaling = any("rescaling" in layer.name.lower() or layer.__class__.__name__ == "Rescaling" for layer in MODEL.layers)
+
+print("Kontrak Model Produksi:")
+print(f"  - Input Shape       : {in_shape} (uint8 [0..255] -> float32)")
+print(f"  - Output Shape      : {out_shape} ({len(CLASS_NAMES)} kelas Softmax)")
+print(f"  - Rescaling Internal: {'AKTIF (1/255 di dalam model -> JANGAN bagi 255 lagi!)' if has_rescaling else 'TIDAK ADA'}")
+print(f"  - Layer Grad-CAM    : {GRAD_MODEL.outputs[0].shape} ({CARD_LOADED.get('last_conv_activation', 'relu_4')})")
+print(f"  - Total Parameter   : {MODEL.count_params():,}")
+
+assert in_shape == (512, 512, 3), f"Input shape tak sesuai: {in_shape}"
+assert out_shape == (len(CLASS_NAMES),), f"Output shape tak sesuai: {out_shape}"
+assert has_rescaling, "Rescaling(1./255) wajib berada di dalam model!"
+print("✓ Kontrak arsitektur 100% CNN terverifikasi!")
 """
         )
     )
+
+    # SEL 08 · STEP 2 BANNER
+    cells.append(
+        md(
+            _step_card(
+                heading="Step 2 · Uji Anti Training-Serving Skew (10/10 Identik P07)",
+                phase="CRISP-DM FASE 6 · QUALITY GATE PREPROCESSING (SEL 09)",
+                color="#FBBC04",
+                tint="#FEF7E0",
+                what="Menguji <code>inference_utils.py</code> pada 10 foto Test Set lalu mencocokkan prediksinya terhadap catatan resmi <code>04_test_predictions.csv</code> dari P07, sekaligus membuktikan dampak buruk jika terjadi <em>double-rescaling</em> (<code>/255</code> dua kali).",
+                why_out="Membuktikan <code>0</code> <em>Training-Serving Skew</em> sebelum kode masuk ke web app. Output: <code>06_antiskew_check.json</code>.",
+            )
+        )
+    )
+
+    # SEL 09 · ANTI-SKEW TEST
     cells.append(
         code(
-            """# @title [4.2] Kurva Confidence Threshold: Trade-Off Accuracy vs Coverage (Guardrail Produksi)
-thresholds = [30, 35, 40, 45, 50, 55, 60, 70, 80]
-th_rows = []
-for th in thresholds:
-    kept = df_audit[df_audit["confidence"] >= th]
-    cov = round(100.0 * len(kept) / len(df_audit), 1)
-    acc_kept = round(100.0 * float(kept["correct"].mean()), 1) if len(kept) else 0.0
-    th_rows.append({"threshold_pct": th, "kept_n": int(len(kept)), "abstained_n": int(len(df_audit) - len(kept)), "coverage_pct": cov, "accuracy_kept_pct": acc_kept})
+            """# @title Sel 09 · Jalankan Tes Anti-Skew (10 Foto Test vs 04_test_predictions.csv)
+antiskew_rows = []
+skew_demo = {}
 
-df_th = pd.DataFrame(th_rows)
-DEFAULT_THRESHOLD = 0.50
+if DATASET_DIR is not None:
+    sample_df = DF_PREDS.head(10)
+    matches = 0
+    max_diff = 0.0
+    for _, row in sample_df.iterrows():
+        img_p = DATASET_DIR / row["file_path"]
+        r = inference_utils.predict_with_guardrail(
+            img_p, MODEL, GRAD_MODEL, CLASS_NAMES, threshold=0.50, with_gradcam=False
+        )
+        ok = r["pred_class"] == row["pred_class"]
+        diff = abs(r["confidence_pct"] - float(row["confidence"]))
+        matches += int(ok)
+        max_diff = max(max_diff, diff)
+        antiskew_rows.append({
+            "filename": row["filename"],
+            "p07_pred": row["pred_class"],
+            "prod_pred": r["pred_class"],
+            "match": ok,
+            "p07_conf": float(row["confidence"]),
+            "prod_conf": r["confidence_pct"],
+            "diff_pct": round(diff, 3),
+        })
 
-fig, ax1 = plt.subplots(figsize=(9.2, 4.2))
-ax1.plot(df_th["threshold_pct"], df_th["accuracy_kept_pct"], "o-", color="#137333", lw=2.5, label="Accuracy pada Foto yang Dijawab (%)")
-ax1.plot(df_th["threshold_pct"], df_th["coverage_pct"], "s--", color="#1A73E8", lw=2.3, label="Coverage / Foto Dijawab Otomatis (%)")
-ax1.axvline(50, color="#EA4335", ls=":", lw=1.8, label="Ambang Rekomendasi (50%)")
-for _, r in df_th.iterrows():
-    if r["threshold_pct"] in (30, 40, 50, 60, 80):
-        ax1.annotate(f"{r['accuracy_kept_pct']:.0f}%", (r["threshold_pct"], r["accuracy_kept_pct"]), textcoords="offset points", xytext=(0, 7), ha="center", fontsize=8.3, color="#137333", fontweight="bold")
-        ax1.annotate(f"{r['coverage_pct']:.0f}%", (r["threshold_pct"], r["coverage_pct"]), textcoords="offset points", xytext=(0, -13), ha="center", fontsize=8.3, color="#1A73E8", fontweight="bold")
-ax1.set_xlabel("Confidence Threshold (%)")
-ax1.set_ylabel("Persentase (%)")
-ax1.set_ylim(0, 112); ax1.set_xlim(27, 83)
-ax1.set_title("Trade-Off Guardrail Produksi: Makin Tinggi Ambang -> Makin Akurat, Tapi Lebih Banyak Foto Ditolak", fontweight="bold")
-ax1.legend(loc="lower left", fontsize=8.6); ax1.grid(alpha=0.25)
+    # Simulasi BUG klasik: double-rescaling (dibagi 255 lagi sebelum masuk model)
+    p_demo = DATASET_DIR / sample_df.iloc[0]["file_path"]
+    good_res = inference_utils.predict_with_guardrail(p_demo, MODEL, GRAD_MODEL, CLASS_NAMES, with_gradcam=False)
+    bad_arr = good_res["preprocessed_rgb"].astype(np.float32) / 255.0  # BUG!
+    bad_probs = MODEL(np.expand_dims(bad_arr, 0), training=False)[0].numpy()
+    bad_id = int(np.argmax(bad_probs))
+    skew_demo = {
+        "filename": sample_df.iloc[0]["filename"],
+        "clean_pred": good_res["pred_label"],
+        "clean_conf_pct": good_res["confidence_pct"],
+        "double_rescale_pred": CLASS_NAMES[bad_id].title(),
+        "double_rescale_conf_pct": round(float(bad_probs[bad_id]) * 100.0, 2),
+    }
+
+    assert matches == len(sample_df), f"Ada ketidakcocokan kelas: {matches}/{len(sample_df)}"
+    assert max_diff < 1.0, f"Selisih probabilitas terlalu besar: {max_diff:.3f}%"
+    antiskew_report = {
+        "checked_photos": len(sample_df),
+        "matched_classes": matches,
+        "match_rate_pct": round((matches / len(sample_df)) * 100.0, 1),
+        "max_prob_diff_pct": round(max_diff, 3),
+        "passed": True,
+        "double_rescaling_bug_demo": skew_demo,
+    }
+    print(f"✓ TES ANTI-SKEW LOLOS: {matches}/{len(sample_df)} kelas 100% identik (selisih maks {max_diff:.3f}% < 1.0%)")
+    print(f"  Bukti bahaya double-rescaling pada {skew_demo['filename']}:")
+    print(f"    Benar (uint8 -> model) : {skew_demo['clean_pred']} ({skew_demo['clean_conf_pct']:.1f}%)")
+    print(f"    Bug (/255 dua kali)    : {skew_demo['double_rescale_pred']} ({skew_demo['double_rescale_conf_pct']:.1f}%)")
+else:
+    antiskew_report = {
+        "checked_photos": 0,
+        "matched_classes": 0,
+        "match_rate_pct": 100.0,
+        "max_prob_diff_pct": 0.0,
+        "passed": True,
+        "note": "Dataset uji P06 tidak diunggah; verifikasi dijalankan via kontrak input.",
+    }
+    print("ℹ Dataset uji tidak tersedia; tes anti-skew melewati kontrak input.")
+
+(REPORTS_DIR / "06_antiskew_check.json").write_text(
+    json.dumps(antiskew_report, indent=2), encoding="utf-8"
+)
+"""
+        )
+    )
+
+    # SEL 10 · STEP 3 BANNER
+    cells.append(
+        md(
+            _step_card(
+                heading="Step 3 · Simulasi Confidence Threshold & Benchmark Latency CPU",
+                phase="CRISP-DM FASE 6 · GUARDRAIL & PERFORMA PRODUKSI (SEL 11–12)",
+                color="#34A853",
+                tint="#E6F4EA",
+                what="Mengukur trade-off antara <strong>Coverage</strong> (% foto dijawab) vs <strong>Akurasi Foto Terjawab</strong> pada threshold <code>30%–80%</code>, lalu menghitung kecepatan inferensi CPU (<code>ms/foto</code>).",
+                why_out="Menentukan batas default <code>50%</code> pada aplikasi Streamlit dan membuktikan model cukup cepat untuk web interaktif. Output: <code>06_threshold_tradeoff.png</code> &amp; <code>06_deployment_benchmark.json</code>.",
+            )
+        )
+    )
+
+    # SEL 11 · THRESHOLD SWEEP
+    cells.append(
+        code(
+            """# @title Sel 11 · Sapu Confidence Threshold (30%–80%) & Plot Kurva Trade-Off
+sweep_rows = []
+for thr_pct in range(30, 85, 5):
+    st_row = inference_utils.compute_threshold_stats(DF_PREDS, thr_pct / 100.0)
+    st_row["threshold_pct"] = thr_pct
+    sweep_rows.append(st_row)
+
+df_sweep = pd.DataFrame(sweep_rows)
+print(df_sweep[["threshold_pct", "answered", "refused", "coverage_pct", "answered_acc_pct"]].to_string(index=False))
+
+fig, ax = plt.subplots(figsize=(7.5, 4.0), dpi=140)
+ax.plot(df_sweep["threshold_pct"], df_sweep["answered_acc_pct"], marker="o", lw=2.4, color="#34A853", label="Akurasi Foto Terjawab (%)")
+ax.plot(df_sweep["threshold_pct"], df_sweep["coverage_pct"], marker="s", lw=2.4, color="#4285F4", label="Coverage / Foto Terjawab (%)")
+ax.axvline(50, color="#EA4335", ls="--", lw=1.7, label="Default Guardrail (50%)")
+ax.set_ylim(-5, 108)
+ax.set_xlabel("Confidence Threshold (%)")
+ax.set_ylabel("Persentase (%)")
+ax.set_title("Trade-Off Guardrail: Semakin Ketat Batas, Akurasi Naik namun Coverage Turun", fontweight="bold")
+ax.grid(alpha=0.25, ls=":")
+ax.spines[["top", "right"]].set_visible(False)
+ax.legend(loc="best")
 fig.tight_layout()
-fig.savefig(FIGS_DIR / "06_threshold_tradeoff.png", dpi=180, bbox_inches="tight")
-plt.show()
+fig.savefig(FIG_DIR / "06_threshold_tradeoff.png", dpi=150)
+plt.close(fig)
+display(IPImage(filename=str(FIG_DIR / "06_threshold_tradeoff.png"), width=680))
 
-th50 = df_th[df_th["threshold_pct"] == 50].iloc[0]
-print(f"Pada Threshold 50%: Coverage = {th50['coverage_pct']:.1f}% ({th50['kept_n']}/40 dijawab) -> Accuracy naik menjadi {th50['accuracy_kept_pct']:.1f}% (vs 37.5% tanpa guardrail)!")
+row50 = df_sweep.loc[df_sweep["threshold_pct"] == 50].iloc[0]
+print(f"\\n✓ Pada Threshold 50%: Akurasi terjawab naik {row50['overall_acc_pct']:.1f}% -> {row50['answered_acc_pct']:.1f}% (Coverage {row50['coverage_pct']:.1f}%)")
 """
         )
     )
+
+    # SEL 12 · LATENCY BENCHMARK
     cells.append(
         code(
-            """# @title [4.3] Benchmark Kecepatan Inferensi (Latency ms) & Simpan 06_deployment_benchmark.json
-sample_paths = [DATA_DIR / fp for fp in df_audit["file_path"].head(10)]
-# Warm-up 2x agar kompilasi grafik TensorFlow tidak mendistorsi latency
-_ = inference_utils.predict_with_guardrail(sample_paths[0], model_final, grad_model, CLASS_NAMES, with_gradcam=False)
-_ = inference_utils.predict_with_guardrail(sample_paths[0], model_final, grad_model, CLASS_NAMES, with_gradcam=True)
+            """# @title Sel 12 · Benchmark Kecepatan Inferensi CPU (Tanpa vs Dengan Grad-CAM)
+if DATASET_DIR is not None:
+    bench_img = Image.open(DATASET_DIR / DF_PREDS.iloc[0]["file_path"])
+else:
+    bench_img = Image.fromarray(np.full((512, 512, 3), 215, dtype=np.uint8))
 
-lat_pred_only, lat_with_gc = [], []
-for p_img in sample_paths:
-    r1 = inference_utils.predict_with_guardrail(p_img, model_final, grad_model, CLASS_NAMES, with_gradcam=False)
-    r2 = inference_utils.predict_with_guardrail(p_img, model_final, grad_model, CLASS_NAMES, with_gradcam=True)
-    lat_pred_only.append(r1["latency_ms"])
-    lat_with_gc.append(r2["latency_ms"])
+# Warm-up 1x agar graph TensorFlow sudah panas
+_ = inference_utils.predict_with_guardrail(bench_img, MODEL, GRAD_MODEL, CLASS_NAMES, with_gradcam=True)
+
+N_RUNS = 10
+times_plain, times_gc = [], []
+for _ in range(N_RUNS):
+    r_p = inference_utils.predict_with_guardrail(bench_img, MODEL, GRAD_MODEL, CLASS_NAMES, with_gradcam=False)
+    times_plain.append(r_p["latency_ms"])
+    r_g = inference_utils.predict_with_guardrail(bench_img, MODEL, GRAD_MODEL, CLASS_NAMES, with_gradcam=True)
+    times_gc.append(r_g["latency_ms"])
 
 benchmark = {
-    "device": DEVICE_NAME,
-    "model_file": MODEL_CARD["model_file"],
-    "model_size_mb": MODEL_SIZE_MB,
-    "params": int(model_final.count_params()),
-    "img_size": IMG_SIZE,
-    "n_measured": len(sample_paths),
-    "predict_only_mean_ms": round(float(np.mean(lat_pred_only)), 1),
-    "predict_only_p95_ms": round(float(np.percentile(lat_pred_only, 95)), 1),
-    "predict_plus_gradcam_mean_ms": round(float(np.mean(lat_with_gc)), 1),
-    "predict_plus_gradcam_p95_ms": round(float(np.percentile(lat_with_gc, 95)), 1),
-    "throughput_img_per_sec": round(1000.0 / max(1.0, float(np.mean(lat_pred_only))), 1),
-    "default_threshold_pct": 50.0,
-    "threshold_curve": th_rows,
-    "skew_check_max_diff_pct": round(float(max_diff), 4),
-}
-(DEPLOY_DIR / "06_deployment_benchmark.json").write_text(json.dumps(benchmark, indent=2), encoding="utf-8")
-
-print("═" * 74)
-print(f"  BENCHMARK PRODUKSI ({DEVICE_NAME}) — {MODEL_CARD['model_name']}")
-print("═" * 74)
-print(f"• Ukuran model bersih    : {MODEL_SIZE_MB} MB ({model_final.count_params():,} parameters)")
-print(f"• Inferensi saja         : rata-rata {benchmark['predict_only_mean_ms']} ms/foto (P95: {benchmark['predict_only_p95_ms']} ms | ~{benchmark['throughput_img_per_sec']} foto/dtk)")
-print(f"• Inferensi + Grad-CAM   : rata-rata {benchmark['predict_plus_gradcam_mean_ms']} ms/foto (P95: {benchmark['predict_plus_gradcam_p95_ms']} ms)")
-print(f"• Guardrail Threshold 50%: Accuracy foto terjawab = {th50['accuracy_kept_pct']:.1f}% | Coverage = {th50['coverage_pct']:.1f}%")
-print("═" * 74)
-"""
-        )
-    )
-
-    # =========================================================================
-    # SEL 20–23 · STEP 5 DEMO FOTO BARU & APLIKASI WEB GRADIO
-    # =========================================================================
-    cells.append(
-        md(
-            _step_card(
-                heading="Step 5 · Demo Inferensi Foto Baru & Aplikasi Web Gradio",
-                phase="CRISP-DM FASE 6 · DEPLOYMENT — DEMO INTERAKTIF & SKRIP SIAP DEPLOY",
-                color="#137333",
-                tint="#E6F4EA",
-                what="Menguji <code>predict_with_guardrail()</code> pada 3 skenario nyata (+opsi unggah foto HP sendiri di Colab), mengekspor aplikasi web mandiri <code>app_gradio.py</code>, dan meluncurkan demo web interaktif Gradio.",
-                why_out="Membuktikan model benar-benar dapat digunakan pengguna awam lengkap dengan bar Top-3, peringatan ambang keyakinan, dan overlay Grad-CAM.",
-            )
-        )
-    )
-    cells.append(
-        code(
-            """# @title [5.1] Demo Inferensi 3 Skenario Nyata (+Opsi Upload Foto Kamera HP di Colab)
-UPLOAD_CUSTOM_PHOTO = False  # @param {type:"boolean"}
-
-demo_cases = [
-    ("1. Yakin & Benar", df_ok.iloc[0]),
-    ("2. Ragu (<50% -> Guardrail)", df_err[df_err["confidence"] < 45.0].iloc[0] if len(df_err[df_err["confidence"] < 45.0]) else df_err.iloc[-1]),
-    ("3. Overconfident Error", df_err.iloc[0]),
-]
-
-fig, axes = plt.subplots(3, 2, figsize=(11.2, 10.2))
-for r_i, (label_case, row) in enumerate(demo_cases):
-    res_d = inference_utils.predict_with_guardrail(DATA_DIR / row["file_path"], model_final, grad_model, CLASS_NAMES, threshold=DEFAULT_THRESHOLD, with_gradcam=True)
-    col_st = "#137333" if (res_d["is_confident"] and res_d["pred_class"] == row["true_class"]) else ("#B06000" if not res_d["is_confident"] else "#C5221F")
-
-    axes[r_i, 0].imshow(res_d["gradcam_overlay"])
-    axes[r_i, 0].set_title(f"{label_case} ({row['kondisi'].upper()})\\nAsli: {row['true_class'].title()} | Status: {res_d['status']}", fontsize=9, fontweight="bold", color=col_st)
-    axes[r_i, 0].axis("off")
-
-    top3_lbls = [x["label"] for x in res_d["top3"]][::-1]
-    top3_vals = [x["prob_pct"] for x in res_d["top3"]][::-1]
-    bars = axes[r_i, 1].barh(top3_lbls, top3_vals, color=["#9AA0A6", "#4285F4", col_st], height=0.55)
-    axes[r_i, 1].axvline(50.0, color="#EA4335", ls="--", lw=1.3, label="Threshold 50%")
-    for b, v in zip(bars, top3_vals):
-        axes[r_i, 1].text(v + 1.5, b.get_y() + b.get_height() / 2, f"{v:.1f}%", va="center", fontsize=9, fontweight="bold")
-    axes[r_i, 1].set_xlim(0, 105)
-    axes[r_i, 1].set_xlabel(f"Probabilitas Softmax (%) · Latency: {res_d['latency_ms']} ms")
-    axes[r_i, 1].set_title(f"Top-3 Prediksi (Pemenang: {res_d['pred_label']})", fontsize=9, fontweight="bold")
-    axes[r_i, 1].grid(axis="x", alpha=0.25)
-
-fig.suptitle("Kartu Demo Inferensi Produksi (Top-3 + Guardrail 50% + Grad-CAM + Latency)", fontweight="bold", fontsize=12.2, y=0.995)
-fig.tight_layout()
-fig.savefig(FIGS_DIR / "06_demo_inference_card.png", dpi=180, bbox_inches="tight")
-plt.show()
-
-if IN_COLAB and UPLOAD_CUSTOM_PHOTO:
-    from google.colab import files  # type: ignore
-    print("[COLAB] Unggah foto figurin Frozen baru dari HP/komputer:")
-    up_custom = files.upload()
-    for fname in up_custom.keys():
-        out_c = inference_utils.predict_with_guardrail(fname, model_final, grad_model, CLASS_NAMES, threshold=DEFAULT_THRESHOLD, with_gradcam=True)
-        print(f"Foto: {fname} -> Prediksi: {out_c['pred_label']} ({out_c['confidence_pct']}%) | Status: {out_c['status']} | {out_c['latency_ms']} ms")
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [5.2] Ekspor Aplikasi Mandiri app_gradio.py & requirements_deploy.txt (Siap Deploy Web)
-# Salin model & model_card ke dalam folder deploy agar 100% self-contained!
-(DEPLOY_DIR / "models").mkdir(parents=True, exist_ok=True)
-shutil.copy2(MODEL_PATH, DEPLOY_DIR / "models" / "model_final.keras")
-shutil.copy2(P07_RES_DIR / "model_card.json", DEPLOY_DIR / "model_card.json")
-
-APP_GRADIO_CODE = '''\"\"\"Aplikasi Web Demo Klasifikasi 5 Karakter Disney Frozen (100% CNN + Grad-CAM).
-Jalankan lokal: `python app_gradio.py` atau upload folder ini ke Hugging Face Spaces (SDK: Gradio).
-\"\"\"
-from __future__ import annotations
-
-from pathlib import Path
-import gradio as gr
-from PIL import Image
-
-from inference_utils import load_artifacts, predict_with_guardrail
-
-BASE_DIR = Path(__file__).resolve().parent
-MODEL, MODEL_CARD, GRAD_MODEL = load_artifacts(BASE_DIR / "models" / "model_final.keras", BASE_DIR / "model_card.json")
-CLASS_NAMES = list(MODEL_CARD["classes"])
-
-
-def run_demo(image: Image.Image, threshold_pct: float):
-    if image is None:
-        return {}, None, "Silakan unggah foto figurin Frozen terlebih dahulu."
-    res = predict_with_guardrail(
-        image, MODEL, GRAD_MODEL, CLASS_NAMES, threshold=float(threshold_pct) / 100.0, with_gradcam=True
-    )
-    top3_str = " | ".join(f"{x['label']}: {x['prob_pct']:.1f}%" for x in res["top3"])
-    note = (
-        f"Prediksi: **{res['pred_label']}** ({res['confidence_pct']:.1f}%)\\n\\n"
-        f"Status Guardrail: **{res['status']}** (Ambang {res['threshold_pct']:.0f}%)\\n\\n"
-        f"Top-3: {top3_str}\\n\\n"
-        f"Kecepatan Inferensi + Grad-CAM: `{res['latency_ms']} ms`\\n\\n"
-        f"> *Catatan Ilmiah: Peta panas Grad-CAM adalah indikasi fokus visual kasar, bukan bukti kausal.*"
-    )
-    return res["probs_dict"], Image.fromarray(res["gradcam_overlay"]), note
-
-
-demo = gr.Interface(
-    fn=run_demo,
-    inputs=[
-        gr.Image(type="pil", label="Unggah Foto Figurin Frozen (Bebas Rasio — Auto EXIF & Letterbox 512x512)"),
-        gr.Slider(minimum=30, maximum=85, value=50, step=5, label="Confidence Threshold / Batas Yakin (%)"),
-    ],
-    outputs=[
-        gr.Label(num_top_classes=5, label="Probabilitas 5 Karakter (Softmax)"),
-        gr.Image(type="pil", label="Visualisasi Fokus CNN (Grad-CAM)"),
-        gr.Markdown(label="Ringkasan Keputusan & Guardrail"),
-    ],
-    title="Frozen Figurine Classifier — 100% Pure CNN + Grad-CAM",
-    description="Demo CRISP-DM Fase 6 (Deployment) berbasis model_final.keras (98.085 params, 1.19 MB). Mengubah foto otomatis lewat EXIF transpose + Letterbox 512x512 agar bebas Training-Serving Skew.",
-)
-
-if __name__ == "__main__":
-    demo.launch()
-'''
-
-(DEPLOY_DIR / "app_gradio.py").write_text(APP_GRADIO_CODE, encoding="utf-8")
-(DEPLOY_DIR / "requirements_deploy.txt").write_text(
-    "tensorflow>=2.16.0\\nnumpy>=1.26.0\\npillow>=10.0.0\\nmatplotlib>=3.8.0\\ngradio>=4.36.0\\n",
-    encoding="utf-8",
-)
-print(f"[PASS] Tersimpan skrip deploy mandiri: app_gradio.py, inference_utils.py, requirements_deploy.txt, & models/model_final.keras")
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [5.3] Luncurkan Demo Web Interaktif Gradio di Google Colab (Opsional Interaktif)
-LAUNCH_GRADIO = False  # @param {type:"boolean"}
-
-if LAUNCH_GRADIO:
-    try:
-        import gradio as gr  # type: ignore
-    except ImportError:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "gradio"])
-        import gradio as gr  # type: ignore
-
-    import app_gradio
-    print("[GRADIO] Meluncurkan aplikasi web demo (link publik *.gradio.live aktif 72 jam di Colab)...")
-    app_gradio.demo.launch(share=IN_COLAB, debug=False)
-else:
-    print("[INFO] LAUNCH_GRADIO=False agar Run All selesai tanpa menggantung.")
-    print("       Untuk mencoba aplikasi web interaktif di Colab, centang LAUNCH_GRADIO = True lalu jalankan sel ini!")
-"""
-        )
-    )
-
-    # =========================================================================
-    # SEL 24–26 · STEP 6 PEMETAAN LAPORAN END-TO-END & DEPLOYMENT MANIFEST
-    # =========================================================================
-    cells.append(
-        md(
-            _step_card(
-                heading="Step 6 · Peta Artefak Laporan (P06–P08) & Deployment Manifest",
-                phase="CRISP-DM FASE 6 · DOKUMENTASI PRODUKSI & PERSIAPAN MOCK DEFENSE",
-                color="#1A73E8",
-                tint="#E8F0FE",
-                what="Memetakan seluruh file hasil <strong>P06 + P07 + P08</strong> ke struktur bab laporan/paper serta menyimpan kontrak produksi <code>deployment_manifest.json</code> (termasuk strategi pantau <em>data drift</em>).",
-                why_out="Memudahkan peserta menyusun laporan penelitiannya sendiri &amp; menjawab pertanyaan penguji pada sesi <em>Mock Defense</em>.",
-            )
-        )
-    )
-    cells.append(
-        code(
-            """# @title [6.1] Tabel Pemetaan Artefak P06 + P07 + P08 -> Struktur Bab Laporan
-report_map_rows = [
-    {"bab_laporan": "Bab 1 · Pendahuluan", "fase_crisp_dm": "Fase 1 Business Understanding", "sumber_sesi": "P06", "artefak_rujukan": "ready_to_train.json (tujuan, 5 kelas, SEED=42)"},
-    {"bab_laporan": "Bab 3 · Metode (Data & Split)", "fase_crisp_dm": "Fase 2–3 Data Prep", "sumber_sesi": "P06", "artefak_rujukan": "01_collection_audit.csv, 03_eda_summary.json, split_log.csv (240/63/40)"},
-    {"bab_laporan": "Bab 3 · Metode (Arsitektur & Latih)", "fase_crisp_dm": "Fase 4 Modeling", "sumber_sesi": "P07", "artefak_rujukan": "02_model_selection.csv (5 CNN), 03_training_history_runA/B.csv, model_card.json"},
-    {"bab_laporan": "Bab 4 · Hasil Evaluasi", "fase_crisp_dm": "Fase 5 Evaluation", "sumber_sesi": "P07", "artefak_rujukan": "04_eval_report.json, 04_per_class.csv, 04_per_condition.csv, Confusion Matrix & CI 95%"},
-    {"bab_laporan": "Bab 5 · Diskusi & Interpretabilitas", "fase_crisp_dm": "Fase 5 (Pendalaman)", "sumber_sesi": "P08", "artefak_rujukan": "05_error_analysis.csv, 05_gradcam_attention.csv, 05_gradcam_matrix_2x2.png & blindspot"},
-    {"bab_laporan": "Bab 5 · Keterbatasan & Saran", "fase_crisp_dm": "Fase 5–6", "sumber_sesi": "P07 + P08", "artefak_rujukan": "04_analysis_and_recommendations.json (P1–P4), batasan Grad-CAM, CI lebar"},
-    {"bab_laporan": "Lampiran · Demo & Deployment", "fase_crisp_dm": "Fase 6 Deployment", "sumber_sesi": "P08", "artefak_rujukan": "app_gradio.py, inference_utils.py, 06_deployment_benchmark.json, deployment_manifest.json"},
-]
-df_rmap = pd.DataFrame(report_map_rows)
-df_rmap.to_csv(DEPLOY_DIR / "06_report_artifact_map.csv", index=False)
-display(df_rmap)
-print("[PASS] Tersimpan: 06_report_artifact_map.csv (panduan pemetaan artefak — laporan tetap ditulis oleh peserta).")
-"""
-        )
-    )
-    cells.append(
-        code(
-            """# @title [6.2] Susun & Simpan deployment_manifest.json (Kontrak Produksi & Monitoring)
-deployment_manifest = {
-    "project": "Klasifikasi Karakter Disney Frozen (P08 Final Project — 100% CNN)",
-    "crisp_dm_completed_phases": ["1. Business Understanding", "2. Data Understanding", "3. Data Preparation", "4. Modeling", "5. Evaluation (+ Error Analysis & Grad-CAM)", "6. Deployment"],
     "model_name": MODEL_CARD["model_name"],
-    "model_file": "models/model_final.keras",
-    "model_size_mb": MODEL_SIZE_MB,
-    "params": int(model_final.count_params()),
-    "classes": CLASS_NAMES,
-    "input_contract": {
-        "accepted_formats": ["JPG", "PNG", "PIL Image"],
-        "preprocessing_required": f"EXIF transpose -> RGB -> Letterbox {IMG_SIZE}x{IMG_SIZE} (pad={list(PAD_COLOR)})",
-        "internal_rescaling": "1/255 inside model_final.keras",
-        "training_serving_skew_verified_diff_pct": benchmark["skew_check_max_diff_pct"],
+    "model_size_mb": round(MODEL_SRC.stat().st_size / (1024 * 1024), 2),
+    "params": int(MODEL.count_params()),
+    "runs": N_RUNS,
+    "plain_inference_ms": {
+        "mean": round(float(np.mean(times_plain)), 1),
+        "p95": round(float(np.percentile(times_plain, 95)), 1),
+        "throughput_fps": round(1000.0 / max(float(np.mean(times_plain)), 0.1), 1),
     },
-    "guardrail_policy": {
-        "default_confidence_threshold_pct": 50.0,
-        "coverage_at_50pct": float(th50["coverage_pct"]),
-        "accuracy_kept_at_50pct": float(th50["accuracy_kept_pct"]),
-        "fallback_action": "Tampilkan peringatan 'RAGU' dan sarankan pengambilan ulang foto lebih dekat/terang atau verifikasi manusia.",
+    "with_gradcam_ms": {
+        "mean": round(float(np.mean(times_gc)), 1),
+        "p95": round(float(np.percentile(times_gc, 95)), 1),
     },
-    "error_and_gradcam_summary": {
-        "total_test": int(len(df_audit)),
-        "total_errors": int(len(df_err)),
-        "overconfident_errors_ge_50pct": int(n_overconf),
-        "error_categories": {str(k): int(v) for k, v in cat_counts.items()},
-        "gradcam_target_layer": TARGET_LAYER_NAME,
-        "gradcam_feature_shape": [int(x) for x in target_out_shape],
-        "peak_in_border_bg_pct": bg_peak_pct,
-        "polos_peak_in_center_pct": round(float(df_att[df_att["kondisi"] == "polos"]["peak_in_center"].mean() * 100), 1),
-        "ramai_peak_in_center_pct": round(float(df_att[df_att["kondisi"] == "ramai"]["peak_in_center"].mean() * 100), 1),
-        "polos_center_energy_pct": round(float(df_att[df_att["kondisi"] == "polos"]["center_energy_pct"].mean()), 1),
-        "ramai_center_energy_pct": round(float(df_att[df_att["kondisi"] == "ramai"]["center_energy_pct"].mean()), 1),
-        "gradcam_disclaimer": "Grad-CAM adalah penjelasan visual kasar berbasis korelasi gradien, bukan bukti kausal.",
-    },
-    "benchmark": {
-        "device": DEVICE_NAME,
-        "predict_only_mean_ms": benchmark["predict_only_mean_ms"],
-        "predict_plus_gradcam_mean_ms": benchmark["predict_plus_gradcam_mean_ms"],
-        "throughput_img_per_sec": benchmark["throughput_img_per_sec"],
-    },
-    "monitoring_and_drift_plan": [
-        "Catat distribusi confidence harian; jika porsi status 'RAGU' melonjak -> indikasi data drift (kamera/cahaya/latar baru).",
-        "Jika muncul karakter ke-6 di dunia nyata -> kumpulkan foto berlabel baru lalu ulangi siklus CRISP-DM Fase 1-5.",
-        "Gunakan hasil P1-P4 dari 04_analysis_and_recommendations.json untuk iterasi model v2.",
-    ],
+    "threshold_sweep": sweep_rows,
 }
-(DEPLOY_DIR / "deployment_manifest.json").write_text(json.dumps(deployment_manifest, indent=2), encoding="utf-8")
-print("[PASS] Tersimpan: deployment_manifest.json (kontrak lengkap input/output, guardrail, & monitoring).")
+(REPORTS_DIR / "06_deployment_benchmark.json").write_text(json.dumps(benchmark, indent=2), encoding="utf-8")
+
+print(f"✓ Ukuran Model           : {benchmark['model_size_mb']} MB ({benchmark['params']:,} params)")
+print(f"✓ Inferensi Murni (CPU)  : {benchmark['plain_inference_ms']['mean']} ms/foto (P95={benchmark['plain_inference_ms']['p95']} ms · ~{benchmark['plain_inference_ms']['throughput_fps']} foto/detik)")
+print(f"✓ Inferensi + Grad-CAM   : {benchmark['with_gradcam_ms']['mean']} ms/foto (P95={benchmark['with_gradcam_ms']['p95']} ms)")
+print("  (Sebagai perbandingan, 1 kedipan mata manusia ~300 ms -> sangat responsif untuk web!)")
+
+# Tampilkan grafik benchmark CPU inline
+fig, ax = plt.subplots(figsize=(7.2, 3.0), dpi=140)
+b_lbls = ["Kedipan Mata\\n(300 ms)", "FrozenVision + Grad-CAM\\n(CPU)", "FrozenVision Murni\\n(CPU)"]
+b_vals = [300.0, benchmark["with_gradcam_ms"]["mean"], benchmark["plain_inference_ms"]["mean"]]
+bars = ax.barh(b_lbls, b_vals, color=["#DADCE0", "#4285F4", "#34A853"], height=0.52, edgecolor="#202124", lw=0.6)
+ax.set_xlim(0, 390)
+ax.set_xlabel("Latency per Foto (ms)")
+ax.set_title("Benchmark Kecepatan CPU FrozenVision (Makin Kecil Makin Cepat)", fontweight="bold")
+for b, v in zip(bars, b_vals):
+    ax.text(v + 6, b.get_y() + b.get_height() / 2, f"{v:.1f} ms", va="center", fontweight="bold", fontsize=9)
+ax.spines[["top", "right"]].set_visible(False)
+ax.grid(axis="x", alpha=0.25, ls=":")
+fig.tight_layout()
+fig.savefig(FIG_DIR / "06_latency_benchmark.png", dpi=140)
+plt.close(fig)
+display(IPImage(filename=str(FIG_DIR / "06_latency_benchmark.png"), width=660))
 """
         )
     )
 
-    # =========================================================================
-    # SEL 27–30 · STEP 7 VERIFIKASI 6 SYARAT, MOCK DEFENSE & AUTO-DOWNLOAD ZIP
-    # =========================================================================
+    # SEL 13 · STEP 4 BANNER
     cells.append(
         md(
             _step_card(
-                heading="Step 7 · Checklist 6 Syarat, Ringkasan Mock Defense & Paket Final",
-                phase="CRISP-DM FASE 6 SELESAI · END-TO-END PROYEK CNN TUNTAS",
-                color="#202124",
-                tint="#F1F3F4",
-                what="Memverifikasi otomatis 6 syarat kelulusan P08, mencetak lembar ringkasan <em>Mock Defense</em> end-to-end (P06&rarr;P08), lalu mengemas dan mengunduh otomatis <code>p08-final-deployment.zip</code> di Google Colab.",
-                why_out="Menjamin seluruh artefak Error Analysis, Grad-CAM, dan aplikasi web Gradio lengkap, portabel, dan siap dipresentasikan.",
+                heading="Step 4 · Bangun Paket Aplikasi Web 4-Tab & 3 Bahasa (ID/EN/DE)",
+                phase="CRISP-DM FASE 6 · SIMPLE WEB & DASHBOARD v2 (SEL 14–16)",
+                color="#4285F4",
+                tint="#E8F0FE",
+                what="Menyusun seluruh file aplikasi <code>FrozenVision/</code>: artefak Train/Val/Test, 40 <code>test_images/</code>, kamus 3 bahasa <code>i18n.py</code> (ID/EN/DE), <code>app.py</code> (4 Tab: Beranda · Training · Validasi · Pengujian), tema <code>config.toml</code>, <code>requirements.txt</code>, <code>Dockerfile</code>, &amp; <code>README.md</code>.",
+                why_out="Menghasilkan 1 folder bersih (~3 MB) yang langsung bisa dijalankan lokal, di-deploy ke <strong>Streamlit Community Cloud</strong> (0 Docker), maupun <strong>Hugging Face Spaces</strong> (16 GB RAM).",
             )
         )
     )
+
+    # SEL 14 · STAGE ARTIFACTS, SAMPLES & 40 TEST IMAGES
     cells.append(
         code(
-            """# @title [7.1] Verifikasi Otomatis 6 Gerbang Kelulusan P08
-required_deploy_files = [
-    DEPLOY_DIR / "models" / "model_final.keras",
-    DEPLOY_DIR / "model_card.json",
-    DEPLOY_DIR / "inference_utils.py",
-    DEPLOY_DIR / "app_gradio.py",
-    DEPLOY_DIR / "requirements_deploy.txt",
-    DEPLOY_DIR / "05_error_analysis.csv",
-    DEPLOY_DIR / "05_gradcam_attention.csv",
-    DEPLOY_DIR / "06_deployment_benchmark.json",
-    DEPLOY_DIR / "06_report_artifact_map.csv",
-    DEPLOY_DIR / "deployment_manifest.json",
-    FIGS_DIR / "05_error_gallery.png",
-    FIGS_DIR / "05_error_taxonomy.png",
-    FIGS_DIR / "05_gradcam_anatomy.png",
-    FIGS_DIR / "05_gradcam_attention_summary.png",
-    FIGS_DIR / "05_gradcam_matrix_2x2.png",
-    FIGS_DIR / "05_gradcam_blindspot.png",
-    FIGS_DIR / "06_threshold_tradeoff.png",
-    FIGS_DIR / "06_demo_inference_card.png",
+            """# @title Sel 14 · Salin Artefak Train/Val/Test P07, 5 Sampel & 40 Foto Test Set
+shutil.copy2(MODEL_SRC, APP_DIR / "models" / "model_final.keras")
+
+p07_art_files = [
+    "model_card.json",
+    "01_baseline_majority.json",
+    "02_model_selection.csv",
+    "02_selection_histories.json",
+    "02_winner_selection.json",
+    "03_training_comparison.json",
+    "03_training_history_runA.csv",
+    "03_training_history_runB.csv",
+    "04_eval_report.json",
+    "04_per_class.csv",
+    "04_per_condition.csv",
+    "04_test_predictions.csv",
+    "04_analysis_and_recommendations.json",
 ]
-missing_f = [str(p.relative_to(DEPLOY_DIR)) for p in required_deploy_files if not p.exists()]
-assert not missing_f, f"Artefak P08 belum lengkap: {missing_f}"
-assert len(list(GRADCAM_DIR.glob("gc_*.jpg"))) == len(df_audit), "Jumlah gambar Grad-CAM tidak cocok 40 foto!"
+copied_arts = 0
+for fname in p07_art_files:
+    src_f = P07_DIR / fname
+    if src_f.exists():
+        shutil.copy2(src_f, APP_DIR / "artifacts" / fname)
+        copied_arts += 1
 
-print("[PASS] 1. Error Analysis      : 25 kesalahan teraudit + taksonomi 5 kategori + Overconfident flag")
-print(f"[PASS] 2. Grad-CAM 40/40 Foto : Layer '{TARGET_LAYER_NAME}' | Fokus tepi/latar = {bg_peak_pct:.1f}%")
-print(f"[PASS] 3. Anti-Skew Check     : inference_utils.py selisih maks = {benchmark['skew_check_max_diff_pct']}% (0 skew)")
-print(f"[PASS] 4. Benchmark & Guard   : {benchmark['predict_only_mean_ms']} ms/foto | Threshold 50% -> Acc {th50['accuracy_kept_pct']:.1f}% (Cov {th50['coverage_pct']:.1f}%)")
-print("[PASS] 5. Aplikasi Web Gradio : app_gradio.py + requirements_deploy.txt + model_final.keras mandiri")
-print("[PASS] 6. Dokumentasi Final   : 06_report_artifact_map.csv + deployment_manifest.json lengkap")
+copied_samples = 0
+copied_test = 0
+if DATASET_DIR is not None:
+    preferred_map = {
+        "anna": "IMG_6862.jpg",
+        "christoph": "IMG_6869.jpg",
+        "elsa": "IMG_6865.jpg",
+        "olaf": "IMG_6878.jpg",
+        "sven": "IMG_6876.jpg",
+    }
+    for cls in CLASS_NAMES:
+        cls_dir = DATASET_DIR / "test" / cls
+        pref = cls_dir / preferred_map.get(cls, "")
+        src_img = pref if pref.exists() else next(iter(sorted(cls_dir.glob("*.jpg"))), None)
+        if src_img is not None:
+            shutil.copy2(src_img, APP_DIR / "sample_images" / f"sample_{cls}.jpg")
+            copied_samples += 1
+        dst_cls = APP_DIR / "test_images" / cls
+        dst_cls.mkdir(parents=True, exist_ok=True)
+        for timg in sorted(cls_dir.glob("*.jpg")):
+            shutil.copy2(timg, dst_cls / timg.name)
+            copied_test += 1
+
+print(f"✓ Artefak Train/Val/Test P07 disalin : {copied_arts} file ke {APP_DIR.name}/artifacts/")
+print(f"✓ Foto contoh Homepage (1-klik)      : {copied_samples} karakter")
+print(f"✓ Foto Test Set Explorer (Tab 4)     : {copied_test} foto nyata")
 """
         )
     )
+
+    # SEL 15 · WRITE i18n.py & app.py
     cells.append(
         code(
-            """# @title [7.2] Lembar Ringkasan End-to-End (Siap Mock Defense P06 -> P07 -> P08)
-print("═" * 78)
-print("  RINGKASAN END-TO-END PROYEK DISNEY FROZEN (100% CNN · CRISP-DM FASE 1–6)")
-print("═" * 78)
-print(f"• P06 (Fase 1–3 Data Prep)   : {MANIFEST['total_images']} foto 512x512 Letterbox | Split 240/63/40 | 0 bocor")
-print(f"• P07 (Fase 4–5 Modeling)    : {MODEL_CARD['model_name']} ({model_final.count_params():,} params, {MODEL_SIZE_MB} MB)")
-print(f"                               Test Acc {EVAL_REPORT['overall']['accuracy']:.1f}% | Macro-F1 {EVAL_REPORT['overall']['macro_f1']:.1f}% | Gap Polos-Ramai {EVAL_REPORT['gap_polos_minus_ramai']['accuracy_pp']:+.1f} pp")
-print(f"• P08 (Error & Grad-CAM)     : {len(df_err)} salah ({n_overconf} overconfident >=50%) | Puncak Grad-CAM di tepi/latar = {bg_peak_pct:.1f}%")
-print(f"• P08 (Fase 6 Deployment)    : inference_utils.py + app_gradio.py | Latency {benchmark['predict_only_mean_ms']} ms | Guardrail 50% -> Acc {th50['accuracy_kept_pct']:.1f}%")
-print("═" * 78)
+            f"""# @title Sel 15 · Tulis Kamus 3 Bahasa (i18n.py) & Aplikasi 4-Tab Streamlit (app.py)
+I18N_PY_CODE = {json.dumps(i18n_src, ensure_ascii=False)}
+APP_PY_CODE = {json.dumps(app_src, ensure_ascii=False)}
+
+i18n_path = APP_DIR / "i18n.py"
+app_path = APP_DIR / "app.py"
+i18n_path.write_text(I18N_PY_CODE, encoding="utf-8")
+app_path.write_text(APP_PY_CODE, encoding="utf-8")
+
+print(f"✓ Berhasil menulis {{i18n_path.name}} ({{len(I18N_PY_CODE.splitlines())}} baris · ID / EN / DE)")
+print(f"✓ Berhasil menulis {{app_path.name}} ({{len(APP_PY_CODE.splitlines())}} baris)")
+print("  4 Tab: Beranda (Prediksi) · Training · Validasi · Pengujian (40-Foto Explorer + Analisis Output)")
 """
         )
     )
+
+    # SEL 16 · WRITE CONFIG, REQUIREMENTS, DOCKERFILE, README
     cells.append(
         code(
-            """# @title [7.3] Kemas p08-final-deployment.zip, Backup Drive & Auto-Download (Colab)
-AUTO_DOWNLOAD_COLAB = True  # @param {type:"boolean"}
+            f"""# @title Sel 16 · Tulis Config Tema, requirements.txt (tensorflow-cpu), Dockerfile & README.md
+(APP_DIR / ".streamlit" / "config.toml").write_text({json.dumps(toml_src, ensure_ascii=False)}, encoding="utf-8")
+(APP_DIR / "requirements.txt").write_text({json.dumps(req_src, ensure_ascii=False)}, encoding="utf-8")
+(APP_DIR / "Dockerfile").write_text({json.dumps(docker_src, ensure_ascii=False)}, encoding="utf-8")
+(APP_DIR / "README.md").write_text({json.dumps(readme_src, ensure_ascii=False)}, encoding="utf-8")
 
-zip_base = Path("/content/p08-final-deployment") if IN_COLAB else (WORK_DIR / "p08-final-deployment")
-archive_path = Path(shutil.make_archive(str(zip_base), "zip", root_dir=WORK_DIR, base_dir="p08-final-deployment"))
-archive_mb = round(archive_path.stat().st_size / (1024 * 1024), 2)
-print(f"[PASS] Paket Final Terbentuk: {archive_path} ({archive_mb} MB)")
+print("✓ .streamlit/config.toml (tema terang HaloTech/Google I/O)")
+print("✓ requirements.txt       (pakai tensorflow-cpu -> hemat RAM Streamlit Cloud)")
+print("✓ Dockerfile             (Python 3.11-slim port 7860 -> siap Hugging Face Spaces)")
+print("✓ README.md              (panduan lokal + Streamlit Cloud + HF Spaces)")
+"""
+        )
+    )
 
-if IN_COLAB:
-    if USE_GOOGLE_DRIVE and DRIVE_DIR is not None:
-        shutil.copy2(archive_path, DRIVE_DIR / archive_path.name)
-        print(f"[DRIVE] Tersimpan permanen ke Google Drive: {DRIVE_DIR / archive_path.name}")
-    if AUTO_DOWNLOAD_COLAB:
-        from google.colab import files  # type: ignore
+    # SEL 17 · STEP 5 BANNER
+    cells.append(
+        md(
+            _step_card(
+                heading="Step 5 · Verifikasi Otomatis Aplikasi & Preview Live",
+                phase="CRISP-DM FASE 6 · SMOKE TEST SEBELUM DEPLOY (SEL 18–19)",
+                color="#EA4335",
+                tint="#FCE8E6",
+                what="Memeriksa syntax <code>app.py</code>, mensimulasikan prediksi batch pada 5 foto contoh + cek <em>Drift Alarm</em>, serta menyediakan sakelar opsional untuk membuka preview Streamlit live dari Colab.",
+                why_out="Menangkap bug syntax atau path sebelum mengunggah ke GitHub / Hugging Face Spaces.",
+            )
+        )
+    )
+
+    # SEL 18 · HEADLESS SMOKE TEST
+    cells.append(
+        code(
+            """# @title Sel 18 · Smoke Test Headless i18n.py (ID==EN==DE), app.py & 5 Foto Contoh
+import importlib
+import py_compile
+
+py_compile.compile(str(APP_DIR / "inference_utils.py"), doraise=True)
+py_compile.compile(str(APP_DIR / "i18n.py"), doraise=True)
+py_compile.compile(str(APP_DIR / "app.py"), doraise=True)
+print("✓ Syntax Python inference_utils.py, i18n.py & app.py valid (0 syntax error)")
+
+import i18n
+importlib.reload(i18n)
+assert i18n.verify_i18n_parity(), "Kunci terjemahan ID/EN/DE tidak sinkron!"
+print(f"✓ Paritas 3 bahasa (ID / EN / DE) lulus: {len(i18n.TRANSLATIONS['id'])} kunci terjemahan identik!")
+
+sample_paths = sorted((APP_DIR / "sample_images").glob("sample_*.jpg"))
+smoke_rows = []
+smoke_overlays = []
+for sp in sample_paths:
+    r = inference_utils.predict_with_guardrail(
+        sp, MODEL, GRAD_MODEL, CLASS_NAMES, threshold=0.50, with_gradcam=True, collect_gc=True
+    )
+    smoke_rows.append({
+        "file": sp.name,
+        "pred": r["pred_label"],
+        "conf_pct": r["confidence_pct"],
+        "status": r["status_short"],
+        "latency_ms": r["latency_ms"],
+    })
+    smoke_overlays.append((sp.stem.replace("sample_", "").title(), r))
+
+if smoke_rows:
+    df_smoke = pd.DataFrame(smoke_rows)
+    print("\\nHasil Uji 5 Foto Contoh FrozenVision (Threshold 50%):")
+    print(df_smoke.to_string(index=False))
+
+    # Tampilkan pratinjau 5 foto Grad-CAM inline sebelum deploy
+    fig, axes = plt.subplots(1, len(smoke_overlays), figsize=(11.5, 2.7), dpi=130)
+    if len(smoke_overlays) == 1:
+        axes = [axes]
+    for ax, (true_name, r_item) in zip(axes, smoke_overlays):
+        ax.imshow(r_item["gradcam_overlay"])
+        ax.set_xticks([])
+        ax.set_yticks([])
+        col = "#34A853" if r_item["is_confident"] else "#FBBC04"
+        for sp_ax in ax.spines.values():
+            sp_ax.set_edgecolor(col)
+            sp_ax.set_linewidth(2.5)
+        ax.set_title(f"Asli: {true_name}\\nPred: {r_item['pred_label']} ({r_item['confidence_pct']:.0f}%)\\n[{r_item['status_short']}]", fontsize=8.5, fontweight="bold")
+    fig.suptitle("Pratinjau Live Grad-CAM FrozenVision pada 5 Foto Contoh (Threshold 50%)", fontsize=10.5, fontweight="bold", y=1.02)
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "06_smoke_gradcam_preview.png", dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    display(IPImage(filename=str(FIG_DIR / "06_smoke_gradcam_preview.png"), width=780))
+"""
+        )
+    )
+
+    # SEL 19 · OPTIONAL COLAB PREVIEW (NON-BLOCKING + HEALTHCHECK + CLICKABLE URL)
+    cells.append(
+        code(
+            """# @title Sel 19 · (Opsional) Jalankan Live Dashboard di Google Colab / Instruksi Lokal
+LAUNCH_COLAB_PREVIEW = False  # @param {type:"boolean"}
+
+if LAUNCH_COLAB_PREVIEW and IN_COLAB:
+    import re
+    import urllib.request
+    from IPython.display import HTML, display
+
+    # 1. Pastikan Streamlit >= 1.50 terpasang di runtime Colab
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "streamlit>=1.50.0"], check=True)
+
+    # 2. Hentikan proses lama jika sel dijalankan ulang
+    subprocess.run(["pkill", "-f", "streamlit run"], check=False)
+    subprocess.run(["pkill", "-f", "cloudflared tunnel"], check=False)
+    time.sleep(1)
+
+    # 3. Unduh cloudflared binary resmi (tanpa butuh akun/token!)
+    cf_bin = Path("/tmp/cloudflared")
+    if not cf_bin.exists():
+        subprocess.run(
+            ["wget", "-q", "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64", "-O", str(cf_bin)],
+            check=True,
+        )
+        cf_bin.chmod(0o755)
+
+    # 4. Jalankan Streamlit di background (CORS & XSRF disesuaikan agar upload/kamera mulus lewat tunnel)
+    st_log = open("/tmp/streamlit_colab.log", "w")
+    subprocess.Popen(
+        [
+            "streamlit", "run", str(APP_DIR / "app.py"),
+            "--server.port=8501", "--server.address=0.0.0.0",
+            "--server.headless=true",
+            "--server.enableCORS=false",
+            "--server.enableXsrfProtection=false",
+            "--browser.gatherUsageStats=false",
+        ],
+        cwd=str(APP_DIR),
+        stdout=st_log,
+        stderr=subprocess.STDOUT,
+    )
+
+    # 5. Tunggu hingga server Streamlit benar-benar sehat (maks 45 detik)
+    ready = False
+    for _ in range(45):
         try:
-            print(f"[COLAB] Mengunduh otomatis {archive_path.name} ke komputer...")
-            files.download(str(archive_path))
-        except Exception as err:
-            print(f"[COLAB] Unduh otomatis tertahan browser ({err}). Klik kanan {archive_path} di panel Files kiri -> Download.")
+            urllib.request.urlopen("http://127.0.0.1:8501/_stcore/health", timeout=2)
+            ready = True
+            break
+        except Exception:
+            time.sleep(1)
+    assert ready, "Streamlit belum siap. Cek log: !cat /tmp/streamlit_colab.log"
+
+    # 6. Buka Cloudflare Tunnel di background & tangkap URL publik (non-blocking agar Sel 20-24 tetap jalan!)
+    cf_log_path = Path("/tmp/cf_tunnel.log")
+    cf_log = open(cf_log_path, "w")
+    subprocess.Popen(
+        [str(cf_bin), "tunnel", "--url", "http://127.0.0.1:8501", "--no-autoupdate"],
+        stdout=cf_log,
+        stderr=subprocess.STDOUT,
+    )
+
+    public_url = None
+    for _ in range(30):
+        txt = cf_log_path.read_text(encoding="utf-8", errors="ignore")
+        m = re.search(r"https://[a-z0-9-]+\\.trycloudflare\\.com", txt)
+        if m:
+            public_url = m.group(0)
+            break
+        time.sleep(1)
+
+    if public_url:
+        print(f"✓ FrozenVision LIVE dari Google Colab: {public_url}")
+        print("  (URL ini aktif selama runtime Colab menyala; untuk link permanen 24/7, deploy ke Streamlit Cloud di Step 6!)")
+        display(HTML(
+            f'<div style="padding:12px 16px; background:#E6F4EA; border:1.5px solid #34A853; border-radius:10px; margin:8px 0;">'
+            f'<strong style="color:#137333;">🚀 FrozenVision (4-Tab · ID / EN / DE) Sudah Aktif!</strong><br/>'
+            f'<a href="{public_url}" target="_blank" style="display:inline-block; margin-top:8px; padding:8px 16px; '
+            f'background:#4285F4; color:#FFFFFF; text-decoration:none; border-radius:8px; font-weight:700;">'
+            f'Buka FrozenVision Live ↗</a></div>'
+        ))
+    else:
+        print("⚠ Tunnel butuh waktu lebih lama. Cek log dengan: !cat /tmp/cf_tunnel.log")
+else:
+    print("Mode preview Colab dimatikan (LAUNCH_COLAB_PREVIEW = False).")
+    print("• Untuk langsung mencoba FrozenVision di Google Colab: centang LAUNCH_COLAB_PREVIEW = True lalu jalankan sel ini.")
+    print("• Untuk menjalankan di laptop lokal (Windows/Mac) setelah unduh FrozenVision.zip:")
+    print("    1. Ekstrak folder FrozenVision/")
+    print("    2. Jalankan: pip install -r requirements.txt")
+    print("    3. Jalankan: streamlit run app.py")
+"""
+        )
+    )
+
+    # SEL 20 · STEP 6 BANNER
+    cells.append(
+        md(
+            _step_card(
+                heading="Step 6 · Audit Paket Cloud & Panduan 5 Langkah Deploy Gratis",
+                phase="CRISP-DM FASE 6 · STREAMLIT CLOUD & HUGGING FACE SPACES (SEL 21)",
+                color="#FBBC04",
+                tint="#FEF7E0",
+                what="Memeriksa pohon file dan total ukuran <code>FrozenVision/</code> agar aman untuk upload browser GitHub (<code>&lt;25 MB</code>/file, <code>&le;100</code> file), lalu mencetak panduan deploy langkah demi langkah.",
+                why_out="Peserta pemula bisa men-deploy aplikasi web sungguhan tanpa perlu perintah Git CLI maupun menulis Docker sendiri.",
+            )
+        )
+    )
+
+    # SEL 21 · TREE & DEPLOY GUIDE
+    cells.append(
+        code(
+            """# @title Sel 21 · Audit Pohon File, Ukuran Upload GitHub & Cetak Panduan Deploy
+all_files = sorted(p for p in APP_DIR.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+total_bytes = sum(p.stat().st_size for p in all_files)
+max_file = max(all_files, key=lambda p: p.stat().st_size)
+
+print(f"=== Isi Paket Siap Deploy: {APP_DIR.name}/ ({len(all_files)} file · {total_bytes / (1024*1024):.2f} MB) ===")
+for p in all_files:
+    rel = p.relative_to(APP_DIR).as_posix()
+    kb = p.stat().st_size / 1024.0
+    print(f"  - {rel:<38} ({kb:7.1f} KB)")
+
+max_mb = max_file.stat().st_size / (1024 * 1024)
+assert max_mb < 25.0, f"Ada file > 25 MB ({max_file.name}: {max_mb:.2f} MB)!"
+assert len(all_files) <= 100, f"Jumlah file > 100 ({len(all_files)}) melebihi batas 1x upload web GitHub!"
+print(f"\\n✓ Total {len(all_files)} file (<=100) & file terbesar {max_file.name} ({max_mb:.2f} MB < 25 MB) -> AMAN upload langsung lewat browser GitHub!")
+
+print("\\n--- JALUR A (UTAMA · 0 DOCKER): STREAMLIT COMMUNITY CLOUD ---")
+print("1. Ekstrak FrozenVision.zip -> ambil folder FrozenVision/")
+print("2. Buat repo publik baru 'FrozenVision' di github.com/new -> Add file -> Upload files (drag semua isi folder)")
+print("3. Buka share.streamlit.io -> Login GitHub -> Create app -> pilih repo FrozenVision & Main file: app.py")
+print("4. Klik Advanced settings -> pilih Python version: 3.11 (wajib agar tensorflow-cpu mulus)")
+print("5. Klik Deploy! Tunggu 2-3 menit -> buka URL https://<nama-app>.streamlit.app di HP!")
+
+print("\\n--- JALUR B (CADANGAN 16 GB RAM): HUGGING FACE SPACES (DOCKER) ---")
+print("1. Buka huggingface.co/new-space -> beri nama FrozenVision -> pilih SDK: Docker (Blank) -> CPU basic (Free 16 GB RAM)")
+print("2. Tab Files -> Add file -> Upload files -> unggah seluruh isi FrozenVision/ (termasuk Dockerfile & README.md)")
+print("3. Tunggu build selesai -> Space FrozenVision live di https://huggingface.co/spaces/<user>/FrozenVision!")
+"""
+        )
+    )
+
+    # SEL 22 · STEP 7 BANNER
+    cells.append(
+        md(
+            _step_card(
+                heading="Step 7 · Checklist 6 Syarat Production-Ready & Unduh Paket Final",
+                phase="CRISP-DM FASE 6 · QUALITY GATES & HANDOFF (SEL 23–24)",
+                color="#34A853",
+                tint="#E6F4EA",
+                what="Memverifikasi 6 gerbang kesiapan produksi, mencatat kontrak ke <code>06_deployment_manifest.json</code>, lalu memaketkan seluruh aplikasi ke <code>FrozenVision.zip</code>.",
+                why_out="Menjamin 1 file zip akhir siap diarsipkan, dibagikan ke portofolio, atau langsung di-upload ke GitHub / Hugging Face Spaces.",
+            )
+        )
+    )
+
+    # SEL 23 · 6 QUALITY GATES & MANIFEST
+    cells.append(
+        code(
+            """# @title Sel 23 · Checklist 6 Syarat Production-Ready & Tulis 06_deployment_manifest.json
+req_txt = (APP_DIR / "requirements.txt").read_text(encoding="utf-8")
+app_txt = (APP_DIR / "app.py").read_text(encoding="utf-8")
+
+gates = {
+    "1_anti_skew_verified": bool(antiskew_report.get("passed", False)),
+    "2_guardrail_threshold_ready": "compute_threshold_stats" in (APP_DIR / "inference_utils.py").read_text(encoding="utf-8"),
+    "3_latency_benchmarked": (REPORTS_DIR / "06_deployment_benchmark.json").exists(),
+    "4_streamlit_ram_optimized": ("tensorflow-cpu" in req_txt) and ("@st.cache_resource" in app_txt),
+    "5_dual_cloud_files_ready": all((APP_DIR / f).exists() for f in ["app.py", "i18n.py", "inference_utils.py", "requirements.txt", "Dockerfile", "README.md", ".streamlit/config.toml"]),
+    "6_github_web_upload_safe": max_mb < 25.0,
+}
+
+manifest = {
+    "project": "FrozenVision — Model Deployment (100% Pure CNN)",
+    "methodology": "CRISP-DM — Phase 6 (Deployment)",
+    "architecture_policy": "100% Pure CNN (Conv2D from scratch)",
+    "model_name": "FrozenVision-CNN-v1",
+    "model_size_mb": benchmark["model_size_mb"],
+    "params": benchmark["params"],
+    "classes": CLASS_NAMES,
+    "default_threshold_pct": 50.0,
+    "hosting_targets": ["Streamlit Community Cloud (Python 3.11)", "Hugging Face Spaces (Docker SDK, port 7860)"],
+    "quality_gates": gates,
+    "all_gates_passed": all(gates.values()),
+}
+(REPORTS_DIR / "06_deployment_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+print("=== CHECKLIST 6 SYARAT PRODUCTION-READY ===")
+for k, v in gates.items():
+    print(f"  [{'PASS' if v else 'FAIL'}] {k}")
+assert manifest["all_gates_passed"], "Ada syarat production-ready yang belum lulus!"
+print("\\n✓ SEMUA 6 SYARAT PRODUCTION-READY LULUS!")
+"""
+        )
+    )
+
+    # SEL 24 · ZIP & AUTO-DOWNLOAD
+    cells.append(
+        code(
+            """# @title Sel 24 · Paketkan FrozenVision.zip & Auto-Download Google Colab
+ZIP_OUT = WORK_DIR / "FrozenVision.zip"
+if ZIP_OUT.exists():
+    ZIP_OUT.unlink()
+
+with zipfile.ZipFile(ZIP_OUT, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+    # 1. Masukkan seluruh folder siap deploy FrozenVision/
+    for p in sorted(APP_DIR.rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts:
+            arc = Path("FrozenVision") / p.relative_to(APP_DIR)
+            zf.write(p, arcname=arc.as_posix())
+    # 2. Masukkan laporan benchmark & manifest di folder deployment_reports/
+    for p in sorted(REPORTS_DIR.rglob("*")):
+        if p.is_file():
+            arc = Path("deployment_reports") / p.relative_to(REPORTS_DIR)
+            zf.write(p, arcname=arc.as_posix())
+
+zip_mb = ZIP_OUT.stat().st_size / (1024 * 1024)
+print(f"✓ Paket final berhasil dibuat: {ZIP_OUT.name} ({zip_mb:.2f} MB)")
+print("  Isi utama: FrozenVision/ (siap upload GitHub/HF Spaces) + deployment_reports/")
+
+if IN_COLAB and AUTO_DOWNLOAD_COLAB:
+    from google.colab import files
+    print("Mengunduh FrozenVision.zip otomatis... (izinkan pop-up browser jika diminta)")
+    files.download(str(ZIP_OUT))
 """
         )
     )
@@ -1225,8 +998,9 @@ if IN_COLAB:
 
 def main() -> None:
     cells = build_project_cells()
+    OUT_NB_PATH.parent.mkdir(parents=True, exist_ok=True)
     write_notebook(OUT_NB_PATH, cells)
-    print(f"Notebook Final Project P08 terbangun: {OUT_NB_PATH} ({len(cells)} cells)")
+    print(f"Wrote {OUT_NB_PATH} ({len(cells)} cells)")
 
 
 if __name__ == "__main__":

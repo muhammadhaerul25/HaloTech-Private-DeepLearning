@@ -1,187 +1,272 @@
-"""Build deterministic visual assets & `p08_data.json` for P08 Final Project slides
-directly from real execution outputs of `final-code-project.ipynb`.
-"""
+"""Generate deterministic visual assets & `p08_data.json` for P08 Half-Project 3 (Model Deployment).
 
+Reads real executed outputs from:
+  - `frozen-cnn-dashboard/artifacts/model_card.json` & `04_eval_report.json`
+  - `workspace/deployment_reports/06_antiskew_check.json`, `06_deployment_benchmark.json`, `06_deployment_manifest.json`
+  - Preserves live Playwright HD screenshots (`ui_tab1_live.png`, `ui_tab2_dashboard.png`, `ui_tab3_batch.png`).
+"""
 from __future__ import annotations
 
 import json
-import shutil
 import sys
 from pathlib import Path
 
-import pandas as pd
-from PIL import Image
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from PIL import Image, ImageOps
 
 ROOT_DIR = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT_DIR / "tools"))
 
 from core.registry import get_session  # noqa: E402
-from build_visuals_and_videos import build_all_visuals_and_videos  # noqa: E402
 
 SESSION = get_session("P08")
 MAT_DIR = SESSION.material_dir
-WORK_DIR = MAT_DIR / "workspace"
-DEPLOY_DIR = WORK_DIR / "p08-final-deployment"
-FIGS_IN = DEPLOY_DIR / "figures"
-GC_IN = DEPLOY_DIR / "gradcam_40"
-ASSETS_OUT = SESSION.assets_dir
+APP_DIR = MAT_DIR / "FrozenVision"
+REPORTS_DIR = MAT_DIR / "workspace" / "deployment_reports"
+ASSETS_DIR = SESSION.assets_dir
+ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-P07_MAT_DIR = get_session("P07").material_dir
-P07_ASSETS = P07_MAT_DIR / "assets" / "P07"
+BLUE = "#4285F4"
+RED = "#EA4335"
+YELLOW = "#FBBC04"
+GREEN = "#34A853"
+INK = "#202124"
+MUTED = "#5F6368"
+
+plt.rcParams.update({
+    "font.family": "DejaVu Sans",
+    "axes.edgecolor": "#DADCE0",
+    "axes.linewidth": 0.9,
+})
 
 
-def _save_thumb(src: Path, dst: Path, size: tuple[int, int] = (260, 260)) -> None:
-    with Image.open(src) as im:
-        im.convert("RGB").resize(size, Image.Resampling.LANCZOS).save(dst, quality=88)
+def _make_sample_thumbs(classes: list[str]) -> list[str]:
+    thumbs = []
+    for cls in classes:
+        src = APP_DIR / "sample_images" / f"sample_{cls}.jpg"
+        dst = ASSETS_DIR / f"thumb_{cls}.jpg"
+        if src.exists():
+            im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+            im = ImageOps.fit(im, (240, 240), method=Image.Resampling.LANCZOS)
+            im.save(dst, quality=90)
+            thumbs.append(dst.name)
+    return thumbs
+
+
+def _plot_antiskew_visual(antiskew: dict) -> None:
+    """Create 3-panel real visual comparison: Clean Letterbox vs Stretched vs Double-Rescaled."""
+    sample_anna = APP_DIR / "sample_images" / "sample_anna.jpg"
+    im = ImageOps.exif_transpose(Image.open(sample_anna)).convert("RGB")
+    # Crop slightly to simulate 3:4 portrait camera photo before letterbox
+    w, h = im.size
+    crop_34 = im.crop((int(w * 0.125), 0, int(w * 0.875), h))
+    clean_lb = ImageOps.pad(crop_34, (512, 512), color=(215, 215, 215), method=Image.Resampling.LANCZOS)
+    stretched = crop_34.resize((512, 512), Image.Resampling.LANCZOS)
+    # Darkened representation to visually explain values shrunk to [0..0.0039] after /255 twice
+    dark_arr = np.clip(np.asarray(clean_lb, dtype=np.float32) * 0.14, 0, 255).astype(np.uint8)
+    bug_demo = antiskew.get("double_rescaling_bug_demo", {})
+
+    fig, axes = plt.subplots(1, 3, figsize=(10.5, 4.25), dpi=160)
+    panels = [
+        (
+            clean_lb,
+            "1. BENAR (inference_utils.py)",
+            f"EXIF + Letterbox 512x512 · uint8\nPrediksi: {bug_demo.get('clean_pred', 'Anna')} ({bug_demo.get('clean_conf_pct', 61.5):.1f}%) ✓",
+            GREEN,
+        ),
+        (
+            stretched,
+            "2. SKEW #1: Stretch Paksa",
+            "Tanpa padding -> karakter gepeng!\nProporsi tubuh berubah dari training ✕",
+            YELLOW,
+        ),
+        (
+            dark_arr,
+            "3. SKEW #2: Bug /255 Dua Kali",
+            f"Piksel mengecil ~0.002 (hampir hitam!)\nPrediksi rusak: {bug_demo.get('double_rescale_pred', 'Sven')} ({bug_demo.get('double_rescale_conf_pct', 22.3):.1f}%) ✕",
+            RED,
+        ),
+    ]
+    for ax, (img_obj, title, sub, col) in zip(axes, panels):
+        ax.imshow(img_obj)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_edgecolor(col)
+            sp.set_linewidth(3.0)
+        ax.set_title(title, fontsize=10.5, fontweight="bold", color=INK, pad=8)
+        ax.set_xlabel(sub, fontsize=8.8, color=INK, labelpad=8, fontweight="bold")
+
+    fig.suptitle(
+        "Dampak Nyata Training-Serving Skew pada FrozenVision CNN (IMG_6841 · Anna)",
+        fontsize=11.5,
+        fontweight="bold",
+        color=INK,
+        y=0.98,
+    )
+    fig.tight_layout(rect=[0, 0.06, 1, 0.92])
+    fig.savefig(ASSETS_DIR / "01_antiskew_visual_compare.png", dpi=160, bbox_inches="tight", pad_inches=0.14)
+    plt.close(fig)
+
+
+def _plot_threshold_tradeoff(benchmark: dict) -> None:
+    sweep = benchmark["threshold_sweep"]
+    thrs = [x["threshold_pct"] for x in sweep]
+    covs = [x["coverage_pct"] for x in sweep]
+    accs = [x["answered_acc_pct"] for x in sweep]
+
+    fig, ax = plt.subplots(figsize=(7.2, 3.85), dpi=160)
+    ax.plot(thrs, accs, marker="o", lw=2.6, color=GREEN, label="Akurasi Foto Terjawab (%)")
+    ax.plot(thrs, covs, marker="s", lw=2.6, color=BLUE, label="Coverage / Foto Terjawab Otomatis (%)")
+    ax.axvline(50, color=RED, ls="--", lw=1.8, label="Batas Default Guardrail (50%)")
+    ax.axhline(37.5, color=MUTED, ls=":", lw=1.3, label="Akurasi Tanpa Guardrail (37.5%)")
+
+    # Highlight key points at 50%
+    p50 = next(x for x in sweep if x["threshold_pct"] == 50)
+    ax.annotate(
+        f"50%: Acc {p50['answered_acc_pct']:.1f}%\n(+17.0 pp)",
+        xy=(50, p50["answered_acc_pct"]),
+        xytext=(54, 62),
+        fontsize=8.8,
+        fontweight="bold",
+        color="#137333",
+        arrowprops={"arrowstyle": "->", "color": GREEN, "lw": 1.3},
+        bbox={"boxstyle": "round,pad=0.35", "fc": "#E6F4EA", "ec": GREEN, "lw": 1.0},
+    )
+    ax.annotate(
+        f"Coverage {p50['coverage_pct']:.1f}%\n({p50['answered']}/40 foto)",
+        xy=(50, p50["coverage_pct"]),
+        xytext=(55, 22),
+        fontsize=8.5,
+        fontweight="bold",
+        color="#1A73E8",
+        arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1.3},
+        bbox={"boxstyle": "round,pad=0.35", "fc": "#E8F0FE", "ec": BLUE, "lw": 1.0},
+    )
+
+    ax.set_ylim(-5, 109)
+    ax.set_xlim(28, 82)
+    ax.set_xlabel("Confidence Threshold (%)", fontsize=9.8, fontweight="bold", color=INK)
+    ax.set_ylabel("Persentase (%)", fontsize=9.8, fontweight="bold", color=INK)
+    ax.set_title("Trade-Off Guardrail pada 40 Foto Test Set (FrozenVision)", fontsize=10.8, fontweight="bold", color=INK, pad=9)
+    ax.grid(alpha=0.25, ls=":")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="upper left", fontsize=8.2, frameon=True)
+    fig.tight_layout()
+    fig.savefig(ASSETS_DIR / "02_threshold_tradeoff.png", dpi=160)
+    plt.close(fig)
+
+
+def _plot_latency_benchmark(benchmark: dict) -> None:
+    plain_ms = benchmark["plain_inference_ms"]["mean"]
+    plain_p95 = benchmark["plain_inference_ms"]["p95"]
+    gc_ms = benchmark["with_gradcam_ms"]["mean"]
+    gc_p95 = benchmark["with_gradcam_ms"]["p95"]
+
+    labels = [
+        "1 Kedipan Mata Manusia\n(Batas Terasa Instan)",
+        "CNN + Grad-CAM Overlay\n(Tab 1 & Tab 4 · CPU)",
+        "CNN Inferensi Murni\n(Tanpa Grad-CAM · CPU)",
+    ]
+    vals = [300.0, gc_ms, plain_ms]
+    colors = ["#DADCE0", BLUE, GREEN]
+    notes = [
+        "300.0 ms (referensi persepsi manusia)",
+        f"{gc_ms:.1f} ms (P95: {gc_p95:.1f} ms · ~{300.0/gc_ms:.1f}x lebih cepat)",
+        f"{plain_ms:.1f} ms (P95: {plain_p95:.1f} ms · ~{benchmark['plain_inference_ms']['throughput_fps']:.1f} foto/dtk)",
+    ]
+
+    fig, ax = plt.subplots(figsize=(7.6, 3.6), dpi=160)
+    bars = ax.barh(labels, vals, color=colors, height=0.52, edgecolor=INK, linewidth=0.7)
+    ax.set_xlim(0, 520)
+    ax.set_xlabel("Waktu Proses per Foto (milidetik / ms — makin kecil makin cepat)", fontsize=9.3, fontweight="bold", color=INK)
+    ax.set_title(
+        f"Benchmark Kecepatan CPU Nyata — FrozenVision ({benchmark['model_size_mb']} MB · {benchmark['params']:,} params)",
+        fontsize=10.2,
+        fontweight="bold",
+        color=INK,
+        pad=10,
+    )
+    for b, v, note in zip(bars, vals, notes):
+        ax.text(v + 7, b.get_y() + b.get_height() / 2, note, va="center", fontsize=8.4, fontweight="bold", color=INK)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="x", alpha=0.25, ls=":")
+    fig.tight_layout()
+    fig.savefig(ASSETS_DIR / "03_latency_benchmark.png", dpi=160)
+    plt.close(fig)
+
+
+def _plot_hosting_comparison() -> None:
+    """Visual comparison of free RAM ceiling & beginner friendliness across hosting routes."""
+    platforms = [
+        "Streamlit Cloud\n(0 Docker · GitHub Web)",
+        "Hugging Face Spaces\n(Docker SDK · Port 7860)",
+        "Google Colab Preview\n(Sementara · Tunnel)",
+    ]
+    ram_gb = [2.7, 16.0, 12.7]
+    colors = [BLUE, GREEN, YELLOW]
+    annots = [
+        "~1–2.7 GB RAM dinamis\nWajib tf-cpu + @st.cache_resource",
+        "16 GB RAM & 2 vCPU gratis\nAnti-OOM 100% · Dockerfile otomatis",
+        "~12.7 GB RAM (runtime Colab)\nAktif selama tab Colab menyala",
+    ]
+
+    fig, ax = plt.subplots(figsize=(7.6, 3.55), dpi=160)
+    bars = ax.barh(platforms, ram_gb, color=colors, height=0.52, edgecolor=INK, linewidth=0.7)
+    ax.set_xlim(0, 31.5)
+    ax.set_xlabel("Kapasitas RAM Gratis (GB)", fontsize=9.3, fontweight="bold", color=INK)
+    ax.set_title("Perbandingan Kapasitas RAM Gratis 3 Jalur Menjalankan FrozenVision", fontsize=10.3, fontweight="bold", color=INK, pad=10)
+    for b, v, txt in zip(bars, ram_gb, annots):
+        ax.text(v + 0.55, b.get_y() + b.get_height() / 2, txt, va="center", fontsize=8.3, fontweight="bold", color=INK, linespacing=1.3)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis="x", alpha=0.25, ls=":")
+    fig.tight_layout()
+    fig.savefig(ASSETS_DIR / "04_hosting_ram_compare.png", dpi=160)
+    plt.close(fig)
 
 
 def main() -> None:
-    if not (DEPLOY_DIR / "deployment_manifest.json").exists():
-        raise SystemExit(
-            f"Output nyata P08 belum ditemukan di {DEPLOY_DIR}!\n"
-            f"Jalankan final-code-project.ipynb terlebih dahulu."
-        )
+    model_card = json.loads((APP_DIR / "artifacts" / "model_card.json").read_text(encoding="utf-8"))
+    eval_report = json.loads((APP_DIR / "artifacts" / "04_eval_report.json").read_text(encoding="utf-8"))
+    antiskew = json.loads((REPORTS_DIR / "06_antiskew_check.json").read_text(encoding="utf-8"))
+    benchmark = json.loads((REPORTS_DIR / "06_deployment_benchmark.json").read_text(encoding="utf-8"))
+    manifest = json.loads((REPORTS_DIR / "06_deployment_manifest.json").read_text(encoding="utf-8"))
 
-    ASSETS_OUT.mkdir(parents=True, exist_ok=True)
+    classes = list(model_card["classes"])
+    thumbs = _make_sample_thumbs(classes)
+    _plot_antiskew_visual(antiskew)
+    _plot_threshold_tradeoff(benchmark)
+    _plot_latency_benchmark(benchmark)
+    _plot_hosting_comparison()
 
-    manifest = json.loads((DEPLOY_DIR / "deployment_manifest.json").read_text(encoding="utf-8"))
-    bench = json.loads((DEPLOY_DIR / "06_deployment_benchmark.json").read_text(encoding="utf-8"))
-    model_card = json.loads((DEPLOY_DIR / "model_card.json").read_text(encoding="utf-8"))
-    df_err = pd.read_csv(DEPLOY_DIR / "05_error_analysis.csv")
-    df_att = pd.read_csv(DEPLOY_DIR / "05_gradcam_attention.csv")
-    df_rmap = pd.read_csv(DEPLOY_DIR / "06_report_artifact_map.csv")
-
-    data_dir_candidates = [
-        WORK_DIR / "input_dataset" / "dataset-final",
-        get_session("P06").material_dir / "workspace" / "dataset-final",
-    ]
-    data_dir = next((p for p in data_dir_candidates if (p / "test").exists()), None)
-    assert data_dir is not None, "Folder dataset-final/test tidak ditemukan!"
-
-    # 1. Salin seluruh grafik utama hasil eksekusi notebook
-    fig_names = [
-        "05_error_gallery.png",
-        "05_error_taxonomy.png",
-        "05_gradcam_anatomy.png",
-        "05_gradcam_attention_summary.png",
-        "05_gradcam_matrix_2x2.png",
-        "05_gradcam_blindspot.png",
-        "06_threshold_tradeoff.png",
-        "06_demo_inference_card.png",
-    ]
-    for fn in fig_names:
-        shutil.copy2(FIGS_IN / fn, ASSETS_OUT / fn)
-
-    # 2. Thumbnail 5 karakter untuk Cover
-    classes = list(manifest["classes"])
-    for c in classes:
-        src_th = P07_ASSETS / f"thumb_{c}.jpg"
-        if src_th.exists():
-            shutil.copy2(src_th, ASSETS_OUT / f"thumb_{c}.jpg")
-
-    # 3. 4 Kuadran Grad-CAM Interaktif (Widget #1 di S18): foto asli + overlay Grad-CAM nyata
-    quad_defs = [
-        ("ok_polos", "Benar · Polos", True, "polos", "Model fokus ke figurin pada latar bersih dan berhasil menebak tepat."),
-        ("ok_ramai", "Benar · Ramai", True, "ramai", "Meski latar ramai, fitur warna & siluet dominan masih tertangkap tepat."),
-        ("err_polos", "Salah · Polos", False, "polos", "Pada latar polos, rata-rata GAP masih mudah menarik karakter blind spot ke kelas dominan."),
-        ("err_ramai", "Salah · Ramai", False, "ramai", "Overconfident Error di latar ramai: garis rak & cahaya redup ikut memicu aktivasi kelas keliru."),
-    ]
-    quad_items = []
-    for qkey, qlabel, is_ok, kond, note_txt in quad_defs:
-        sub = df_att[(df_att["correct"] == is_ok) & (df_att["kondisi"] == kond)].sort_values("confidence", ascending=False)
-        row = sub.iloc[0] if len(sub) else df_att.iloc[0]
-        orig_dst = ASSETS_OUT / f"quad_{qkey}_orig.jpg"
-        gc_dst = ASSETS_OUT / f"quad_{qkey}_gc.jpg"
-        _save_thumb(data_dir / row["file_path"], orig_dst, (320, 320))
-        _save_thumb(GC_IN / row["gradcam_file"], gc_dst, (320, 320))
-        quad_items.append({
-            "key": qkey,
-            "label": qlabel,
-            "correct": bool(row["correct"]),
-            "kondisi": str(row["kondisi"]),
-            "filename": str(row["filename"]),
-            "true_label": str(row["true_class"]).title(),
-            "pred_label": str(row["pred_class"]).title(),
-            "confidence": round(float(row["confidence"]), 1),
-            "center_energy_pct": round(float(row["center_energy_pct"]), 1),
-            "border_energy_pct": round(float(row["border_energy_pct"]), 1),
-            "peak_in_center": bool(row["peak_in_center"]),
-            "orig_img": f"assets/P08/{orig_dst.name}",
-            "gc_img": f"assets/P08/{gc_dst.name}",
-            "note": note_txt,
-        })
-
-    # Cover sample Grad-CAM
-    shutil.copy2(ASSETS_OUT / "quad_ok_ramai_orig.jpg", ASSETS_OUT / "cover_orig.jpg")
-    shutil.copy2(ASSETS_OUT / "quad_ok_ramai_gc.jpg", ASSETS_OUT / "cover_gc.jpg")
-
-    # 4. Top-5 Overconfident Errors untuk S08 (plus real orig & Grad-CAM thumb paths)
-    overconf_df = df_err[df_err["overconfident_error"] == True].sort_values("confidence", ascending=False)
-    top_overconf = []
-    for idx_oc, (_, r) in enumerate(overconf_df.head(5).iterrows()):
-        top_overconf.append({
-            "filename": str(r["filename"]),
-            "kondisi": str(r["kondisi"]),
-            "true_label": str(r["true_class"]).title(),
-            "pred_label": str(r["pred_class"]).title(),
-            "confidence": round(float(r["confidence"]), 1),
-            "true_prob": round(float(r["true_class_prob"]), 1),
-            "top2_label": str(r["top2_class"]).title(),
-            "top2_prob": round(float(r["top2_prob"]), 1),
-            "category": str(r["error_category"]),
-            "orig_thumb": f"assets/P08/oc_{idx_oc}_orig.jpg",
-            "gc_thumb": f"assets/P08/oc_{idx_oc}_gc.jpg",
-        })
-
-    # 5. Bangun seluruh visualisasi nyata, ilustrasi crop, & 3 video .webm (+ poster PNG)
-    extra_visual_meta = build_all_visuals_and_videos(
-        assets_out=ASSETS_OUT,
-        deploy_dir=DEPLOY_DIR,
-        data_dir=data_dir,
-        df_err=df_err,
-        df_att=df_att,
-        bench=bench,
-        classes=classes,
-    )
-
-    zip_path = WORK_DIR / "p08-final-deployment.zip"
-    zip_mb = round(zip_path.stat().st_size / (1024 * 1024), 2) if zip_path.exists() else 0.0
-
-    # Per-condition attention summary
-    ok_center_e = round(float(df_att[df_att["correct"]]["center_energy_pct"].mean()), 1)
-    err_center_e = round(float(df_att[~df_att["correct"]]["center_energy_pct"].mean()), 1)
-    ok_peak_c = round(float(df_att[df_att["correct"]]["peak_in_center"].mean() * 100), 1)
-    err_peak_c = round(float(df_att[~df_att["correct"]]["peak_in_center"].mean() * 100), 1)
+    # Count deployable files and sizes
+    app_files = sorted(p for p in APP_DIR.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
+    total_app_mb = round(sum(p.stat().st_size for p in app_files) / (1024 * 1024), 2)
+    max_file_mb = round(max(p.stat().st_size for p in app_files) / (1024 * 1024), 2)
 
     p08_data = {
-        "session_id": "P08",
-        "material_folder": SESSION.folder_name,
-        "model_name": manifest["model_name"],
-        "model_size_mb": manifest["model_size_mb"],
-        "params": manifest["params"],
+        "model_name": model_card["model_name"],
+        "model_size_mb": benchmark["model_size_mb"],
+        "params": benchmark["params"],
         "classes": classes,
-        "class_labels": [c.title() for c in classes],
-        "img_size": bench["img_size"],
-        "test_summary": model_card["test_summary"],
-        "error_summary": manifest["error_and_gradcam_summary"],
-        "attention_extra": {
-            "ok_center_energy_pct": ok_center_e,
-            "err_center_energy_pct": err_center_e,
-            "ok_peak_in_center_pct": ok_peak_c,
-            "err_peak_in_center_pct": err_peak_c,
-        },
-        "top_overconfident": top_overconf,
-        "gradcam_quadrants": quad_items,
-        "benchmark": bench,
-        "guardrail": manifest["guardrail_policy"],
-        "input_contract": manifest["input_contract"],
-        "report_map": df_rmap.to_dict(orient="records"),
-        "deploy_zip_mb": zip_mb,
-        "extra_visuals": extra_visual_meta,
+        "thumbs": thumbs,
+        "eval_overall": eval_report["overall"],
+        "eval_polos": eval_report["polos"],
+        "eval_ramai": eval_report["ramai"],
+        "gap_accuracy_pp": eval_report["gap_polos_minus_ramai"]["accuracy_pp"],
+        "antiskew": antiskew,
+        "benchmark": benchmark,
+        "manifest": manifest,
+        "app_file_count": len(app_files),
+        "app_total_mb": total_app_mb,
+        "app_max_file_mb": max_file_mb,
     }
-
-    (ASSETS_OUT / "p08_data.json").write_text(json.dumps(p08_data, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"Aset P08 & p08_data.json berhasil dibangun di {ASSETS_OUT}")
+    out_json = ASSETS_DIR / "p08_data.json"
+    out_json.write_text(json.dumps(p08_data, indent=2), encoding="utf-8")
+    print(f"✓ Generated P08 visual assets & {out_json.name} ({len(thumbs)} thumbs, 4 charts, 3 live UI screenshots)")
 
 
 if __name__ == "__main__":

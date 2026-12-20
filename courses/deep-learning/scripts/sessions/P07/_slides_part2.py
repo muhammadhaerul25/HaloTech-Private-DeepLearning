@@ -708,15 +708,15 @@ df_preds.to_csv("04_test_predictions.csv")</pre>
     )
 
     # =========================================================================
-    # S40 · STEP 7.1 ISI PAKET p07-model-results.zip (SEL 28 & 29) [2.5m]
+    # S40 · STEP 7.1 ISI PAKET FrozenVision_model_results.zip (SEL 29 & 30) [2.5m]
     # =========================================================================
     slides.append(f"""
-    <section class="slide" data-title="Step 7.1: Isi p07-model-results.zip" data-notes="Alokasi waktu: 2.5 menit. Step 7.1 pada Sel 29 dan 30: memetakan seluruh struktur file di dalam paket arsip p07-model-results.zip yang menjadi input resmi untuk P08." style="justify-content:space-between;">
-      <div>{_head("BAGIAN 4 &middot; STEP 7.1 ARTEFAK OUTPUT", f'Isi Paket <span class="hl-blue"><code>p07-model-results.zip</code></span> ({zip_mb:.2f} MB)', "SEL 29 &amp; 30")}</div>
+    <section class="slide" data-title="Step 7.1: Isi FrozenVision_model_results.zip" data-notes="Alokasi waktu: 2.5 menit. Step 7.1 pada Sel 29 dan 30: memetakan seluruh struktur file di dalam paket arsip FrozenVision_model_results.zip yang menjadi input resmi untuk tahap Deployment FrozenVision." style="justify-content:space-between;">
+      <div>{_head("BAGIAN 4 &middot; STEP 7.1 ARTEFAK OUTPUT", f'Isi Paket <span class="hl-blue"><code>FrozenVision_model_results.zip</code></span> ({zip_mb:.2f} MB)', "SEL 29 &amp; 30")}</div>
       <div style="display:grid; grid-template-columns:1.08fr 0.92fr; gap:14px; flex:1; min-height:0; margin-top:10px;">
         <div class="card" style="padding:15px 18px; background:#202124; color:#E8EAED; justify-content:center;">
-          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#81C995; margin-bottom:7px;">POHON FOLDER HASIL EKSEKUSI P07</div>
-          <pre style="font-family:var(--font-code); font-size:9.8px; line-height:1.58; margin:0; color:#E8EAED;">p07-model-results/
+          <div style="font-family:var(--font-title); font-size:11.5px; font-weight:700; color:#81C995; margin-bottom:7px;">POHON FOLDER HASIL MODELING FROZENVISION</div>
+          <pre style="font-family:var(--font-code); font-size:9.8px; line-height:1.58; margin:0; color:#E8EAED;">FrozenVision-model-results/
 ├── models/
 │   └── model_final.keras                # Model bersih ({trn['final_model_size_mb']} MB)
 ├── 01_baseline_majority.json            # Lantai &amp; class_weight Train
@@ -761,7 +761,7 @@ df_preds.to_csv("04_test_predictions.csv")</pre>
           <div class="card-top-bar bar-blue"></div>
           <span class="pill blue" style="margin-top:4px;">URUTAN EKSEKUSI (30 SEL · ~2–3 MENIT DI COLAB GPU)</span>
           <div style="display:flex; flex-direction:column; gap:6px; font-size:11.4px; flex:1;">
-            <div style="flex:1; display:flex; align-items:center; padding:6px 11px; background:#F8F9FA; border-radius:8px; border-left:4px solid #5F6368;"><div><strong>Sel 03–06 · Step 0–1:</strong> Upload <code>dataset_frozen_final.zip</code> (atau Drive), cache <code>uint8</code>, kunci Test.</div></div>
+            <div style="flex:1; display:flex; align-items:center; padding:6px 11px; background:#F8F9FA; border-radius:8px; border-left:4px solid #5F6368;"><div><strong>Sel 03–06 · Step 0–1:</strong> Upload <code>FrozenVision_dataset.zip</code> (atau Drive), cache <code>uint8</code>, kunci Test.</div></div>
             <div style="flex:1; display:flex; align-items:center; padding:6px 11px; background:#FEF7E0; border-radius:8px; border-left:4px solid #FBBC04;"><div><strong>Sel 08–09 · Step 2:</strong> Fungsi metrik NumPy, Baseline Majority &amp; <code>class_weight</code>.</div></div>
             <div style="flex:1; display:flex; align-items:center; padding:6px 11px; background:#FCE8E6; border-radius:8px; border-left:4px solid #EA4335;"><div><strong>Sel 11–14 · Step 3:</strong> Bangun &amp; latih 5 kandidat CNN (Val only) &rarr; pemenang.</div></div>
             <div style="flex:1; display:flex; align-items:center; padding:6px 11px; background:#E6F4EA; border-radius:8px; border-left:4px solid #34A853;"><div><strong>Sel 16–21 · Step 4–5:</strong> Run A vs Run B + Callbacks &rarr; reload bersih <code>.keras</code>.</div></div>
@@ -804,7 +804,7 @@ print("Prediksi:", CLASS_NAMES[int(np.argmax(probs))])</pre>
     <section class="slide" data-title="Step 7.3: Checklist 6 Syarat Kelulusan" data-notes="Alokasi waktu: 2.5 menit. Step 7.3 pada Sel 30: pemeriksaan otomatis 6 syarat kualitas modeling dan evaluasi sebelum hasil dilaporkan atau dilanjutkan ke P08." style="justify-content:space-between;">
       <div>{_head("BAGIAN 4 &middot; STEP 7.3 PENGECEKAN OTOMATIS (SEL 30)", 'Checklist Akhir: <span class="hl-green">6 Syarat Model Siap Dilaporkan</span>', "SEL 30 · VERIFIKASI AKHIR")}</div>
       <div class="callout" style="margin-top:8px; font-size:11.6px; padding:8px 13px;">
-        <strong>Tujuan Slide Ini:</strong> Saat <code>Sel 30</code> dijalankan, notebook memverifikasi 6 gerbang ilmiah di bawah ini lalu mengunduh otomatis <code>p07-model-results.zip</code> di Google Colab!
+        <strong>Tujuan Slide Ini:</strong> Saat <code>Sel 30</code> dijalankan, notebook memverifikasi 6 gerbang ilmiah di bawah ini lalu mengunduh otomatis <code>FrozenVision_model_results.zip</code> di Google Colab!
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:11px; flex:1; min-height:0; margin-top:8px;">
         <div class="card tint-blue" style="padding:12px 15px; border:1.5px solid #4285F4; justify-content:center; gap:4px;">
@@ -828,7 +828,7 @@ print("Prediksi:", CLASS_NAMES[int(np.argmax(probs))])</pre>
           <div style="font-size:11.4px; color:#202124;">Acc <strong>{ov['accuracy']:.1f}%</strong> &middot; Macro-F1 <strong>{ov['macro_f1']:.1f}%</strong> &middot; Polos vs Ramai (Gap <strong>{gap['accuracy_pp']:+.1f} pp</strong>).</div>
         </div>
         <div class="card tint-blue" style="padding:12px 15px; border:1.5px solid #4285F4; justify-content:center; gap:4px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#1A73E8; font-size:13px;">6. Paket <code>p07-model-results.zip</code> lengkap?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#1A73E8; font-size:13px;">6. Paket <code>FrozenVision_model_results.zip</code> lengkap?</strong><span class="gate-pill gate-ok">&#10003; Siap</span></div>
           <div style="font-size:11.4px; color:#202124;">Berisi <code>.keras</code>, semua CSV/JSON, <code>model_card.json</code>, &amp; 6 grafik siap P08.</div>
         </div>
       </div>
@@ -954,19 +954,19 @@ print("Prediksi:", CLASS_NAMES[int(np.argmax(probs))])</pre>
     # =========================================================================
     slides.append(
         make_closing_slide(
-            session_id="P07 Half-Project 2",
+            session_id="FrozenVision · Modeling & Evaluation",
             status_badge="&#10003; CRISP-DM Fase 4–5 Tuntas — model_final.keras &amp; Laporan Siap!",
-            headline_html='<span class="hl-blue">CRISP-DM Fase 4&ndash;5</span> Selesai: <span class="hl-green"><code>model_final.keras</code></span> Siap Masuk <span class="hl-red">P08 Deployment</span>!',
+            headline_html='<span class="hl-blue">CRISP-DM Fase 4&ndash;5</span> Selesai: <span class="hl-green"><code>model_final.keras</code></span> Siap Masuk <span class="hl-red">Deployment FrozenVision</span>!',
             subtext_html=(
-                f'3 Final Output siap dijalankan di Google Colab dari <code>dataset_frozen_final.zip</code> ({ov["accuracy"]:.1f}% Acc &middot; {ov["macro_f1"]:.1f}% Macro-F1 &middot; {trn["final_model_size_mb"]} MB) menuju P08 (pendalaman Error Analysis &amp; Grad-CAM di bawah Evaluation + Fase 6 Deployment).'
+                f'3 Final Output siap dijalankan di Google Colab dari <code>FrozenVision_dataset.zip</code> ({ov["accuracy"]:.1f}% Acc &middot; {ov["macro_f1"]:.1f}% Macro-F1 &middot; {trn["final_model_size_mb"]} MB) menuju tahap Deployment FrozenVision.'
                 f'<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px;">'
                 f'<span class="pill green">&#10003; 1. half-code-project-2.ipynb</span>'
                 f'<span class="pill blue">&#10003; 2. half-guideline-project-2.pdf</span>'
-                f'<span class="pill red">&#10003; 3. p07-model-results.zip</span>'
+                f'<span class="pill red">&#10003; 3. FrozenVision_model_results.zip</span>'
                 f'</div>'
             ),
             footer_label=footer,
-            notes="Alokasi waktu: 2.0 menit. Penutup panduan CRISP-DM P07 Half-Project 2 menuju P08 (pendalaman Error Analysis & Grad-CAM di bawah Evaluation lalu Fase 6 Deployment).",
+            notes="Alokasi waktu: 2.0 menit. Penutup panduan CRISP-DM FrozenVision Modeling & Evaluation menuju Fase 6 Deployment.",
         )
     )
 

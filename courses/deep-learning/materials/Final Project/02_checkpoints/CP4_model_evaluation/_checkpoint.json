@@ -1,0 +1,22 @@
+{
+  "checkpoint": "CP4",
+  "title": "One-Shot Model Evaluation & Diagnosis (CRISP-DM Fase 5A)",
+  "status": "PASSED",
+  "run_mode": "RESUME_FROM_CHECKPOINT",
+  "seed": 42,
+  "metrics": {
+    "test_acc": 37.5,
+    "test_macro_f1": 30.91,
+    "polos_acc": 50.0,
+    "ramai_acc": 25.0,
+    "gap_acc_pp": 25.0
+  },
+  "verified_files": [
+    "04_test_predictions.csv",
+    "04_per_class.csv",
+    "04_per_condition.csv",
+    "04_eval_report.json",
+    "04_analysis_and_recommendations.json",
+    "model_card.json"
+  ]
+}

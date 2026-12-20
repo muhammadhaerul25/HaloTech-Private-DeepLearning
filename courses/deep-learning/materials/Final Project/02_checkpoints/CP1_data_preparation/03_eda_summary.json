@@ -1,0 +1,27 @@
+{
+  "total_valid": 343,
+  "by_class": {
+    "anna": 68,
+    "christoph": 67,
+    "elsa": 76,
+    "olaf": 65,
+    "sven": 67
+  },
+  "by_condition": {
+    "polos": {
+      "count": 244,
+      "brightness_mean": 140.52,
+      "contrast_mean": 35.21,
+      "edge_mean": 0.0254
+    },
+    "ramai": {
+      "count": 99,
+      "brightness_mean": 98.3,
+      "contrast_mean": 48.98,
+      "edge_mean": 0.0545
+    }
+  },
+  "sessions_count": 13,
+  "brightness_drop_ramai": 42.23,
+  "edge_ratio_ramai_vs_polos": 2.14
+}

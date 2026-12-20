@@ -27,7 +27,7 @@ from core.registry import get_session  # noqa: E402
 
 SESSION = get_session("P07")
 WORK_DIR = SESSION.material_dir / "workspace"
-RESULTS_DIR = WORK_DIR / "p07-model-results"
+RESULTS_DIR = (WORK_DIR / "FrozenVision-model-results") if (WORK_DIR / "FrozenVision-model-results").exists() else (WORK_DIR / "p07-model-results")
 ASSETS_DIR = SESSION.assets_dir
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -381,7 +381,7 @@ def main() -> None:
             "lr": [float(v) for v in df_h[lr_c]] if lr_c else [float(train_cmp["winner_arch"]["lr"])] * len(df_h),
         }
 
-    zip_path = WORK_DIR / "p07-model-results.zip"
+    zip_path = (WORK_DIR / "FrozenVision_model_results.zip") if (WORK_DIR / "FrozenVision_model_results.zip").exists() else (WORK_DIR / "p07-model-results.zip")
     zip_mb = round(zip_path.stat().st_size / (1024 * 1024), 2) if zip_path.exists() else 0.0
 
     p07_data = {

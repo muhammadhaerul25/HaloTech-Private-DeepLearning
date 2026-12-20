@@ -23,24 +23,24 @@ OUT_NB_PATH = SESSION.material_dir / "half-code-project.ipynb"
 
 
 def _project_cover_md() -> str:
-    return """# P06 – Half Project: Klasifikasi Figur Karakter Disney Frozen
+    return """# FrozenVision — Data Preparation (CRISP-DM Fase 1–3)
 
 <div style="border:1.5px solid #DADCE0; border-radius:12px; overflow:hidden; background:#FFFFFF; color:#202124; margin:6px 0 12px 0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
   <div style="height:5px; background:linear-gradient(90deg,#4285F4 0%,#4285F4 25%,#EA4335 25%,#EA4335 50%,#FBBC04 50%,#FBBC04 75%,#34A853 75%,#34A853 100%);"></div>
   <div style="padding:16px 18px;">
     <div style="display:inline-block; background:#E8F0FE; color:#1A73E8; font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid #C6DAFC;">
-      COMPLETE DATA PREPARATION PROJECT &middot; CRISP-DM FASE 1&ndash;3 &middot; 100% CNN
+      FROZENVISION · DATA PREPARATION PIPELINE · CRISP-DM FASE 1&ndash;3 · 100% CNN
     </div>
     <p style="margin:10px 0 10px 0; font-size:13.5px; color:#202124; line-height:1.5;">
-      Proyek pengolahan foto mentah (<code>dataset_frozen_raw.zip</code>) hingga menjadi dataset bersih <strong><code>dataset-final/</code></strong> siap training model CNN untuk klasifikasi 5 karakter Frozen (<em>Anna, Christoph, Elsa, Olaf, Sven</em>).
+      Tahap pertama ekosistem <strong>FrozenVision</strong>: mengolah foto mentah (<code>FrozenVision_raw.zip</code> / <code>dataset_frozen_raw.zip</code>) hingga menjadi dataset bersih <strong><code>dataset-final/</code></strong> (&rarr; <code>FrozenVision_dataset.zip</code>) siap training model CNN untuk klasifikasi 5 karakter Frozen (<em>Anna, Christoph, Elsa, Olaf, Sven</em>).
     </p>
     <div style="background:#FEF7E0; border:1px solid #FDE293; border-left:4px solid #FBBC04; border-radius:7px; padding:8px 12px; font-size:12.5px; color:#202124;">
-      <strong>Cara Menjalankan di Google Colab:</strong> Klik <strong><em>Runtime &rarr; Run all</em></strong>, unggah <code>dataset_frozen_raw.zip</code> di <strong>Sel 04</strong> (atau centang <code>USE_GOOGLE_DRIVE</code>), lalu <code>dataset_frozen_final.zip</code> akan <strong>otomatis terunduh</strong> di <strong>Sel 24</strong>!
+      <strong>Cara Menjalankan di Google Colab:</strong> Klik <strong><em>Runtime &rarr; Run all</em></strong>, unggah <code>FrozenVision_raw.zip</code> (atau <code>dataset_frozen_raw.zip</code>) di <strong>Sel 04</strong> (atau centang <code>USE_GOOGLE_DRIVE</code>), lalu <code>FrozenVision_dataset.zip</code> akan <strong>otomatis terunduh</strong> di <strong>Sel 24</strong>!
     </div>
   </div>
 </div>
 
-### Struktur Pipeline Proyek (`Step 0 → Step 7`)
+### Struktur Pipeline FrozenVision Data Preparation (`Step 0 → Step 7`)
 
 | Tahap | Apa yang Dilakukan | Buat Apa | Output Utama |
 |---|---|---|---|
@@ -51,7 +51,7 @@ def _project_cover_md() -> str:
 | **Step 4 · Splitting** | Bagi `70/20/10` per lokasi foto (`0` bocor) | Evaluasi jujur tanpa menghafal latar | `04_split_plan.csv` (`240 / 63 / 40`) |
 | **Step 5 · Processing** | `letterbox_512()`, skala `[0,1]`, stats Train | Ukuran seragam `512×512` tanpa gepeng | `05_processing_stats.json` |
 | **Step 6 · Final &amp; tf.data** | Ekspor `dataset-final/` &amp; cek 1 batch CNN | Siap langsung masuk `model.fit()` | `dataset-final/` + `ready_to_train.json` |
-| **Step 7 · Verifikasi** | Audit akhir 6 syarat &amp; buat `dataset_frozen_final.zip` | Bukti kelulusan &amp; file siap unduh | `dataset_frozen_final.zip` siap Training |
+| **Step 7 · Verifikasi** | Audit akhir 6 syarat &amp; buat `FrozenVision_dataset.zip` | Bukti kelulusan &amp; file siap unduh | `FrozenVision_dataset.zip` siap Modeling |
 """
 
 
@@ -151,9 +151,9 @@ print(f"Lingkungan: {'Google Colab' if IN_COLAB else 'Lokal'} | TF {tf.__version
     )
     cells.append(
         code(
-            """# @title [0.2] Konfigurasi CNN (512x512) & Upload / Deteksi dataset_frozen_raw.zip (Colab & Drive)
+            """# @title [0.2] Konfigurasi FrozenVision CNN (512x512) & Upload / Deteksi Arsip Data Mentah (Colab & Drive)
 USE_GOOGLE_DRIVE = False  # @param {type:"boolean"}
-DRIVE_FOLDER = "/content/drive/MyDrive/HaloTech_Frozen"  # @param {type:"string"}
+DRIVE_FOLDER = "/content/drive/MyDrive/FrozenVision"  # @param {type:"string"}
 
 IMG_SIZE = 512
 BATCH_SIZE = 16
@@ -177,7 +177,7 @@ HALF_PROJECT_DIR = COURSE_DIR / "materials" / "P06 Half-Project"
 DRIVE_DIR = None
 
 if IN_COLAB:
-    WORK_DIR = Path("/content/p06_half_project")
+    WORK_DIR = Path("/content/FrozenVision_data_prep")
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     search_dirs = [Path("/content"), WORK_DIR, CWD]
     if USE_GOOGLE_DRIVE:
@@ -187,9 +187,10 @@ if IN_COLAB:
         DRIVE_DIR.mkdir(parents=True, exist_ok=True)
         search_dirs.insert(0, DRIVE_DIR)
 
+    _skip_kw = ("dataset_frozen_final", "dataset-final", "dataset_final", "frozenvision_dataset", "frozenvision_model", "p07-model-results", "frozenvision.zip")
     all_zips = [
         p for d_s in search_dirs if d_s.exists() for p in sorted(d_s.glob("*.zip"))
-        if p.name.lower() not in ("dataset_frozen_final.zip", "dataset-final.zip", "dataset_final.zip", "p07-model-results.zip")
+        if not any(k in p.name.lower() for k in _skip_kw)
     ]
     frozen_zips = [p for p in all_zips if "raw" in p.name.lower() or "frozen" in p.name.lower()]
     zip_candidates = frozen_zips or all_zips
@@ -197,7 +198,7 @@ if IN_COLAB:
         RAW_ZIP_PATH = zip_candidates[0]
     else:
         from google.colab import files  # type: ignore
-        print("[COLAB] Silakan pilih & unggah file dataset_frozen_raw.zip:")
+        print("[COLAB] Silakan pilih & unggah file FrozenVision_raw.zip (atau dataset_frozen_raw.zip):")
         uploaded = files.upload()
         zip_names = [k for k in uploaded.keys() if k.lower().endswith(".zip")]
         assert zip_names, "Tidak ada file .zip yang diunggah!"
@@ -208,9 +209,12 @@ else:
     WORK_DIR = Path(env_work) if env_work else ((HALF_PROJECT_DIR / "workspace") if HALF_PROJECT_DIR.exists() else CWD)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     RAW_ZIP_CANDIDATES = [
+        HALF_PROJECT_DIR / "FrozenVision_raw.zip",
         HALF_PROJECT_DIR / "dataset_frozen_raw.zip",
         HALF_PROJECT_DIR / "frozen_raw_dataset.zip",
+        COURSE_DIR / "materials" / "Final Project" / "data" / "FrozenVision_raw.zip",
         COURSE_DIR / "data" / "raw" / "Frozen final -20261209T045057Z-1-001.zip",
+        CWD / "FrozenVision_raw.zip",
         CWD / "dataset_frozen_raw.zip",
         CWD / "frozen_raw_dataset.zip",
     ]
@@ -781,10 +785,10 @@ assert lbls_np.shape == (BATCH_SIZE,) and set(lbls_np.tolist()).issubset(set(ran
 assert val_b.shape[1:] == (IMG_SIZE, IMG_SIZE, 3)
 
 ready_manifest = {
-    "project": "Klasifikasi Karakter Disney Frozen (P06 Half-Project)",
+    "project": "FrozenVision — Data Preparation (CRISP-DM Fase 1–3)",
     "methodology": "CRISP-DM (Cross-Industry Standard Process for Data Mining) — Phase 1 to Phase 3",
-    "dataset_name": "Dataset Frozen Final",
-    "source_archive": RAW_ZIP_PATH.name if RAW_ZIP_PATH else "dataset_frozen_raw.zip",
+    "dataset_name": "FrozenVision Dataset",
+    "source_archive": RAW_ZIP_PATH.name if RAW_ZIP_PATH else "FrozenVision_raw.zip",
     "seed": SEED,
     "img_size": IMG_SIZE,
     "batch_size": BATCH_SIZE,
@@ -823,7 +827,7 @@ ready_manifest = {
         "enabled": False,
         "applied_to": [],
         "val_test_augmentation": False,
-        "note": "Data augmentation disembunyikan/belum diaktifkan pada tahap P06 Half-Project ini.",
+        "note": "Data augmentation dinonaktifkan pada tahap Data Preparation FrozenVision (diaktifkan saat tahap Modeling).",
     },
     "tf_data_batch_verified": {
         "images_shape": list(imgs_np.shape),
@@ -861,18 +865,18 @@ plt.show()
                 phase="CRISP-DM FASE 3 SELESAI → SIAP FASE 4 MODELING",
                 color="#202124",
                 tint="#F1F3F4",
-                what="Memeriksa otomatis seluruh 6 syarat kelayakan data dan mengarsipkan <code>dataset_frozen_final.zip</code> siap lanjut ke P07.",
+                what="Memeriksa otomatis seluruh 6 syarat kelayakan data dan mengarsipkan <code>FrozenVision_dataset.zip</code> siap lanjut ke tahap Modeling FrozenVision.",
                 why_out="Memastikan 100% dataset bebas bocor, seragam <code>512×512</code>, dan siap langsung masuk <code>model.fit(train_ds, validation_data=val_ds)</code>.",
             )
         )
     )
     cells.append(
         code(
-            """# @title [7.1] Laporan Kelulusan 6 Syarat, Backup Drive & Auto-Download dataset_frozen_final.zip (Colab)
+            """# @title [7.1] Laporan Kelulusan 6 Syarat, Backup Drive & Auto-Download FrozenVision_dataset.zip (Colab)
 AUTO_DOWNLOAD_COLAB = True  # @param {type:"boolean"}
 
 print("═" * 74)
-print("  P06 HALF-PROJECT — RINGKASAN AKHIR SIAP TRAINING CNN (CRISP-DM FASE 1-3)")
+print("  FROZENVISION — RINGKASAN AKHIR DATA PREPARATION SIAP TRAINING CNN (FASE 1-3)")
 print("═" * 74)
 print(f"[PASS] 1. Integritas File  : {len(df_col)} foto valid, 0 corrupt, 0 duplikat SHA-256")
 print(f"[PASS] 2. Label & Karantina: 5 kelas (0..4), 0 NaN, karantina={list(quarantined_files.keys())}")
@@ -881,10 +885,10 @@ print(f"[PASS] 4. Anti-Leakage     : overlap_sesi={overlap_sesi}, overlap_hash={
 print(f"[PASS] 5. Data Processing  : Letterbox {IMG_SIZE}x{IMG_SIZE}, [0.0, 1.0], Mean={train_mean}, Aug=OFF")
 print(f"[PASS] 6. dataset-final/   : {len(exported_jpgs)} JPG ({export_mb:.2f} MB) + CSV + JSON + Batch {tuple(imgs_np.shape)}")
 print("═" * 74)
-zip_base = Path("/content/dataset_frozen_final") if IN_COLAB else (WORK_DIR / "dataset_frozen_final")
+zip_base = Path("/content/FrozenVision_dataset") if IN_COLAB else (WORK_DIR / "FrozenVision_dataset")
 final_zip = Path(shutil.make_archive(str(zip_base), "zip", root_dir=WORK_DIR, base_dir="dataset-final"))
 final_zip_mb = round(final_zip.stat().st_size / (1024 * 1024), 2)
-print(f"[PASS] 7. Arsip Siap P07   : {final_zip} ({final_zip_mb} MB)")
+print(f"[PASS] 7. Arsip FrozenVision: {final_zip} ({final_zip_mb} MB)")
 print("Catatan: Test Set (20 Polos + 20 Ramai) disimpan & hanya dipakai 1x di akhir saat evaluasi!")
 print("SIAP TRAINING CNN: model.fit(train_ds, validation_data=val_ds)")
 

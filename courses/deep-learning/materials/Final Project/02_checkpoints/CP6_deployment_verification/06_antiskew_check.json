@@ -1,0 +1,13 @@
+{
+  "checked_samples": 10,
+  "exact_class_matches": 10,
+  "match_rate_pct": 100.0,
+  "max_prob_diff_pct": 1.05,
+  "passed": true,
+  "double_rescaling_bug_demo": {
+    "clean_pred": "Anna",
+    "clean_conf_pct": 49.18,
+    "double_rescale_pred": "Olaf",
+    "double_rescale_conf_pct": 29.35
+  }
+}

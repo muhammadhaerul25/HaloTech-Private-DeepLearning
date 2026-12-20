@@ -85,19 +85,19 @@ def build_part1_slides(d: dict, footer: str) -> list[str]:
         <div class="c-circle"></div><div class="c-square"></div><div class="c-tri"></div><div class="c-pill"></div>
       </div>
       <div style="display:flex; align-items:center; gap:10px; z-index:2;">
-        <div class="badge-pill"><span class="dot-group"><span class="d-b"></span><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></span>DEEP LEARNING TRACK &middot; P07 HALF-PROJECT 2 &middot; CRISP-DM FASE 4&ndash;5</div>
+        <div class="badge-pill"><span class="dot-group"><span class="d-b"></span><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></span>DEEP LEARNING TRACK &middot; FROZENVISION &middot; CRISP-DM FASE 4&ndash;5</div>
       </div>
       <div class="cover-grid" style="z-index:2; grid-template-columns:1.05fr 0.95fr; gap:26px;">
         <div>
           <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; letter-spacing:0.08em; color:#B06000; text-transform:uppercase; margin-bottom:6px;">Panduan Modeling &amp; Evaluasi Proyek CNN</div>
           <h1 style="font-size:42px; line-height:1.08; margin:0; color:#202124;">
-            <span class="hl-blue">P07</span> &ndash; <span class="hl-green">Half Project 2</span>
+            <span class="hl-blue">Frozen</span><span class="hl-green">Vision</span>
           </h1>
           <div style="font-family:var(--font-title); font-size:20px; font-weight:700; color:#202124; margin-top:8px; line-height:1.25;">
             Model Selection, <span class="hl-green">Training</span> &amp; <span class="hl-red">Evaluation</span>
           </div>
           <p class="lead" style="max-width:520px; margin-top:12px; font-size:14px; line-height:1.58; color:#3C4043;">
-            Kelanjutan resmi dari P06: mengolah <code style="white-space:nowrap;">dataset_frozen_final.zip</code> menjadi model <code style="white-space:nowrap;">model_final.keras</code> (100% CNN standar) beserta laporan evaluasi jujur pada Test Set.
+            Tahap 2 ekosistem <strong>FrozenVision</strong>: mengolah <code style="white-space:nowrap;">FrozenVision_dataset.zip</code> menjadi model <code style="white-space:nowrap;">model_final.keras</code> (100% CNN standar) beserta laporan evaluasi jujur pada Test Set.
           </p>
           <div style="display:flex; flex-wrap:nowrap; gap:6px; margin-top:16px;">
             <span class="pill blue" style="font-size:10.5px; padding:4px 10px; white-space:nowrap;">1. Model Selection</span>
@@ -279,7 +279,7 @@ def build_part1_slides(d: dict, footer: str) -> list[str]:
               <li>Kamus istilah &amp; 3 pelajaran utama</li>
             </ul>
           </div>
-          <div style="background:#303134; border:1px solid #5F6368; border-radius:8px; padding:7px 9px; font-family:var(--font-code); font-size:9.8px; color:#81C995; font-weight:700;">Out: p07-model-results.zip</div>
+          <div style="background:#303134; border:1px solid #5F6368; border-radius:8px; padding:7px 9px; font-family:var(--font-code); font-size:9.3px; color:#81C995; font-weight:700;">Out: FrozenVision_model_results.zip</div>
         </div>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; background:#F8F9FA; border:1px solid #DADCE0; border-radius:11px; padding:9px 14px; font-size:11.3px; margin-top:10px;">

@@ -26,35 +26,35 @@ OUT_NB_PATH = SESSION.material_dir / "half-code-project-2.ipynb"
 
 
 def _project_cover_md() -> str:
-    return """# P07 – Half Project 2: Model Selection, Training & Evaluation CNN
+    return """# FrozenVision — Model Selection, Training & Evaluation CNN (CRISP-DM Fase 4–5)
 
 <div style="border:1.5px solid #DADCE0; border-radius:12px; overflow:hidden; background:#FFFFFF; color:#202124; margin:6px 0 12px 0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
   <div style="height:5px; background:linear-gradient(90deg,#4285F4 0%,#4285F4 25%,#EA4335 25%,#EA4335 50%,#FBBC04 50%,#FBBC04 75%,#34A853 75%,#34A853 100%);"></div>
   <div style="padding:16px 18px;">
     <div style="display:inline-block; background:#FEF7E0; color:#B06000; font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid #FDE293;">
-      COMPLETE MODELING &amp; EVALUATION PROJECT &middot; CRISP-DM FASE 4&ndash;5 &middot; 100% CNN
+      FROZENVISION · MODELING &amp; EVALUATION · CRISP-DM FASE 4&ndash;5 · 100% CNN
     </div>
     <p style="margin:10px 0 10px 0; font-size:13.5px; color:#202124; line-height:1.5;">
-      Kelanjutan langsung dari <strong>P06 Half-Project</strong>. Menerima input <code>dataset_frozen_final.zip</code> hasil P06, menjalankan <strong>Model Selection</strong> (5 kandidat 100% CNN), <strong>Model Training</strong> (<code>class_weight</code> + Callbacks + Augmentasi Train-Only berbasis EDA P06), hingga <strong>Model Evaluation</strong> jujur pada Test Set sekali pakai.
+      Tahap kedua ekosistem <strong>FrozenVision</strong>. Menerima input <code>FrozenVision_dataset.zip</code> (atau <code>dataset_frozen_final.zip</code>), menjalankan <strong>Model Selection</strong> (5 kandidat 100% CNN), <strong>Model Training</strong> (<code>class_weight</code> + Callbacks + Augmentasi Train-Only berbasis EDA), hingga <strong>Model Evaluation</strong> jujur pada Test Set sekali pakai.
     </p>
     <div style="background:#E8F0FE; border:1px solid #C6DAFC; border-left:4px solid #4285F4; border-radius:7px; padding:8px 12px; font-size:12.5px; color:#202124;">
-      <strong>Cara Menjalankan di Google Colab:</strong> Pilih <strong><em>Runtime &rarr; Change runtime type &rarr; T4 GPU</em></strong> (disarankan), klik <strong><em>Runtime &rarr; Run all</em></strong>, unggah <code>dataset_frozen_final.zip</code> di <strong>Sel 04</strong> (atau centang <code>USE_GOOGLE_DRIVE</code>), lalu <code>p07-model-results.zip</code> akan <strong>otomatis terunduh</strong> di <strong>Sel 30</strong>!
+      <strong>Cara Menjalankan di Google Colab:</strong> Pilih <strong><em>Runtime &rarr; Change runtime type &rarr; T4 GPU</em></strong> (disarankan), klik <strong><em>Runtime &rarr; Run all</em></strong>, unggah <code>FrozenVision_dataset.zip</code> di <strong>Sel 04</strong> (atau centang <code>USE_GOOGLE_DRIVE</code>), lalu <code>FrozenVision_model_results.zip</code> akan <strong>otomatis terunduh</strong> di <strong>Sel 30</strong>!
     </div>
   </div>
 </div>
 
-### Struktur Pipeline Proyek (`Step 0 → Step 7` · 30 Sel)
+### Struktur Pipeline FrozenVision Modeling &amp; Evaluation (`Step 0 → Step 7` · 30 Sel)
 
 | Tahap | Sel | Apa yang Dilakukan | Buat Apa | Output Utama |
 |---|---|---|---|---|
-| **Step 0 · Setup** | `03–04` | Siapkan Colab/GPU, `SEED=42`, ekstrak `dataset_frozen_final.zip` &amp; baca manifest | Hasil konsisten &amp; konfigurasi dinamis dari P06 | `DATA_DIR` &amp; manifest |
+| **Step 0 · Setup** | `03–04` | Siapkan Colab/GPU, `SEED=42`, ekstrak `FrozenVision_dataset.zip` &amp; baca manifest | Hasil konsisten &amp; konfigurasi dinamis | `DATA_DIR` &amp; manifest |
 | **Step 1 · Verifikasi** | `06` | Cek ulang file, `0` bocor, cache `uint8` hemat RAM, kunci Test Set | Pastikan input utuh &amp; Test Set tidak bocor | `train_ds` / `val_ds` terverifikasi |
 | **Step 2 · Baseline** | `08–09` | Definisikan metrik NumPy, hitung Majority Class &amp; `class_weight` Train | Patokan minimum &amp; cegah bias kelas mayoritas | `01_baseline_majority.json` |
 | **Step 3 · Selection** | `11–14` | Bangun &amp; latih 5 kandidat CNN dengan anggaran adil di Validation saja | Memilih arsitektur &amp; hyperparameter terbaik | `02_model_selection.csv` &amp; kurva |
-| **Step 4 · Training** | `16–19` | Latih pemenang: Run A (tanpa aug) vs Run B (aug EDA P06) + 3 Callbacks | Mencegah overfitting &amp; simpan bobot terbaik | `model_final.keras` &amp; riwayat CSV |
+| **Step 4 · Training** | `16–19` | Latih pemenang: Run A (tanpa aug) vs Run B (aug EDA) + 3 Callbacks | Mencegah overfitting &amp; simpan bobot terbaik | `model_final.keras` &amp; riwayat CSV |
 | **Step 5 · Muat Ulang** | `21` | Muat ulang `model_final.keras` &amp; verifikasi ulang skor Validation | Bukti file `.keras` utuh, ringan &amp; siap pakai | Konfirmasi Val Acc &amp; Macro-F1 identik |
 | **Step 6 · Evaluation** | `23–27` | Buka Test Set **tepat 1&times;**, hitung metrik/CI 95%, bedah akar masalah &amp; rekomendasi | Laporan jujur + alasan hasil + rencana perbaikan | `04_eval_report.json` &amp; `04_analysis_and_recommendations.json` |
-| **Step 7 · Paket Akhir** | `29–30` | Susun `model_card.json` (info `last_conv_layer`), cek 6 syarat &amp; auto-download | Paket siap unduh &amp; lanjut ke P08 (Grad-CAM &amp; Deploy) | `p07-model-results.zip` |
+| **Step 7 · Paket Akhir** | `29–30` | Susun `model_card.json` (info `last_conv_layer`), cek 6 syarat &amp; auto-download | Paket siap unduh &amp; lanjut ke Deployment FrozenVision | `FrozenVision_model_results.zip` |
 
 > **Catatan Reproducibility:** Angka acuan di slide berasal dari eksekusi lokal (`SEED=42`, CPU). Saat dijalankan di Google Colab (GPU T4), perbedaan tipis desimal adalah normal karena urutan operasi paralel GPU.
 """
@@ -180,7 +180,7 @@ P07_DIR = COURSE_DIR / "materials" / "P07 Half-Project 2"
 DRIVE_DIR = None
 
 if IN_COLAB:
-    WORK_DIR = Path("/content/p07_half_project_2")
+    WORK_DIR = Path("/content/FrozenVision_modeling")
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     search_dirs = [Path("/content"), WORK_DIR, CWD]
     if USE_GOOGLE_DRIVE:
@@ -190,14 +190,16 @@ if IN_COLAB:
         DRIVE_DIR.mkdir(parents=True, exist_ok=True)
         search_dirs.insert(0, DRIVE_DIR)
 
-    # Kumpulkan arsip .zip input (kecualikan hasil output P07 & arsip raw P06)
+    # Kumpulkan arsip .zip input (kecualikan hasil output model & arsip raw)
+    _skip_kw = ("p07-model-results", "frozenvision_model_results", "frozenvision.zip", "raw")
     zip_pool = [
         p for d_s in search_dirs if d_s.exists() for p in sorted(d_s.glob("*.zip"))
-        if "p07-model-results" not in p.name.lower() and "raw" not in p.name.lower()
+        if not any(k in p.name.lower() for k in _skip_kw)
     ]
     preferred = [
         p for p in zip_pool
-        if ("final" in p.name.lower() and ("frozen" in p.name.lower() or "dataset" in p.name.lower()))
+        if ("frozenvision_dataset" in p.name.lower())
+        or ("final" in p.name.lower() and ("frozen" in p.name.lower() or "dataset" in p.name.lower()))
     ]
     if preferred:
         INPUT_ZIP_PATH = preferred[0]
@@ -205,7 +207,7 @@ if IN_COLAB:
         INPUT_ZIP_PATH = zip_pool[0]
     else:
         from google.colab import files  # type: ignore
-        print("[COLAB] Silakan pilih & unggah file dataset_frozen_final.zip hasil P06:")
+        print("[COLAB] Silakan pilih & unggah file FrozenVision_dataset.zip (atau dataset_frozen_final.zip):")
         uploaded = files.upload()
         zips = [k for k in uploaded.keys() if k.lower().endswith(".zip")]
         assert zips, "Tidak ada file .zip yang diunggah!"
@@ -216,10 +218,14 @@ else:
     WORK_DIR = Path(env_work) if env_work else ((P07_DIR / "workspace") if P07_DIR.exists() else CWD)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     zip_candidates = [
+        WORK_DIR / "FrozenVision_dataset.zip",
+        P07_DIR / "workspace" / "FrozenVision_dataset.zip",
+        P06_DIR / "workspace" / "FrozenVision_dataset.zip",
         WORK_DIR / "dataset_frozen_final.zip",
         P07_DIR / "workspace" / "dataset_frozen_final.zip",
         P07_DIR / "dataset_frozen_final.zip",
         P06_DIR / "workspace" / "dataset_frozen_final.zip",
+        CWD / "FrozenVision_dataset.zip",
         CWD / "dataset_frozen_final.zip",
         WORK_DIR / "dataset-final.zip",
     ]
@@ -247,7 +253,7 @@ else:
     assert (fallback_dir / "ready_to_train.json").exists(), "Tidak ditemukan dataset_frozen_final.zip maupun folder dataset-final/!"
     DATA_DIR = fallback_dir
 
-RESULTS_DIR = WORK_DIR / "p07-model-results"
+RESULTS_DIR = WORK_DIR / "FrozenVision-model-results"
 MODELS_DIR = RESULTS_DIR / "models"
 FIGS_DIR = RESULTS_DIR / "figures"
 MODELS_DIR.mkdir(parents=True, exist_ok=True)
@@ -1276,12 +1282,12 @@ print("[PASS] Tersimpan: 04_analysis_and_recommendations.json")
     cells.append(
         md(
             _step_card(
-                heading="Step 7 · Model Card, Checklist 6 Syarat & Paket p07-model-results.zip",
-                phase="CRISP-DM FASE 5 SELESAI → SIAP P08 (ERROR ANALYSIS & GRAD-CAM)",
+                heading="Step 7 · Model Card, Checklist 6 Syarat & Paket FrozenVision_model_results.zip",
+                phase="CRISP-DM FASE 5 SELESAI → SIAP DEPLOYMENT FROZENVISION",
                 color="#202124",
                 tint="#F1F3F4",
-                what="Menyimpan <code>04_eval_report.json</code> &amp; <code>model_card.json</code> (termasuk <code>last_conv_layer</code> untuk Grad-CAM P08), menjalankan audit 6 syarat, dan mengarsipkan <code>p07-model-results.zip</code>.",
-                why_out="Menyediakan paket artefak lengkap siap unduh &amp; langsung dipakai pada <strong>P08</strong> tanpa setup manual.",
+                what="Menyimpan <code>04_eval_report.json</code> &amp; <code>model_card.json</code> (termasuk <code>last_conv_layer</code> untuk Grad-CAM), menjalankan audit 6 syarat, dan mengarsipkan <code>FrozenVision_model_results.zip</code>.",
+                why_out="Menyediakan paket artefak lengkap siap unduh &amp; langsung dipakai pada tahap <strong>Deployment FrozenVision</strong> tanpa setup manual.",
             )
         )
     )
@@ -1292,7 +1298,7 @@ pred_dist = {c: int((df_preds["pred_class"] == c).sum()) for c in CLASS_NAMES}
 most_pred_cls = max(pred_dist, key=pred_dist.get)
 
 eval_report = {
-    "project": "Klasifikasi Karakter Disney Frozen (P07 Half-Project 2)",
+    "project": "FrozenVision — Model Selection, Training & Evaluation (CRISP-DM Fase 4–5)",
     "methodology": "CRISP-DM — Phase 4 (Modeling) & Phase 5 (Evaluation)",
     "dataset_name": MANIFEST["dataset_name"],
     "seed": SEED, "smoke_test": SMOKE_TEST, "device": DEVICE_NAME,
@@ -1322,7 +1328,8 @@ eval_report = {
 (RESULTS_DIR / "04_eval_report.json").write_text(json.dumps(eval_report, indent=2), encoding="utf-8")
 
 model_card = {
-    "model_name": f"Frozen-CNN-{WINNER_CFG['code']}-{FINAL_RUN['run_tag']}",
+    "project": "FrozenVision",
+    "model_name": f"FrozenVision-CNN-{WINNER_CFG['code']}-{FINAL_RUN['run_tag']}",
     "architecture_family": "100% Pure CNN (Conv2D from scratch, Rescaling 1/255 inside model)",
     "selected_candidate": winner_summary,
     "training_run": FINAL_RUN,
@@ -1355,7 +1362,7 @@ print(f"[PASS] Tersimpan: 04_eval_report.json & model_card.json (last_conv_layer
     )
     cells.append(
         code(
-            """# @title [7.2] Checklist 6 Syarat, Backup Drive & Auto-Download p07-model-results.zip (Colab)
+            """# @title [7.2] Checklist 6 Syarat, Backup Drive & Auto-Download FrozenVision_model_results.zip (Colab)
 AUTO_DOWNLOAD_COLAB = True  # @param {type:"boolean"}
 DOWNLOAD_MODEL_ONLY = False  # @param {type:"boolean"}
 
@@ -1375,20 +1382,20 @@ required_files = [
 missing_req = [str(p.relative_to(RESULTS_DIR)) for p in required_files if not p.exists()]
 assert not missing_req, f"File output kurang: {missing_req}"
 
-zip_base = Path("/content/p07-model-results") if IN_COLAB else (WORK_DIR / "p07-model-results")
-archive_path = Path(shutil.make_archive(str(zip_base), "zip", root_dir=WORK_DIR, base_dir="p07-model-results"))
+zip_base = Path("/content/FrozenVision_model_results") if IN_COLAB else (WORK_DIR / "FrozenVision_model_results")
+archive_path = Path(shutil.make_archive(str(zip_base), "zip", root_dir=WORK_DIR, base_dir="FrozenVision-model-results"))
 archive_mb = round(archive_path.stat().st_size / (1024 * 1024), 2)
 
 beats_bl_note = "LOLOS (> Baseline)" if (FINAL_RUN["val_macro_f1"] > baseline_info["val_macro_f1"]) else "CATATAN: Smoke/Epoch rendah"
 print("═" * 78)
-print("  P07 HALF-PROJECT 2 — RINGKASAN AKHIR (CRISP-DM FASE 4–5)")
+print("  FROZENVISION — RINGKASAN AKHIR MODELING & EVALUATION (CRISP-DM FASE 4–5)")
 print("═" * 78)
 print(f"[PASS] 1. Dataset Terverifikasi : {MANIFEST['total_images']} foto (240/63/40), overlap_sesi=0, overlap_hash=0")
 print(f"[PASS] 2. Model Selection (Val) : 5 kandidat CNN -> [{WINNER_CFG['code']}] {WINNER_CFG['label']} ({beats_bl_note})")
 print(f"[PASS] 3. Model Training        : Run A vs Run B + class_weight + 3 Callbacks -> {FINAL_RUN['run_tag']} (Ep*={FINAL_RUN['best_epoch']}, Val F1={FINAL_RUN['val_macro_f1']:.1f}%)")
 print(f"[PASS] 4. Verifikasi .keras     : model_final.keras ({final_size_mb} MB, last_conv='{LAST_CONV_LAYER}') lolos reload 100%")
 print(f"[PASS] 5. Test Set (1x Pakai)   : Acc={test_all_m['accuracy']:.1f}% | Macro-F1={test_all_m['macro_f1']:.1f}% | Polos={m_polos['accuracy']:.1f}% vs Ramai={m_ramai['accuracy']:.1f}% (Gap {gap_acc:+.1f} pp)")
-print(f"[PASS] 6. Paket Output Lengkap  : {archive_path.name} ({archive_mb} MB) siap untuk P08 (Error Analysis, Grad-CAM & Deployment)")
+print(f"[PASS] 6. Paket Output Lengkap  : {archive_path.name} ({archive_mb} MB) siap untuk tahap Deployment FrozenVision")
 print("═" * 78)
 
 if IN_COLAB:

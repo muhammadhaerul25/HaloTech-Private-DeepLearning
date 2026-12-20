@@ -1,0 +1,70 @@
+{
+  "project": "FrozenVision \u2014 Master End-to-End Project (CRISP-DM Fase 1-6)",
+  "dataset_name": "FrozenVision Dataset",
+  "source_archive": "FrozenVision_raw.zip",
+  "seed": 42,
+  "img_size": 512,
+  "batch_size": 16,
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "total_images": 343,
+  "dataset_final_size_mb": 14.7,
+  "splits": {
+    "train": {
+      "total": 240,
+      "pct": 70.0,
+      "polos": 182,
+      "ramai": 58,
+      "sessions": 8
+    },
+    "val": {
+      "total": 63,
+      "pct": 18.4,
+      "polos": 42,
+      "ramai": 21,
+      "sessions": 3
+    },
+    "test": {
+      "total": 40,
+      "pct": 11.7,
+      "polos": 20,
+      "ramai": 20,
+      "sessions": 2
+    }
+  },
+  "leakage_audit": {
+    "corrupt_files": 0,
+    "duplicate_files": 0,
+    "overlap_sesi": 0,
+    "overlap_hash": 0
+  },
+  "processing": {
+    "img_size": 512,
+    "resize_method": "letterbox_pad",
+    "pad_color_rgb": [
+      215,
+      215,
+      215
+    ],
+    "pixel_range": [
+      0.0,
+      1.0
+    ],
+    "train_only_rgb_mean": [
+      0.6052,
+      0.5785,
+      0.5483
+    ],
+    "train_only_rgb_std": [
+      0.2269,
+      0.2376,
+      0.2459
+    ]
+  },
+  "ready_to_train": true
+}

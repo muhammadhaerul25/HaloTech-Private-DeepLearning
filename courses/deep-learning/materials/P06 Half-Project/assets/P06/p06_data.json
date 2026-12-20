@@ -410,9 +410,9 @@
     }
   },
   "ready_manifest": {
-    "project": "Klasifikasi Karakter Frozen (P06 Half-Project: Ready to Train)",
+    "project": "FrozenVision \u2014 Data Preparation (CRISP-DM Fase 1\u20133)",
     "methodology": "CRISP-DM (Cross-Industry Standard Process for Data Mining) \u2014 Phase 1 to Phase 3",
-    "dataset_display_name": "Dataset Frozen Final",
+    "dataset_display_name": "FrozenVision Dataset",
     "seed": 42,
     "img_size": 512,
     "batch_size": 16,
@@ -490,7 +490,7 @@
       "enabled": false,
       "applied_to": [],
       "val_test_augmentation": false,
-      "note": "Data augmentation disembunyikan/belum dijalankan pada tahap P06 Half-Project ini."
+      "note": "Data augmentation dinonaktifkan pada tahap Data Preparation FrozenVision (diaktifkan saat tahap Modeling)."
     },
     "tf_data_batch_verified": {
       "images_shape": [

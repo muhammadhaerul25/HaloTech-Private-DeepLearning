@@ -1,0 +1,74 @@
+{
+  "project": "Klasifikasi Karakter Disney Frozen (P08 Final Project \u2014 100% CNN)",
+  "crisp_dm_completed_phases": [
+    "1. Business Understanding",
+    "2. Data Understanding",
+    "3. Data Preparation",
+    "4. Modeling",
+    "5. Evaluation (+ Error Analysis & Grad-CAM)",
+    "6. Deployment"
+  ],
+  "model_name": "Frozen-CNN-C2-runA",
+  "model_file": "models/model_final.keras",
+  "model_size_mb": 1.19,
+  "params": 98085,
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "input_contract": {
+    "accepted_formats": [
+      "JPG",
+      "PNG",
+      "PIL Image"
+    ],
+    "preprocessing_required": "EXIF transpose -> RGB -> Letterbox 512x512 (pad=[215, 215, 215])",
+    "internal_rescaling": "1/255 inside model_final.keras",
+    "training_serving_skew_verified_diff_pct": 0.46
+  },
+  "guardrail_policy": {
+    "default_confidence_threshold_pct": 50.0,
+    "coverage_at_50pct": 27.5,
+    "accuracy_kept_at_50pct": 54.5,
+    "fallback_action": "Tampilkan peringatan 'RAGU' dan sarankan pengambilan ulang foto lebih dekat/terang atau verifikasi manusia."
+  },
+  "error_and_gradcam_summary": {
+    "total_test": 40,
+    "total_errors": 25,
+    "overconfident_errors_ge_50pct": 5,
+    "error_categories": {
+      "Blind Spot (Polos / Sinyal GAP Lemah)": 8,
+      "Blind Spot di Latar Ramai": 6,
+      "Latar Ramai + Overconfident": 5,
+      "Margin Tipis / Model Ragu": 3,
+      "Cahaya Redup / Gangguan Latar": 2,
+      "Kemiripan Warna & Siluet": 1
+    },
+    "gradcam_target_layer": "relu_4",
+    "gradcam_feature_shape": [
+      16,
+      16,
+      128
+    ],
+    "peak_in_border_bg_pct": 35.0,
+    "polos_peak_in_center_pct": 65.0,
+    "ramai_peak_in_center_pct": 65.0,
+    "polos_center_energy_pct": 51.1,
+    "ramai_center_energy_pct": 45.6,
+    "gradcam_disclaimer": "Grad-CAM adalah penjelasan visual kasar berbasis korelasi gradien, bukan bukti kausal."
+  },
+  "benchmark": {
+    "device": "CPU",
+    "predict_only_mean_ms": 37.4,
+    "predict_plus_gradcam_mean_ms": 96.1,
+    "throughput_img_per_sec": 26.8
+  },
+  "monitoring_and_drift_plan": [
+    "Catat distribusi confidence harian; jika porsi status 'RAGU' melonjak -> indikasi data drift (kamera/cahaya/latar baru).",
+    "Jika muncul karakter ke-6 di dunia nyata -> kumpulkan foto berlabel baru lalu ulangi siklus CRISP-DM Fase 1-5.",
+    "Gunakan hasil P1-P4 dari 04_analysis_and_recommendations.json untuk iterasi model v2."
+  ]
+}

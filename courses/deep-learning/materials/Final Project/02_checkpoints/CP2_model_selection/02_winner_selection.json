@@ -1,0 +1,40 @@
+{
+  "winner_key": "c2_sedang_gap",
+  "winner_code": "C2",
+  "winner_label": "CNN Sedang (4 Blok \u00b7 GAP)",
+  "val_acc": 41.27,
+  "val_macro_f1": 41.79,
+  "params": 98085,
+  "size_mb": 0.37,
+  "tie_break_rule": "Val Macro-F1 tertinggi; jika selisih < 2.0 pp pilih parameter paling hemat",
+  "near_top_codes": [
+    "C2"
+  ],
+  "beats_baseline_f1": true,
+  "config": {
+    "key": "c2_sedang_gap",
+    "code": "C2",
+    "label": "CNN Sedang (4 Blok \u00b7 GAP)",
+    "lesson": "GAP mencairkan sinyal figurin kecil di latar luas",
+    "filters": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "strides": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "use_bn": false,
+    "head": "gap",
+    "dense_units": 0,
+    "dropout": 0.3,
+    "l2": 0.0,
+    "lr": 0.001,
+    "params": 98085,
+    "size_mb": 0.37
+  }
+}

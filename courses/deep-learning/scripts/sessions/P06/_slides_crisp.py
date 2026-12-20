@@ -79,16 +79,16 @@ def build_crisp_slides(d: dict, footer: str) -> list[str]:
         <div class="c-circle"></div><div class="c-square"></div><div class="c-tri"></div><div class="c-pill"></div>
       </div>
       <div style="display:flex; align-items:center; gap:10px; z-index:2;">
-        <div class="badge-pill"><span class="dot-group"><span class="d-b"></span><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></span>DEEP LEARNING TRACK &middot; P06 HALF-PROJECT &middot; CRISP-DM FASE 1&ndash;3</div>
+        <div class="badge-pill"><span class="dot-group"><span class="d-b"></span><span class="d-r"></span><span class="d-y"></span><span class="d-g"></span></span>DEEP LEARNING TRACK &middot; FROZENVISION &middot; CRISP-DM FASE 1&ndash;3</div>
       </div>
       <div class="cover-grid" style="z-index:2; grid-template-columns:1.04fr 0.96fr; gap:26px;">
         <div>
           <div style="font-family:var(--font-title); font-size:12.5px; font-weight:700; letter-spacing:0.08em; color:#1A73E8; text-transform:uppercase; margin-bottom:6px;">Panduan Persiapan Data Proyek CNN</div>
           <h1 style="font-size:43px; line-height:1.08; margin:0; color:#202124;">
-            <span class="hl-blue">P06</span> &ndash; <span class="hl-green">Half Project</span>
+            <span class="hl-blue">Frozen</span><span class="hl-green">Vision</span>
           </h1>
           <div style="font-family:var(--font-title); font-size:21px; font-weight:700; color:#202124; margin-top:8px; line-height:1.25;">
-            Klasifikasi <span class="hl-red">Figur</span> Karakter Frozen
+            Data Preparation: <span class="hl-red">5 Figur</span> Karakter Frozen
           </div>
           <p class="lead" style="max-width:520px; margin-top:12px; font-size:14.2px; line-height:1.58; color:#3C4043;">
             Alur langkah demi langkah mengolah foto mentah menjadi <code style="white-space:nowrap;">dataset-final/</code> siap latih CNN dengan metodologi standar <strong>CRISP-DM</strong>.
@@ -109,7 +109,7 @@ def build_crisp_slides(d: dict, footer: str) -> list[str]:
         <div class="card" style="padding:16px; border:1.5px solid #DADCE0; border-radius:20px; box-shadow:0 14px 34px rgba(32,33,36,0.09); gap:10px; background:rgba(255,255,255,0.96);">
           <div class="bar-4color"></div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-            <span style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124;">Dataset Frozen Final</span>
+            <span style="font-family:var(--font-title); font-size:13px; font-weight:700; color:#202124;">FrozenVision Dataset</span>
             <span class="pill blue" style="font-size:10px; padding:2px 9px;">{n_tot} Foto &middot; 5 Karakter</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
@@ -1359,7 +1359,7 @@ val_ds = tf.keras.utils.image_dataset_from_directory(
 model.fit(train_ds, validation_data=val_ds, epochs=15)</pre>
           </div>
           <div class="card tint-yellow" style="display:block; padding:10px 14px; border:1px solid #FDE293; font-size:11.1px;">
-            <strong>Siap Run All di Colab:</strong> Upload <code>dataset_frozen_raw.zip</code> &rarr; <em>Run All</em> 24 sel selesai &rarr; arsip <code>dataset_frozen_final.zip</code> siap! (<code>Test Set</code> 20P+20R disimpan untuk evaluasi akhir).
+            <strong>Siap Run All di Colab:</strong> Upload <code>FrozenVision_raw.zip</code> (atau <code>dataset_frozen_raw.zip</code>) &rarr; <em>Run All</em> 24 sel selesai &rarr; arsip <code>FrozenVision_dataset.zip</code> siap! (<code>Test Set</code> 20P+20R disimpan untuk evaluasi akhir).
           </div>
         </div>
       </div>
@@ -1411,19 +1411,19 @@ model.fit(train_ds, validation_data=val_ds, epochs=15)</pre>
     # =========================================================================
     slides.append(
         make_closing_slide(
-            session_id="P06 Half-Project",
-            status_badge="&#10003; CRISP-DM Fase 1–3 Tuntas — dataset-final/ Ready to Train!",
-            headline_html='<span class="hl-blue">CRISP-DM Fase 1&ndash;3</span> Selesai: <span class="hl-green"><code>dataset-final/</code></span> Siap Masuk <span class="hl-blue">Fase 4 Modeling CNN</span>!',
+            session_id="FrozenVision · Data Preparation",
+            status_badge="&#10003; CRISP-DM Fase 1–3 Tuntas — FrozenVision_dataset.zip Siap Modeling!",
+            headline_html='<span class="hl-blue">CRISP-DM Fase 1&ndash;3</span> Selesai: <span class="hl-green"><code>FrozenVision</code></span> Siap Masuk <span class="hl-blue">Fase 4 Modeling CNN</span>!',
             subtext_html=(
-                f'3 Final Output siap dijalankan di Google Colab dari awal hingga <code>dataset-final/</code> ({sp["train"]["total"]}/{sp["val"]["total"]}/{sp["test"]["total"]} &middot; <code>512&times;512</code> &middot; <code>{df_mb} MB</code>).'
+                f'3 Final Output siap dijalankan di Google Colab dari awal hingga <code>FrozenVision_dataset.zip</code> ({sp["train"]["total"]}/{sp["val"]["total"]}/{sp["test"]["total"]} &middot; <code>512&times;512</code> &middot; <code>{df_mb} MB</code>).'
                 f'<div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:16px;">'
-                f'<span class="pill green">&#10003; 1. dataset_frozen_raw.zip</span>'
+                f'<span class="pill green">&#10003; 1. FrozenVision_dataset.zip</span>'
                 f'<span class="pill blue">&#10003; 2. half-code-project.ipynb</span>'
                 f'<span class="pill red">&#10003; 3. half-guideline-project.pdf</span>'
                 f'</div>'
             ),
             footer_label=footer,
-            notes="Alokasi waktu: 3.5 menit. Penutup panduan CRISP-DM P06 Half-Project menuju Fase 4 Modeling CNN.",
+            notes="Alokasi waktu: 3.5 menit. Penutup panduan CRISP-DM FrozenVision Data Preparation menuju Fase 4 Modeling CNN.",
         )
     )
 

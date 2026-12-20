@@ -1,0 +1,134 @@
+{
+  "model_name": "Frozen-CNN-C2-runA",
+  "architecture_family": "100% Pure CNN (Conv2D from scratch, Rescaling 1/255 inside model)",
+  "selected_candidate": {
+    "winner_key": "c2_sedang_gap",
+    "winner_code": "C2",
+    "winner_label": "CNN Sedang (4 Blok \u00b7 GAP)",
+    "val_acc": 41.27,
+    "val_macro_f1": 41.79,
+    "params": 98085,
+    "size_mb": 0.37,
+    "tie_break_rule": "Val Macro-F1 tertinggi; jika selisih < 2.0 pp pilih parameter paling hemat",
+    "near_top_codes": [
+      "C2"
+    ],
+    "beats_baseline_f1": true,
+    "config": {
+      "key": "c2_sedang_gap",
+      "code": "C2",
+      "label": "CNN Sedang (4 Blok \u00b7 GAP)",
+      "lesson": "GAP mencairkan sinyal figurin kecil di latar luas",
+      "filters": [
+        16,
+        32,
+        64,
+        128
+      ],
+      "strides": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "use_bn": false,
+      "head": "gap",
+      "dense_units": 0,
+      "dropout": 0.3,
+      "l2": 0.0,
+      "lr": 0.001,
+      "params": 98085,
+      "size_mb": 0.37
+    }
+  },
+  "training_run": {
+    "run_tag": "runA",
+    "label": "Run A \u00b7 Tanpa Augmentasi",
+    "augmentation": false,
+    "epochs_ran": 44,
+    "best_epoch": 32,
+    "best_train_acc": 48.75,
+    "best_train_loss": 1.0839,
+    "best_val_loss": 1.1973,
+    "val_acc": 53.97,
+    "val_macro_f1": 49.46,
+    "lr_start": 0.0010000000474974513,
+    "lr_end": 0.0002500000118743628,
+    "lr_drops": 2,
+    "train_sec": 157.0,
+    "ckpt_path": "models/model_runA.keras",
+    "csv_path": "03_training_history_runA.csv"
+  },
+  "class_weight_train": {
+    "anna": 1.0,
+    "christoph": 1.0213,
+    "elsa": 0.8889,
+    "olaf": 1.0667,
+    "sven": 1.0435
+  },
+  "input_spec": {
+    "shape": [
+      512,
+      512,
+      3
+    ],
+    "input_range_expected": [
+      0,
+      255
+    ],
+    "internal_rescaling": "1/255 -> [0.0, 1.0]"
+  },
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "model_file": "models/model_final.keras",
+  "model_size_mb": 1.19,
+  "include_optimizer": false,
+  "last_conv_layer": "conv_4",
+  "last_conv_activation": "relu_4",
+  "top_confused_pairs": [
+    {
+      "true": "Sven",
+      "pred": "Olaf",
+      "count": 7
+    },
+    {
+      "true": "Christoph",
+      "pred": "Anna",
+      "count": 5
+    },
+    {
+      "true": "Elsa",
+      "pred": "Olaf",
+      "count": 3
+    }
+  ],
+  "test_summary": {
+    "accuracy": 37.5,
+    "macro_f1": 30.91,
+    "polos_accuracy": 50.0,
+    "ramai_accuracy": 25.0,
+    "gap_accuracy_pp": 25.0
+  },
+  "limitations": [
+    "Dataset kecil (240 foto latih, 40 foto uji) membuat Bootstrap CI 95% lebar.",
+    "Validation hanya mencakup 3 kelompok lokasi pemotretan, sehingga seleksi sensitif terhadap kondisi lokasi.",
+    "Model CNN dari nol tanpa bobot pra-latih cenderung lebih sulit pada latar ramai & cahaya redup."
+  ],
+  "analysis_summary": [
+    "1. Data Latih Kecil (240 foto) & CNN 100% dari Nol: Dengan hanya ~48 foto/kelas dari 8 lokasi dan bobot awal acak, CNN baru menangkap warna & siluet kasar, belum detail halus di 2 lokasi Test asing (Group Split bebas bocor).",
+    "2. Ketimpangan Polos vs Ramai di Data Latih: Train didominasi Polos (182 foto / 75.8%) dibanding Ramai (58 foto / 24.2%). Latar Ramai lebih gelap & 2.14x lebih padat tepi sehingga mengecoh filter Conv2D.",
+    "3. Blind Spot Kelas & Bias Tebakan: Head GAP merata-ratakan seluruh peta 8x8 termasuk piksel latar luas, sehingga karakter kecil/warna pucat mudah terseret ke kelas dominan. Pasangan tertukar utama: Sven->Olaf (7x), Christoph->Anna (5x).",
+    "4. Selisih Val vs Test & Lebarnya Bootstrap CI 95%: Validation punya 66.7% foto Polos (lebih mudah) sedangkan Test 50:50 Polos/Ramai. Pada n=40 foto uji, 1 foto saja menggeser akurasi 2.5%."
+  ],
+  "improvement_recommendations": [
+    "P1 (Dampak Tertinggi \u00b7 Data-Centric) \u2014 Seimbangkan foto latar Ramai & tambah variasi lokasi: Tambah foto Ramai di banyak lokasi baru hingga proporsi Train mendekati 50:50 (saat ini 24.2% Ramai) & tambah variasi pose/cahaya untuk kelas blind spot (Elsa, Sven), target >=100-150 foto/karakter.",
+    "P2 (Dampak Tinggi \u00b7 Input & Framing) \u2014 Perdekat framing figurin (close-up / crop longgar): Perbesar porsi area figurin di dalam kanvas 512x512 agar peta fitur Conv2D & GAP tidak didominasi piksel latar belakang rak/dinding.",
+    "P3 (Tuning 100% CNN & Training) \u2014 Uji augmentasi dosis tipis, GroupNorm, GAP+GMP tanpa BN & Label Smoothing: Alih-alih 6 augmentasi berat sekaligus (Run B), uji bertahap (Flip + Rotasi 3% + Zoom 5%), uji GAP+GMP tanpa BatchNorm (hindari BN domain shift pada batch=16) atau GroupNorm, serta Label Smoothing 0.05 agar tebakan tidak menumpuk di 2 kelas.",
+    "P4 (Validasi Visual \u00b7 P08) \u2014 Audit kesalahan pakai Grad-CAM di P08 sebelum iterasi berikutnya: Gunakan 04_test_predictions.csv & layer 'conv_4' pada P08 untuk melihat area piksel penyebab error (terutama kasus salah ber-confidence tinggi) agar perbaikan data tepat sasaran."
+  ]
+}

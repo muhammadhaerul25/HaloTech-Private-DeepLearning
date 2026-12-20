@@ -1,0 +1,137 @@
+{
+  "majority_class": "elsa",
+  "majority_label": "Elsa",
+  "majority_id": 2,
+  "train_count": 54,
+  "train_total": 240,
+  "train_class_counts": {
+    "anna": 48,
+    "christoph": 47,
+    "elsa": 54,
+    "olaf": 45,
+    "sven": 46
+  },
+  "class_weight": {
+    "anna": 1.0,
+    "christoph": 1.0213,
+    "elsa": 0.8889,
+    "olaf": 1.0667,
+    "sven": 1.0435
+  },
+  "val_accuracy": 22.22,
+  "val_macro_f1": 7.27,
+  "val_metrics": {
+    "total": 63,
+    "accuracy": 22.22,
+    "macro_precision": 4.44,
+    "macro_recall": 20.0,
+    "macro_f1": 7.27,
+    "weighted_precision": 4.94,
+    "weighted_recall": 22.22,
+    "weighted_f1": 8.08,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        14,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        13,
+        0,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "anna",
+        "label": "Anna",
+        "support": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 51,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "christoph",
+        "label": "Christoph",
+        "support": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 51,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "elsa",
+        "label": "Elsa",
+        "support": 14,
+        "tp": 14,
+        "fp": 49,
+        "fn": 0,
+        "tn": 0,
+        "precision": 22.22,
+        "recall": 100.0,
+        "f1": 36.36
+      },
+      {
+        "class_id": 3,
+        "class_name": "olaf",
+        "label": "Olaf",
+        "support": 12,
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "tn": 51,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "sven",
+        "label": "Sven",
+        "support": 13,
+        "tp": 0,
+        "fp": 0,
+        "fn": 13,
+        "tn": 50,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  }
+}

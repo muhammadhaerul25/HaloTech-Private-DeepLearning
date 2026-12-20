@@ -1,0 +1,425 @@
+{
+  "project": "FrozenVision — Master End-to-End Project (CRISP-DM Fase 1-6)",
+  "methodology": "CRISP-DM — Phase 4 (Modeling) & Phase 5 (Evaluation)",
+  "dataset_name": "FrozenVision Dataset",
+  "seed": 42,
+  "smoke_test": false,
+  "device": "CPU",
+  "test_set_used_once": true,
+  "baseline_majority": {
+    "class": "elsa",
+    "val_accuracy": 22.22,
+    "val_macro_f1": 7.27,
+    "test_accuracy": 20.0,
+    "test_macro_f1": 6.67
+  },
+  "overall": {
+    "total": 40,
+    "accuracy": 37.5,
+    "macro_precision": 35.0,
+    "macro_recall": 37.5,
+    "macro_f1": 30.91,
+    "weighted_precision": 35.0,
+    "weighted_recall": 37.5,
+    "weighted_f1": 30.91,
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        5,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        3,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        7,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "anna",
+        "label": "Anna",
+        "support": 8,
+        "tp": 6,
+        "fp": 10,
+        "fn": 2,
+        "tn": 22,
+        "precision": 37.5,
+        "recall": 75.0,
+        "f1": 50.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "christoph",
+        "label": "Christoph",
+        "support": 8,
+        "tp": 3,
+        "fp": 0,
+        "fn": 5,
+        "tn": 32,
+        "precision": 100.0,
+        "recall": 37.5,
+        "f1": 54.55
+      },
+      {
+        "class_id": 2,
+        "class_name": "elsa",
+        "label": "Elsa",
+        "support": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "olaf",
+        "label": "Olaf",
+        "support": 8,
+        "tp": 6,
+        "fp": 10,
+        "fn": 2,
+        "tn": 22,
+        "precision": 37.5,
+        "recall": 75.0,
+        "f1": 50.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "sven",
+        "label": "Sven",
+        "support": 8,
+        "tp": 0,
+        "fp": 5,
+        "fn": 8,
+        "tn": 27,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "polos": {
+    "total": 20,
+    "accuracy": 50.0,
+    "macro_precision": 40.61,
+    "macro_recall": 50.0,
+    "macro_f1": 40.0,
+    "weighted_precision": 40.61,
+    "weighted_recall": 50.0,
+    "weighted_f1": 40.0,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "anna",
+        "label": "Anna",
+        "support": 4,
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 14,
+        "precision": 66.67,
+        "recall": 100.0,
+        "f1": 80.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "christoph",
+        "label": "Christoph",
+        "support": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 16,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      {
+        "class_id": 2,
+        "class_name": "elsa",
+        "label": "Elsa",
+        "support": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "olaf",
+        "label": "Olaf",
+        "support": 4,
+        "tp": 4,
+        "fp": 7,
+        "fn": 0,
+        "tn": 9,
+        "precision": 36.36,
+        "recall": 100.0,
+        "f1": 53.33
+      },
+      {
+        "class_id": 4,
+        "class_name": "sven",
+        "label": "Sven",
+        "support": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 4,
+        "tn": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "ramai": {
+    "total": 20,
+    "accuracy": 25.0,
+    "macro_precision": 32.0,
+    "macro_recall": 25.0,
+    "macro_f1": 22.6,
+    "weighted_precision": 32.0,
+    "weighted_recall": 25.0,
+    "weighted_f1": 22.6,
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        3,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "anna",
+        "label": "Anna",
+        "support": 4,
+        "tp": 2,
+        "fp": 8,
+        "fn": 2,
+        "tn": 8,
+        "precision": 20.0,
+        "recall": 50.0,
+        "f1": 28.57
+      },
+      {
+        "class_id": 1,
+        "class_name": "christoph",
+        "label": "Christoph",
+        "support": 4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 16,
+        "precision": 100.0,
+        "recall": 25.0,
+        "f1": 40.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "elsa",
+        "label": "Elsa",
+        "support": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "olaf",
+        "label": "Olaf",
+        "support": 4,
+        "tp": 2,
+        "fp": 3,
+        "fn": 2,
+        "tn": 13,
+        "precision": 40.0,
+        "recall": 50.0,
+        "f1": 44.44
+      },
+      {
+        "class_id": 4,
+        "class_name": "sven",
+        "label": "Sven",
+        "support": 4,
+        "tp": 0,
+        "fp": 4,
+        "fn": 4,
+        "tn": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "gap_polos_minus_ramai": {
+    "accuracy_pp": 25.0,
+    "macro_f1_pp": 17.4
+  },
+  "top_confused_pairs": [
+    {
+      "true": "Sven",
+      "pred": "Olaf",
+      "count": 7
+    },
+    {
+      "true": "Christoph",
+      "pred": "Anna",
+      "count": 5
+    },
+    {
+      "true": "Elsa",
+      "pred": "Olaf",
+      "count": 3
+    }
+  ],
+  "pred_distribution": {
+    "anna": 16,
+    "christoph": 3,
+    "elsa": 0,
+    "olaf": 16,
+    "sven": 5
+  },
+  "most_predicted_class": {
+    "class": "anna",
+    "label": "Anna",
+    "count": 16
+  },
+  "bootstrap_ci95": {
+    "n_boot": 1000,
+    "overall_accuracy": {
+      "point": 37.5,
+      "ci_low": 25.0,
+      "ci_high": 52.5
+    },
+    "overall_macro_f1": {
+      "point": 30.91,
+      "ci_low": 18.44,
+      "ci_high": 41.74
+    },
+    "polos_accuracy": {
+      "point": 50.0,
+      "ci_low": 30.0,
+      "ci_high": 70.0
+    },
+    "ramai_accuracy": {
+      "point": 25.0,
+      "ci_low": 10.0,
+      "ci_high": 45.0
+    },
+    "gap_accuracy_pp": {
+      "point": 25.0,
+      "ci_low": -5.0,
+      "ci_high": 50.0
+    }
+  },
+  "confidence_stats": {
+    "correct_mean": 52.11,
+    "wrong_mean": 40.44,
+    "correct_count": 15,
+    "wrong_count": 25
+  }
+}

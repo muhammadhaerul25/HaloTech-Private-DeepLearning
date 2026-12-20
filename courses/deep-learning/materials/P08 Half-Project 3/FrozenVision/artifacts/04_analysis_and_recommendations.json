@@ -1,0 +1,46 @@
+{
+  "findings_why": [
+    {
+      "topic": "1. Data Latih Kecil (240 foto) & CNN 100% dari Nol",
+      "evidence": "Test Acc 37.5% & Macro-F1 30.9% (melampaui Baseline 20.0% / 6.7%).",
+      "why": "Dengan hanya ~48 foto/kelas dari 8 lokasi dan bobot awal acak, CNN baru menangkap warna & siluet kasar, belum detail halus di 2 lokasi Test asing (Group Split bebas bocor)."
+    },
+    {
+      "topic": "2. Ketimpangan Polos vs Ramai di Data Latih",
+      "evidence": "Polos 50.0% vs Ramai 25.0% (Gap +25.0 pp Acc / +17.4 pp F1).",
+      "why": "Train didominasi Polos (182 foto / 75.8%) dibanding Ramai (58 foto / 24.2%). Latar Ramai lebih gelap & 2.14x lebih padat tepi sehingga mengecoh filter Conv2D."
+    },
+    {
+      "topic": "3. Blind Spot Kelas & Bias Tebakan",
+      "evidence": "Blind spot (F1=0%): ['Elsa', 'Sven'] | Tebakan mengumpul ke Anna (16x) & Olaf (16x).",
+      "why": "Head GAP merata-ratakan seluruh peta 8x8 termasuk piksel latar luas, sehingga karakter kecil/warna pucat mudah terseret ke kelas dominan. Pasangan tertukar utama: Sven->Olaf (7x), Christoph->Anna (5x)."
+    },
+    {
+      "topic": "4. Selisih Val vs Test & Lebarnya Bootstrap CI 95%",
+      "evidence": "Val Acc 54.0% -> Test Acc 37.5% (-16.5 pp) | CI 95%: [25.0%, 52.5%].",
+      "why": "Validation punya 66.7% foto Polos (lebih mudah) sedangkan Test 50:50 Polos/Ramai. Pada n=40 foto uji, 1 foto saja menggeser akurasi 2.5%."
+    }
+  ],
+  "recommendations_100pct_cnn": [
+    {
+      "priority": "P1 (Dampak Tertinggi \u00b7 Data-Centric)",
+      "action": "Seimbangkan foto latar Ramai & tambah variasi lokasi",
+      "detail": "Tambah foto Ramai di banyak lokasi baru hingga proporsi Train mendekati 50:50 (saat ini 24.2% Ramai) & tambah variasi pose/cahaya untuk kelas blind spot (Elsa, Sven), target >=100-150 foto/karakter."
+    },
+    {
+      "priority": "P2 (Dampak Tinggi \u00b7 Input & Framing)",
+      "action": "Perdekat framing figurin (close-up / crop longgar)",
+      "detail": "Perbesar porsi area figurin di dalam kanvas 512x512 agar peta fitur Conv2D & GAP tidak didominasi piksel latar belakang rak/dinding."
+    },
+    {
+      "priority": "P3 (Tuning 100% CNN & Training)",
+      "action": "Uji augmentasi dosis tipis, GroupNorm, GAP+GMP tanpa BN & Label Smoothing",
+      "detail": "Alih-alih 6 augmentasi berat sekaligus (Run B), uji bertahap (Flip + Rotasi 3% + Zoom 5%), uji GAP+GMP tanpa BatchNorm (hindari BN domain shift pada batch=16) atau GroupNorm, serta Label Smoothing 0.05 agar tebakan tidak menumpuk di 2 kelas."
+    },
+    {
+      "priority": "P4 (Validasi Visual \u00b7 P08)",
+      "action": "Audit kesalahan pakai Grad-CAM di P08 sebelum iterasi berikutnya",
+      "detail": "Gunakan 04_test_predictions.csv & layer 'conv_4' pada P08 untuk melihat area piksel penyebab error (terutama kasus salah ber-confidence tinggi) agar perbaikan data tepat sasaran."
+    }
+  ]
+}

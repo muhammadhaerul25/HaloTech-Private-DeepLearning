@@ -1,0 +1,104 @@
+{
+  "project": "Klasifikasi Karakter Disney Frozen (P06 Half-Project)",
+  "methodology": "CRISP-DM (Cross-Industry Standard Process for Data Mining) \u2014 Phase 1 to Phase 3",
+  "dataset_name": "Dataset Frozen Final",
+  "source_archive": "dataset_frozen_raw.zip",
+  "seed": 42,
+  "img_size": 512,
+  "batch_size": 16,
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "total_images": 343,
+  "dataset_final_size_mb": 15.01,
+  "target_split_ratio": {
+    "train": 0.7,
+    "val": 0.2,
+    "test": 0.1
+  },
+  "quarantined_files": {
+    "IMG_7030.HEIC": "Foto dinding kosong tanpa karakter figurin (dipindah ke _quarantine/IMG_7030.jpg)"
+  },
+  "splits": {
+    "train": {
+      "total": 240,
+      "pct": 70.0,
+      "polos": 182,
+      "ramai": 58,
+      "sessions": 8
+    },
+    "val": {
+      "total": 63,
+      "pct": 18.4,
+      "polos": 42,
+      "ramai": 21,
+      "sessions": 3
+    },
+    "test": {
+      "total": 40,
+      "pct": 11.7,
+      "polos": 20,
+      "ramai": 20,
+      "sessions": 2
+    }
+  },
+  "leakage_audit": {
+    "corrupt_files": 0,
+    "duplicate_files": 0,
+    "overlap_sesi": 0,
+    "overlap_hash": 0,
+    "naive_random_split_leaked_sessions": 13
+  },
+  "processing": {
+    "exif_corrected": true,
+    "resize_method": "letterbox_pad",
+    "pad_color_rgb": [
+      215,
+      215,
+      215
+    ],
+    "dtype": "float32",
+    "pixel_range": [
+      0.0,
+      1.0
+    ],
+    "train_only_rgb_mean": [
+      0.605,
+      0.5784,
+      0.5481
+    ],
+    "train_only_rgb_std": [
+      0.2272,
+      0.2379,
+      0.2462
+    ]
+  },
+  "augmentation": {
+    "enabled": false,
+    "applied_to": [],
+    "val_test_augmentation": false,
+    "note": "Data augmentation disembunyikan/belum diaktifkan pada tahap P06 Half-Project ini."
+  },
+  "tf_data_batch_verified": {
+    "images_shape": [
+      16,
+      512,
+      512,
+      3
+    ],
+    "labels_shape": [
+      16
+    ],
+    "dtype": "float32",
+    "min": 0.0,
+    "max": 1.0,
+    "train_batches": 15,
+    "val_batches": 4,
+    "test_batches": 3
+  },
+  "ready_to_train": true
+}

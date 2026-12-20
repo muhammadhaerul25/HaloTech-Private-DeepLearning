@@ -1,0 +1,6 @@
+key,code,label,lesson,blocks,use_bn,head,dense_units,l2,lr,params,size_mb,epochs_ran,best_epoch,best_train_acc,best_val_loss,val_acc,val_macro_f1,train_sec,selected,beats_baseline
+c1_kecil,C1,CNN Kecil (3 Blok · GAP),Kapasitas terlalu mini (rawan underfitting),3,False,gap,0,0.0,0.001,23909,0.09,25,24,27.92,1.5943,34.92,31.88,94.2,False,True
+c2_sedang_gap,C2,CNN Sedang (4 Blok · GAP),GAP mencairkan sinyal figurin kecil di latar luas,4,False,gap,0,0.0,0.001,98085,0.37,25,25,38.33,1.296,41.27,41.79,84.8,True,True
+c3_sedang_gmp_bn,C3,CNN Sedang (4 Blok · GAP+GMP + BN + L2),GMP menangkap fitur puncak figurin + BN & L2 ringan,4,True,gap_gmp,0,0.0001,0.001,99445,0.38,9,1,23.33,1.6307,25.4,15.24,89.5,False,True
+c4_bad_lr,C4,CNN Sedang (LR Terlalu Besar 1e-2),Hyperparameter LR terlalu tinggi -> melompat-lompat,4,True,gap_gmp,0,0.0001,0.01,99445,0.38,16,8,56.25,2.1003,20.63,11.39,159.1,False,True
+c5_besar_flat,C5,CNN Besar (4 Blok · Flatten + D256 + L2),"Menjaga posisi spasial, namun 22x lebih banyak params",4,False,flatten,256,0.0001,0.001,2196133,8.38,14,6,25.0,1.602,23.81,19.82,69.6,False,True

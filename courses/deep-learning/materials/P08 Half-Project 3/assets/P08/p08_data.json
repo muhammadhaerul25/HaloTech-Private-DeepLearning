@@ -1,0 +1,524 @@
+{
+  "model_name": "Frozen-CNN-C2-runA",
+  "model_size_mb": 1.19,
+  "params": 98085,
+  "classes": [
+    "anna",
+    "christoph",
+    "elsa",
+    "olaf",
+    "sven"
+  ],
+  "thumbs": [
+    "thumb_anna.jpg",
+    "thumb_christoph.jpg",
+    "thumb_elsa.jpg",
+    "thumb_olaf.jpg",
+    "thumb_sven.jpg"
+  ],
+  "eval_overall": {
+    "total": 40,
+    "accuracy": 37.5,
+    "macro_precision": 35.0,
+    "macro_recall": 37.5,
+    "macro_f1": 30.91,
+    "weighted_precision": 35.0,
+    "weighted_recall": 37.5,
+    "weighted_f1": 30.91,
+    "confusion_matrix": [
+      [
+        6,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        5,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        3,
+        3
+      ],
+      [
+        2,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        7,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "anna",
+        "label": "Anna",
+        "support": 8,
+        "tp": 6,
+        "fp": 10,
+        "fn": 2,
+        "tn": 22,
+        "precision": 37.5,
+        "recall": 75.0,
+        "f1": 50.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "christoph",
+        "label": "Christoph",
+        "support": 8,
+        "tp": 3,
+        "fp": 0,
+        "fn": 5,
+        "tn": 32,
+        "precision": 100.0,
+        "recall": 37.5,
+        "f1": 54.55
+      },
+      {
+        "class_id": 2,
+        "class_name": "elsa",
+        "label": "Elsa",
+        "support": 8,
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 32,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "olaf",
+        "label": "Olaf",
+        "support": 8,
+        "tp": 6,
+        "fp": 10,
+        "fn": 2,
+        "tn": 22,
+        "precision": 37.5,
+        "recall": 75.0,
+        "f1": 50.0
+      },
+      {
+        "class_id": 4,
+        "class_name": "sven",
+        "label": "Sven",
+        "support": 8,
+        "tp": 0,
+        "fp": 5,
+        "fn": 8,
+        "tn": 27,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "eval_polos": {
+    "total": 20,
+    "accuracy": 50.0,
+    "macro_precision": 40.61,
+    "macro_recall": 50.0,
+    "macro_f1": 40.0,
+    "weighted_precision": 40.61,
+    "weighted_recall": 50.0,
+    "weighted_f1": 40.0,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "anna",
+        "label": "Anna",
+        "support": 4,
+        "tp": 4,
+        "fp": 2,
+        "fn": 0,
+        "tn": 14,
+        "precision": 66.67,
+        "recall": 100.0,
+        "f1": 80.0
+      },
+      {
+        "class_id": 1,
+        "class_name": "christoph",
+        "label": "Christoph",
+        "support": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 16,
+        "precision": 100.0,
+        "recall": 50.0,
+        "f1": 66.67
+      },
+      {
+        "class_id": 2,
+        "class_name": "elsa",
+        "label": "Elsa",
+        "support": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "olaf",
+        "label": "Olaf",
+        "support": 4,
+        "tp": 4,
+        "fp": 7,
+        "fn": 0,
+        "tn": 9,
+        "precision": 36.36,
+        "recall": 100.0,
+        "f1": 53.33
+      },
+      {
+        "class_id": 4,
+        "class_name": "sven",
+        "label": "Sven",
+        "support": 4,
+        "tp": 0,
+        "fp": 1,
+        "fn": 4,
+        "tn": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "eval_ramai": {
+    "total": 20,
+    "accuracy": 25.0,
+    "macro_precision": 32.0,
+    "macro_recall": 25.0,
+    "macro_f1": 22.6,
+    "weighted_precision": 32.0,
+    "weighted_recall": 25.0,
+    "weighted_f1": 22.6,
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        3,
+        0
+      ]
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "class_name": "anna",
+        "label": "Anna",
+        "support": 4,
+        "tp": 2,
+        "fp": 8,
+        "fn": 2,
+        "tn": 8,
+        "precision": 20.0,
+        "recall": 50.0,
+        "f1": 28.57
+      },
+      {
+        "class_id": 1,
+        "class_name": "christoph",
+        "label": "Christoph",
+        "support": 4,
+        "tp": 1,
+        "fp": 0,
+        "fn": 3,
+        "tn": 16,
+        "precision": 100.0,
+        "recall": 25.0,
+        "f1": 40.0
+      },
+      {
+        "class_id": 2,
+        "class_name": "elsa",
+        "label": "Elsa",
+        "support": 4,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 16,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      {
+        "class_id": 3,
+        "class_name": "olaf",
+        "label": "Olaf",
+        "support": 4,
+        "tp": 2,
+        "fp": 3,
+        "fn": 2,
+        "tn": 13,
+        "precision": 40.0,
+        "recall": 50.0,
+        "f1": 44.44
+      },
+      {
+        "class_id": 4,
+        "class_name": "sven",
+        "label": "Sven",
+        "support": 4,
+        "tp": 0,
+        "fp": 4,
+        "fn": 4,
+        "tn": 12,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    ]
+  },
+  "gap_accuracy_pp": 25.0,
+  "antiskew": {
+    "checked_photos": 10,
+    "matched_classes": 10,
+    "match_rate_pct": 100.0,
+    "max_prob_diff_pct": 0.46,
+    "passed": true,
+    "double_rescaling_bug_demo": {
+      "filename": "IMG_6841.jpg",
+      "clean_pred": "Anna",
+      "clean_conf_pct": 61.45,
+      "double_rescale_pred": "Sven",
+      "double_rescale_conf_pct": 22.27
+    }
+  },
+  "benchmark": {
+    "model_name": "Frozen-CNN-C2-runA",
+    "model_size_mb": 1.19,
+    "params": 98085,
+    "runs": 10,
+    "plain_inference_ms": {
+      "mean": 31.8,
+      "p95": 41.8,
+      "throughput_fps": 31.4
+    },
+    "with_gradcam_ms": {
+      "mean": 86.0,
+      "p95": 109.2
+    },
+    "threshold_sweep": [
+      {
+        "total": 40,
+        "answered": 34,
+        "refused": 6,
+        "coverage_pct": 85.0,
+        "answered_acc_pct": 44.1,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 30
+      },
+      {
+        "total": 40,
+        "answered": 33,
+        "refused": 7,
+        "coverage_pct": 82.5,
+        "answered_acc_pct": 45.5,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 35
+      },
+      {
+        "total": 40,
+        "answered": 27,
+        "refused": 13,
+        "coverage_pct": 67.5,
+        "answered_acc_pct": 51.9,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 40
+      },
+      {
+        "total": 40,
+        "answered": 15,
+        "refused": 25,
+        "coverage_pct": 37.5,
+        "answered_acc_pct": 53.3,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 45
+      },
+      {
+        "total": 40,
+        "answered": 11,
+        "refused": 29,
+        "coverage_pct": 27.5,
+        "answered_acc_pct": 54.5,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 50
+      },
+      {
+        "total": 40,
+        "answered": 5,
+        "refused": 35,
+        "coverage_pct": 12.5,
+        "answered_acc_pct": 80.0,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 55
+      },
+      {
+        "total": 40,
+        "answered": 3,
+        "refused": 37,
+        "coverage_pct": 7.5,
+        "answered_acc_pct": 100.0,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 60
+      },
+      {
+        "total": 40,
+        "answered": 2,
+        "refused": 38,
+        "coverage_pct": 5.0,
+        "answered_acc_pct": 100.0,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 65
+      },
+      {
+        "total": 40,
+        "answered": 2,
+        "refused": 38,
+        "coverage_pct": 5.0,
+        "answered_acc_pct": 100.0,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 70
+      },
+      {
+        "total": 40,
+        "answered": 2,
+        "refused": 38,
+        "coverage_pct": 5.0,
+        "answered_acc_pct": 100.0,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 75
+      },
+      {
+        "total": 40,
+        "answered": 2,
+        "refused": 38,
+        "coverage_pct": 5.0,
+        "answered_acc_pct": 100.0,
+        "overall_acc_pct": 37.5,
+        "threshold_pct": 80
+      }
+    ]
+  },
+  "manifest": {
+    "project": "FrozenVision \u2014 Model Deployment (100% Pure CNN)",
+    "methodology": "CRISP-DM \u2014 Phase 6 (Deployment)",
+    "architecture_policy": "100% Pure CNN (Conv2D from scratch)",
+    "model_name": "FrozenVision-CNN-v1",
+    "model_size_mb": 1.19,
+    "params": 98085,
+    "classes": [
+      "anna",
+      "christoph",
+      "elsa",
+      "olaf",
+      "sven"
+    ],
+    "default_threshold_pct": 50.0,
+    "hosting_targets": [
+      "Streamlit Community Cloud (Python 3.11)",
+      "Hugging Face Spaces (Docker SDK, port 7860)"
+    ],
+    "quality_gates": {
+      "1_anti_skew_verified": true,
+      "2_guardrail_threshold_ready": true,
+      "3_latency_benchmarked": true,
+      "4_streamlit_ram_optimized": true,
+      "5_dual_cloud_files_ready": true,
+      "6_github_web_upload_safe": true
+    },
+    "all_gates_passed": true
+  },
+  "app_file_count": 66,
+  "app_total_mb": 3.06,
+  "app_max_file_mb": 1.19
+}

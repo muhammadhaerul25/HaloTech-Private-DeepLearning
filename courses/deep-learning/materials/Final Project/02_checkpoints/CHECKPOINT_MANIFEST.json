@@ -1,0 +1,84 @@
+{
+  "project": "FrozenVision — Master End-to-End Final Project",
+  "methodology": "CRISP-DM Phases 1-6 (100% Pure CNN)",
+  "seed": 42,
+  "checkpoints": {
+    "CP2": {
+      "title": "Model Selection (5 Kandidat 100% CNN)",
+      "status": "PASSED",
+      "folder": "CP2_model_selection",
+      "metrics": {
+        "winner_code": "C2",
+        "val_acc": 41.27,
+        "val_macro_f1": 41.79,
+        "params": 98085
+      }
+    },
+    "CP3": {
+      "title": "Model Training & Clean .keras Export",
+      "status": "PASSED",
+      "folder": "CP3_model_training",
+      "metrics": {
+        "selected_run": "runA",
+        "best_epoch": 32,
+        "val_acc": 53.97,
+        "val_macro_f1": 49.46,
+        "model_size_mb": 1.19,
+        "last_conv_layer": "conv_4",
+        "last_conv_activation": "relu_4"
+      }
+    },
+    "CP1": {
+      "title": "Data Preparation (CRISP-DM Fase 1-3)",
+      "status": "PASSED",
+      "folder": "CP1_data_preparation",
+      "metrics": {
+        "total_images": 343,
+        "splits": {
+          "train": 240,
+          "val": 63,
+          "test": 40
+        },
+        "overlap_sesi": 0,
+        "overlap_hash": 0,
+        "dataset_zip_mb": 14.58
+      }
+    },
+    "CP4": {
+      "title": "One-Shot Model Evaluation & Diagnosis (CRISP-DM Fase 5A)",
+      "status": "PASSED",
+      "folder": "CP4_model_evaluation",
+      "metrics": {
+        "test_acc": 37.5,
+        "test_macro_f1": 30.91,
+        "polos_acc": 50.0,
+        "ramai_acc": 25.0,
+        "gap_acc_pp": 25.0
+      }
+    },
+    "CP5": {
+      "title": "Error Analysis & Grad-CAM Visual Audit (CRISP-DM Fase 5B)",
+      "status": "PASSED",
+      "folder": "CP5_error_analysis_gradcam",
+      "metrics": {
+        "total_errors": 25,
+        "overconfident_errors": 5,
+        "center_energy_polos_pct": 51.1,
+        "center_energy_ramai_pct": 45.6,
+        "border_peak_pct": 35.0
+      }
+    },
+    "CP6": {
+      "title": "Model Deployment & FrozenVision 4-Tab Web App (CRISP-DM Fase 6)",
+      "status": "PASSED",
+      "folder": "CP6_deployment_verification",
+      "metrics": {
+        "antiskew_match_pct": 100.0,
+        "plain_ms": 32.3,
+        "gradcam_ms": 92.6,
+        "i18n_keys": 140,
+        "bundle_zip_mb": 2.81
+      }
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "device": "CPU",
+  "model_file": "models/model_final.keras",
+  "model_size_mb": 1.19,
+  "params": 98085,
+  "img_size": 512,
+  "n_measured": 10,
+  "predict_only_mean_ms": 37.4,
+  "predict_only_p95_ms": 49.3,
+  "predict_plus_gradcam_mean_ms": 96.1,
+  "predict_plus_gradcam_p95_ms": 138.9,
+  "throughput_img_per_sec": 26.8,
+  "default_threshold_pct": 50.0,
+  "threshold_curve": [
+    {
+      "threshold_pct": 30,
+      "kept_n": 34,
+      "abstained_n": 6,
+      "coverage_pct": 85.0,
+      "accuracy_kept_pct": 44.1
+    },
+    {
+      "threshold_pct": 35,
+      "kept_n": 33,
+      "abstained_n": 7,
+      "coverage_pct": 82.5,
+      "accuracy_kept_pct": 45.5
+    },
+    {
+      "threshold_pct": 40,
+      "kept_n": 27,
+      "abstained_n": 13,
+      "coverage_pct": 67.5,
+      "accuracy_kept_pct": 51.9
+    },
+    {
+      "threshold_pct": 45,
+      "kept_n": 15,
+      "abstained_n": 25,
+      "coverage_pct": 37.5,
+      "accuracy_kept_pct": 53.3
+    },
+    {
+      "threshold_pct": 50,
+      "kept_n": 11,
+      "abstained_n": 29,
+      "coverage_pct": 27.5,
+      "accuracy_kept_pct": 54.5
+    },
+    {
+      "threshold_pct": 55,
+      "kept_n": 5,
+      "abstained_n": 35,
+      "coverage_pct": 12.5,
+      "accuracy_kept_pct": 80.0
+    },
+    {
+      "threshold_pct": 60,
+      "kept_n": 3,
+      "abstained_n": 37,
+      "coverage_pct": 7.5,
+      "accuracy_kept_pct": 100.0
+    },
+    {
+      "threshold_pct": 70,
+      "kept_n": 2,
+      "abstained_n": 38,
+      "coverage_pct": 5.0,
+      "accuracy_kept_pct": 100.0
+    },
+    {
+      "threshold_pct": 80,
+      "kept_n": 2,
+      "abstained_n": 38,
+      "coverage_pct": 5.0,
+      "accuracy_kept_pct": 100.0
+    }
+  ],
+  "skew_check_max_diff_pct": 0.46
+}

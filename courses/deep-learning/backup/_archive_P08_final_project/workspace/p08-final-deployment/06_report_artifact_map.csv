@@ -1,0 +1,8 @@
+bab_laporan,fase_crisp_dm,sumber_sesi,artefak_rujukan
+Bab 1 · Pendahuluan,Fase 1 Business Understanding,P06,"ready_to_train.json (tujuan, 5 kelas, SEED=42)"
+Bab 3 · Metode (Data & Split),Fase 2–3 Data Prep,P06,"01_collection_audit.csv, 03_eda_summary.json, split_log.csv (240/63/40)"
+Bab 3 · Metode (Arsitektur & Latih),Fase 4 Modeling,P07,"02_model_selection.csv (5 CNN), 03_training_history_runA/B.csv, model_card.json"
+Bab 4 · Hasil Evaluasi,Fase 5 Evaluation,P07,"04_eval_report.json, 04_per_class.csv, 04_per_condition.csv, Confusion Matrix & CI 95%"
+Bab 5 · Diskusi & Interpretabilitas,Fase 5 (Pendalaman),P08,"05_error_analysis.csv, 05_gradcam_attention.csv, 05_gradcam_matrix_2x2.png & blindspot"
+Bab 5 · Keterbatasan & Saran,Fase 5–6,P07 + P08,"04_analysis_and_recommendations.json (P1–P4), batasan Grad-CAM, CI lebar"
+Lampiran · Demo & Deployment,Fase 6 Deployment,P08,"app_gradio.py, inference_utils.py, 06_deployment_benchmark.json, deployment_manifest.json"
