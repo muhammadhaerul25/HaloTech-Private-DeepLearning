@@ -3,13 +3,13 @@
   "model_size_mb": 1.19,
   "params": 98085,
   "plain_inference_ms": {
-    "mean": 32.3,
-    "p95": 33.4,
-    "throughput_img_per_sec": 30.9
+    "mean": 36.1,
+    "p95": 37.7,
+    "throughput_img_per_sec": 27.7
   },
   "gradcam_inference_ms": {
-    "mean": 92.6,
-    "p95": 94.1
+    "mean": 111.0,
+    "p95": 124.8
   },
   "threshold_sweep": [
     {

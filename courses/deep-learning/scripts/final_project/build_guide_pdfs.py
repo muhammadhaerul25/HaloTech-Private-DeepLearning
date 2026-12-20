@@ -10,10 +10,19 @@ from __future__ import annotations
 
 import base64
 import json
+import shutil
 import tempfile
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+
+try:
+    from _dashboard_manual import build_dashboard_manual_html, build_dashboard_manual_md
+except ImportError:
+    from courses.deep_learning.scripts.final_project._dashboard_manual import (  # type: ignore
+        build_dashboard_manual_html,
+        build_dashboard_manual_md,
+    )
 
 ROOT_DIR = Path(__file__).resolve().parents[4]
 COURSE_DIR = ROOT_DIR / "courses" / "deep-learning"
@@ -306,13 +315,13 @@ def _build_handbook_html(m: dict) -> str:
       </div>
       <h1><span class="hl-b">Frozen</span><span class="hl-g">Vision</span> &mdash; Panduan Lengkap Final Project</h1>
       <p style="font-size:10.6px; color:#202124;">
-        Referensi menyeluruh <strong>end-to-end</strong> proyek klasifikasi 5 figur karakter Disney Frozen (<em>Anna, Christoph, Elsa, Olaf, Sven</em>) menggunakan <strong>100% Convolutional Neural Network (CNN) standar</strong> &mdash; mulai dari foto mentah <code>.HEIC</code>, persiapan dataset, seleksi &amp; training model, evaluasi jujur, audit visual Grad-CAM, hingga aplikasi web <strong>4-Tab &times; 3 Bahasa (ID/EN/DE)</strong> siap deploy gratis ke internet.
+        Referensi menyeluruh <strong>end-to-end</strong> proyek klasifikasi 5 figur karakter Disney Frozen (<em>Anna, Christoph, Elsa, Olaf, Sven</em>) menggunakan <strong>100% Convolutional Neural Network (CNN) standar</strong> &mdash; mulai dari foto mentah <code>.HEIC</code>, persiapan dataset, seleksi &amp; training model, evaluasi jujur, audit visual Grad-CAM, hingga aplikasi web <strong>4-Tab &times; 4 Bahasa (ID/EN/DE/FR)</strong> siap deploy gratis ke internet.
       </p>
       <div class="grid-4" style="margin-top:10px;">
         <div class="kpi"><div class="kpi-lbl">Dataset Bersih</div><div class="kpi-val">{cp1['total_images']} Foto</div><div class="kpi-sub">240 Train &middot; 63 Val &middot; 40 Test</div></div>
         <div class="kpi g"><div class="kpi-lbl">Model 100% CNN</div><div class="kpi-val">{cp3['model_size_mb']} MB</div><div class="kpi-sub">{cp2['params']:,} params &middot; C2 GAP</div></div>
         <div class="kpi y"><div class="kpi-lbl">Checkpoint Aktif</div><div class="kpi-val">6 / 6 PASS</div><div class="kpi-sub">CP1 &rarr; CP6 Terverifikasi</div></div>
-        <div class="kpi r"><div class="kpi-lbl">Web Dashboard</div><div class="kpi-val">4 Tab &times; 3 Bhs</div><div class="kpi-sub">ID / EN / DE ({cp6['i18n_keys']} kunci)</div></div>
+        <div class="kpi r"><div class="kpi-lbl">Web Dashboard</div><div class="kpi-val">4 Tab &times; 4 Bhs</div><div class="kpi-sub">ID/EN/DE/FR ({cp6['i18n_keys']} kunci)</div></div>
       </div>
     </div>
 
@@ -465,7 +474,7 @@ def _build_handbook_html(m: dict) -> str:
         <tr>
           <td><strong>CP6</strong></td>
           <td>Fase 6<br/><em>Deployment</em></td>
-          <td><code>inference_utils.py</code> anti-skew, uji 10 foto uji, sapu Threshold Guardrail, benchmark CPU, rakit web app <strong>FrozenVision</strong> 4-Tab &times; 3 Bahasa, 6/6 Quality Gates.</td>
+          <td><code>inference_utils.py</code> anti-skew, uji 10 foto uji, sapu Threshold Guardrail, benchmark CPU, rakit web app <strong>FrozenVision</strong> 4-Tab &times; 4 Bahasa, 6/6 Quality Gates.</td>
           <td>Anti-Skew <strong>10/10</strong>, latensi <strong>{cp6['plain_ms']:.1f} ms</strong> (polos) / <strong>{cp6['gradcam_ms']:.1f} ms</strong> (Grad-CAM), <strong>{cp6['i18n_keys']}</strong> kunci i18n &rarr; <code>FrozenVision.zip</code> ({cp6['bundle_zip_mb']} MB).</td>
         </tr>
       </tbody>
@@ -606,7 +615,7 @@ streamlit run app.py</code></pre>
     </div>
 
     <div>
-      <div class="kicker">TAMPILAN NYATA APLIKASI WEB (4 TAB &times; 3 BAHASA: ID / EN / DE)</div>
+      <div class="kicker">TAMPILAN NYATA APLIKASI WEB (4 TAB &times; 4 BAHASA: ID / EN / DE / FR)</div>
       <div class="grid-2" style="margin-top:4px;">
         <div class="fig-box">
           <img src="{img_home}" style="height:155px;"/>
@@ -695,7 +704,7 @@ def _build_exec_summary_html(m: dict) -> str:
       </div>
       <h1 style="color:#FFFFFF; margin:2px 0 5px 0;">FrozenVision &mdash; Ringkasan Eksekutif Proyek</h1>
       <p style="color:#E8EAED; font-size:10.3px;">
-        Laporan ringkas capaian nyata seluruh pipeline klasifikasi 5 karakter Disney Frozen dari data mentah hingga aplikasi web produksi multi-bahasa (ID / EN / DE).
+        Laporan ringkas capaian nyata seluruh pipeline klasifikasi 5 karakter Disney Frozen dari data mentah hingga aplikasi web produksi multi-bahasa (ID / EN / DE / FR).
       </p>
     </div>
 
@@ -703,7 +712,7 @@ def _build_exec_summary_html(m: dict) -> str:
       <div class="kpi"><div class="kpi-lbl">Dataset (0 Bocor)</div><div class="kpi-val">{cp1['total_images']} Foto</div><div class="kpi-sub">240 Train / 63 Val / 40 Test</div></div>
       <div class="kpi g"><div class="kpi-lbl">Model Terpilih</div><div class="kpi-val">{cp2['winner_code']} &middot; {cp3['model_size_mb']} MB</div><div class="kpi-sub">Val Acc {cp3['val_acc']:.1f}% &middot; F1 {cp3['val_macro_f1']:.1f}%</div></div>
       <div class="kpi r"><div class="kpi-lbl">Test Set (1&times; Pakai)</div><div class="kpi-val">{cp4['test_acc']:.1f}% Acc</div><div class="kpi-sub">Polos {cp4['polos_acc']:.0f}% vs Ramai {cp4['ramai_acc']:.0f}%</div></div>
-      <div class="kpi y"><div class="kpi-lbl">Produksi CPU</div><div class="kpi-val">{cp6['plain_ms']:.1f} ms</div><div class="kpi-sub">Anti-Skew 10/10 &middot; 140 i18n</div></div>
+      <div class="kpi y"><div class="kpi-lbl">Produksi CPU</div><div class="kpi-val">{cp6['plain_ms']:.1f} ms</div><div class="kpi-sub">Anti-Skew 10/10 &middot; {cp6['i18n_keys']} i18n</div></div>
     </div>
 
     <div>
@@ -719,7 +728,7 @@ def _build_exec_summary_html(m: dict) -> str:
           <tr><td><strong>CP3 · Training</strong></td><td><span class="pill green">PASSED</span></td><td><strong>Run A (Tanpa Aug + class_weight + 3 Callbacks)</strong> menang di <code>Ep*={cp3['best_epoch']}</code> &middot; Val Acc <code>{cp3['val_acc']:.1f}%</code> &middot; Val F1 <code>{cp3['val_macro_f1']:.1f}%</code> &middot; <code>model_final.keras</code> (<code>{cp3['model_size_mb']} MB</code>, reload <code>0.00%</code>).</td></tr>
           <tr><td><strong>CP4 · Evaluation</strong></td><td><span class="pill green">PASSED</span></td><td>One-Shot Test Set (40 foto): Acc <strong>{cp4['test_acc']:.1f}%</strong> (CI 95% <code>[{ci_acc['ci_low']:.1f}%, {ci_acc['ci_high']:.1f}%]</code>) &middot; Macro-F1 <strong>{cp4['test_macro_f1']:.1f}%</strong> (CI <code>[{ci_f1['ci_low']:.1f}%, {ci_f1['ci_high']:.1f}%]</code>, 4.6&times; baseline) &middot; Gap Polos vs Ramai <code>{cp4['gap_acc_pp']:+.1f} pp</code>.</td></tr>
           <tr><td><strong>CP5 · Grad-CAM</strong></td><td><span class="pill green">PASSED</span></td><td><code>{cp5['total_errors']}</code> error (<code>{cp5['overconfident_errors']}</code> overconfident &ge;50%, seluruhnya latar Ramai) &middot; Energi tengah Grad-CAM: Polos <code>{cp5['center_energy_polos_pct']:.1f}%</code> vs Ramai <code>{cp5['center_energy_ramai_pct']:.1f}%</code> &middot; Puncak tepi <code>{cp5['border_peak_pct']:.1f}%</code>.</td></tr>
-          <tr><td><strong>CP6 · Deployment</strong></td><td><span class="pill green">PASSED</span></td><td>Anti-Skew <strong>10/10</strong> (<code>max diff {m['antiskew']['max_prob_diff_pct']:.2f}%</code>) &middot; Latensi CPU <strong>{cp6['plain_ms']:.1f} ms</strong> (polos) / <strong>{cp6['gradcam_ms']:.1f} ms</strong> (Grad-CAM) &middot; Guardrail 50% naikkan akurasi terjawab ke <strong>54.5%</strong> &middot; Web App 4-Tab &times; 3 Bahasa (<code>{cp6['i18n_keys']}</code> kunci).</td></tr>
+          <tr><td><strong>CP6 · Deployment</strong></td><td><span class="pill green">PASSED</span></td><td>Anti-Skew <strong>10/10</strong> (<code>max diff {m['antiskew']['max_prob_diff_pct']:.2f}%</code>) &middot; Latensi CPU <strong>{cp6['plain_ms']:.1f} ms</strong> (polos) / <strong>{cp6['gradcam_ms']:.1f} ms</strong> (Grad-CAM) &middot; Guardrail 50% naikkan akurasi terjawab ke <strong>54.5%</strong> &middot; Web App 4-Tab &times; 4 Bahasa (<code>{cp6['i18n_keys']}</code> kunci).</td></tr>
         </tbody>
       </table>
     </div>
@@ -740,7 +749,7 @@ def _build_exec_summary_html(m: dict) -> str:
       <div class="grid-3" style="margin-top:4px; font-size:9.2px;">
         <div><strong>1. <code>FrozenVision_dataset.zip</code></strong> ({cp1['dataset_zip_mb']} MB)<br/>Dataset bersih 512&times;512 + <code>split_log.csv</code> + <code>ready_to_train.json</code>.</div>
         <div><strong>2. <code>FrozenVision_model_results.zip</code></strong> (1.08 MB)<br/><code>model_final.keras</code> + 13 laporan CSV/JSON &amp; <code>model_card.json</code>.</div>
-        <div><strong>3. <code>FrozenVision.zip</code></strong> ({cp6['bundle_zip_mb']} MB)<br/>66 file web app 4-Tab &times; 3 Bahasa siap upload GitHub / Cloud.</div>
+        <div><strong>3. <code>FrozenVision.zip</code></strong> ({cp6['bundle_zip_mb']} MB)<br/>66 file web app 4-Tab &times; 4 Bahasa siap upload GitHub / Cloud.</div>
       </div>
     </div>
   </div>
@@ -822,11 +831,29 @@ def main() -> None:
     metrics = _load_metrics()
     handbook_pdf = FINAL_DIR / "00_README_PANDUAN.pdf"
     exec_pdf = OUT_DIR / "EXECUTIVE_SUMMARY.pdf"
+    dash_pdf_root = FINAL_DIR / "00_PANDUAN_DASHBOARD_FROZENVISION.pdf"
+    dash_md_root = FINAL_DIR / "00_PANDUAN_DASHBOARD_FROZENVISION.md"
+    dash_pdf_webapp = FINAL_DIR / "04_web_app" / "PANDUAN_DASHBOARD_FROZENVISION.pdf"
+    dash_md_webapp = FINAL_DIR / "04_web_app" / "PANDUAN_DASHBOARD_FROZENVISION.md"
+    dash_pdf_p08 = COURSE_DIR / "materials" / "P08 Half-Project 3" / "PANDUAN_DASHBOARD_FROZENVISION.pdf"
+    dash_md_p08 = COURSE_DIR / "materials" / "P08 Half-Project 3" / "PANDUAN_DASHBOARD_FROZENVISION.md"
 
     _render_html_to_pdf(_build_handbook_html(metrics), handbook_pdf)
     _render_html_to_pdf(_build_exec_summary_html(metrics), exec_pdf)
+
+    dash_html = build_dashboard_manual_html(metrics, COMMON_CSS, _img_b64, P08_ASSETS)
+    dash_md = build_dashboard_manual_md(metrics)
+    _render_html_to_pdf(dash_html, dash_pdf_root)
+    dash_md_root.write_text(dash_md, encoding="utf-8")
+
+    for pdf_dst, md_dst in [(dash_pdf_webapp, dash_md_webapp), (dash_pdf_p08, dash_md_p08)]:
+        pdf_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(dash_pdf_root, pdf_dst)
+        md_dst.write_text(dash_md, encoding="utf-8")
+
     print(f"✓ Generated: {handbook_pdf.name} ({handbook_pdf.stat().st_size / 1024:.0f} KB)")
     print(f"✓ Generated: 03_outputs/{exec_pdf.name} ({exec_pdf.stat().st_size / 1024:.0f} KB)")
+    print(f"✓ Generated: {dash_pdf_root.name} ({dash_pdf_root.stat().st_size / 1024:.0f} KB) + mirrors in 04_web_app/ & P08/")
 
 
 if __name__ == "__main__":

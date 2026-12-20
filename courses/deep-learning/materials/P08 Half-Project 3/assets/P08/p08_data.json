@@ -379,13 +379,13 @@
     "params": 98085,
     "runs": 10,
     "plain_inference_ms": {
-      "mean": 31.8,
-      "p95": 41.8,
-      "throughput_fps": 31.4
+      "mean": 37.2,
+      "p95": 46.0,
+      "throughput_fps": 26.9
     },
     "with_gradcam_ms": {
-      "mean": 86.0,
-      "p95": 109.2
+      "mean": 89.1,
+      "p95": 96.8
     },
     "threshold_sweep": [
       {
@@ -519,6 +519,6 @@
     "all_gates_passed": true
   },
   "app_file_count": 66,
-  "app_total_mb": 3.06,
+  "app_total_mb": 3.08,
   "app_max_file_mb": 1.19
 }

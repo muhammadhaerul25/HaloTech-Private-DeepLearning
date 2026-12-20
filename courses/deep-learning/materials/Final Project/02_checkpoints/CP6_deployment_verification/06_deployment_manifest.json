@@ -6,9 +6,10 @@
   "languages": [
     "id",
     "en",
-    "de"
+    "de",
+    "fr"
   ],
-  "i18n_keys": 140,
+  "i18n_keys": 184,
   "tabs": [
     "Homepage",
     "Train",
@@ -20,7 +21,7 @@
   "bundle_zip_mb": 2.81,
   "quality_gates": {
     "1_antiskew_10_of_10": true,
-    "2_i18n_3_languages_parity": true,
+    "2_i18n_4_languages_parity": true,
     "3_model_and_artifacts_ready": true,
     "4_test_images_40_ready": true,
     "5_cloud_configs_ready": true,

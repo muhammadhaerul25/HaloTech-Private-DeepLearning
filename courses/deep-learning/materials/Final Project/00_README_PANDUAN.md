@@ -14,7 +14,7 @@ Panduan cepat menemukan seluruh file proyek **FrozenVision** (*100% Pure CNN · 
 | **Melihat hasil, grafik & bukti per tahap (`CP1 → CP6`)** | `02_checkpoints/` *(cek status global di `CHECKPOINT_MANIFEST.json`)* |
 | **Mengambil model CNN final (`1.19 MB`)** | `02_checkpoints/CP3_model_training/model_final.keras` |
 | **Mengambil paket `.zip` siap unduh / upload Colab & Cloud** | `03_outputs/` (`FrozenVision_dataset.zip`, `FrozenVision_model_results.zip`, `FrozenVision.zip`) |
-| **Menjalankan / men-deploy aplikasi web 4-Tab × 3-Bahasa (`ID/EN/DE`)** | `04_web_app/FrozenVision/` (`streamlit run app.py`) |
+| **Menjalankan / men-deploy aplikasi web 4-Tab × 4-Bahasa (`ID/EN/DE/FR`)** | `04_web_app/FrozenVision/` (`streamlit run app.py`) |
 
 ---
 
@@ -45,7 +45,7 @@ Final Project/
 │   └── FrozenVision.zip                  # Output CP6: Paket web app siap upload GitHub / Cloud
 │
 ├── 04_web_app/                           # [DEPLOY] Aplikasi Web FrozenVision siap jalan langsung
-│   └── FrozenVision/                     # app.py (4 Tab), i18n.py (ID/EN/DE), inference_utils.py, models/, ...
+│   └── FrozenVision/                     # app.py (4 Tab), i18n.py (ID/EN/DE/FR), inference_utils.py, models/, ...
 │
 └── _workspace_cache/                     # [CACHE INTERNAL] Folder kerja sementara (otomatis diabaikan Git)
 ```

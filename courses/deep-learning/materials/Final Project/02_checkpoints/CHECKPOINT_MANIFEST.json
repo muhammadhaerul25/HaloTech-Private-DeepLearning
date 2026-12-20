@@ -74,9 +74,9 @@
       "folder": "CP6_deployment_verification",
       "metrics": {
         "antiskew_match_pct": 100.0,
-        "plain_ms": 32.3,
-        "gradcam_ms": 92.6,
-        "i18n_keys": 140,
+        "plain_ms": 36.1,
+        "gradcam_ms": 111.0,
+        "i18n_keys": 184,
         "bundle_zip_mb": 2.81
       }
     }

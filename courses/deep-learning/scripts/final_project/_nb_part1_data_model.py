@@ -64,7 +64,7 @@ def build_part1_cells() -> list:
       FINAL PROJECT MASTER REFERENCE &middot; CRISP-DM FASE 1&ndash;6 &middot; 100% PURE CNN &middot; CHECKPOINTED
     </div>
     <p style="margin:11px 0 10px 0; font-size:13.8px; color:#202124; line-height:1.55;">
-      Notebook referensi <strong>end-to-end terintegrasi</strong> untuk proyek klasifikasi 5 figur karakter Disney Frozen (<em>Anna, Christoph, Elsa, Olaf, Sven</em>) menggunakan <strong>100% Convolutional Neural Network (CNN) standar</strong>. Menggabungkan seluruh rangkaian dari <strong>Data Mentah (.HEIC) &rarr; Data Preparation &rarr; Model Selection &rarr; Model Training &rarr; Honest Evaluation &rarr; Error Analysis &amp; Grad-CAM &rarr; Aplikasi Web 4-Tab &amp; 3-Bahasa (ID/EN/DE) Siap Deploy</strong> dalam satu alur ber-<strong>Checkpoint (CP1&ndash;CP6)</strong>.
+      Notebook referensi <strong>end-to-end terintegrasi</strong> untuk proyek klasifikasi 5 figur karakter Disney Frozen (<em>Anna, Christoph, Elsa, Olaf, Sven</em>) menggunakan <strong>100% Convolutional Neural Network (CNN) standar</strong>. Menggabungkan seluruh rangkaian dari <strong>Data Mentah (.HEIC) &rarr; Data Preparation &rarr; Model Selection &rarr; Model Training &rarr; Honest Evaluation &rarr; Error Analysis &amp; Grad-CAM &rarr; Aplikasi Web 4-Tab &amp; 4-Bahasa (ID/EN/DE/FR) Siap Deploy</strong> dalam satu alur ber-<strong>Checkpoint (CP1&ndash;CP6)</strong>.
     </p>
     <div style="background:#E8F0FE; border:1px solid #C6DAFC; border-left:4px solid #4285F4; border-radius:8px; padding:9px 13px; font-size:12.5px; color:#202124; line-height:1.5;">
       <strong>3 Mode Eksekusi Cerdas (atur di Sel 03):</strong><br/>
@@ -85,7 +85,7 @@ def build_part1_cells() -> list:
 | **CP3** | Fase 4B · Model Training | Latih pemenang (`Run A` tanpa aug vs `Run B` aug Train-Only EDA) + 3 Callbacks, simpan &amp; reload bersih `.keras` | **`model_final.keras`** (`1.19 MB`, `0.00%` selisih reload), kurva training | `02_checkpoints/CP3_model_training/` |
 | **CP4** | Fase 5A · Model Evaluation | Buka Test Vault **tepat 1×** (`40` foto), Confusion Matrix, Macro-F1, Polos vs Ramai, Bootstrap CI 95%, Diagnosis &amp; Rekomendasi P1–P4 | `04_eval_report.json`, `model_card.json`, **`FrozenVision_model_results.zip`** | `02_checkpoints/CP4_model_evaluation/` |
 | **CP5** | Fase 5B · Error &amp; Grad-CAM | Taksonomi error, *Overconfident Errors* (`>=50%`), peta panas **Grad-CAM** nyata (`relu_4`), fokus Tengah vs Tepi &amp; keterbatasan ilmiah | `05_error_analysis.csv`, `05_gradcam_attention.csv`, `gradcam_40/`, matriks 2×2 | `02_checkpoints/CP5_error_analysis_gradcam/` |
-| **CP6** | Fase 6 · Model Deployment | `inference_utils.py` anti-skew (`10/10`), Guardrail Threshold, benchmark CPU, rakit web app **FrozenVision** (4 Tab · ID/EN/DE), smoke test &amp; preview | **`04_web_app/FrozenVision/`**, **`03_outputs/FrozenVision.zip`**, `EXECUTIVE_SUMMARY.md` | `02_checkpoints/CP6_deployment_verification/` |
+| **CP6** | Fase 6 · Model Deployment | `inference_utils.py` anti-skew (`10/10`), Guardrail Threshold, benchmark CPU, rakit web app **FrozenVision** (4 Tab · ID/EN/DE/FR), smoke test &amp; preview | **`04_web_app/FrozenVision/`**, **`03_outputs/FrozenVision.zip`**, `EXECUTIVE_SUMMARY.md` | `02_checkpoints/CP6_deployment_verification/` |
 """
         )
     )

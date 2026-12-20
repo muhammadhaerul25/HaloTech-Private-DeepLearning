@@ -9,7 +9,7 @@ app_port: 7860
 
 # FrozenVision — 4-Tab Multi-Language AI Web & Dashboard (100% CNN)
 
-**FrozenVision** adalah aplikasi web & dashboard klasifikasi 5 karakter figurin Frozen berbasis **100% Pure CNN** (`model_final.keras`, `1.19 MB`, `98.085` parameter), mendukung **3 bahasa (🇮🇩 Indonesia · 🇬🇧 English · 🇩🇪 Deutsch)**.
+**FrozenVision** adalah aplikasi web & dashboard klasifikasi 5 karakter figurin Frozen berbasis **100% Pure CNN** (`model_final.keras`, `1.19 MB`, `98.085` parameter), mendukung **4 bahasa (🇮🇩 Indonesia · 🇬🇧 English · 🇩🇪 Deutsch · 🇫🇷 Français)**.
 
 ## Fitur Utama (4 Halaman / 4 Tab)
 1. **Tab 1 — Homepage (Live Classifier):** Upload foto, kamera HP (`st.camera_input`), atau pilih 5 foto contoh 1-klik → prediksi 5 karakter Frozen (`EXIF + Letterbox 512×512` anti *Training-Serving Skew*), **Confidence Threshold Guardrail**, & **Grad-CAM**.

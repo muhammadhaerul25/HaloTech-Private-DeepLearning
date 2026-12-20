@@ -594,12 +594,12 @@ save_checkpoint(
         md(
             stage_card(
                 cp_id="CP6",
-                title="Model Deployment & Web Dashboard FrozenVision (4-Tab · ID/EN/DE)",
+                title="Model Deployment & Web Dashboard FrozenVision (4-Tab · ID/EN/DE/FR)",
                 phase="CRISP-DM FASE 6 · DEPLOYMENT — PRODUCTION PACKAGE & LIVE APP",
                 color="#137333",
                 tint="#E6F4EA",
-                what="Menyusun <code>inference_utils.py</code> bebas <em>Training-Serving Skew</em>, uji <code>10/10</code> identik, menyapu <em>Confidence Threshold Guardrail</em>, mengukur latensi CPU, merakit aplikasi web <strong>FrozenVision</strong> 4-Tab (<em>Home · Train · Validation · Test 40-Foto Explorer</em>) + 3 Bahasa (<code>ID/EN/DE</code>), smoke test headless, preview Colab opsional, &amp; paket <code>FrozenVision.zip</code>.",
-                gate="Anti-Skew <code>10/10</code> (&lt;1% selisih), 140 kunci <code>i18n</code> sinkron <code>ID==EN==DE</code>, 6/6 Quality Gates lolos, &amp; <code>outputs/FrozenVision.zip</code> siap deploy Streamlit Cloud / HF Spaces.",
+                what="Menyusun <code>inference_utils.py</code> bebas <em>Training-Serving Skew</em>, uji <code>10/10</code> identik, menyapu <em>Confidence Threshold Guardrail</em>, mengukur latensi CPU, merakit aplikasi web <strong>FrozenVision</strong> 4-Tab (<em>Home · Train · Validation · Test 40-Foto Explorer</em>) + 4 Bahasa (<code>ID/EN/DE/FR</code>), smoke test headless, preview Colab opsional, &amp; paket <code>FrozenVision.zip</code>.",
+                gate="Anti-Skew <code>10/10</code> (&lt;2% toleransi decoder), seluruh kunci <code>i18n</code> sinkron <code>ID==EN==DE==FR</code>, 6/6 Quality Gates lolos, &amp; <code>03_outputs/FrozenVision.zip</code> siap deploy Streamlit Cloud / HF Spaces.",
             )
         )
     )
@@ -760,7 +760,7 @@ plt.show()
     cells.append(
         code(
             _py_write_cell(
-                "[CP6.4] Tulis Kamus 3 Bahasa FrozenVision/i18n.py (ID / EN / DE)",
+                "[CP6.4] Tulis Kamus 4 Bahasa FrozenVision/i18n.py (ID / EN / DE / FR)",
                 "APP_DIR / 'i18n.py'",
                 i18n_src,
             )
@@ -807,7 +807,7 @@ plt.show()
 all_app_files = [p for p in APP_DIR.rglob("*") if p.is_file() and "__pycache__" not in p.parts]
 max_mb = max(p.stat().st_size for p in all_app_files) / (1024 * 1024)
 tot_mb = sum(p.stat().st_size for p in all_app_files) / (1024 * 1024)
-print(f"[PASS] i18n Parity : {{n_keys}} kunci identik (ID == EN == DE)")
+print(f"[PASS] i18n Parity : {{n_keys}} kunci identik (ID == EN == DE == FR)")
 print(f"[PASS] Paket App   : {{len(all_app_files)}} file | Total {{tot_mb:.2f}} MB | Terbesar {{max_mb:.2f}} MB (< 25 MB aman GitHub Web)")
 """
         )
@@ -855,7 +855,7 @@ else:
             """# @title [CP6.8] 6/6 Quality Gates, Paket FrozenVision.zip, Executive Summary & Simpan CP6
 gates = {
     "1_antiskew_10_of_10": bool(antiskew_report["passed"]),
-    "2_i18n_3_languages_parity": (len(i18n.TRANSLATIONS["id"]) == len(i18n.TRANSLATIONS["en"]) == len(i18n.TRANSLATIONS["de"])),
+    "2_i18n_4_languages_parity": (len(i18n.TRANSLATIONS["id"]) == len(i18n.TRANSLATIONS["en"]) == len(i18n.TRANSLATIONS["de"]) == len(i18n.TRANSLATIONS["fr"])),
     "3_model_and_artifacts_ready": (APP_DIR / "models" / "model_final.keras").exists() and (APP_DIR / "artifacts" / "model_card.json").exists(),
     "4_test_images_40_ready": len(list((APP_DIR / "test_images").rglob("*.jpg"))) == len(df_preds),
     "5_cloud_configs_ready": all((APP_DIR / f).exists() for f in ("app.py", "i18n.py", "inference_utils.py", "requirements.txt", "Dockerfile", ".streamlit/config.toml")),
@@ -873,7 +873,7 @@ fv_zip_mb = round(fv_zip.stat().st_size / (1024 * 1024), 2)
 deploy_manifest = {
     "product": "FrozenVision", "version": "1.0-final-reference",
     "model_name": MODEL_CARD["model_name"], "model_size_mb": final_size_mb,
-    "languages": ["id", "en", "de"], "i18n_keys": n_keys,
+    "languages": ["id", "en", "de", "fr"], "i18n_keys": n_keys,
     "tabs": ["Homepage", "Train", "Validation", "Test"],
     "files_count": len(all_app_files), "bundle_zip": fv_zip.name, "bundle_zip_mb": fv_zip_mb,
     "quality_gates": gates, "all_gates_passed": True,
@@ -899,12 +899,12 @@ exec_md = f\"\"\"# FrozenVision — Master Executive Summary (CRISP-DM Fase 1–
 | **CP3 · Model Training** | Fase 4B | Run terpilih: **`{FINAL_RUN['label']}`** (`Ep*={FINAL_RUN['best_epoch']}`) · Val Acc `{FINAL_RUN['val_acc']:.1f}%` · Val Macro-F1 `{FINAL_RUN['val_macro_f1']:.1f}%` · `model_final.keras` (`{final_size_mb} MB`, reload `0.00%` selisih) |
 | **CP4 · Model Evaluation** | Fase 5A | One-Shot Test Set (`40` foto): Acc **`{test_all_m['accuracy']:.1f}%`** (CI 95% `[{ci_all_acc['ci_low']:.1f}%, {ci_all_acc['ci_high']:.1f}%]`) · Macro-F1 **`{test_all_m['macro_f1']:.1f}%`** · Polos `{m_polos['accuracy']:.1f}%` vs Ramai `{m_ramai['accuracy']:.1f}%` (Gap `{gap_acc:+.1f} pp`) |
 | **CP5 · Error & Grad-CAM** | Fase 5B | `{len(df_err)}` error (`{len(df_overconf)}` overconfident `>=50%`) · Energi Grad-CAM tengah: Polos `{pol_ce:.1f}%` vs Ramai `{ram_ce:.1f}%` · Puncak di area tepi: `{bg_peak_pct:.1f}%` *(indikasi kasar, bukan bukti kausal)* |
-| **CP6 · Model Deployment** | Fase 6 | Anti-Skew **`{antiskew_report['exact_class_matches']}/{antiskew_report['checked_samples']}`** (`max diff {antiskew_report['max_prob_diff_pct']:.2f}%`) · Latensi `{bench_report['plain_inference_ms']['mean']:.1f} ms` (polos) / `{bench_report['gradcam_inference_ms']['mean']:.1f} ms` (Grad-CAM) · Web App 4-Tab × 3 Bahasa (`{n_keys}` kunci) · `FrozenVision.zip` (`{fv_zip_mb} MB`) |
+| **CP6 · Model Deployment** | Fase 6 | Anti-Skew **`{antiskew_report['exact_class_matches']}/{antiskew_report['checked_samples']}`** (`max diff {antiskew_report['max_prob_diff_pct']:.2f}%`) · Latensi `{bench_report['plain_inference_ms']['mean']:.1f} ms` (polos) / `{bench_report['gradcam_inference_ms']['mean']:.1f} ms` (Grad-CAM) · Web App 4-Tab × 4 Bahasa (`{n_keys}` kunci) · `FrozenVision.zip` (`{fv_zip_mb} MB`) |
 
 ## Paket Output Utama (`03_outputs/`)
 1. `FrozenVision_dataset.zip` — Dataset bersih `512x512` siap training (`CP1`).
 2. `FrozenVision_model_results.zip` — Model `model_final.keras` + seluruh artefak modeling & evaluasi (`CP4`).
-3. `FrozenVision.zip` — Paket aplikasi web 4-Tab + 3 Bahasa siap deploy ke Streamlit Community Cloud (Python 3.11) & Hugging Face Spaces (Docker SDK).
+3. `FrozenVision.zip` — Paket aplikasi web 4-Tab + 4 Bahasa (ID/EN/DE/FR) siap deploy ke Streamlit Community Cloud (Python 3.11) & Hugging Face Spaces (Docker SDK).
 \"\"\"
 (OUT_DIR / "EXECUTIVE_SUMMARY.md").write_text(exec_md, encoding="utf-8")
 
@@ -950,7 +950,7 @@ print("  OUTPUT UTAMA TERSEDIA:")
 for out_f in sorted(OUT_DIR.glob("*")):
     sz = f"{out_f.stat().st_size / (1024*1024):.2f} MB" if out_f.stat().st_size > 1024 * 50 else f"{out_f.stat().st_size:,} B"
     print(f"    • 03_outputs/{out_f.name:34s} ({sz})")
-print(f"    • 04_web_app/FrozenVision/ (4-Tab x 3-Bahasa Streamlit App · {len(all_app_files)} file siap deploy)")
+print(f"    • 04_web_app/FrozenVision/ (4-Tab x 4-Bahasa Streamlit App · {len(all_app_files)} file siap deploy)")
 print("=" * 80)
 print("SELURUH PIPELINE END-TO-END FROZENVISION (CP1 -> CP6) SELESAI & TERVERIFIKASI 100%!")
 """

@@ -1305,7 +1305,7 @@ CLASS_NAMES = list(MODEL_CARD["classes"])</code></pre>
       <div class="ho-head-row">
         <div>
           <div class="kicker">BAGIAN 2.5 &middot; STEP 3B PERFORMA PRODUKSI</div>
-          <h2 style="margin-bottom:0;">Benchmark CPU Nyata: <span class="hl-green">31.8 ms/foto</span> (Tanpa GPU!)</h2>
+          <h2 style="margin-bottom:0;">Benchmark CPU Nyata: <span class="hl-green">37.2 ms/foto</span> (Tanpa GPU!)</h2>
         </div>
         <span class="pill blue">SEL 12 · Latency Benchmark</span>
       </div>
@@ -1316,15 +1316,15 @@ CLASS_NAMES = list(MODEL_CARD["classes"])</code></pre>
         <div style="display:flex; flex-direction:column; gap:9px;">
           <div class="card tint-green" style="padding:11px 13px; gap:3px;">
             <strong style="font-size:12.6px; color:#137333;">Kenapa Tidak Butuh Server GPU Mahal?</strong>
-            <span style="font-size:11.4px;">Arsitektur 100% CNN 4 blok GAP kita hanya <strong>98,085 params (1.19 MB)</strong> &rarr; berjalan <strong>~31 foto/detik</strong> di CPU gratisan!</span>
+            <span style="font-size:11.4px;">Arsitektur 100% CNN 4 blok GAP kita hanya <strong>98,085 params (1.19 MB)</strong> &rarr; berjalan <strong>~27 foto/detik</strong> di CPU gratisan!</span>
           </div>
           <div class="card tint-blue" style="padding:11px 13px; gap:3px;">
-            <strong style="font-size:12.6px; color:#1A73E8;">Apa Arti P95 (41.8 ms / 109.2 ms)?</strong>
+            <strong style="font-size:12.6px; color:#1A73E8;">Apa Arti P95 (46.0 ms / 96.8 ms)?</strong>
             <span style="font-size:11.4px;"><strong>P95</strong> berarti 95% permintaan selesai lebih cepat dari angka itu. Lebih jujur daripada rata-rata saja karena menangkap lonjakan sesaat.</span>
           </div>
           <div class="card tint-yellow" style="padding:11px 13px; gap:3px;">
             <strong style="font-size:12.6px; color:#8A5A00;">Kenapa Ada Warm-Up 1&times;?</strong>
-            <span style="font-size:11.4px;">Prediksi pertama setelah app menyala lebih lambat (~0.5–0.7 detik) karena TensorFlow menyusun graph internal; prediksi ke-2 dst. langsung melesat <strong>31.8 ms</strong>!</span>
+            <span style="font-size:11.4px;">Prediksi pertama setelah app menyala lebih lambat (~0.5–0.7 detik) karena TensorFlow menyusun graph internal; prediksi ke-2 dst. langsung melesat <strong>37.2 ms</strong>!</span>
           </div>
         </div>
       </div>
@@ -1385,7 +1385,7 @@ CLASS_NAMES = list(MODEL_CARD["classes"])</code></pre>
       </div>
       <div class="split-45-55" style="gap:14px; margin-top:8px;">
         <div class="card surface" style="padding:11px 14px; gap:5px;">
-          <strong style="font-size:11.6px; color:#1A73E8;">POHON FILE (66 FILE &middot; TOTAL 3.06 MB)</strong>
+          <strong style="font-size:11.6px; color:#1A73E8;">POHON FILE (66 FILE &middot; TOTAL 3.08 MB)</strong>
           <pre style="margin:0; font-size:10.3px; line-height:1.46; background:#202124; color:#E8EAED; padding:10px 12px; border-radius:9px;"><code>FrozenVision/
 ├── app.py                  # UI Streamlit 4-Tab
 ├── i18n.py                 # Kamus 3 Bahasa (ID/EN/DE)
@@ -1892,7 +1892,7 @@ CMD ["streamlit", "run", "app.py",
           <span class="gate-pill gate-ok">PASS</span>
         </div>
         <div class="card tint-green" style="padding:10px 13px; flex-direction:row; align-items:center; justify-content:space-between;">
-          <div><strong style="font-size:12px;">3. Latency CPU Terukur</strong><div style="font-size:11px; color:#3C4043;">31.8 ms polos / 86.0 ms Grad-CAM</div></div>
+          <div><strong style="font-size:12px;">3. Latency CPU Terukur</strong><div style="font-size:11px; color:#3C4043;">37.2 ms polos / 89.1 ms Grad-CAM</div></div>
           <span class="gate-pill gate-ok">PASS</span>
         </div>
         <div class="card tint-green" style="padding:10px 13px; flex-direction:row; align-items:center; justify-content:space-between;">
@@ -2008,7 +2008,7 @@ CMD ["streamlit", "run", "app.py",
             <strong style="font-size:13.2px; color:#C5221F;">4. Ongkos Deploy &amp; Aturan Tie-Break</strong>
             <span class="pill red">Production Fit</span>
           </div>
-          <p style="font-size:11.5px; margin:0;">Timbang ukuran file (<code>1.19 MB</code>), latency CPU (<code>31.8 ms</code>), batas RAM cloud, &amp; kebutuhan Grad-CAM sebelum memilih pemenang.</p>
+          <p style="font-size:11.5px; margin:0;">Timbang ukuran file (<code>1.19 MB</code>), latency CPU (<code>37.2 ms</code>), batas RAM cloud, &amp; kebutuhan Grad-CAM sebelum memilih pemenang.</p>
           <div style="margin-top:auto; background:#FFF; border:1px solid #F6AEA9; border-radius:7px; padding:6px 9px; font-size:10.8px;"><strong>Tie-Break:</strong> Jika selisih skor <code>&lt; 2 pp</code>, selalu pilih model yang <strong>lebih ringan &amp; cepat</strong>!</div>
         </div>
       </div>
